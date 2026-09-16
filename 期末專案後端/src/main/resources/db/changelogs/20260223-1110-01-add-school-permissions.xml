@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260223-1110-01-add-school-permissions" author="ting">
+        <insert tableName="permission">
+            <column name="id" value="f2119ba4-5d3d-4e66-b5d6-2b7adf39eb45"/>
+            <column name="code" value="SCHOOL:CREATE"/>
+            <column name="name" value="Create School"/>
+            <column name="description" value="Create school"/>
+            <column name="module" value="SCHOOL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="permission">
+            <column name="id" value="8771ece2-5b69-4386-a30f-7bfd8dcf714f"/>
+            <column name="code" value="SCHOOL:READ"/>
+            <column name="name" value="Read School"/>
+            <column name="description" value="Read school"/>
+            <column name="module" value="SCHOOL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="permission">
+            <column name="id" value="80f9ca15-511d-40e4-a4a8-56f56074f6a6"/>
+            <column name="code" value="SCHOOL:UPDATE"/>
+            <column name="name" value="Update School"/>
+            <column name="description" value="Update school"/>
+            <column name="module" value="SCHOOL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="permission">
+            <column name="id" value="cf9ffe13-4bf0-4cc8-b44f-ac3bfd00554d"/>
+            <column name="code" value="SCHOOL:DELETE"/>
+            <column name="name" value="Delete School"/>
+            <column name="description" value="Delete school"/>
+            <column name="module" value="SCHOOL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-23T11:10:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="f2119ba4-5d3d-4e66-b5d6-2b7adf39eb45"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="8771ece2-5b69-4386-a30f-7bfd8dcf714f"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="80f9ca15-511d-40e4-a4a8-56f56074f6a6"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="cf9ffe13-4bf0-4cc8-b44f-ac3bfd00554d"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'f2119ba4-5d3d-4e66-b5d6-2b7adf39eb45',
+                    '8771ece2-5b69-4386-a30f-7bfd8dcf714f',
+                    '80f9ca15-511d-40e4-a4a8-56f56074f6a6',
+                    'cf9ffe13-4bf0-4cc8-b44f-ac3bfd00554d'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'f2119ba4-5d3d-4e66-b5d6-2b7adf39eb45',
+                    '8771ece2-5b69-4386-a30f-7bfd8dcf714f',
+                    '80f9ca15-511d-40e4-a4a8-56f56074f6a6',
+                    'cf9ffe13-4bf0-4cc8-b44f-ac3bfd00554d'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

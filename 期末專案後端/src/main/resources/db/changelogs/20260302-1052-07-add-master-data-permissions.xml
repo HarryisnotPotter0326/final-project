@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260302-1052-07-add-master-data-permissions" author="yizhen">
+        <!-- TEACHER -->
+        <insert tableName="permission">
+            <column name="id" value="8f36a1af-6253-4c18-b26e-d2476a57b290"/>
+            <column name="code" value="TEACHER:CREATE"/>
+            <column name="name" value="TEACHER:CREATE"/>
+            <column name="description" value="Teacher create permission"/>
+            <column name="module" value="TEACHER"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="1f950455-ae4e-4311-96a3-31f2b5bf80af"/>
+            <column name="code" value="TEACHER:READ"/>
+            <column name="name" value="TEACHER:READ"/>
+            <column name="description" value="Teacher read permission"/>
+            <column name="module" value="TEACHER"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="31ca53a4-d051-43c1-a390-f7820bb903ad"/>
+            <column name="code" value="TEACHER:UPDATE"/>
+            <column name="name" value="TEACHER:UPDATE"/>
+            <column name="description" value="Teacher update permission"/>
+            <column name="module" value="TEACHER"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="8eb9c6d6-f0f1-4d6d-8db6-c6c6ce38d421"/>
+            <column name="code" value="TEACHER:DELETE"/>
+            <column name="name" value="TEACHER:DELETE"/>
+            <column name="description" value="Teacher delete permission"/>
+            <column name="module" value="TEACHER"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- TEACHER_LEVEL -->
+        <insert tableName="permission">
+            <column name="id" value="cd1e7a50-88d2-4f21-8dc4-6c6a5ba9ec87"/>
+            <column name="code" value="TEACHER_LEVEL:CREATE"/>
+            <column name="name" value="TEACHER_LEVEL:CREATE"/>
+            <column name="description" value="Teacher level create permission"/>
+            <column name="module" value="TEACHER_LEVEL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="d9658bcf-9f78-4522-bd6f-960e10c8514e"/>
+            <column name="code" value="TEACHER_LEVEL:READ"/>
+            <column name="name" value="TEACHER_LEVEL:READ"/>
+            <column name="description" value="Teacher level read permission"/>
+            <column name="module" value="TEACHER_LEVEL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="af0bf10a-ab10-48d0-b8ea-94664d9f2f72"/>
+            <column name="code" value="TEACHER_LEVEL:UPDATE"/>
+            <column name="name" value="TEACHER_LEVEL:UPDATE"/>
+            <column name="description" value="Teacher level update permission"/>
+            <column name="module" value="TEACHER_LEVEL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="27092d0f-8067-4778-a500-9135efb9a0df"/>
+            <column name="code" value="TEACHER_LEVEL:DELETE"/>
+            <column name="name" value="TEACHER_LEVEL:DELETE"/>
+            <column name="description" value="Teacher level delete permission"/>
+            <column name="module" value="TEACHER_LEVEL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- NUMBERS_OF_WEEK -->
+        <insert tableName="permission">
+            <column name="id" value="809b0650-f644-4efd-8ee4-1bfd5d53670d"/>
+            <column name="code" value="NUMBERS_OF_WEEK:CREATE"/>
+            <column name="name" value="NUMBERS_OF_WEEK:CREATE"/>
+            <column name="description" value="Numbers of week create permission"/>
+            <column name="module" value="NUMBERS_OF_WEEK"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="e4fd3fba-e03a-41d2-a0b0-2c55f72f4388"/>
+            <column name="code" value="NUMBERS_OF_WEEK:READ"/>
+            <column name="name" value="NUMBERS_OF_WEEK:READ"/>
+            <column name="description" value="Numbers of week read permission"/>
+            <column name="module" value="NUMBERS_OF_WEEK"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="0977badf-77fc-416f-baaf-2d664f4ca76a"/>
+            <column name="code" value="NUMBERS_OF_WEEK:UPDATE"/>
+            <column name="name" value="NUMBERS_OF_WEEK:UPDATE"/>
+            <column name="description" value="Numbers of week update permission"/>
+            <column name="module" value="NUMBERS_OF_WEEK"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="e4ac398f-f17d-46d5-b010-79df462fa3cf"/>
+            <column name="code" value="NUMBERS_OF_WEEK:DELETE"/>
+            <column name="name" value="NUMBERS_OF_WEEK:DELETE"/>
+            <column name="description" value="Numbers of week delete permission"/>
+            <column name="module" value="NUMBERS_OF_WEEK"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- GRADE -->
+        <insert tableName="permission">
+            <column name="id" value="e453f6ec-f551-4ecf-9cb0-e12786e459bd"/>
+            <column name="code" value="GRADE:CREATE"/>
+            <column name="name" value="GRADE:CREATE"/>
+            <column name="description" value="Grade create permission"/>
+            <column name="module" value="GRADE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="11a4d54b-c0f0-44c3-b8ad-0684de60b310"/>
+            <column name="code" value="GRADE:READ"/>
+            <column name="name" value="GRADE:READ"/>
+            <column name="description" value="Grade read permission"/>
+            <column name="module" value="GRADE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="c53ebb8c-cd8f-4463-9e89-10992de85928"/>
+            <column name="code" value="GRADE:UPDATE"/>
+            <column name="name" value="GRADE:UPDATE"/>
+            <column name="description" value="Grade update permission"/>
+            <column name="module" value="GRADE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="5dfdc866-79a7-4385-a6af-c11f9c79f02f"/>
+            <column name="code" value="GRADE:DELETE"/>
+            <column name="name" value="GRADE:DELETE"/>
+            <column name="description" value="Grade delete permission"/>
+            <column name="module" value="GRADE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- SUBJECT -->
+        <insert tableName="permission">
+            <column name="id" value="376f5cd8-f392-4304-bf9d-50a4f2ccaf15"/>
+            <column name="code" value="SUBJECT:CREATE"/>
+            <column name="name" value="SUBJECT:CREATE"/>
+            <column name="description" value="Subject create permission"/>
+            <column name="module" value="SUBJECT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="0fee6109-3ad5-4fdd-aeac-30e2dfdb57f0"/>
+            <column name="code" value="SUBJECT:READ"/>
+            <column name="name" value="SUBJECT:READ"/>
+            <column name="description" value="Subject read permission"/>
+            <column name="module" value="SUBJECT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="2f8827d3-f275-40f9-898e-360345d568e3"/>
+            <column name="code" value="SUBJECT:UPDATE"/>
+            <column name="name" value="SUBJECT:UPDATE"/>
+            <column name="description" value="Subject update permission"/>
+            <column name="module" value="SUBJECT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="1f2fcf2f-cd8b-45cf-ba5d-fd5f36f8fce5"/>
+            <column name="code" value="SUBJECT:DELETE"/>
+            <column name="name" value="SUBJECT:DELETE"/>
+            <column name="description" value="Subject delete permission"/>
+            <column name="module" value="SUBJECT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:35:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- Bind all new permissions to 系統管理員 group -->
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="8f36a1af-6253-4c18-b26e-d2476a57b290"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="1f950455-ae4e-4311-96a3-31f2b5bf80af"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="31ca53a4-d051-43c1-a390-f7820bb903ad"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="8eb9c6d6-f0f1-4d6d-8db6-c6c6ce38d421"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="cd1e7a50-88d2-4f21-8dc4-6c6a5ba9ec87"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="d9658bcf-9f78-4522-bd6f-960e10c8514e"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="af0bf10a-ab10-48d0-b8ea-94664d9f2f72"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="27092d0f-8067-4778-a500-9135efb9a0df"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="809b0650-f644-4efd-8ee4-1bfd5d53670d"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="e4fd3fba-e03a-41d2-a0b0-2c55f72f4388"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="0977badf-77fc-416f-baaf-2d664f4ca76a"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="e4ac398f-f17d-46d5-b010-79df462fa3cf"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="e453f6ec-f551-4ecf-9cb0-e12786e459bd"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="11a4d54b-c0f0-44c3-b8ad-0684de60b310"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="c53ebb8c-cd8f-4463-9e89-10992de85928"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="5dfdc866-79a7-4385-a6af-c11f9c79f02f"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="376f5cd8-f392-4304-bf9d-50a4f2ccaf15"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="0fee6109-3ad5-4fdd-aeac-30e2dfdb57f0"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="2f8827d3-f275-40f9-898e-360345d568e3"/></insert>
+        <insert tableName="group_permission"><column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/><column name="perm_id" value="1f2fcf2f-cd8b-45cf-ba5d-fd5f36f8fce5"/></insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    '8f36a1af-6253-4c18-b26e-d2476a57b290','1f950455-ae4e-4311-96a3-31f2b5bf80af','31ca53a4-d051-43c1-a390-f7820bb903ad','8eb9c6d6-f0f1-4d6d-8db6-c6c6ce38d421',
+                    'cd1e7a50-88d2-4f21-8dc4-6c6a5ba9ec87','d9658bcf-9f78-4522-bd6f-960e10c8514e','af0bf10a-ab10-48d0-b8ea-94664d9f2f72','27092d0f-8067-4778-a500-9135efb9a0df',
+                    '809b0650-f644-4efd-8ee4-1bfd5d53670d','e4fd3fba-e03a-41d2-a0b0-2c55f72f4388','0977badf-77fc-416f-baaf-2d664f4ca76a','e4ac398f-f17d-46d5-b010-79df462fa3cf',
+                    'e453f6ec-f551-4ecf-9cb0-e12786e459bd','11a4d54b-c0f0-44c3-b8ad-0684de60b310','c53ebb8c-cd8f-4463-9e89-10992de85928','5dfdc866-79a7-4385-a6af-c11f9c79f02f',
+                    '376f5cd8-f392-4304-bf9d-50a4f2ccaf15','0fee6109-3ad5-4fdd-aeac-30e2dfdb57f0','2f8827d3-f275-40f9-898e-360345d568e3','1f2fcf2f-cd8b-45cf-ba5d-fd5f36f8fce5'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    '8f36a1af-6253-4c18-b26e-d2476a57b290','1f950455-ae4e-4311-96a3-31f2b5bf80af','31ca53a4-d051-43c1-a390-f7820bb903ad','8eb9c6d6-f0f1-4d6d-8db6-c6c6ce38d421',
+                    'cd1e7a50-88d2-4f21-8dc4-6c6a5ba9ec87','d9658bcf-9f78-4522-bd6f-960e10c8514e','af0bf10a-ab10-48d0-b8ea-94664d9f2f72','27092d0f-8067-4778-a500-9135efb9a0df',
+                    '809b0650-f644-4efd-8ee4-1bfd5d53670d','e4fd3fba-e03a-41d2-a0b0-2c55f72f4388','0977badf-77fc-416f-baaf-2d664f4ca76a','e4ac398f-f17d-46d5-b010-79df462fa3cf',
+                    'e453f6ec-f551-4ecf-9cb0-e12786e459bd','11a4d54b-c0f0-44c3-b8ad-0684de60b310','c53ebb8c-cd8f-4463-9e89-10992de85928','5dfdc866-79a7-4385-a6af-c11f9c79f02f',
+                    '376f5cd8-f392-4304-bf9d-50a4f2ccaf15','0fee6109-3ad5-4fdd-aeac-30e2dfdb57f0','2f8827d3-f275-40f9-898e-360345d568e3','1f2fcf2f-cd8b-45cf-ba5d-fd5f36f8fce5'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

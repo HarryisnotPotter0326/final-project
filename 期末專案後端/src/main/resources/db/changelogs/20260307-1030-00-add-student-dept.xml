@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260307-1030-00-add-student-dept" author="yizhen">
+        <addColumn tableName="student">
+            <column name="dept_id" type="uuid"/>
+        </addColumn>
+
+        <sql>
+            UPDATE student
+            SET dept_id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac'
+            WHERE dept_id IS NULL;
+        </sql>
+
+        <addNotNullConstraint tableName="student" columnName="dept_id" columnDataType="uuid"/>
+
+        <addDefaultValue
+                tableName="student"
+                columnName="dept_id"
+                columnDataType="uuid"
+                defaultValue="fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac"/>
+
+        <addForeignKeyConstraint
+                baseTableName="student"
+                baseColumnNames="dept_id"
+                referencedTableName="dept"
+                referencedColumnNames="id"
+                constraintName="fk_student_dept"/>
+
+        <createIndex tableName="student" indexName="idx_student_dept_id">
+            <column name="dept_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="student" constraintName="fk_student_dept"/>
+            <dropIndex tableName="student" indexName="idx_student_dept_id"/>
+            <dropColumn tableName="student" columnName="dept_id"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

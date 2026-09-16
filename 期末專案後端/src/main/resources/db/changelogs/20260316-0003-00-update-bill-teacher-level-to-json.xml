@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260316-0003-00-update-bill-teacher-level-to-json" author="ting">
+        <dropForeignKeyConstraint
+                baseTableName="bill_item"
+                constraintName="fk_bill_item_teacher_level"/>
+
+        <dropForeignKeyConstraint
+                baseTableName="bill_history_item"
+                constraintName="fk_bill_history_item_teacher_level"/>
+
+        <dropIndex tableName="bill_item" indexName="idx_bill_item_teacher_level"/>
+
+        <dropIndex tableName="bill_history_item" indexName="idx_bill_history_item_teacher_level"/>
+
+        <sql>
+            ALTER TABLE bill_item
+            ALTER COLUMN teacher_level TYPE jsonb
+            USING jsonb_build_object(teacher_level::text, 1);
+
+            ALTER TABLE bill_history_item
+            ALTER COLUMN teacher_level TYPE jsonb
+            USING jsonb_build_object(teacher_level::text, 1);
+        </sql>
+
+        <rollback>
+            <sql>
+                ALTER TABLE bill_item
+                ALTER COLUMN teacher_level TYPE uuid
+                USING (
+                    SELECT key::uuid
+                    FROM jsonb_each_text(teacher_level)
+                    LIMIT 1
+                );
+
+                ALTER TABLE bill_history_item
+                ALTER COLUMN teacher_level TYPE uuid
+                USING (
+                    SELECT key::uuid
+                    FROM jsonb_each_text(teacher_level)
+                    LIMIT 1
+                );
+            </sql>
+
+            <addForeignKeyConstraint
+                    baseTableName="bill_item"
+                    baseColumnNames="teacher_level"
+                    referencedTableName="teacher_level"
+                    referencedColumnNames="id"
+                    constraintName="fk_bill_item_teacher_level"/>
+
+            <addForeignKeyConstraint
+                    baseTableName="bill_history_item"
+                    baseColumnNames="teacher_level"
+                    referencedTableName="teacher_level"
+                    referencedColumnNames="id"
+                    constraintName="fk_bill_history_item_teacher_level"/>
+
+            <createIndex tableName="bill_item" indexName="idx_bill_item_teacher_level">
+                <column name="teacher_level"/>
+            </createIndex>
+
+            <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_teacher_level">
+                <column name="teacher_level"/>
+            </createIndex>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

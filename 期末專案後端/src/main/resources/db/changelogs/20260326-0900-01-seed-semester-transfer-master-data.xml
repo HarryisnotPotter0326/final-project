@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260326-0900-01-seed-semester-transfer-master-data" author="codex">
+        <insert tableName="master_data">
+            <column name="id" value="6f1140ea-6207-4f62-b976-d68efe40ce06"/>
+            <column name="name" value="SEMESTER_TRANSFER_DATE"/>
+            <column name="value" value="08-01T00:00"/>
+            <column name="description" value="學生年級自動升級時間，支援 MM-dd'T'HH:mm[:ss] 每年循環格式，或完整 ISO_LOCAL_DATE_TIME。"/>
+            <column name="created_at" valueDate="2026-03-26T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-26T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="master_data">
+                <where>id = '6f1140ea-6207-4f62-b976-d68efe40ce06'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

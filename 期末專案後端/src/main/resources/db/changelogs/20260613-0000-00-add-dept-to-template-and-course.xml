@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="20260613-0000-00-add-dept-to-template-and-course" author="codex">
+        <addColumn tableName="template">
+            <column name="dept_id" type="uuid"/>
+        </addColumn>
+        <addColumn tableName="course">
+            <column name="dept_id" type="uuid"/>
+        </addColumn>
+
+        <sql>
+            UPDATE template
+            SET dept_id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac'
+            WHERE dept_id IS NULL;
+        </sql>
+        <sql>
+            UPDATE course c
+            SET dept_id = COALESCE(
+                (
+                    SELECT t.dept_id
+                    FROM template t
+                    WHERE t.id = c.template_id
+                    LIMIT 1
+                ),
+                (
+                    SELECT s.dept_id
+                    FROM course_attend ca
+                    JOIN student s ON s.id = ca.person_id
+                    WHERE ca.course_id = c.id
+                      AND ca.role = 'Student'
+                    ORDER BY ca.created_at ASC
+                    LIMIT 1
+                ),
+                'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac'
+            )
+            WHERE c.dept_id IS NULL;
+        </sql>
+
+        <addNotNullConstraint tableName="template" columnName="dept_id" columnDataType="uuid"/>
+        <addNotNullConstraint tableName="course" columnName="dept_id" columnDataType="uuid"/>
+
+        <addForeignKeyConstraint
+                baseTableName="template"
+                baseColumnNames="dept_id"
+                referencedTableName="dept"
+                referencedColumnNames="id"
+                constraintName="fk_template_dept"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="dept_id"
+                referencedTableName="dept"
+                referencedColumnNames="id"
+                constraintName="fk_course_dept"/>
+
+        <createIndex tableName="template" indexName="idx_template_dept_id">
+            <column name="dept_id"/>
+        </createIndex>
+        <createIndex tableName="course" indexName="idx_course_dept_id">
+            <column name="dept_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="course" constraintName="fk_course_dept"/>
+            <dropForeignKeyConstraint baseTableName="template" constraintName="fk_template_dept"/>
+            <dropIndex tableName="course" indexName="idx_course_dept_id"/>
+            <dropIndex tableName="template" indexName="idx_template_dept_id"/>
+            <dropColumn tableName="course" columnName="dept_id"/>
+            <dropColumn tableName="template" columnName="dept_id"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

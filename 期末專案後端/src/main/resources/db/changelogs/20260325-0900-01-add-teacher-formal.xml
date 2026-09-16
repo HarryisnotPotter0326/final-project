@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260325-0900-01-add-teacher-formal" author="yizhen">
+        <addColumn tableName="teacher">
+            <column name="formal" type="varchar(10)"/>
+        </addColumn>
+
+        <rollback>
+            <dropColumn tableName="teacher" columnName="formal"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

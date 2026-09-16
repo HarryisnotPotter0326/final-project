@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260322-1200-00-add-basic-guidance-fee" author="yizhen">
+        <createTable tableName="basic_guidance_fee">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="formal" type="varchar(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teacher_level_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fk_basic_guidance_fee_teacher_level" references="teacher_level(id)"/>
+            </column>
+            <column name="teaching_method_id" type="uuid">
+                <constraints nullable="false" foreignKeyName="fk_basic_guidance_fee_teaching_method" references="teaching_method(id)"/>
+            </column>
+            <column name="grades" type="jsonb"/>
+            <column name="fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="basic_guidance_fee"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

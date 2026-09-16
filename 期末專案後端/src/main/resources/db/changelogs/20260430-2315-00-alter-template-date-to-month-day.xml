@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="20260430-2315-00-alter-template-date-to-month-day" author="ting">
+        <dropColumn tableName="template" columnName="start_date"/>
+        <dropColumn tableName="template" columnName="end_date"/>
+        <addColumn tableName="template">
+            <column name="start_date" type="varchar(5)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date" type="varchar(5)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>

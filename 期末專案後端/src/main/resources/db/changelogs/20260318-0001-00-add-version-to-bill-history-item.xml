@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260318-0001-00-add-version-to-bill-history-item" author="ting">
+        <addColumn tableName="bill_history_item">
+            <column name="version" type="integer"/>
+        </addColumn>
+
+        <sql>
+            UPDATE bill_history_item bhi
+            SET version = latest.version
+            FROM (
+                SELECT bill_id, MAX(version) AS version
+                FROM bill_history
+                GROUP BY bill_id
+            ) latest
+            WHERE bhi.bill_history_id = latest.bill_id
+              AND bhi.version IS NULL;
+        </sql>
+
+        <addNotNullConstraint
+                tableName="bill_history_item"
+                columnName="version"
+                columnDataType="integer"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history_item"
+                baseColumnNames="bill_history_id, version"
+                referencedTableName="bill_history"
+                referencedColumnNames="bill_id, version"
+                constraintName="fk_bill_history_item_bill_history"/>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_bill_history_id_version">
+            <column name="bill_history_id"/>
+            <column name="version"/>
+        </createIndex>
+
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="bill_history_item"
+                    constraintName="fk_bill_history_item_bill_history"/>
+            <dropIndex tableName="bill_history_item" indexName="idx_bill_history_item_bill_history_id_version"/>
+            <dropColumn tableName="bill_history_item" columnName="version"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

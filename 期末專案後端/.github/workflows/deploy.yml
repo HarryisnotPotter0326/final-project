@@ -1,0 +1,64 @@
+name: Local Build & Deploy
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  deploy:
+    runs-on: [self-hosted]
+    environment: prod
+    env:
+      MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+      MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      MAIL_SUPPORT: ${{ secrets.MAIL_SUPPORT }}
+    steps:
+      # 1. Server A 自己下載最新程式碼
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Debug env
+        run: |
+          echo "MAIL_USERNAME set? ${MAIL_USERNAME:+yes}"
+          echo "MAIL_APP_PASSWORD set? ${MAIL_APP_PASSWORD:+yes}"
+          echo "MAIL_FROM set? ${MAIL_FROM:+yes}"
+          echo "MAIL_SUPPORT set? ${MAIL_SUPPORT:+yes}"
+
+      # 2. 更新 .env 版號
+      - name: Update Version in .env
+        shell: powershell
+        run: |
+          $VERSION = "${{ github.ref_name }}"
+          $DEPLOY_DIR = "G:\File\Neo Morpheus\deploy\xiangpin-academy"
+          $ENV_FILE = Join-Path $DEPLOY_DIR ".env"
+
+          if (-not (Test-Path $ENV_FILE)) {
+            New-Item -ItemType File -Path $ENV_FILE -Force | Out-Null
+          }
+
+          $content = Get-Content -Raw $ENV_FILE
+          if ($content -match "(?m)^BACKEND_TAG=") {
+            $content = $content -replace "(?m)^BACKEND_TAG=.*$", "BACKEND_TAG=$VERSION"
+            Set-Content -Path $ENV_FILE -Value $content -NoNewline
+          } else {
+            Add-Content -Path $ENV_FILE -Value "BACKEND_TAG=$VERSION"
+          }
+
+      # 3. 原地打包並重啟 (Direct Build)
+      - name: Build and Restart
+        shell: powershell
+        run: |
+          $VERSION = "${{ github.ref_name }}"
+          $DEPLOY_DIR = "G:\File\Neo Morpheus\deploy\xiangpin-academy"
+          $COMPOSE_FILE = Join-Path $DEPLOY_DIR "docker-compose.yml"
+          $LOCAL_COMPOSE_FILE = Join-Path $DEPLOY_DIR "docker-compose.local.yml"
+          $BASE_IMAGE = "100.84.204.110:5000/xiangpin-academy-backend"
+
+          docker build -t "${BASE_IMAGE}:${VERSION}" -t "${BASE_IMAGE}:latest" .
+          docker push "${BASE_IMAGE}:${VERSION}"
+          docker push "${BASE_IMAGE}:latest"
+
+          docker compose -f $COMPOSE_FILE -f $LOCAL_COMPOSE_FILE pull backend
+          docker compose -f $COMPOSE_FILE -f $LOCAL_COMPOSE_FILE up -d --force-recreate backend

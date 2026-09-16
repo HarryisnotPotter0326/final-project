@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="20260716-0000-00-restore-template-full-dates" author="codex">
+        <sql>
+            ALTER TABLE template
+                ALTER COLUMN start_date TYPE date
+                    USING to_date('2026-' || start_date, 'YYYY-MM-DD'),
+                ALTER COLUMN end_date TYPE date
+                    USING to_date(
+                        (CASE WHEN end_date &lt; start_date THEN '2027-' ELSE '2026-' END) || end_date,
+                        'YYYY-MM-DD'
+                    );
+        </sql>
+        <rollback>
+            ALTER TABLE template
+                ALTER COLUMN start_date TYPE varchar(5) USING to_char(start_date, 'MM-DD'),
+                ALTER COLUMN end_date TYPE varchar(5) USING to_char(end_date, 'MM-DD');
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://100.84.204.110:5432/xiangpin-academy-dev
+    username: app
+    password: app
+  data:
+    redis:
+      database: 1
+
+app:
+  env: dev
+  auth:
+    captcha-enabled: false

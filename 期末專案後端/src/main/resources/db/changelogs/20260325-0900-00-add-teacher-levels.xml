@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260325-0900-00-add-teacher-levels" author="yizhen">
+        <insert tableName="teacher_level">
+            <column name="id" value="2b841e32-ee5d-4a07-b9ff-a826c70540af"/>
+            <column name="name" value="個別指導"/>
+            <column name="created_at" valueDate="2026-03-25T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-25T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="teacher_level">
+            <column name="id" value="2d35f2a6-8379-4695-8f6c-1c0fe70db8c5"/>
+            <column name="name" value="專業指導"/>
+            <column name="created_at" valueDate="2026-03-25T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-25T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="teacher_level">
+                <where>id IN ('2b841e32-ee5d-4a07-b9ff-a826c70540af', '2d35f2a6-8379-4695-8f6c-1c0fe70db8c5')</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

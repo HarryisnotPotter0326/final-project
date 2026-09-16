@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260305-2316-01-seed-default-school-student-teacher-teaching-method" author="ting">
+        <!-- 預設學校 -->
+        <insert tableName="school">
+            <column name="id" value="9c7fbe60-7eb8-46f5-97c4-b53083d2663c"/>
+            <column name="name" value="預設學校"/>
+            <column name="address" value="台北市中正區測試路 1 號"/>
+            <column name="created_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 測試用學生 -->
+        <insert tableName="student">
+            <column name="id" value="7eb2dc09-9e0c-4e89-a9e7-ec80e6e95f0e"/>
+            <column name="name" value="測試學生"/>
+            <column name="birth_date" valueDate="2012-09-01"/>
+            <column name="school_id" value="9c7fbe60-7eb8-46f5-97c4-b53083d2663c"/>
+            <column name="grade_id" value="91e72e46-441d-43d4-9085-00f8f75c5833"/>
+            <column name="phone_number" value="0912345678"/>
+            <column name="comment" value="系統測試學生資料"/>
+            <column name="created_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 測試用老師 -->
+        <insert tableName="teacher">
+            <column name="id" value="77a3a6e9-4884-42b8-b2d1-a0b26b7f2f44"/>
+            <column name="name" value="測試老師"/>
+            <column name="teacher_level_id" value="f58f87f7-45ca-4f5a-9046-7b7f6fd19651"/>
+            <column name="national_id" value="A123456789"/>
+            <column name="phone" value="0922333444"/>
+            <column name="email" value="teacher-test@example.com"/>
+            <column name="comment" value="系統測試老師資料"/>
+            <column name="created_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 教學方式：一對一 / 一對二 -->
+        <insert tableName="teaching_method">
+            <column name="id" value="0dc82789-b988-4515-8953-f8eb1a2fe4e6"/>
+            <column name="name" value="一對一"/>
+            <column name="comment" value="測試預設教學方式"/>
+            <column name="created_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="teaching_method">
+            <column name="id" value="85cf73b0-32f2-4cfb-b18f-4873c54639ba"/>
+            <column name="name" value="一對二"/>
+            <column name="comment" value="測試預設教學方式"/>
+            <column name="created_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T23:16:01"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="teaching_method">
+                <where>id in (
+                    '0dc82789-b988-4515-8953-f8eb1a2fe4e6',
+                    '85cf73b0-32f2-4cfb-b18f-4873c54639ba'
+                )</where>
+            </delete>
+
+            <delete tableName="teacher">
+                <where>id = '77a3a6e9-4884-42b8-b2d1-a0b26b7f2f44'</where>
+            </delete>
+
+            <delete tableName="student">
+                <where>id = '7eb2dc09-9e0c-4e89-a9e7-ec80e6e95f0e'</where>
+            </delete>
+
+            <delete tableName="school">
+                <where>id = '9c7fbe60-7eb8-46f5-97c4-b53083d2663c'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

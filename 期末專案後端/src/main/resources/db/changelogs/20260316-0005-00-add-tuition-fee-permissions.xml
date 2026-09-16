@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260316-0005-00-add-tuition-fee-permissions" author="ting">
+        <insert tableName="permission">
+            <column name="id" value="c9c9d463-8350-4276-b580-17639ad13d55"/>
+            <column name="code" value="TUITION_FEE:CREATE"/>
+            <column name="name" value="TUITION_FEE:CREATE"/>
+            <column name="description" value="Tuition fee create permission"/>
+            <column name="module" value="TUITION_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="f42ba2f6-dfc8-4f4a-8c40-c4c76da370e9"/>
+            <column name="code" value="TUITION_FEE:READ"/>
+            <column name="name" value="TUITION_FEE:READ"/>
+            <column name="description" value="Tuition fee read permission"/>
+            <column name="module" value="TUITION_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="46be26e7-36f1-4172-9b54-d7ee13eebe18"/>
+            <column name="code" value="TUITION_FEE:UPDATE"/>
+            <column name="name" value="TUITION_FEE:UPDATE"/>
+            <column name="description" value="Tuition fee update permission"/>
+            <column name="module" value="TUITION_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="1f466af3-dde0-45b1-b03f-8d9b8ebf8584"/>
+            <column name="code" value="TUITION_FEE:DELETE"/>
+            <column name="name" value="TUITION_FEE:DELETE"/>
+            <column name="description" value="Tuition fee delete permission"/>
+            <column name="module" value="TUITION_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:05:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="c9c9d463-8350-4276-b580-17639ad13d55"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="f42ba2f6-dfc8-4f4a-8c40-c4c76da370e9"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="46be26e7-36f1-4172-9b54-d7ee13eebe18"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="1f466af3-dde0-45b1-b03f-8d9b8ebf8584"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'c9c9d463-8350-4276-b580-17639ad13d55',
+                    'f42ba2f6-dfc8-4f4a-8c40-c4c76da370e9',
+                    '46be26e7-36f1-4172-9b54-d7ee13eebe18',
+                    '1f466af3-dde0-45b1-b03f-8d9b8ebf8584'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'c9c9d463-8350-4276-b580-17639ad13d55',
+                    'f42ba2f6-dfc8-4f4a-8c40-c4c76da370e9',
+                    '46be26e7-36f1-4172-9b54-d7ee13eebe18',
+                    '1f466af3-dde0-45b1-b03f-8d9b8ebf8584'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

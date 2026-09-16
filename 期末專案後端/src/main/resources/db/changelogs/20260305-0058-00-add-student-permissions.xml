@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260305-0058-00-add-student-permissions" author="ting">
+        <insert tableName="permission">
+            <column name="id" value="245ef221-e761-462a-aaa9-3c1b78f564d8"/>
+            <column name="code" value="STUDENT:CREATE"/>
+            <column name="name" value="STUDENT:CREATE"/>
+            <column name="description" value="Student create permission"/>
+            <column name="module" value="STUDENT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="a5334b21-4798-4f3c-87fb-e86aa0f36f4e"/>
+            <column name="code" value="STUDENT:READ"/>
+            <column name="name" value="STUDENT:READ"/>
+            <column name="description" value="Student read permission"/>
+            <column name="module" value="STUDENT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="f299b59c-b217-46e1-8d96-5385e1f6c91d"/>
+            <column name="code" value="STUDENT:UPDATE"/>
+            <column name="name" value="STUDENT:UPDATE"/>
+            <column name="description" value="Student update permission"/>
+            <column name="module" value="STUDENT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="cf5f2a0d-4e77-40eb-80b4-162d018c8b07"/>
+            <column name="code" value="STUDENT:DELETE"/>
+            <column name="name" value="STUDENT:DELETE"/>
+            <column name="description" value="Student delete permission"/>
+            <column name="module" value="STUDENT"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T00:58:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- Bind STUDENT permissions to 系統管理員 group -->
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="245ef221-e761-462a-aaa9-3c1b78f564d8"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="a5334b21-4798-4f3c-87fb-e86aa0f36f4e"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="f299b59c-b217-46e1-8d96-5385e1f6c91d"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="cf5f2a0d-4e77-40eb-80b4-162d018c8b07"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    '245ef221-e761-462a-aaa9-3c1b78f564d8',
+                    'a5334b21-4798-4f3c-87fb-e86aa0f36f4e',
+                    'f299b59c-b217-46e1-8d96-5385e1f6c91d',
+                    'cf5f2a0d-4e77-40eb-80b4-162d018c8b07'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    '245ef221-e761-462a-aaa9-3c1b78f564d8',
+                    'a5334b21-4798-4f3c-87fb-e86aa0f36f4e',
+                    'f299b59c-b217-46e1-8d96-5385e1f6c91d',
+                    'cf5f2a0d-4e77-40eb-80b4-162d018c8b07'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

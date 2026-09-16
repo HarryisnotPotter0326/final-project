@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="20260429-2148-00-add-course-and-template-tables" author="ting">
+        <createTable tableName="course">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="type" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="template_id" type="uuid"/>
+            <column name="curriculum_id" type="uuid"/>
+            <column name="subject_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="course_attend">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="role" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="course_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="person_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="grade_id" type="uuid"/>
+            <column name="attend_status" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="attend_hours" type="numeric(5,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="registered_hours" type="numeric(5,2)" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_registered" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="tutor_duty">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="template_id" type="uuid"/>
+            <column name="tutor_curriculum_id" type="uuid"/>
+            <column name="teacher_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="template">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="curriculum">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="template_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="week" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="curriculum_member">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="role" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="curriculum_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="person_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="grade_id" type="uuid"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="tutor_curriculum">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="template_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teacher_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="week" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_time" type="time">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="template_id"
+                referencedTableName="template"
+                referencedColumnNames="id"
+                constraintName="fk_course_template"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="curriculum_id"
+                referencedTableName="curriculum"
+                referencedColumnNames="id"
+                constraintName="fk_course_curriculum"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="subject_id"
+                referencedTableName="subject"
+                referencedColumnNames="id"
+                constraintName="fk_course_subject"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course"
+                baseColumnNames="teaching_method_id"
+                referencedTableName="teaching_method"
+                referencedColumnNames="id"
+                constraintName="fk_course_teaching_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course_attend"
+                baseColumnNames="course_id"
+                referencedTableName="course"
+                referencedColumnNames="id"
+                constraintName="fk_course_attend_course"/>
+
+        <addForeignKeyConstraint
+                baseTableName="course_attend"
+                baseColumnNames="grade_id"
+                referencedTableName="grade"
+                referencedColumnNames="id"
+                constraintName="fk_course_attend_grade"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tutor_duty"
+                baseColumnNames="template_id"
+                referencedTableName="template"
+                referencedColumnNames="id"
+                constraintName="fk_tutor_duty_template"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tutor_duty"
+                baseColumnNames="tutor_curriculum_id"
+                referencedTableName="tutor_curriculum"
+                referencedColumnNames="id"
+                constraintName="fk_tutor_duty_tutor_curriculum"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tutor_duty"
+                baseColumnNames="teacher_id"
+                referencedTableName="teacher"
+                referencedColumnNames="id"
+                constraintName="fk_tutor_duty_teacher"/>
+
+        <addForeignKeyConstraint
+                baseTableName="curriculum"
+                baseColumnNames="template_id"
+                referencedTableName="template"
+                referencedColumnNames="id"
+                constraintName="fk_curriculum_template"/>
+
+        <addForeignKeyConstraint
+                baseTableName="curriculum"
+                baseColumnNames="subject_id"
+                referencedTableName="subject"
+                referencedColumnNames="id"
+                constraintName="fk_curriculum_subject"/>
+
+        <addForeignKeyConstraint
+                baseTableName="curriculum"
+                baseColumnNames="teaching_method_id"
+                referencedTableName="teaching_method"
+                referencedColumnNames="id"
+                constraintName="fk_curriculum_teaching_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="curriculum_member"
+                baseColumnNames="curriculum_id"
+                referencedTableName="curriculum"
+                referencedColumnNames="id"
+                constraintName="fk_curriculum_member_curriculum"/>
+
+        <addForeignKeyConstraint
+                baseTableName="curriculum_member"
+                baseColumnNames="grade_id"
+                referencedTableName="grade"
+                referencedColumnNames="id"
+                constraintName="fk_curriculum_member_grade"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tutor_curriculum"
+                baseColumnNames="template_id"
+                referencedTableName="template"
+                referencedColumnNames="id"
+                constraintName="fk_tutor_curriculum_template"/>
+
+        <addForeignKeyConstraint
+                baseTableName="tutor_curriculum"
+                baseColumnNames="teacher_id"
+                referencedTableName="teacher"
+                referencedColumnNames="id"
+                constraintName="fk_tutor_curriculum_teacher"/>
+
+        <createIndex tableName="course" indexName="idx_course_template_id">
+            <column name="template_id"/>
+        </createIndex>
+
+        <createIndex tableName="course" indexName="idx_course_curriculum_id">
+            <column name="curriculum_id"/>
+        </createIndex>
+
+        <createIndex tableName="course" indexName="idx_course_subject_id">
+            <column name="subject_id"/>
+        </createIndex>
+
+        <createIndex tableName="course" indexName="idx_course_teaching_method_id">
+            <column name="teaching_method_id"/>
+        </createIndex>
+
+        <createIndex tableName="course" indexName="idx_course_date">
+            <column name="date"/>
+        </createIndex>
+
+        <createIndex tableName="course_attend" indexName="idx_course_attend_course_id">
+            <column name="course_id"/>
+        </createIndex>
+
+        <createIndex tableName="course_attend" indexName="idx_course_attend_date">
+            <column name="date"/>
+        </createIndex>
+
+        <createIndex tableName="course_attend" indexName="idx_course_attend_person_id">
+            <column name="person_id"/>
+        </createIndex>
+
+        <createIndex tableName="course_attend" indexName="idx_course_attend_grade_id">
+            <column name="grade_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_duty" indexName="idx_tutor_duty_template_id">
+            <column name="template_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_duty" indexName="idx_tutor_duty_tutor_curriculum_id">
+            <column name="tutor_curriculum_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_duty" indexName="idx_tutor_duty_teacher_id">
+            <column name="teacher_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_duty" indexName="idx_tutor_duty_date">
+            <column name="date"/>
+        </createIndex>
+
+        <createIndex tableName="template" indexName="idx_template_start_date">
+            <column name="start_date"/>
+        </createIndex>
+
+        <createIndex tableName="template" indexName="idx_template_end_date">
+            <column name="end_date"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum" indexName="idx_curriculum_template_id">
+            <column name="template_id"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum" indexName="idx_curriculum_subject_id">
+            <column name="subject_id"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum" indexName="idx_curriculum_teaching_method_id">
+            <column name="teaching_method_id"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum" indexName="idx_curriculum_week">
+            <column name="week"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum_member" indexName="idx_curriculum_member_curriculum_id">
+            <column name="curriculum_id"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum_member" indexName="idx_curriculum_member_person_id">
+            <column name="person_id"/>
+        </createIndex>
+
+        <createIndex tableName="curriculum_member" indexName="idx_curriculum_member_grade_id">
+            <column name="grade_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_curriculum" indexName="idx_tutor_curriculum_template_id">
+            <column name="template_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_curriculum" indexName="idx_tutor_curriculum_teacher_id">
+            <column name="teacher_id"/>
+        </createIndex>
+
+        <createIndex tableName="tutor_curriculum" indexName="idx_tutor_curriculum_week">
+            <column name="week"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="tutor_curriculum"/>
+            <dropTable tableName="curriculum_member"/>
+            <dropTable tableName="curriculum"/>
+            <dropTable tableName="template"/>
+            <dropTable tableName="tutor_duty"/>
+            <dropTable tableName="course_attend"/>
+            <dropTable tableName="course"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

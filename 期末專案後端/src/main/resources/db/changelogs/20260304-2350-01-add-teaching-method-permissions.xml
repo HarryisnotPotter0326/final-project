@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260304-2350-00-add-teaching-method-permissions" author="ting">
+        <insert tableName="permission">
+            <column name="id" value="f5e4bf9f-a24e-49a5-b67c-dabf6e3fbc48"/>
+            <column name="code" value="TEACHING_METHOD:CREATE"/>
+            <column name="name" value="TEACHING_METHOD:CREATE"/>
+            <column name="description" value="Teaching method create permission"/>
+            <column name="module" value="TEACHING_METHOD"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="8f86a057-0fe2-4d0b-bf7c-e3964b7f1569"/>
+            <column name="code" value="TEACHING_METHOD:READ"/>
+            <column name="name" value="TEACHING_METHOD:READ"/>
+            <column name="description" value="Teaching method read permission"/>
+            <column name="module" value="TEACHING_METHOD"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="d080d21a-2fca-47c7-b7bc-f246093f2ebd"/>
+            <column name="code" value="TEACHING_METHOD:UPDATE"/>
+            <column name="name" value="TEACHING_METHOD:UPDATE"/>
+            <column name="description" value="Teaching method update permission"/>
+            <column name="module" value="TEACHING_METHOD"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="33ad4d8d-b9e0-4f43-8896-1f800e69db15"/>
+            <column name="code" value="TEACHING_METHOD:DELETE"/>
+            <column name="name" value="TEACHING_METHOD:DELETE"/>
+            <column name="description" value="Teaching method delete permission"/>
+            <column name="module" value="TEACHING_METHOD"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- Bind TEACHING_METHOD permissions to 系統管理員 group -->
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="f5e4bf9f-a24e-49a5-b67c-dabf6e3fbc48"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="8f86a057-0fe2-4d0b-bf7c-e3964b7f1569"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="d080d21a-2fca-47c7-b7bc-f246093f2ebd"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="33ad4d8d-b9e0-4f43-8896-1f800e69db15"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'f5e4bf9f-a24e-49a5-b67c-dabf6e3fbc48',
+                    '8f86a057-0fe2-4d0b-bf7c-e3964b7f1569',
+                    'd080d21a-2fca-47c7-b7bc-f246093f2ebd',
+                    '33ad4d8d-b9e0-4f43-8896-1f800e69db15'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'f5e4bf9f-a24e-49a5-b67c-dabf6e3fbc48',
+                    '8f86a057-0fe2-4d0b-bf7c-e3964b7f1569',
+                    'd080d21a-2fca-47c7-b7bc-f246093f2ebd',
+                    '33ad4d8d-b9e0-4f43-8896-1f800e69db15'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

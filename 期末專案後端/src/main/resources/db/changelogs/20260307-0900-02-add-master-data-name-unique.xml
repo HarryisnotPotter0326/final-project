@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260307-0900-02-add-master-data-name-unique" author="yizhen">
+        <sql>
+            CREATE UNIQUE INDEX uk_master_data_name ON master_data (name) WHERE is_deleted = false;
+        </sql>
+
+        <rollback>
+            <sql>
+                DROP INDEX IF EXISTS uk_master_data_name;
+            </sql>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260715-0000-00-unique-active-tuition-fee-version-date" author="codex">
+        <sql>
+            CREATE UNIQUE INDEX uk_tuition_fee_version_effective_date_active
+            ON tuition_fee_version (effective_date)
+            WHERE is_deleted = false;
+        </sql>
+        <rollback>
+            <dropIndex
+                tableName="tuition_fee_version"
+                indexName="uk_tuition_fee_version_effective_date_active"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

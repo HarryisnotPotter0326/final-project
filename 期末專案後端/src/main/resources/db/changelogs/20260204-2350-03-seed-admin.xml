@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260204-2350-03-seed-admin" author="ting">
+        <insert tableName="group">
+            <column name="id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="name" value="系統管理員"/>
+            <column name="comment" value="System group"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="role">
+            <column name="id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="name" value="系統管理員"/>
+            <column name="comment" value="System role"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="user">
+            <column name="id" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="name" value="系統管理員"/>
+            <column name="account" value="neo-morpheus"/>
+            <column name="password_hash" value="$2y$05$Vj7rYru3mT6s1A/zzHVkr.Vc.svScfYmjH48cqpsoacl5g9FIiOgu"/>
+            <column name="email" value="neo-morpheus@example.com"/>
+            <column name="failed_login_count" valueNumeric="0"/>
+            <column name="status" value="active"/>
+            <column name="comment" value="System user"/>
+            <column name="current_role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="created_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="dept">
+            <column name="id" value="fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac"/>
+            <column name="name" value="預設部門"/>
+            <column name="status" value="active"/>
+            <column name="comment" value="Default department"/>
+            <column name="created_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-02-04T23:50:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="user_role_dept">
+            <column name="user_id" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="dept_id" value="fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac"/>
+        </insert>
+
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="0e0f433a-739e-4ce4-852d-96162f6310a8"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="507d2bd1-8b79-44d6-9f10-2e3e4da5749b"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="8456c2ab-cb07-460a-900c-447e380d7ba5"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="8ff69e66-6838-4cf1-b238-fa35ce479910"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="62281ba1-a273-4ad7-bb0d-5605dc4a945f"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="8ab616c9-fc7d-4ade-aa77-cf660f719b79"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="0aab19c6-2eff-4069-9317-b07d9e738fd6"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="b8f50b74-3ba9-4ef1-8ed2-745a2fd1a939"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="168328a8-224f-49df-ac93-8e10cc8f59f9"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="1e26168b-e1f2-4e36-8e5d-fb25aea6e9b3"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="9a9ec96f-5ddd-45c5-9496-f6d00d355b98"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="c18e813c-dc6a-431e-b88a-c25ad172d0b8"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="b2b0ca83-cb60-40af-819d-ce1509fdd12a"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="5a012c4e-a349-4d2c-b611-e1d599eb504f"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="e31c5fca-b1a0-4f04-a5f0-6440d26b9850"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="61864b8a-1900-43b5-8bf0-3db926eabbba"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="6adef37e-6d11-4f82-b745-3eb7cd205573"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="fdaf98c4-0a1c-4e93-b2a7-7ddc31abf987"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="36c042a5-2d85-404f-bf53-a215ffd71b17"/>
+        </insert>
+        <insert tableName="role_permission">
+            <column name="role_id" value="4e784c06-edb0-49e8-8941-fd55e432dbe0"/>
+            <column name="perm_id" value="d2f5d4fa-da1e-4967-8d09-be84e9745a3c"/>
+        </insert>
+
+        <insert tableName="dept_closure">
+            <column name="ancestor_id" value="fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac"/>
+            <column name="descendant_id" value="fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac"/>
+            <column name="depth" valueNumeric="0"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="role_permission">
+                <where>role_id = '4e784c06-edb0-49e8-8941-fd55e432dbe0'</where>
+            </delete>
+            <delete tableName="dept_closure">
+                <where>ancestor_id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac'</where>
+            </delete>
+            <delete tableName="user_role_dept">
+                <where>user_id = 'a295b438-165a-4723-bf8d-41bc78cca31a'</where>
+            </delete>
+            <delete tableName="dept">
+                <where>id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac'</where>
+            </delete>
+            <delete tableName="user">
+                <where>id = 'a295b438-165a-4723-bf8d-41bc78cca31a'</where>
+            </delete>
+            <delete tableName="role">
+                <where>id = '4e784c06-edb0-49e8-8941-fd55e432dbe0'</where>
+            </delete>
+            <delete tableName="group">
+                <where>id = '2cdd3df0-8901-4855-949a-8ee7179293c9'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

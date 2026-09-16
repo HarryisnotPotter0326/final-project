@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260429-2205-00-add-student-class-balance-ledger" author="ting">
+        <modifyDataType tableName="student" columnName="remaining_classes" newDataType="numeric(10,2)"/>
+
+        <createTable tableName="student_class_balance_ledger">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="source_type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="source_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="source_version" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="delta_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="remark" type="varchar(255)"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="student_class_balance_ledger"
+                baseColumnNames="student_id"
+                referencedTableName="student"
+                referencedColumnNames="id"
+                constraintName="fk_student_class_balance_ledger_student"/>
+
+        <createIndex tableName="student_class_balance_ledger" indexName="idx_student_class_balance_ledger_student_id">
+            <column name="student_id"/>
+        </createIndex>
+
+        <createIndex tableName="student_class_balance_ledger" indexName="idx_student_class_balance_ledger_source">
+            <column name="source_type"/>
+            <column name="source_id"/>
+        </createIndex>
+
+        <insert tableName="master_data">
+            <column name="id" value="e9f01b2e-7354-47e0-abdb-09b68e9ced74"/>
+            <column name="name" value="CLASS_HOURS"/>
+            <column name="value" value="1.5"/>
+            <column name="description" value="每堂課對應的小時數，供帳單堂數換算為剩餘時數使用。"/>
+            <column name="created_at" valueDate="2026-04-29T22:05:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-04-29T22:05:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="master_data">
+                <where>id = 'e9f01b2e-7354-47e0-abdb-09b68e9ced74'</where>
+            </delete>
+            <dropTable tableName="student_class_balance_ledger"/>
+            <modifyDataType tableName="student" columnName="remaining_classes" newDataType="integer"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

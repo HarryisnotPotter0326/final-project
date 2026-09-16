@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260322-1200-00-add-bill-grade-snapshot" author="yizhen">
+        <addColumn tableName="bill">
+            <column name="grade" type="uuid"/>
+        </addColumn>
+
+        <addColumn tableName="bill_history">
+            <column name="grade" type="uuid"/>
+        </addColumn>
+
+        <sql>
+            UPDATE bill b
+            SET grade = s.grade_id
+            FROM student s
+            WHERE b.student = s.id
+              AND b.grade IS NULL;
+        </sql>
+
+        <sql>
+            UPDATE bill_history bh
+            SET grade = b.grade
+            FROM bill b
+            WHERE bh.bill_id = b.id
+              AND bh.grade IS NULL;
+        </sql>
+
+        <addForeignKeyConstraint
+                baseTableName="bill"
+                baseColumnNames="grade"
+                referencedTableName="grade"
+                referencedColumnNames="id"
+                constraintName="fk_bill_grade"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history"
+                baseColumnNames="grade"
+                referencedTableName="grade"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_grade"/>
+
+        <createIndex tableName="bill" indexName="idx_bill_grade">
+            <column name="grade"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history" indexName="idx_bill_history_grade">
+            <column name="grade"/>
+        </createIndex>
+
+        <rollback>
+            <dropIndex tableName="bill_history" indexName="idx_bill_history_grade"/>
+            <dropIndex tableName="bill" indexName="idx_bill_grade"/>
+            <dropForeignKeyConstraint baseTableName="bill_history" constraintName="fk_bill_history_grade"/>
+            <dropForeignKeyConstraint baseTableName="bill" constraintName="fk_bill_grade"/>
+            <dropColumn tableName="bill_history" columnName="grade"/>
+            <dropColumn tableName="bill" columnName="grade"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

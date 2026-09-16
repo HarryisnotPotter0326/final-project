@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260528-0010-00-add-bill-refund" author="codex">
+        <createTable tableName="bill_refund">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="bill_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="student_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_total_classes" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_total_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_total_amount" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="bill_refund_item">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="refund_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="bill_item_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_classes" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="refund_amount" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_refund"
+                baseColumnNames="bill_id"
+                referencedTableName="bill"
+                referencedColumnNames="id"
+                constraintName="fk_bill_refund_bill"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_refund"
+                baseColumnNames="student_id"
+                referencedTableName="student"
+                referencedColumnNames="id"
+                constraintName="fk_bill_refund_student"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_refund_item"
+                baseColumnNames="refund_id"
+                referencedTableName="bill_refund"
+                referencedColumnNames="id"
+                constraintName="fk_bill_refund_item_refund"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_refund_item"
+                baseColumnNames="bill_item_id"
+                referencedTableName="bill_item"
+                referencedColumnNames="id"
+                constraintName="fk_bill_refund_item_bill_item"/>
+
+        <createIndex tableName="bill_refund" indexName="idx_bill_refund_bill_id">
+            <column name="bill_id"/>
+        </createIndex>
+
+        <createIndex tableName="bill_refund" indexName="idx_bill_refund_student_id">
+            <column name="student_id"/>
+        </createIndex>
+
+        <createIndex tableName="bill_refund_item" indexName="idx_bill_refund_item_bill_item_id">
+            <column name="bill_item_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="bill_refund_item"/>
+            <dropTable tableName="bill_refund"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

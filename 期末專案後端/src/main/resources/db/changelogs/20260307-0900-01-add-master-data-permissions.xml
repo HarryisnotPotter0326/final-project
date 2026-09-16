@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260307-0900-01-add-master-data-permissions" author="yizhen">
+        <insert tableName="permission">
+            <column name="id" value="bed70a4b-245e-460d-9651-a1a543caa7d1"/>
+            <column name="code" value="MASTER_DATA:CREATE"/>
+            <column name="name" value="MASTER_DATA:CREATE"/>
+            <column name="description" value="Master data create permission"/>
+            <column name="module" value="MASTER_DATA"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="d3fe14c6-1c81-4272-adde-eee91d323680"/>
+            <column name="code" value="MASTER_DATA:READ"/>
+            <column name="name" value="MASTER_DATA:READ"/>
+            <column name="description" value="Master data read permission"/>
+            <column name="module" value="MASTER_DATA"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="136567e7-54f4-4065-a329-d2481399f715"/>
+            <column name="code" value="MASTER_DATA:UPDATE"/>
+            <column name="name" value="MASTER_DATA:UPDATE"/>
+            <column name="description" value="Master data update permission"/>
+            <column name="module" value="MASTER_DATA"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="db4ad18a-7b00-4f66-8735-6ded4908375f"/>
+            <column name="code" value="MASTER_DATA:DELETE"/>
+            <column name="name" value="MASTER_DATA:DELETE"/>
+            <column name="description" value="Master data delete permission"/>
+            <column name="module" value="MASTER_DATA"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-07T09:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="bed70a4b-245e-460d-9651-a1a543caa7d1"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="d3fe14c6-1c81-4272-adde-eee91d323680"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="136567e7-54f4-4065-a329-d2481399f715"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="db4ad18a-7b00-4f66-8735-6ded4908375f"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'bed70a4b-245e-460d-9651-a1a543caa7d1',
+                    'd3fe14c6-1c81-4272-adde-eee91d323680',
+                    '136567e7-54f4-4065-a329-d2481399f715',
+                    'db4ad18a-7b00-4f66-8735-6ded4908375f'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'bed70a4b-245e-460d-9651-a1a543caa7d1',
+                    'd3fe14c6-1c81-4272-adde-eee91d323680',
+                    '136567e7-54f4-4065-a329-d2481399f715',
+                    'db4ad18a-7b00-4f66-8735-6ded4908375f'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
