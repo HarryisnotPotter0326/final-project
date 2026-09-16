@@ -5,7 +5,7 @@ spring:
   application:
     name: "[向品補習班 後台管理系統]"
   datasource:
-    url: jdbc:postgresql://100.84.204.110:5432/xiangpin-academy-dev
+    url: jdbc:postgresql://localhost:5432/app
     username: app
     password: app
     driver-class-name: org.postgresql.Driver
@@ -36,7 +36,7 @@ spring:
 
   data:
     redis:
-      host: 100.84.204.110
+      host: localhost
       port: 6379
   cache:
     type: redis
