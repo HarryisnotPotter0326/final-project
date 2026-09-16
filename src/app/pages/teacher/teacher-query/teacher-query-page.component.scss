@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px;
+
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 10px;
+}
+
+.hint {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: color-mix(in srgb, var(--color-text) 90%, transparent);
+  font-size: 0.9rem;
+}
+
+.hint.loading {
+  opacity: 0.9;
+}
+
+.hint.error {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+.pager {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 6px;
+}
+
+.pager-right {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-paginator {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-select-label,
+:host ::ng-deep .p-datepicker-input,
+:host ::ng-deep .p-dropdown-label,
+:host ::ng-deep .p-button {
+  font-size: 0.95rem !important;
+}
+
+:host ::ng-deep app-data-list {
+  font-size: 0.95rem;
+}
+
+:host ::ng-deep app-data-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:host ::ng-deep app-data-list thead tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+:host ::ng-deep app-data-list tbody tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+:host ::ng-deep app-data-list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+:host ::ng-deep app-data-list .header,
+:host ::ng-deep app-data-list .list-header,
+:host ::ng-deep app-data-list .data-list-header,
+:host ::ng-deep app-data-list .table-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+@media (max-width: 720px) {
+  .pager {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pager-right {
+    border-left: 0;
+    padding-left: 0;
+    height: auto;
+  }
+}

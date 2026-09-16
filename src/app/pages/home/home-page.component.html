@@ -1,0 +1,187 @@
+<section class="home-page">
+  <div class="home-page__head">
+    <app-page-title [title]="pageTitle"></app-page-title>
+  </div>
+
+  @if (isHeadquartersDashboard()) {
+    <section class="metrics-grid" aria-label="本月統計">
+      @for (metric of metrics(); track metric.label) {
+        <article class="metric-card" [ngClass]="'metric-card--' + metric.tone">
+          <div class="metric-card__value">{{ metric.value }}</div>
+          <div class="metric-card__label">{{ metric.label }}</div>
+        </article>
+      }
+    </section>
+
+    <section class="charts-grid" aria-label="近 12 個月趨勢">
+      <article class="chart-panel">
+        <div class="chart-panel__head">
+          <div>
+            <h2>每月學生人數折線圖</h2>
+          </div>
+        </div>
+
+        <div class="chart">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="每月學生人數"
+            (pointermove)="onChartPointerMove($event, 'student', studentChart())"
+            (pointerleave)="onChartPointerLeave('student')"
+          >
+            <line x1="8" y1="20" x2="92" y2="20" class="chart__grid" />
+            <line x1="8" y1="51" x2="92" y2="51" class="chart__grid" />
+            <line x1="8" y1="82" x2="92" y2="82" class="chart__axis" />
+            <polygon [attr.points]="studentChart().area" class="chart__area chart__area--student" />
+            <polyline
+              [attr.points]="studentChart().polyline"
+              class="chart__line chart__line--student"
+            />
+            @if (hoverFor('student'); as hover) {
+              <line
+                [attr.x1]="hover.point.x"
+                y1="18"
+                [attr.x2]="hover.point.x"
+                y2="84"
+                class="chart__hover-line"
+              />
+            }
+          </svg>
+
+          <div class="chart__ticks">
+            @for (tick of studentChart().yTicks; track tick) {
+              <span>{{ valueLabel(tick, '人') }}</span>
+            }
+          </div>
+
+          @if (hoverFor('student'); as hover) {
+            <span
+              class="chart-hover-dot chart-hover-dot--student"
+              [style.left]="pointLeft(hover.point)"
+              [style.top]="pointTop(hover.point)"
+            ></span>
+            <div
+              class="chart-tooltip chart-tooltip--student"
+              [style.left]="tooltipLeft(hover.point)"
+              [style.top]="tooltipTop(hover.point)"
+            >
+              <div class="chart-tooltip__month">{{ hover.point.label }}</div>
+              <div class="chart-tooltip__value">
+                當月學生 {{ valueLabel(hover.point.value, '人') }}
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="chart-labels">
+          @for (point of visibleXAxisLabels(studentChart().points); track point.label) {
+            <span>{{ point.label }}</span>
+          }
+        </div>
+      </article>
+
+      <article class="chart-panel">
+        <div class="chart-panel__head">
+          <div>
+            <h2>每月收益折線圖 (萬)</h2>
+          </div>
+        </div>
+
+        <div class="chart">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="每月收益"
+            (pointermove)="onChartPointerMove($event, 'revenue', revenueChart())"
+            (pointerleave)="onChartPointerLeave('revenue')"
+          >
+            <line x1="8" y1="20" x2="92" y2="20" class="chart__grid" />
+            <line x1="8" y1="51" x2="92" y2="51" class="chart__grid" />
+            <line x1="8" y1="82" x2="92" y2="82" class="chart__axis" />
+            <polygon [attr.points]="revenueChart().area" class="chart__area chart__area--revenue" />
+            <polyline
+              [attr.points]="revenueChart().polyline"
+              class="chart__line chart__line--revenue"
+            />
+            @if (hoverFor('revenue'); as hover) {
+              <line
+                [attr.x1]="hover.point.x"
+                y1="18"
+                [attr.x2]="hover.point.x"
+                y2="84"
+                class="chart__hover-line"
+              />
+            }
+          </svg>
+
+          <div class="chart__ticks">
+            @for (tick of revenueChart().yTicks; track tick) {
+              <span>{{ valueLabel(tick) }}</span>
+            }
+          </div>
+
+          @if (hoverFor('revenue'); as hover) {
+            <span
+              class="chart-hover-dot chart-hover-dot--revenue"
+              [style.left]="pointLeft(hover.point)"
+              [style.top]="pointTop(hover.point)"
+            ></span>
+            <div
+              class="chart-tooltip chart-tooltip--revenue"
+              [style.left]="tooltipLeft(hover.point)"
+              [style.top]="tooltipTop(hover.point)"
+            >
+              <div class="chart-tooltip__month">{{ hover.point.label }}</div>
+              <div class="chart-tooltip__value">
+                當月收益 {{ valueLabel(hover.point.value) }} 萬
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="chart-labels">
+          @for (point of visibleXAxisLabels(revenueChart().points); track point.label) {
+            <span>{{ point.label }}</span>
+          }
+        </div>
+      </article>
+    </section>
+  } @else {
+    <section class="metrics-grid metrics-grid--branch" aria-label="分部待辦統計">
+      @for (metric of branchMetrics(); track metric.label) {
+        <article class="metric-card" [ngClass]="'metric-card--' + metric.tone">
+          <div class="metric-card__value">{{ metric.value }}</div>
+          <div class="metric-card__label">{{ metric.label }}</div>
+        </article>
+      }
+    </section>
+
+    <section class="quick-actions-grid" aria-label="常用功能">
+      @for (link of quickLinks; track link.route) {
+        <article class="quick-action-shell">
+          <a
+            class="quick-action"
+            [ngClass]="'quick-action--' + link.tone"
+            [routerLink]="link.route"
+          >
+            <i class="quick-action__icon" [ngClass]="link.icon" aria-hidden="true"></i>
+            <span class="quick-action__label">{{ link.label }}</span>
+          </a>
+        </article>
+      }
+    </section>
+  }
+
+  @if (isLoading()) {
+    <div class="hint loading">載入中…</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="hint error">
+      <span>{{ errorMessage() }}</span>
+      <button type="button" (click)="retry()">重新載入</button>
+    </div>
+  }
+</section>

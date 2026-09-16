@@ -1,0 +1,375 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.4)),
+    url('/assets/images/xiangpin-background.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+:host ::ng-deep .auth-card.p-card {
+  width: min(460px, 100%);
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+:host ::ng-deep .auth-card .p-card-body {
+  padding: 1.6rem 1.6rem 1.25rem;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: 0 0 48px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: #fff;
+}
+
+.brand-name {
+  font-weight: 820;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  margin-top: 0.1rem;
+}
+
+.subtitle-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.mode-tabs {
+  --seg-h: 56px;
+  --seg-pad: 6px;
+  --seg-radius: 999px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+
+  height: var(--seg-h);
+  padding: var(--seg-pad);
+
+  border-radius: var(--seg-radius);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 14%, transparent);
+  overflow: hidden;
+}
+
+.mode-tabs .tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: calc(var(--seg-radius) - var(--seg-pad));
+  font-size: 0.92rem;
+  font-weight: 760;
+  letter-spacing: 0.01em;
+
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  position: relative;
+  z-index: 2;
+}
+
+.mode-tabs .tab.is-active {
+  color: var(--color-text);
+}
+
+.mode-tabs .tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.mode-tabs .tab-indicator {
+  position: absolute;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: var(--seg-pad);
+
+  width: calc(50% - var(--seg-pad));
+  border-radius: calc(var(--seg-radius) - var(--seg-pad));
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-text) 14%, transparent),
+    0 10px 18px rgba(0, 0, 0, 0.08);
+
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  transform: translateX(0);
+  z-index: 1;
+}
+
+.mode-tabs .tab-indicator.is-register {
+  transform: translateX(100%);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+/* 註冊模式更緊湊，減少滑動 */
+.auth-form.is-register {
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+.auth-form.is-register .label {
+  font-size: 0.78rem;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-password input {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.82rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  color: var(--color-text);
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+:host ::ng-deep .p-inputtext:focus,
+:host ::ng-deep .p-password input:focus {
+  border-color: color-mix(in srgb, var(--color-text) 34%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 96%, transparent);
+}
+
+:host ::ng-deep .auth-form.is-register .p-inputtext,
+:host ::ng-deep .auth-form.is-register .p-password input {
+  padding: 0.62rem 0.9rem;
+}
+
+:host ::ng-deep .p-password .p-password-toggle-icon {
+  color: var(--color-muted);
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: -0.15rem;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.link {
+  font-size: 0.82rem;
+  text-decoration: none;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  font-weight: 650;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.primary-btn {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  font-weight: 760;
+  letter-spacing: 0.01em;
+}
+
+.secondary-btn {
+  width: 100%;
+  border-radius: 14px;
+}
+
+:host ::ng-deep .secondary-btn.p-button {
+  background: transparent;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+:host ::ng-deep .secondary-btn.p-button:hover {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+
+/* 展開動畫 */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collapse-inner {
+  overflow: hidden;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.error {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #dc2626;
+}
+
+.foot {
+  margin-top: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  display: flex;
+  justify-content: center;
+}
+
+.foot-muted {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* 子元件內 rules：註冊時改兩欄省高度 */
+.auth-form.is-register app-password-hints .rules {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0.8rem;
+  row-gap: 0.35rem;
+}
+
+/* 小高度螢幕再壓縮 */
+@media (max-height: 760px) {
+  :host ::ng-deep .auth-card .p-card-body {
+    padding: 1.15rem 1.25rem 0.9rem;
+  }
+
+  .subtitle-hint {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .auth-form.is-register {
+    gap: 0.65rem;
+  }
+
+  :host ::ng-deep .auth-form.is-register .p-inputtext,
+  :host ::ng-deep .auth-form.is-register .p-password input {
+    padding: 0.56rem 0.9rem;
+  }
+}
+
+/* Captcha */
+.captcha-field {
+  gap: 0.55rem;
+}
+
+.captcha-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+:host ::ng-deep .captcha-refresh.p-button {
+  border-radius: 12px;
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.captcha-image-btn {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.captcha-image-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.captcha-image {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+.captcha-skeleton {
+  height: 80px;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.captcha-hint {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}

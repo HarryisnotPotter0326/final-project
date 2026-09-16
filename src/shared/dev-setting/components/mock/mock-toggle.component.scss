@@ -1,0 +1,64 @@
+:host ::ng-deep .settings-card.p-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: transparent;
+  overflow: hidden;
+}
+
+:host ::ng-deep .settings-card .p-panel-header {
+  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:host ::ng-deep .settings-card .p-panel-header-actions {
+  margin-left: auto;
+}
+
+:host ::ng-deep .settings-card .p-panel-header .settings-header {
+  flex: 1;
+  min-width: 0;
+}
+
+:host ::ng-deep .settings-card .p-panel-content {
+  padding: 0.9rem;
+  background: transparent;
+}
+
+.card-title {
+  font-size: 0.95rem;
+}
+
+.card-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.card-body {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+:host ::ng-deep .p-toggleswitch {
+  transform: scale(0.85);
+}

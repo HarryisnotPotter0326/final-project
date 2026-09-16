@@ -1,0 +1,113 @@
+.filter-card {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  transition:
+    padding 0.2s ease,
+    gap 0.2s ease;
+}
+
+.filter-card.is-collapsed {
+  padding: 12px 16px;
+  gap: 0;
+}
+
+.filter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+
+.filter-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-title-text {
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--color-text) 88%, transparent);
+}
+
+:host ::ng-deep .toggle-btn.p-button {
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 16px;
+  align-items: end;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+:host ::ng-deep .control,
+:host ::ng-deep .control .p-inputtext,
+:host ::ng-deep .control .p-select,
+:host ::ng-deep .control .p-datepicker {
+  width: 100%;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-datepicker,
+:host ::ng-deep .p-select .p-select-label {
+  min-height: 44px;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.span-4 {
+  grid-column: 1 / -1;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .btn-search.p-button {
+  width: 130px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .actions-row {
+    justify-content: stretch;
+  }
+
+  :host ::ng-deep .btn-search.p-button {
+    width: 100%;
+  }
+}

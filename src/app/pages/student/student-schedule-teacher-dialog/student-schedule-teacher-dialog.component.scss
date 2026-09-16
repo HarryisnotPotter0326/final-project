@@ -1,0 +1,180 @@
+.schedule-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.52);
+}
+
+.schedule-dialog {
+  width: min(640px, 100%);
+  min-height: 520px;
+  border-radius: 80px;
+  border: 2px solid rgba(15, 23, 42, 0.55);
+  background: #ffffff;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.32);
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 42px 56px 8px;
+}
+
+.schedule-dialog__title {
+  font-size: 1.2rem;
+  font-weight: 850;
+  color: #003b70;
+}
+
+.schedule-dialog__subtitle {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #003b70;
+}
+
+.schedule-dialog__body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 16px 56px 20px;
+}
+
+.schedule-dialog__body--attendance {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.schedule-dialog__body--split {
+  grid-template-columns: 36px repeat(3, minmax(0, 1fr));
+}
+
+.schedule-dialog__body--teacher-edit {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.schedule-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: #003b70;
+}
+
+.schedule-field input,
+.schedule-field textarea,
+.schedule-field select {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 8px;
+  border: 2px solid #8a8a8a;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  font: inherit;
+  color: #0f172a;
+  background: #ffffff;
+  text-align: center;
+}
+
+.schedule-field textarea {
+  resize: vertical;
+  text-align: left;
+}
+
+.schedule-field--full {
+  grid-column: 1 / -1;
+}
+
+.schedule-field input[readonly],
+.schedule-field textarea[readonly] {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.schedule-attendance-warning {
+  color: #ff0000;
+  font-size: 0.9rem;
+  font-weight: 850;
+  padding-top: 8px;
+}
+
+.split-row-index {
+  align-self: center;
+  justify-self: center;
+  color: #003b70;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.split-add-row {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.split-add-button {
+  width: 96px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid #8a8a8a;
+  background: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.schedule-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 14px 56px 52px;
+
+  margin-top: auto;
+}
+
+.schedule-dialog__btn {
+  min-width: 108px;
+  height: 42px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.schedule-dialog__btn--secondary {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.schedule-dialog__btn--primary {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.schedule-dialog__btn--danger {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.schedule-dialog__btn--warning {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+.teacher-add-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+}

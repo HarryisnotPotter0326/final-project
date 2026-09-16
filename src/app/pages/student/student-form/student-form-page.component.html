@@ -1,0 +1,269 @@
+<app-form-page-shell
+  [title]="titleText()"
+  [subtitle]="subtitleText()"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      icon="pi pi-arrow-left"
+      label="返回"
+      (click)="cancel()"
+      [disabled]="isLoading()"
+    ></button>
+
+    @if (mode() === 'view' && studentId()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-pencil"
+        label="修改"
+        (click)="toEdit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        [label]="mode() === 'create' ? '儲存' : '儲存'"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  @if (mode() !== 'create' && studentId()) {
+    <div shell-tabs>
+      <app-student-tabs [studentId]="studentId()"></app-student-tabs>
+    </div>
+  }
+
+  <form shell-body class="form-grid" [formGroup]="form">
+    <div class="field">
+      <label>姓名</label>
+      <input
+        pInputText
+        formControlName="name"
+        placeholder="輸入姓名"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>生日</label>
+      <input
+        pInputText
+        type="date"
+        formControlName="birthDate"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>年級</label>
+      <p-select
+        formControlName="gradeId"
+        [options]="gradeOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="請選擇"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field">
+      <label>學校</label>
+      <p-select
+        formControlName="schoolId"
+        [options]="schoolOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="請選擇"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field wide">
+      <label>學費版本</label>
+      <p-select
+        formControlName="tuitionFeeVersionId"
+        [options]="tuitionFeeVersionOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="使用系統預設"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field wide">
+      <label>電話</label>
+      <input
+        pInputText
+        formControlName="phoneNumber"
+        placeholder="例如：0912345678"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.phoneNumber.invalid && form.controls.phoneNumber.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>城市</label>
+      <input
+        pInputText
+        [formControl]="form.controls.address.controls.city"
+        placeholder="例如：高雄市"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>區域</label>
+      <input
+        pInputText
+        [formControl]="form.controls.address.controls.district"
+        placeholder="例如：楠梓區"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field full">
+      <label>詳細地址</label>
+      <input
+        pInputText
+        [formControl]="form.controls.address.controls.detail"
+        placeholder="例如：藍田路二段 123 號"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field full">
+      <label>聯絡人</label>
+
+      <div class="contacts" formArrayName="contactPersonInfos">
+        <div
+          class="contact-row"
+          *ngFor="let g of contactArray.controls; index as i"
+          [formGroupName]="i"
+        >
+          <input
+            pInputText
+            formControlName="name"
+            placeholder="聯絡人姓名"
+            [readonly]="mode() === 'view'"
+            [disabled]="isLoading()"
+            [invalid]="g.get('name')?.invalid && g.get('name')?.touched"
+          />
+
+          <input
+            pInputText
+            formControlName="relationship"
+            placeholder="關係"
+            [readonly]="mode() === 'view'"
+            [disabled]="isLoading()"
+          />
+
+          <input
+            pInputText
+            formControlName="phoneNumber"
+            placeholder="電話"
+            [readonly]="mode() === 'view'"
+            [disabled]="isLoading()"
+            [invalid]="g.get('phoneNumber')?.invalid && g.get('phoneNumber')?.touched"
+          />
+
+          @if (canEdit()) {
+            <button
+              pButton
+              type="button"
+              class="mini-btn"
+              severity="danger"
+              icon="pi pi-trash"
+              (click)="removeContact(i)"
+              [disabled]="isLoading()"
+            ></button>
+          }
+        </div>
+      </div>
+
+      @if (canEdit()) {
+        <div class="contact-add">
+          <button
+            pButton
+            type="button"
+            class="btn"
+            icon="pi pi-plus"
+            label="新增聯絡人"
+            (click)="addContact()"
+            [disabled]="isLoading()"
+          ></button>
+        </div>
+      }
+    </div>
+
+    <div class="field full">
+      <label>備註</label>
+      <textarea
+        pTextarea
+        formControlName="comment"
+        rows="8"
+        placeholder="輸入備註"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      ></textarea>
+    </div>
+  </form>
+
+  <div shell-footer-left>
+    @if (canDelete()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="danger"
+        icon="pi pi-trash"
+        label="刪除"
+        (click)="onDeleteClick()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <div shell-footer-right>
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

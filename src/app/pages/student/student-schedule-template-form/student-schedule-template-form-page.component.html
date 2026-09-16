@@ -1,0 +1,58 @@
+<app-form-page-shell
+  title="新增課表模板"
+  subtitle="建立可重複套用的學生課表模板"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-body>
+    <form class="template-form" [formGroup]="form">
+      <section class="form-card">
+        <div class="form-card__title">模板資料</div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>模板名稱</label>
+            <input
+              pInputText
+              type="text"
+              formControlName="templateName"
+              placeholder="請輸入模板名稱"
+            />
+          </div>
+
+          <div class="field">
+            <label>複製來源</label>
+            <p-select
+              formControlName="sourceTemplate"
+              [options]="sourceOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="請選擇複製來源"
+            ></p-select>
+          </div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div shell-footer-right>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      label="返回"
+      severity="info"
+      icon="pi pi-arrow-left"
+      (click)="onBack()"
+    ></button>
+
+    <button
+      pButton
+      type="button"
+      class="btn"
+      label="新增"
+      severity="success"
+      icon="pi pi-plus"
+      (click)="onSave()"
+    ></button>
+  </div>
+</app-form-page-shell>

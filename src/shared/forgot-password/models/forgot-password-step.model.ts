@@ -1,0 +1,1 @@
+export type ForgotPasswordStep = 'email' | 'otp' | 'reset' | 'done';

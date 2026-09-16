@@ -1,0 +1,175 @@
+<app-form-page-shell [title]="title()" [subtitle]="subtitle()" [errorMessage]="errorMessage()">
+  <div shell-body>
+    <form class="schedule-form" [formGroup]="form">
+      <section class="form-card">
+        <div class="form-card__title">課程資料</div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>課程類別</label>
+            <p-select
+              formControlName="category"
+              [options]="categoryOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="請選擇課程類別"
+            ></p-select>
+          </div>
+
+          <div class="field">
+            <label>教學科目</label>
+            <p-select
+              formControlName="subjectId"
+              [options]="subjects()"
+              optionLabel="value"
+              optionValue="key"
+              placeholder="請選擇教學科目"
+            ></p-select>
+          </div>
+
+          <div class="field">
+            <label>教學方式</label>
+            <p-select
+              formControlName="teachingMethodId"
+              [options]="teachingMethods()"
+              optionLabel="value"
+              optionValue="key"
+              placeholder="請選擇教學方式"
+            ></p-select>
+          </div>
+
+          <div class="field field--full">
+            <label>學生</label>
+
+            @if (mode() !== 'view') {
+              <div class="student-picker-row">
+                <p-select
+                  formControlName="studentPicker"
+                  [options]="students()"
+                  optionLabel="value"
+                  optionValue="key"
+                  placeholder="請選擇學生"
+                  appendTo="body"
+                ></p-select>
+              </div>
+            }
+
+            <div class="student-tag-panel">
+              @for (student of selectedStudents(); track student.key) {
+                <span class="student-tag" [class.student-tag--readonly]="mode() === 'view'">
+                  <span class="student-tag__name">{{ student.value }}</span>
+
+                  @if (mode() !== 'view') {
+                    <button
+                      type="button"
+                      class="student-tag__remove"
+                      aria-label="移除學生"
+                      (click)="removeStudent(student.key)"
+                    >
+                      ×
+                    </button>
+                  }
+                </span>
+              } @empty {
+                <span class="student-empty-text">尚未選擇學生</span>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label>日期</label>
+            <input pInputText type="date" formControlName="classDate" />
+          </div>
+
+          <div class="field">
+            <label>開始時間</label>
+            <input pInputText type="time" formControlName="startTime" />
+          </div>
+
+          <div class="field">
+            <label>結束時間</label>
+            <input pInputText type="time" formControlName="endTime" />
+          </div>
+
+          <div class="field">
+            <label>老師</label>
+            <p-select
+              formControlName="teacherId"
+              [options]="teachers()"
+              optionLabel="value"
+              optionValue="key"
+              placeholder="請選擇老師"
+            ></p-select>
+          </div>
+
+          <div class="field field--full">
+            <label>備註</label>
+            <textarea
+              pTextarea
+              rows="5"
+              formControlName="comment"
+              placeholder="請輸入備註"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div shell-footer-right>
+    @if (mode() === 'view') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="返回"
+        severity="info"
+        icon="pi pi-arrow-left"
+        (click)="onBack()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="修改"
+        severity="success"
+        icon="pi pi-pencil"
+        (click)="onEdit()"
+      ></button>
+    } @else {
+      @if (mode() === 'edit') {
+        <button
+          pButton
+          type="button"
+          class="btn"
+          label="刪除"
+          severity="danger"
+          icon="pi pi-trash"
+          (click)="onDelete()"
+        ></button>
+      }
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="返回"
+        severity="info"
+        icon="pi pi-arrow-left"
+        (click)="onBack()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        [label]="isSaving() ? '儲存中' : '儲存'"
+        severity="success"
+        icon="pi pi-save"
+        [disabled]="isSaving()"
+        (click)="onSave()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

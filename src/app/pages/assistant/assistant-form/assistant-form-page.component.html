@@ -1,0 +1,161 @@
+<app-form-page-shell
+  [title]="titleText()"
+  [subtitle]="subtitleText()"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      icon="pi pi-arrow-left"
+      label="返回"
+      (click)="backToList()"
+      [disabled]="isLoading()"
+    ></button>
+
+    @if (mode === 'view' && id) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        icon="pi pi-pencil"
+        label="修改"
+        severity="success"
+        (click)="goEdit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <form shell-body class="form-grid" [formGroup]="form">
+    <div class="field">
+      <label>姓名</label>
+      <input
+        pInputText
+        formControlName="name"
+        placeholder="輸入姓名"
+        [readonly]="mode === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>帳號</label>
+      <input
+        pInputText
+        formControlName="account"
+        placeholder="輸入帳號"
+        [readonly]="mode !== 'create'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>分部選擇</label>
+      <p-select
+        formControlName="deptId"
+        [options]="deptOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="請選擇"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field">
+      <label>密碼</label>
+      <input
+        pInputText
+        type="text"
+        formControlName="password"
+        placeholder="輸入密碼"
+        [readonly]="mode === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    @if (mode !== 'create') {
+      <div class="field wide">
+        <label>上次登入日期</label>
+        <input pInputText formControlName="lastLoginAt" readonly />
+      </div>
+
+      <div class="field wide">
+        <label>建立日期</label>
+        <input pInputText formControlName="createdAt" readonly />
+      </div>
+
+      <div class="field">
+        <label>狀態</label>
+        <p-select
+          formControlName="status"
+          [options]="statusOptions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="請選擇"
+          appendTo="body"
+          [disabled]="isLoading() || mode === 'view'"
+        ></p-select>
+      </div>
+    }
+
+    <div class="field">
+      <label>角色</label>
+      <p-select
+        formControlName="roleId"
+        [options]="roleOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="請選擇"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field full">
+      <label>備註</label>
+      <textarea
+        pTextarea
+        formControlName="comment"
+        rows="8"
+        placeholder="輸入備註"
+        [readonly]="mode === 'view'"
+        [disabled]="isLoading()"
+      ></textarea>
+    </div>
+  </form>
+
+  <div shell-footer-left>
+    @if (mode !== 'create') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="danger"
+        icon="pi pi-trash"
+        label="刪除"
+        (click)="remove()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+
+    @if (mode !== 'view') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="save()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

@@ -1,0 +1,103 @@
+<section class="list-card">
+  <div class="topbar">
+    <div></div>
+
+    @if (sortOptions.length) {
+      <p-select
+        class="sort"
+        [options]="sortOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="sortValue"
+        (ngModelChange)="sortChange.emit($event)"
+        placeholder="排序"
+        [showClear]="true"
+      ></p-select>
+    }
+  </div>
+
+  <div class="content-area">
+    @if (rows.length) {
+      <p-table
+        [value]="rows"
+        [tableStyle]="{ 'min-width': '100%' }"
+        [scrollable]="true"
+        scrollHeight="flex"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            @if (selectable) {
+              <th class="selection-cell selection-cell--header">
+                <input
+                  type="checkbox"
+                  class="selection-checkbox"
+                  aria-label="選取本頁全部資料"
+                  [checked]="areAllRowsSelected()"
+                  (change)="onToggleAllRows($any($event.target).checked)"
+                />
+              </th>
+            }
+            @for (c of columns; track c.header) {
+              <th [style.width]="c.width ?? null">{{ c.header }}</th>
+            }
+            @if (actions.length) {
+              <th class="actions actions--header"></th>
+            }
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-row>
+          <tr>
+            @if (selectable) {
+              <td class="selection-cell">
+                <input
+                  type="checkbox"
+                  class="selection-checkbox"
+                  aria-label="選取此筆資料"
+                  [checked]="isRowSelected(row)"
+                  (change)="onToggleRow(row, $any($event.target).checked)"
+                />
+              </td>
+            }
+            @for (c of columns; track c.header) {
+              <td [class]="c.className ? c.className(row) : null">
+                <span
+                  class="cell-content"
+                  [class]="c.contentClassName ? c.contentClassName(row) : null"
+                >
+                  {{ c.render ? c.render(row) : (getCellValue(row, c.field ?? '') ?? '') }}
+                </span>
+              </td>
+            }
+
+            @if (actions.length) {
+              <td class="actions actions--body">
+                <div class="actions-content">
+                  @for (a of actions; track a) {
+                    <button
+                      pButton
+                      type="button"
+                      class="row-btn"
+                      [label]="getActionLabel(a, row)"
+                      [severity]="normalizeSeverity(a.severity) ?? 'success'"
+                      [disabled]="isActionDisabled(a, row)"
+                      [title]="getActionTitle(a, row)"
+                      (click)="a.onClick(row)"
+                    ></button>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+        </ng-template>
+      </p-table>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-state__inner">
+          <i class="pi pi-inbox empty-state__icon"></i>
+          <div class="empty-state__text">{{ emptyMessage || '目前尚無資料' }}</div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

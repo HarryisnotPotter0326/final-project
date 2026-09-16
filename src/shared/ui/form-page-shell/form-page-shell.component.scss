@@ -1,0 +1,142 @@
+.page {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.titles {
+  min-width: 0;
+}
+
+.titles .title {
+  font-size: 1.1rem;
+  font-weight: 850;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+/* 關鍵修正：讓被投影進來的 shell-actions 容器自己變成 flex */
+.head-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+:host ::ng-deep [shell-actions] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:host ::ng-deep [shell-actions] > * {
+  margin: 0 !important;
+}
+
+.hint {
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.hint.error {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 750;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  padding: 16px;
+}
+
+.footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer .left,
+.footer .right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer .left {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.footer .right {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+:host ::ng-deep [shell-footer-left],
+:host ::ng-deep [shell-footer-right],
+:host ::ng-deep [shell-footer-extra] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:host ::ng-deep [shell-footer-left] > *,
+:host ::ng-deep [shell-footer-right] > *,
+:host ::ng-deep [shell-footer-extra] > * {
+  margin: 0 !important;
+}
+
+.footer .right:empty {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .head-actions {
+    justify-content: flex-start;
+  }
+
+  :host ::ng-deep [shell-actions] {
+    justify-content: flex-start;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer .left,
+  .footer .right {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,325 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto auto;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.bulk-actions__summary {
+  font-size: 0.9rem;
+  font-weight: 750;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.bulk-actions__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-content: center;
+
+  min-height: 96px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-1px);
+}
+
+.metric-card.is-active {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.metric-card__value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.metric-card__label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.metric-card--unpaid {
+  background: color-mix(in srgb, #f59e0b 16%, var(--color-surface));
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+}
+
+.metric-card--soon {
+  background: color-mix(in srgb, #eab308 14%, var(--color-surface));
+  border-color: color-mix(in srgb, #eab308 45%, transparent);
+}
+
+.metric-card--overdue {
+  background: color-mix(in srgb, #ef4444 14%, var(--color-surface));
+  border-color: color-mix(in srgb, #ef4444 45%, transparent);
+}
+
+.metric-card--paid {
+  background: color-mix(in srgb, #22c55e 14%, var(--color-surface));
+  border-color: color-mix(in srgb, #22c55e 45%, transparent);
+}
+
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.table-shell {
+  min-height: 0;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  overflow: hidden;
+}
+
+.table-scroll {
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.list-fill {
+  height: 100%;
+  display: block;
+}
+
+.hint {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: color-mix(in srgb, var(--color-text) 90%, transparent);
+  font-size: 0.9rem;
+}
+
+.hint.loading {
+  opacity: 0.9;
+}
+
+.hint.error {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+.pager {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 6px;
+}
+
+.pager-right {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-paginator {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .p-button {
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-select-label,
+:host ::ng-deep .p-datepicker-input,
+:host ::ng-deep .p-dropdown-label {
+  font-size: 0.95rem !important;
+}
+
+:host ::ng-deep app-data-list {
+  font-size: 0.95rem;
+}
+
+:host ::ng-deep .bill-print-dialog {
+  width: min(420px, calc(100vw - 32px));
+  border-radius: 16px;
+}
+
+:host ::ng-deep .parent-message-dialog {
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 16px;
+}
+
+.print-dialog {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.print-dialog__meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.print-dialog__title {
+  font-size: 1rem;
+  font-weight: 850;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.print-dialog__subtitle {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--color-muted);
+}
+
+.print-dialog__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+:host ::ng-deep .print-dialog__actions .p-button {
+  justify-content: center;
+}
+
+.print-dialog__hint {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--color-muted);
+}
+
+.parent-message-dialog__body {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.parent-message-dialog__textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border-radius: 12px;
+}
+
+.parent-message-dialog__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+:host ::ng-deep .parent-message-dialog__actions .p-button {
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    grid-template-rows: auto auto auto auto 1fr auto auto;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pager {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bulk-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bulk-actions__buttons {
+    justify-content: stretch;
+  }
+
+  :host ::ng-deep .bulk-actions__buttons .p-button {
+    flex: 1 1 150px;
+    justify-content: center;
+  }
+
+  .pager-right {
+    border-left: 0;
+    padding-left: 0;
+    height: auto;
+  }
+
+  .print-dialog__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .parent-message-dialog__actions {
+    grid-template-columns: 1fr;
+  }
+}

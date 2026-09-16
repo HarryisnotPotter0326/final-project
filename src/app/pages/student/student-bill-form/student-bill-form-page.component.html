@@ -1,0 +1,295 @@
+<app-form-page-shell [title]="title()" [subtitle]="subtitle()" [errorMessage]="errorMessage()">
+  <div shell-tabs>
+    <app-student-tabs [studentId]="studentId()"></app-student-tabs>
+  </div>
+
+  <div shell-actions>
+    @if (mode() === 'view') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="修改"
+        icon="pi pi-pencil"
+        severity="success"
+        (click)="onEdit()"
+      ></button>
+    }
+
+    @if (mode() !== 'view') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="匯入歷史資料"
+        severity="success"
+        icon="pi pi-history"
+        (click)="onLoadHistory()"
+      ></button>
+    }
+  </div>
+
+  <div shell-body>
+    <form class="bill-form" [formGroup]="form">
+      <div class="items-block" formArrayName="billItems">
+        @for (item of billItems.controls; track trackByIndex($index)) {
+          <section class="bill-item-card" [formGroupName]="$index">
+            <div class="bill-item-card__head">
+              <div class="bill-item-card__title">繳費項目 {{ $index + 1 }}</div>
+
+              @if (canEdit() && billItems.length > 1) {
+                <button
+                  pButton
+                  type="button"
+                  class="mini-btn"
+                  icon="pi pi-trash"
+                  severity="danger"
+                  (click)="removeBillItem($index)"
+                ></button>
+              }
+            </div>
+
+            <div class="bill-item-row">
+              <div class="field">
+                <label class="label">科目</label>
+                <p-select
+                  formControlName="subjectId"
+                  [options]="subjectOptions()"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="請選擇科目"
+                  [showClear]="true"
+                ></p-select>
+              </div>
+
+              <div class="field">
+                <label class="label">教學方式</label>
+                <p-select
+                  formControlName="teachingMethodId"
+                  [options]="teachingMethodOptions()"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="請選擇教學方式"
+                  [showClear]="true"
+                ></p-select>
+              </div>
+
+              <div class="field">
+                <label class="label">周回數</label>
+                <p-select
+                  formControlName="numbersOfWeekId"
+                  [options]="numberOfWeekOptions()"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="請選擇周回數"
+                  [showClear]="true"
+                ></p-select>
+              </div>
+
+              <div class="field">
+                <label class="label">師資別</label>
+
+                @if (mode() === 'view') {
+                  <input
+                    pInputText
+                    type="text"
+                    [value]="billItems.at($index).controls.teacherLevelKey.value || ''"
+                    [disabled]="true"
+                  />
+                } @else {
+                  <p-select
+                    formControlName="teacherLevelKey"
+                    [options]="getTeacherLevelOptions($index)"
+                    optionLabel="label"
+                    optionValue="value"
+                    placeholder="請選擇師資別"
+                    [showClear]="true"
+                  ></p-select>
+                }
+              </div>
+
+              <div class="field">
+                <label class="label">購買堂數</label>
+                <input
+                  pInputText
+                  type="number"
+                  formControlName="numberOfClasses"
+                  placeholder="輸入堂數"
+                  [readonly]="!canEdit()"
+                  [attr.min]="getNumberOfClassesStep($index)"
+                  [attr.step]="getNumberOfClassesStep($index)"
+                  [pTooltip]="getNumberOfClassesHint($index)"
+                  tooltipPosition="top"
+                  (blur)="onNumberOfClassesBlur($index)"
+                />
+
+                @if (canEdit() && getNumberOfClassesMultipleError(item, $index)) {
+                  <small class="field-error">
+                    {{ getNumberOfClassesMultipleError(item, $index) }}
+                  </small>
+                }
+              </div>
+
+              <div class="field">
+                <label class="label">學費</label>
+                <input
+                  pInputText
+                  type="number"
+                  formControlName="tuitionFee"
+                  placeholder="待計算"
+                  [readonly]="!canEdit()"
+                  (input)="onManualFeeChange(item)"
+                />
+              </div>
+
+              <div class="field">
+                <label class="label">教材補充費</label>
+                <input
+                  pInputText
+                  type="number"
+                  formControlName="supplementFee"
+                  placeholder="待計算"
+                  [readonly]="!canEdit()"
+                  (input)="onManualFeeChange(item)"
+                />
+              </div>
+
+              <div class="field item-total-field">
+                <label class="label">總金額</label>
+                <input
+                  pInputText
+                  type="number"
+                  [value]="getItemAmountByIndex($index)"
+                  [disabled]="true"
+                />
+              </div>
+            </div>
+          </section>
+        }
+      </div>
+
+      @if (canEdit()) {
+        <div class="add-row">
+          <button
+            pButton
+            type="button"
+            class="btn"
+            icon="pi pi-plus"
+            label="新增一筆"
+            severity="info"
+            (click)="addBillItem()"
+          ></button>
+        </div>
+      }
+
+      <section class="summary-card">
+        <div class="summary-card__title">費用摘要</div>
+
+        <div class="summary-grid">
+          <div class="field">
+            <label class="label">繳費狀態</label>
+            <p-select
+              formControlName="status"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="請選擇繳費狀態"
+              [disabled]="!canEdit()"
+            ></p-select>
+          </div>
+
+          <div class="field">
+            <label class="label">家長通知</label>
+            <p-select
+              formControlName="parentNotified"
+              [options]="notifiedOptions"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="請選擇通知狀態"
+              [disabled]="!canEdit()"
+            ></p-select>
+          </div>
+
+          <div class="field">
+            <label class="label">代繳費</label>
+            <input
+              pInputText
+              type="number"
+              formControlName="proxyPayment"
+              [readonly]="!canEdit()"
+            />
+          </div>
+
+          <div class="field">
+            <label class="label">已付訂金</label>
+            <input pInputText type="number" formControlName="depositPaid" [readonly]="!canEdit()" />
+          </div>
+
+          <div class="field">
+            <label class="label">折扣</label>
+            <input
+              pInputText
+              type="number"
+              formControlName="addtionalTakeOff"
+              [readonly]="!canEdit()"
+            />
+          </div>
+
+          <div class="field total-field">
+            <label class="label">合計</label>
+            <input pInputText type="number" [value]="finalAmount()" [disabled]="true" />
+          </div>
+        </div>
+
+        <div class="comment-block">
+          <label class="label">備註</label>
+          <textarea
+            pTextarea
+            rows="5"
+            formControlName="comment"
+            placeholder="請輸入備註"
+            [readonly]="!canEdit()"
+          ></textarea>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div shell-footer-right>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      label="返回"
+      severity="info"
+      icon="pi pi-arrow-left"
+      (click)="onBack()"
+    ></button>
+
+    @if (mode() !== 'create') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="刪除"
+        severity="danger"
+        icon="pi pi-trash"
+        [disabled]="mode() === 'view'"
+        (click)="onDelete()"
+      ></button>
+    }
+
+    @if (mode() !== 'view') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="儲存"
+        severity="success"
+        icon="pi pi-save"
+        [loading]="isSubmitting()"
+        (click)="onSave()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

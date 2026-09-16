@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 10px;
+}
+
+.list-fill {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hint {
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.hint.loading {
+  opacity: 0.9;
+}
+
+.hint.error {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+.pager {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 6px;
+}
+
+.pager-right {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-paginator {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 680px) {
+  .pager {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pager-right {
+    height: auto;
+    padding-left: 0;
+    border-left: 0;
+    white-space: normal;
+  }
+}

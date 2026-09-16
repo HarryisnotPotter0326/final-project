@@ -1,0 +1,85 @@
+<aside
+  class="side-menu"
+  [class.is-collapsed]="isCollapsed()"
+  (mouseenter)="setHover(true)"
+  (mouseleave)="setHover(false)"
+>
+  <div class="menu-header">
+    <div class="menu-brand">
+      <img class="brand-logo" src="assets/images/xiangpin-logo.jpg" alt="向品專門教育機構 Logo" />
+
+      <div class="menu-brand-text">
+        <div class="menu-brand-title">{{ brandName }}</div>
+        <div class="menu-brand-subtitle">{{ brandSubtitle }}</div>
+      </div>
+    </div>
+
+    @if (!isCollapsed()) {
+      <p-button
+        icon="pi pi-thumbtack"
+        [text]="true"
+        [styleClass]="isPinned() ? 'menu-pin is-active' : 'menu-pin'"
+        (click)="togglePin()"
+      ></p-button>
+    }
+  </div>
+
+  <div class="menu-items">
+    @for (item of menuItems(); track item.key) {
+      <section class="menu-group">
+        <div class="menu-row" [class.is-active]="item.route ? isActiveRoute(item.route) : false">
+          @if (item.route && !item.children?.length) {
+            <a class="menu-link" [routerLink]="item.route">
+              <span class="menu-link__icon">
+                <i class="pi" [ngClass]="item.icon"></i>
+              </span>
+
+              @if (!isCollapsed()) {
+                <span class="label">{{ item.label }}</span>
+              }
+            </a>
+          } @else {
+            <button type="button" class="menu-link menu-link-btn" (click)="toggleGroup(item)">
+              <span class="menu-link__icon">
+                <i class="pi" [ngClass]="item.icon"></i>
+              </span>
+
+              @if (!isCollapsed()) {
+                <span class="label">{{ item.label }}</span>
+              }
+            </button>
+          }
+
+          @if (item.children?.length && !isCollapsed()) {
+            <button
+              type="button"
+              class="chevron-btn"
+              (click)="$event.stopPropagation(); toggleGroup(item)"
+              aria-label="展開/收合"
+            >
+              <i
+                class="pi"
+                [ngClass]="isExpanded(item) ? 'pi-chevron-down' : 'pi-chevron-right'"
+              ></i>
+            </button>
+          }
+        </div>
+
+        @if (item.children?.length && isExpanded(item) && !isCollapsed()) {
+          <div class="menu-subitems">
+            @for (child of item.children; track child.route) {
+              <a
+                class="menu-sublink"
+                [routerLink]="child.route"
+                [class.is-active]="isActiveRoute(child.route)"
+              >
+                <i class="pi" [ngClass]="child.icon"></i>
+                <span class="label">{{ child.label }}</span>
+              </a>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+</aside>

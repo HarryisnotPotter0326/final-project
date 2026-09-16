@@ -1,0 +1,269 @@
+<section class="auth-shell">
+  <p-card styleClass="auth-card">
+    <ng-template #title>
+      <div class="brand-row">
+        <img class="brand-logo" src="assets/images/xiangpin-logo.jpg" alt="向品專門教育機構 Logo" />
+        <div class="brand-text">
+          <div class="brand-name">{{ brandName }}</div>
+          <div class="brand-sub">{{ brandSubtitle }}</div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #subtitle>
+      <!-- 已依需求先註解：登入 / 註冊切換拿掉 -->
+      <!--
+      <div class="mode-tabs" role="tablist" aria-label="登入/註冊切換">
+        <span class="tab-indicator" [class.is-register]="mode === 'register'"></span>
+
+        <button
+          type="button"
+          class="tab"
+          [class.is-active]="mode === 'login'"
+          (click)="setMode('login')"
+          role="tab"
+          [attr.aria-selected]="mode === 'login'"
+        >
+          登入
+        </button>
+
+        <button
+          type="button"
+          class="tab"
+          [class.is-active]="mode === 'register'"
+          (click)="setMode('register')"
+          role="tab"
+          [attr.aria-selected]="mode === 'register'"
+        >
+          註冊
+        </button>
+      </div>
+      -->
+
+      <p class="subtitle-hint">提示：請輸入您的帳號、密碼與驗證碼後方可登入本系統</p>
+    </ng-template>
+
+    <form class="auth-form" (submit)="$event.preventDefault(); submit()" autocomplete="on">
+      <!-- 已依需求先註解：註冊姓名 / Email 區塊拿掉 -->
+      <!--
+      <section class="collapse" [class.is-open]="mode === 'register'">
+        <div class="collapse-inner">
+          <label class="field">
+            <span class="label">姓名</span>
+            <input
+              pInputText
+              type="text"
+              [(ngModel)]="registerName"
+              name="registerName"
+              placeholder="輸入姓名"
+              autocomplete="name"
+              [disabled]="isSubmitting || mode !== 'register'"
+            />
+          </label>
+
+          <label class="field">
+            <span class="label">Email</span>
+            <input
+              pInputText
+              type="email"
+              [(ngModel)]="registerEmail"
+              name="registerEmail"
+              placeholder="name@example.com"
+              autocomplete="email"
+              [disabled]="isSubmitting || mode !== 'register'"
+            />
+          </label>
+        </div>
+      </section>
+      -->
+
+      <label class="field">
+        <span class="label">帳號</span>
+        <input
+          pInputText
+          type="text"
+          [(ngModel)]="account"
+          name="account"
+          placeholder="請輸入帳號"
+          autocomplete="username"
+          [disabled]="isSubmitting"
+        />
+      </label>
+
+      <label class="field">
+        <span class="label">密碼</span>
+        <p-password
+          [(ngModel)]="password"
+          name="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          placeholder="請輸入密碼"
+          autocomplete="current-password"
+          [disabled]="isSubmitting"
+        ></p-password>
+      </label>
+
+      @if (isCaptchaEnabled) {
+        <!-- Captcha -->
+        <label class="field captcha-field">
+          <span class="label">圖形驗證碼</span>
+
+          <div class="captcha-row">
+            <input
+              pInputText
+              type="text"
+              [(ngModel)]="captchaCode"
+              name="captchaCode"
+              placeholder="請輸入驗證碼"
+              autocomplete="one-time-code"
+              [disabled]="isSubmitting"
+            />
+
+            <button
+              pButton
+              type="button"
+              class="captcha-refresh"
+              icon="pi pi-refresh"
+              severity="secondary"
+              text
+              [disabled]="isSubmitting || isCaptchaLoading"
+              (click)="refreshCaptcha()"
+              aria-label="刷新驗證碼"
+            ></button>
+          </div>
+
+          <button
+            type="button"
+            class="captcha-image-btn"
+            (click)="refreshCaptcha()"
+            [disabled]="isSubmitting || isCaptchaLoading"
+            aria-label="點擊圖片刷新驗證碼"
+          >
+            @if (captchaImageSafe) {
+              <img class="captcha-image" [src]="captchaImageSafe" alt="captcha" />
+            } @else {
+              <div class="captcha-skeleton">載入中...</div>
+            }
+          </button>
+
+          <small class="captcha-hint">看不清楚可點圖片或刷新按鈕重新取得</small>
+        </label>
+      }
+
+      <!-- <div class="meta-row">
+        <div class="remember">
+          <p-checkbox
+            [(ngModel)]="rememberMe"
+            [binary]="true"
+            inputId="remember"
+            name="remember"
+            [disabled]="isSubmitting"
+          ></p-checkbox>
+          <label for="remember">記住我</label>
+        </div> -->
+
+      <!-- 已依需求先註解：忘記密碼 / 修改密碼入口拿掉 -->
+      <!--
+        <a
+          class="link"
+          routerLink="/forgot-password"
+          [class.disabled]="isSubmitting"
+          [attr.aria-disabled]="isSubmitting"
+        >
+          忘記密碼？
+        </a>
+        -->
+      <!-- </div> -->
+
+      <!-- 已依需求先註解：註冊密碼提示區塊拿掉 -->
+      <!--
+      <section class="collapse" [class.is-open]="mode === 'register'">
+        <div class="collapse-inner">
+          <label class="field">
+            <span class="label">密碼</span>
+            <p-password
+              [(ngModel)]="registerPwd.passwordModel"
+              name="registerPassword"
+              [feedback]="false"
+              [toggleMask]="true"
+              placeholder="設定密碼"
+              autocomplete="new-password"
+              [disabled]="isSubmitting"
+              (onFocus)="registerPwd.onFocus()"
+              (onBlur)="registerPwd.onBlur()"
+            ></p-password>
+
+            @defer (when mode === 'register') {
+              <app-password-hints
+                [open]="registerPwd.showHints()"
+                [rules]="registerPwd.rules()"
+                [score]="registerPwd.strengthScore()"
+                [level]="registerPwd.strengthLevel()"
+                [allPassed]="registerPwd.allRulesPassed()"
+              />
+            } @placeholder {
+              <div style="height: 8px"></div>
+            }
+          </label>
+        </div>
+      </section>
+      -->
+
+      <!-- 已依需求先註解：確認密碼區塊拿掉 -->
+      <!--
+      <section class="collapse" [class.is-open]="mode === 'register'">
+        <div class="collapse-inner">
+          <label class="field">
+            <span class="label">確認密碼</span>
+            <p-password
+              [(ngModel)]="registerPwd.confirmModel"
+              name="registerPasswordConfirm"
+              [feedback]="false"
+              [toggleMask]="true"
+              placeholder="再次輸入密碼"
+              autocomplete="new-password"
+              [disabled]="isSubmitting || mode !== 'register'"
+            ></p-password>
+
+            <app-confirm-hint
+              [visible]="!!(registerPwd.passwordModel || registerPwd.confirmModel)"
+              [ok]="registerPwd.passwordsMatch()"
+            />
+          </label>
+        </div>
+      </section>
+      -->
+
+      <button
+        pButton
+        type="button"
+        class="app-button primary-btn"
+        label="登入"
+        [loading]="isSubmitting"
+        (click)="submit()"
+      ></button>
+
+      <!-- 已依需求先註解：回到登入按鈕拿掉 -->
+      <!--
+      @if (mode === 'register') {
+        <button
+          pButton
+          type="button"
+          class="secondary-btn"
+          label="已經有帳號了？回到登入"
+          [disabled]="isSubmitting"
+          (click)="setMode('login')"
+        ></button>
+      }
+      -->
+
+      @if (errorMessage) {
+        <p class="error" role="alert">{{ errorMessage }}</p>
+      }
+
+      <div class="foot">
+        <span class="foot-muted">© Neo Morpheus 2026</span>
+      </div>
+    </form>
+  </p-card>
+</section>

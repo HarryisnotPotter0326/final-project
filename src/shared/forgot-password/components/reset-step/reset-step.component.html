@@ -1,0 +1,96 @@
+<div class="step">
+  <div class="hint">請設定新密碼並再次確認</div>
+
+  <label class="field">
+    <span class="label">新密碼</span>
+    <p-password
+      [ngModel]="newPassword"
+      (ngModelChange)="newPasswordChange.emit($event)"
+      name="newPassword"
+      [feedback]="false"
+      [toggleMask]="true"
+      placeholder="設定新密碼"
+      autocomplete="new-password"
+      [disabled]="disabled"
+      (onFocus)="onFocus()"
+      (onBlur)="onBlur()"
+    ></p-password>
+
+    <section class="hint-wrap" [class.is-open]="showHints">
+      <div class="hint-inner">
+        <div class="password-hints" aria-label="密碼規則提示">
+          <div class="strength">
+            <div
+              class="strength-bar"
+              role="progressbar"
+              [attr.aria-valuenow]="strengthScore"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span
+                class="strength-fill"
+                [class.level-weak]="strengthLevel === 'weak'"
+                [class.level-mid]="strengthLevel === 'mid'"
+                [class.level-strong]="strengthLevel === 'strong'"
+                [style.width.%]="strengthScore"
+              ></span>
+            </div>
+
+            <span class="strength-text" [class.ok]="allRulesPassed">
+              {{
+                allRulesPassed
+                  ? '密碼符合規則'
+                  : strengthLevel === 'weak'
+                    ? '強度：弱'
+                    : strengthLevel === 'mid'
+                      ? '強度：中'
+                      : '強度：強'
+              }}
+            </span>
+          </div>
+
+          <ul class="rules">
+            @for (r of rules; track r) {
+              <li class="rule">
+                <span class="dot" [class.ok]="r.passed" aria-hidden="true"></span>
+                <span class="rule-text" [class.ok]="r.passed">{{ r.label }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+  </label>
+
+  <label class="field">
+    <span class="label">確認密碼</span>
+    <p-password
+      [ngModel]="confirmPassword"
+      (ngModelChange)="confirmPasswordChange.emit($event)"
+      name="confirmPassword"
+      [feedback]="false"
+      [toggleMask]="true"
+      placeholder="再次輸入密碼"
+      autocomplete="new-password"
+      [disabled]="disabled"
+    ></p-password>
+
+    @if (confirmPassword || newPassword) {
+      <div class="confirm-hint" [class.ok]="passwordsMatch">
+        <span class="dot" [class.ok]="passwordsMatch" aria-hidden="true"></span>
+        <span class="rule-text" [class.ok]="passwordsMatch">
+          {{ passwordsMatch ? '確認密碼相符' : '確認密碼需與密碼一致' }}
+        </span>
+      </div>
+    }
+  </label>
+
+  <button
+    pButton
+    type="button"
+    class="app-button primary-btn"
+    label="修改密碼"
+    [disabled]="disabled || !allRulesPassed || !passwordsMatch"
+    (click)="submit.emit()"
+  ></button>
+</div>

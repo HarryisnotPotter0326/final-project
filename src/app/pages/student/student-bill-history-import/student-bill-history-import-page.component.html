@@ -1,0 +1,29 @@
+<section class="page">
+  <app-student-tabs [studentId]="studentId()"></app-student-tabs>
+
+  <app-page-title
+    [title]="title()"
+    actionLabel="返回新增繳費單"
+    actionIcon="pi pi-arrow-left"
+    actionSeverity="info"
+    (actionClick)="onBack()"
+  ></app-page-title>
+
+  <div class="list-region">
+    <app-data-list
+      class="list-fill"
+      [columns]="columns"
+      [rows]="rows()"
+      [actions]="actions"
+      emptyMessage="目前沒有可匯入的歷史繳費單"
+    ></app-data-list>
+
+    @if (isLoading()) {
+      <div class="hint loading">載入中…</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="hint error">{{ errorMessage() }}</div>
+    }
+  </div>
+</section>

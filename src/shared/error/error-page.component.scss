@@ -1,0 +1,43 @@
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f6f4f1, #f0f7fb);
+}
+
+.error-card {
+  width: min(520px, 100%);
+}
+
+.error-content {
+  text-align: center;
+  padding: 12px 8px 4px;
+}
+
+.error-code {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #1d1d1f;
+}
+
+.error-title {
+  margin: 8px 0 4px;
+  font-size: 26px;
+  color: #1f2937;
+}
+
+.error-subtitle {
+  margin: 0 0 20px;
+  color: #64748b;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

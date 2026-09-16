@@ -1,0 +1,328 @@
+@import 'primeicons/primeicons.css';
+@import 'primeflex/primeflex.css';
+
+:root {
+  --color-bg: var(--p-surface-0);
+  --color-surface: var(--p-surface-50, var(--p-surface-0));
+  --color-text: var(--p-text-color);
+  --color-muted: var(--p-text-muted-color);
+  --color-primary: var(--p-primary-color);
+  --color-accent: var(--p-primary-color);
+  --color-border: var(--p-content-border-color);
+  --primary-color-text: var(--p-primary-contrast-color);
+  --app-button-bg: var(--p-primary-color);
+  --app-button-text: var(--p-primary-contrast-color);
+  --app-accent-text: var(--p-primary-color);
+  --app-checkbox-icon: #0f172a;
+  --sys-btn-radius: 10px;
+  --sys-btn-weight: 760;
+  --sys-btn-focus: rgba(45, 91, 139, 0.24);
+  --sys-btn-primary: #2d5b8b;
+  --sys-btn-primary-hover: #244c76;
+  --sys-btn-primary-active: #1d3f62;
+  --sys-btn-primary-text: #ffffff;
+  --sys-btn-success: #4f7d5b;
+  --sys-btn-success-hover: #436c4e;
+  --sys-btn-success-active: #385b42;
+  --sys-btn-success-text: #ffffff;
+  --sys-btn-info: #476f8f;
+  --sys-btn-info-hover: #3a5f7b;
+  --sys-btn-info-active: #314f68;
+  --sys-btn-info-text: #ffffff;
+  --sys-btn-warn: #936b2d;
+  --sys-btn-warn-hover: #7d5925;
+  --sys-btn-warn-active: #68491f;
+  --sys-btn-warn-text: #ffffff;
+  --sys-btn-danger: #a64b4b;
+  --sys-btn-danger-hover: #8f3f3f;
+  --sys-btn-danger-active: #793535;
+  --sys-btn-danger-text: #ffffff;
+  --sys-btn-help: #6f5f8e;
+  --sys-btn-help-hover: #5f507d;
+  --sys-btn-help-active: #51446b;
+  --sys-btn-help-text: #ffffff;
+  --sys-btn-contrast: #334155;
+  --sys-btn-contrast-hover: #263244;
+  --sys-btn-contrast-active: #1f2937;
+  --sys-btn-contrast-text: #ffffff;
+  --sys-btn-secondary-bg: #ffffff;
+  --sys-btn-secondary-hover: #f5f7fa;
+  --sys-btn-secondary-active: #e9eef5;
+  --sys-btn-secondary-border: #c7d0dc;
+  --sys-btn-secondary-text: #334155;
+  --sys-btn-muted-border: #d4dbe5;
+}
+
+/* 登出紅色 */
+.p-menu .p-menuitem.logout-item .p-menuitem-text,
+.p-menu .p-menuitem.logout-item .p-menuitem-icon {
+  color: #dc2626 !important;
+}
+
+/* hover */
+.p-menu .p-menuitem.logout-item .p-menuitem-link:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.p-menu .p-menuitem.logout-item .p-menuitem-link:hover .p-menuitem-text,
+.p-menu .p-menuitem.logout-item .p-menuitem-link:hover .p-menuitem-icon {
+  color: #b91c1c !important;
+}
+
+:root[data-theme='light'] {
+  --p-text-color: #111827;
+  --p-text-muted-color: #4b5563;
+  --color-text: var(--p-text-color);
+  --color-muted: var(--p-text-muted-color);
+}
+
+:root[data-theme='dark'] {
+  --color-bg: var(--p-surface-950, var(--p-surface-900));
+  --color-surface: var(--p-surface-900, var(--p-surface-800));
+  --color-border: var(--p-surface-700, var(--p-content-border-color));
+  --app-checkbox-icon: #ffffff;
+  --sys-btn-focus: rgba(207, 216, 228, 0.26);
+  --sys-btn-primary: #8fb4d3;
+  --sys-btn-primary-hover: #7ea5c4;
+  --sys-btn-primary-active: #6c94b4;
+  --sys-btn-primary-text: #0f172a;
+  --sys-btn-success: #91b99b;
+  --sys-btn-success-hover: #80a98b;
+  --sys-btn-success-active: #6f987a;
+  --sys-btn-success-text: #0f1f15;
+  --sys-btn-info: #8fb2cc;
+  --sys-btn-info-hover: #7fa4bf;
+  --sys-btn-info-active: #6e92ae;
+  --sys-btn-info-text: #0f172a;
+  --sys-btn-warn: #c0a15f;
+  --sys-btn-warn-hover: #af914f;
+  --sys-btn-warn-active: #9c8044;
+  --sys-btn-warn-text: #171205;
+  --sys-btn-danger: #c46b6b;
+  --sys-btn-danger-hover: #b25b5b;
+  --sys-btn-danger-active: #9e4e4e;
+  --sys-btn-danger-text: #1f0f0f;
+  --sys-btn-help: #a494bd;
+  --sys-btn-help-hover: #9584af;
+  --sys-btn-help-active: #84739d;
+  --sys-btn-help-text: #160f21;
+  --sys-btn-contrast: #cbd5e1;
+  --sys-btn-contrast-hover: #bac6d5;
+  --sys-btn-contrast-active: #a8b6c8;
+  --sys-btn-contrast-text: #0f172a;
+  --sys-btn-secondary-bg: transparent;
+  --sys-btn-secondary-hover: rgba(226, 232, 240, 0.1);
+  --sys-btn-secondary-active: rgba(226, 232, 240, 0.16);
+  --sys-btn-secondary-border: #64748b;
+  --sys-btn-secondary-text: #e2e8f0;
+  --sys-btn-muted-border: #475569;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  overflow: hidden; /* 讓 body 不捲，捲動交給內部區塊 */
+}
+
+.app-button,
+.p-button.app-button {
+  background: var(--sys-btn-primary);
+  border: 1px solid var(--sys-btn-primary);
+  color: var(--sys-btn-primary-text);
+}
+
+.app-button:hover,
+.p-button.app-button:hover {
+  background: var(--sys-btn-primary-hover);
+  border-color: var(--sys-btn-primary-hover);
+}
+
+.app-button:active,
+.p-button.app-button:active {
+  background: var(--sys-btn-primary-active);
+  border-color: var(--sys-btn-primary-active);
+}
+
+.app-accent-text {
+  color: var(--app-accent-text);
+}
+
+.p-button {
+  --sys-current-btn: var(--sys-btn-primary);
+  --sys-current-btn-hover: var(--sys-btn-primary-hover);
+  --sys-current-btn-active: var(--sys-btn-primary-active);
+  --sys-current-btn-text: var(--sys-btn-primary-text);
+  border-radius: var(--sys-btn-radius);
+  font-weight: var(--sys-btn-weight);
+  box-shadow: none;
+}
+
+.p-button.p-button-success {
+  --sys-current-btn: var(--sys-btn-success);
+  --sys-current-btn-hover: var(--sys-btn-success-hover);
+  --sys-current-btn-active: var(--sys-btn-success-active);
+  --sys-current-btn-text: var(--sys-btn-success-text);
+}
+
+.p-button.p-button-info {
+  --sys-current-btn: var(--sys-btn-info);
+  --sys-current-btn-hover: var(--sys-btn-info-hover);
+  --sys-current-btn-active: var(--sys-btn-info-active);
+  --sys-current-btn-text: var(--sys-btn-info-text);
+}
+
+.p-button.p-button-warn {
+  --sys-current-btn: var(--sys-btn-warn);
+  --sys-current-btn-hover: var(--sys-btn-warn-hover);
+  --sys-current-btn-active: var(--sys-btn-warn-active);
+  --sys-current-btn-text: var(--sys-btn-warn-text);
+}
+
+.p-button.p-button-danger {
+  --sys-current-btn: var(--sys-btn-danger);
+  --sys-current-btn-hover: var(--sys-btn-danger-hover);
+  --sys-current-btn-active: var(--sys-btn-danger-active);
+  --sys-current-btn-text: var(--sys-btn-danger-text);
+}
+
+.p-button.p-button-help {
+  --sys-current-btn: var(--sys-btn-help);
+  --sys-current-btn-hover: var(--sys-btn-help-hover);
+  --sys-current-btn-active: var(--sys-btn-help-active);
+  --sys-current-btn-text: var(--sys-btn-help-text);
+}
+
+.p-button.p-button-contrast {
+  --sys-current-btn: var(--sys-btn-contrast);
+  --sys-current-btn-hover: var(--sys-btn-contrast-hover);
+  --sys-current-btn-active: var(--sys-btn-contrast-active);
+  --sys-current-btn-text: var(--sys-btn-contrast-text);
+}
+
+.p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined) {
+  background: var(--sys-current-btn) !important;
+  border-color: var(--sys-current-btn) !important;
+  color: var(--sys-current-btn-text) !important;
+}
+
+.p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):enabled:hover {
+  background: var(--sys-current-btn-hover) !important;
+  border-color: var(--sys-current-btn-hover) !important;
+  color: var(--sys-current-btn-text) !important;
+}
+
+.p-button:not(.p-button-secondary):not(.p-button-text):not(.p-button-outlined):enabled:active {
+  background: var(--sys-current-btn-active) !important;
+  border-color: var(--sys-current-btn-active) !important;
+}
+
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-outlined) {
+  background: var(--sys-btn-secondary-bg) !important;
+  border-color: var(--sys-btn-secondary-border) !important;
+  color: var(--sys-btn-secondary-text) !important;
+}
+
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-outlined):enabled:hover {
+  background: var(--sys-btn-secondary-hover) !important;
+  border-color: var(--sys-btn-secondary-border) !important;
+}
+
+.p-button.p-button-secondary:not(.p-button-text):not(.p-button-outlined):enabled:active {
+  background: var(--sys-btn-secondary-active) !important;
+}
+
+.p-button.p-button-outlined {
+  background: var(--sys-btn-secondary-bg) !important;
+  border-color: color-mix(
+    in srgb,
+    var(--sys-current-btn) 42%,
+    var(--sys-btn-muted-border)
+  ) !important;
+  color: var(--sys-current-btn) !important;
+}
+
+.p-button.p-button-text {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--sys-current-btn) !important;
+}
+
+.p-button.p-button-outlined:enabled:hover,
+.p-button.p-button-text:enabled:hover {
+  background: color-mix(in srgb, var(--sys-current-btn) 10%, transparent) !important;
+  color: var(--sys-current-btn-hover) !important;
+}
+
+.p-button:focus-visible {
+  outline: 3px solid var(--sys-btn-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.p-button:disabled,
+.p-button.p-disabled {
+  opacity: 0.58;
+  box-shadow: none;
+}
+
+.p-button.secondary-btn,
+.p-button.secondary-btn:enabled:hover {
+  background: var(--sys-btn-secondary-bg) !important;
+  border-color: var(--sys-btn-secondary-border) !important;
+  color: var(--sys-btn-secondary-text) !important;
+}
+
+.schedule-dialog__btn {
+  border-radius: var(--sys-btn-radius) !important;
+  box-shadow: none !important;
+}
+
+.schedule-dialog__btn--secondary {
+  background: var(--sys-btn-secondary-bg) !important;
+  border-color: var(--sys-btn-secondary-border) !important;
+  color: var(--sys-btn-secondary-text) !important;
+}
+
+.schedule-dialog__btn--secondary:hover {
+  background: var(--sys-btn-secondary-hover) !important;
+}
+
+.schedule-dialog__btn--primary {
+  background: var(--sys-btn-success) !important;
+  border-color: var(--sys-btn-success) !important;
+  color: var(--sys-btn-success-text) !important;
+}
+
+.schedule-dialog__btn--primary:hover {
+  background: var(--sys-btn-success-hover) !important;
+  border-color: var(--sys-btn-success-hover) !important;
+}
+
+.schedule-dialog__btn--danger {
+  background: color-mix(in srgb, var(--sys-btn-danger) 12%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--sys-btn-danger) 44%, #ffffff) !important;
+  color: var(--sys-btn-danger) !important;
+}
+
+.schedule-dialog__btn--danger:hover {
+  background: color-mix(in srgb, var(--sys-btn-danger) 18%, #ffffff) !important;
+}
+
+.schedule-dialog__btn--warning {
+  background: var(--sys-btn-warn) !important;
+  border-color: var(--sys-btn-warn) !important;
+  color: var(--sys-btn-warn-text) !important;
+}
+
+.schedule-dialog__btn--warning:hover {
+  background: var(--sys-btn-warn-hover) !important;
+  border-color: var(--sys-btn-warn-hover) !important;
+}
+
+.split-add-button {
+  border-color: var(--sys-btn-secondary-border) !important;
+  background: var(--sys-btn-secondary-bg) !important;
+  color: var(--sys-btn-secondary-text) !important;
+}

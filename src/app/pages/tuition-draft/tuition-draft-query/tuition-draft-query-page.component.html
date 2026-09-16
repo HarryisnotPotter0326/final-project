@@ -1,0 +1,78 @@
+<section class="page">
+  <section class="page-title-card">
+    <div class="page-title-card__content">
+      <div class="page-title-card__title">學費工作底稿查詢</div>
+    </div>
+
+    <div class="page-title-card__actions">
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="重新整理"
+        severity="secondary"
+        icon="pi pi-refresh"
+        [disabled]="isLoading()"
+        (click)="reload()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="新增版本"
+        severity="success"
+        icon="pi pi-plus"
+        (click)="onCreate()"
+      ></button>
+    </div>
+  </section>
+
+  <app-query-filter
+    title="查詢條件"
+    [collapsible]="true"
+    [fields]="filterFields()"
+    [values]="filterValues()"
+    (search)="onSearch($event)"
+    (reset)="onReset()"
+  ></app-query-filter>
+
+  <div class="list-region">
+    <div class="table-shell" [class.is-empty]="!totalElements()" aria-label="學費工作底稿版本列表">
+      <div class="table-scroll" [class.is-empty]="!totalElements()">
+        <app-data-list
+          class="list-fill"
+          [columns]="columns"
+          [rows]="rows()"
+          [sortOptions]="sortOptions"
+          [sortValue]="sortValue()"
+          (sortChange)="onSortChange($event)"
+          [actions]="actions"
+          emptyMessage="目前尚無學費工作底稿版本"
+        ></app-data-list>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="hint loading">載入中…</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="hint error">{{ errorMessage() }}</div>
+    }
+
+    <div class="pager" aria-label="分頁區塊">
+      <p-paginator
+        [first]="pageIndex() * pageSize()"
+        [rows]="pageSize()"
+        [totalRecords]="totalElements()"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        (onPageChange)="onPageChange($event)"
+      ></p-paginator>
+
+      <div class="pager-right" aria-label="分頁資訊">
+        {{ pageInfoText() }}
+      </div>
+    </div>
+  </div>
+</section>

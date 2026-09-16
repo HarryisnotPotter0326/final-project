@@ -1,0 +1,31 @@
+# Development Guidelines
+
+## UI & Component Library
+- Use PrimeNG components for all UI work (no custom widgets unless PrimeNG is missing a feature).
+- Prefer PrimeNG before rolling custom HTML controls.
+- Keep new components standalone and import PrimeNG modules directly in `imports`.
+
+## Theme Management
+- Theme selection lives in `frontend/src/theme/primeng-theme.ts`.
+- Switch `PRIME_NG_THEME_PRESET` to change the PrimeNG theme preset.
+- If you adjust colors at runtime, wire them through `ThemeService` so PrimeNG CSS variables update too.
+
+## Styling Rules
+- Use SCSS for component styles and global styles.
+- Global styles live in `frontend/src/styles.scss`.
+- Keep component styles scoped; use `:host ::ng-deep` only when you must override PrimeNG internals.
+
+## Layout & Utilities
+- Prefer PrimeNG layout patterns and PrimeFlex utilities for spacing and alignment.
+- Avoid re-implementing PrimeNG tokens; use PrimeNG classes or CSS variables when available.
+
+## Forms & Inputs
+- Use PrimeNG form controls (`p-inputText`, `p-select`, `p-toggleswitch`, `p-colorPicker`, etc.).
+- Use Angular forms (`FormsModule` / `ReactiveFormsModule`) with PrimeNG controls.
+
+## Assets & Icons
+- Use PrimeIcons (`primeicons`) for iconography.
+- Keep icon usage consistent with PrimeNG components (e.g., `icon="pi pi-..."`).
+
+## Testing & Build
+- Run `npm run test` and `npm run build` from `frontend/` when making UI changes.

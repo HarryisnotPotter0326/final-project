@@ -1,0 +1,53 @@
+<p-toolbar styleClass="layout-topbar">
+  <ng-template pTemplate="start">
+    <div class="topbar-start">
+      <nav class="system-breadcrumb" aria-label="頁面路徑">
+        @for (item of breadcrumbs(); track $index) {
+          @if (item.route && !item.isCurrent) {
+            <a class="system-breadcrumb__item system-breadcrumb__link" [routerLink]="item.route">
+              {{ item.label }}
+            </a>
+          } @else {
+            <span
+              class="system-breadcrumb__item"
+              [class.system-breadcrumb__item--current]="item.isCurrent"
+            >
+              {{ item.label }}
+            </span>
+          }
+
+          @if ($index < breadcrumbs().length - 1) {
+            <i class="pi pi-angle-right system-breadcrumb__sep"></i>
+          }
+        }
+      </nav>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="end">
+    <div class="topbar-actions">
+      <div class="user-badge">
+        <button
+          type="button"
+          class="user-trigger"
+          aria-haspopup="true"
+          aria-label="使用者選單"
+          (click)="userMenu.toggle($event)"
+        >
+          <div class="user-trigger__meta">
+            <span class="user-trigger__role">管理員</span>
+            <span class="user-trigger__name">{{ userName() }}</span>
+          </div>
+
+          <div class="user-avatar">
+            {{ userInitial() }}
+          </div>
+
+          <i class="pi pi-angle-down user-trigger__arrow"></i>
+        </button>
+
+        <p-menu #userMenu [model]="userMenuItems()" [popup]="true" appendTo="body"></p-menu>
+      </div>
+    </div>
+  </ng-template>
+</p-toolbar>

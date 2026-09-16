@@ -1,0 +1,91 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout {
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--color-primary) 12%, transparent) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      color-mix(in srgb, var(--color-accent) 10%, transparent) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 100%, #ffffff) 0%,
+      color-mix(in srgb, var(--color-bg) 94%, #ffffff) 100%
+    );
+}
+
+.layout-body {
+  height: 100%;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'menu header'
+    'menu content';
+
+  --layout-topbar-height: 72px;
+}
+
+.layout-menu {
+  grid-area: menu;
+  min-height: 0;
+  height: 100%;
+  z-index: 3;
+}
+
+.layout-header {
+  grid-area: header;
+  z-index: 2;
+}
+
+.layout-content {
+  grid-area: content;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.layout-content__inner {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow:
+    0 10px 30px color-mix(in srgb, var(--color-text) 6%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 40%, transparent);
+}
+
+@media (max-width: 960px) {
+  .layout-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'header'
+      'menu'
+      'content';
+  }
+
+  .layout-content {
+    padding: 12px;
+  }
+
+  .layout-content__inner {
+    border-radius: 18px;
+  }
+}

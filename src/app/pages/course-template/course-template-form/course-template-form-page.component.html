@@ -1,0 +1,92 @@
+<app-form-page-shell [title]="title()" [subtitle]="subtitle()" [errorMessage]="errorMessage()">
+  <div shell-body>
+    <form class="template-form" [formGroup]="form">
+      <section class="form-card">
+        <div class="form-card__title">模板資料</div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>模板名稱</label>
+            <input pInputText type="text" formControlName="name" placeholder="請輸入模板名稱" />
+          </div>
+
+          <div class="field">
+            <label>開始日期</label>
+            <p-datepicker
+              inputId="template-start-date"
+              formControlName="startDate"
+              dateFormat="yy-mm-dd"
+              placeholder="請選擇開始日期"
+              [showIcon]="true"
+              iconDisplay="input"
+              [readonlyInput]="true"
+              appendTo="body"
+              (onShow)="forceOverlayBelow($event, 'template-start-date')"
+              (onSelect)="onStartDateSelect($event)"
+            />
+          </div>
+
+          <div class="field">
+            <label>結束日期</label>
+            <p-datepicker
+              inputId="template-end-date"
+              formControlName="endDate"
+              dateFormat="yy-mm-dd"
+              placeholder="請選擇結束日期"
+              [showIcon]="true"
+              iconDisplay="input"
+              [readonlyInput]="true"
+              appendTo="body"
+              (onShow)="forceOverlayBelow($event, 'template-end-date')"
+            />
+          </div>
+
+          <div class="field field--full">
+            <label>備註</label>
+            <textarea
+              pTextarea
+              rows="5"
+              formControlName="comment"
+              placeholder="請輸入備註"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div shell-footer-right>
+    @if (mode() === 'edit') {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="刪除"
+        severity="danger"
+        icon="pi pi-trash"
+        (click)="onDelete()"
+      ></button>
+    }
+
+    <button
+      pButton
+      type="button"
+      class="btn"
+      label="返回"
+      severity="info"
+      icon="pi pi-arrow-left"
+      (click)="onBack()"
+    ></button>
+
+    <button
+      pButton
+      type="button"
+      class="btn"
+      [label]="isSaving() ? '儲存中' : '儲存'"
+      severity="success"
+      icon="pi pi-save"
+      [disabled]="isSaving() || !isDateRangeValid()"
+      (click)="onSave()"
+    ></button>
+  </div>
+</app-form-page-shell>

@@ -1,0 +1,50 @@
+<section class="page">
+  <app-page-title
+    title="分部查詢"
+    actionLabel="新增分部"
+    (actionClick)="onAddDepartment()"
+  ></app-page-title>
+
+  <app-query-filter
+    title="查詢條件"
+    [collapsible]="true"
+    [fields]="filterFields"
+    (search)="onSearch($event)"
+    (reset)="onReset()"
+  ></app-query-filter>
+
+  <div class="list-region">
+    <app-data-list
+      class="list-fill"
+      [columns]="columns"
+      [rows]="rows()"
+      [sortOptions]="sortOptions"
+      [sortValue]="sortBy() + ':' + direction()"
+      (sortChange)="onSortChange($event)"
+      [actions]="actions"
+      emptyMessage="目前尚無分部資料"
+    ></app-data-list>
+
+    @if (isLoading()) {
+      <div class="hint loading">載入中…</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="hint error">{{ errorMessage() }}</div>
+    }
+
+    <div class="pager" aria-label="分頁區塊">
+      <p-paginator
+        [first]="pageIndex() * pageSize()"
+        [rows]="pageSize()"
+        [totalRecords]="totalElements()"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        (onPageChange)="onPageChange($event)"
+      ></p-paginator>
+
+      <div class="pager-right" aria-label="分頁資訊">
+        {{ pageInfoText() }}
+      </div>
+    </div>
+  </div>
+</section>

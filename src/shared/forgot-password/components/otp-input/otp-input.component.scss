@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.otp-wrap {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+/* 6 格固定方塊 + 置中 */
+.otp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 52px); /* 每格固定寬 */
+  gap: 12px;
+  justify-content: center;
+}
+
+/* 每格方框 */
+.otp-cell {
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+
+  font-size: 1.1rem;
+  font-weight: 760;
+
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  color: var(--color-text);
+
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.otp-cell.filled {
+  border-color: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.otp-cell.active {
+  border-color: color-mix(in srgb, var(--color-text) 34%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.otp-hidden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+}

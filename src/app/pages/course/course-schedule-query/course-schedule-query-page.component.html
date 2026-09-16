@@ -1,0 +1,209 @@
+<section class="page">
+  <section class="page-title-card">
+    <div class="page-title-card__content">
+      <div class="page-title-card__title">{{ pageTitle() }}</div>
+    </div>
+
+    <div class="page-title-card__actions">
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="新增課程"
+        severity="success"
+        icon="pi pi-plus"
+        (click)="onCreateCourse()"
+      ></button>
+    </div>
+  </section>
+
+  <app-query-filter
+    title="查詢條件"
+    [collapsible]="true"
+    [fields]="filterFields()"
+    [values]="filterValues()"
+    (search)="onSearch($event)"
+    (reset)="onReset()"
+  ></app-query-filter>
+
+  <section class="content-card">
+    <div class="content-card__toolbar">
+      <div class="content-card__toolbar-left">
+        @if (viewMode() === 'calendar') {
+          <button
+            pButton
+            type="button"
+            class="btn"
+            label="上一週"
+            severity="secondary"
+            icon="pi pi-chevron-left"
+            (click)="onPreviousWeek()"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="btn"
+            label="本週"
+            severity="secondary"
+            icon="pi pi-calendar"
+            (click)="onCurrentWeek()"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="btn"
+            label="下一週"
+            severity="secondary"
+            icon="pi pi-chevron-right"
+            (click)="onNextWeek()"
+          ></button>
+
+          @if (hasCalendarDays()) {
+            <button
+              pButton
+              type="button"
+              class="btn"
+              label="列印"
+              severity="secondary"
+              icon="pi pi-print"
+              (click)="onExportSchedule()"
+            ></button>
+
+            <button
+              pButton
+              type="button"
+              class="btn"
+              label="放大預覽"
+              severity="contrast"
+              icon="pi pi-window-maximize"
+              (click)="onOpenCalendarFullscreen()"
+            ></button>
+          }
+        }
+      </div>
+
+      <div class="content-card__toolbar-right">
+        @if (viewMode() === 'calendar') {
+          <p-select
+            class="sort-select"
+            [options]="sortOptions"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="sortMode()"
+            (ngModelChange)="onChangeSort($event)"
+            appendTo="body"
+          ></p-select>
+        }
+
+        <div class="view-switch">
+          <button
+            pButton
+            type="button"
+            class="switch-btn"
+            [severity]="viewMode() === 'calendar' ? 'info' : 'secondary'"
+            [text]="viewMode() !== 'calendar'"
+            label="行事曆"
+            (click)="onSwitchView('calendar')"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="switch-btn"
+            [severity]="viewMode() === 'list' ? 'info' : 'secondary'"
+            [text]="viewMode() !== 'list'"
+            label="列表"
+            (click)="onSwitchView('list')"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    @if (viewMode() === 'list') {
+      <div class="list-region">
+        <div class="table-shell" [class.is-empty]="!rows().length" aria-label="課程資料表">
+          <div class="table-scroll" [class.is-empty]="!rows().length">
+            <app-data-list
+              class="list-fill"
+              [class.is-empty]="!rows().length"
+              [columns]="columns"
+              [rows]="rows()"
+              [sortOptions]="sortOptions"
+              [sortValue]="sortMode()"
+              (sortChange)="onChangeSort($event)"
+              [actions]="actions"
+              emptyMessage="目前尚無課表資料"
+            ></app-data-list>
+          </div>
+        </div>
+
+        <div class="pager" aria-label="分頁區塊">
+          <p-paginator
+            [first]="pageIndex() * pageSize()"
+            [rows]="pageSize()"
+            [totalRecords]="totalElements()"
+            [rowsPerPageOptions]="[10, 20, 50]"
+            (onPageChange)="onPageChange($event)"
+          ></p-paginator>
+
+          <div class="pager-right" aria-label="分頁資訊">
+            {{ pageInfoText() }}
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="calendar-shell">
+        @if (hasCalendarDays()) {
+          <app-course-schedule-excel-calendar
+            [class]="calendarToneClass()"
+            [sessions]="filteredSessions()"
+            [scheduleDays]="scheduleDays()"
+            (sessionsChange)="onScheduleSessionsChange($event)"
+          ></app-course-schedule-excel-calendar>
+        } @else {
+          <div class="empty-state">目前尚無課表資料</div>
+        }
+      </div>
+    }
+  </section>
+
+  @if (isCalendarFullscreen()) {
+    <section class="calendar-preview-overlay" aria-label="課表完整預覽">
+      <header class="calendar-preview-overlay__header">
+        <div class="calendar-preview-overlay__heading">
+          <div class="calendar-preview-overlay__title">課程查詢完整預覽</div>
+          <div class="calendar-preview-overlay__subtitle">
+            可直接編輯課表內容，請按 Esc 或右上角按鈕來關閉此預覽畫面
+          </div>
+        </div>
+
+        <button
+          pButton
+          type="button"
+          class="btn calendar-preview-overlay__close"
+          label="關閉"
+          severity="danger"
+          icon="pi pi-times"
+          (click)="onCloseCalendarFullscreen()"
+        ></button>
+      </header>
+
+      <div class="calendar-preview-overlay__body">
+        <div class="calendar-preview-overlay__stage">
+          <app-course-schedule-excel-calendar
+            [class]="'calendar-preview-overlay__calendar ' + calendarToneClass()"
+            [sessions]="filteredSessions()"
+            [scheduleDays]="scheduleDays()"
+            (sessionsChange)="onScheduleSessionsChange($event)"
+          ></app-course-schedule-excel-calendar>
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (errorMessage()) {
+    <div class="hint error">{{ errorMessage() }}</div>
+  }
+</section>

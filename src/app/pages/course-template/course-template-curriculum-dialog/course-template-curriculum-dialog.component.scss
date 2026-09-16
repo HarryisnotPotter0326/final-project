@@ -1,0 +1,236 @@
+.schedule-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.schedule-dialog {
+  width: min(720px, 100%);
+  max-height: min(92vh, 760px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border-radius: 44px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.32);
+  overflow: hidden;
+}
+
+.schedule-dialog__header {
+  padding: 34px 48px 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.schedule-dialog__title {
+  color: #003b70;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.schedule-dialog__subtitle {
+  margin-top: 8px;
+  color: #0f3f73;
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.schedule-dialog__body {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 18px 20px;
+  padding: 22px 48px 24px;
+}
+
+.schedule-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  color: #003b70;
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.schedule-field input,
+.schedule-field textarea,
+.schedule-field select {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid #8b8f96;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  color: #0f172a;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+
+.schedule-field textarea {
+  min-height: 112px;
+  resize: vertical;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.schedule-field input:focus,
+.schedule-field textarea:focus,
+.schedule-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.schedule-field input[readonly],
+.schedule-field textarea[readonly] {
+  background: #f8fafc;
+}
+
+.schedule-field--full {
+  grid-column: 1 / -1;
+}
+
+.student-tag-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.student-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 170px;
+  min-height: 34px;
+  padding: 6px 30px 6px 14px;
+  border: 2px solid #8b8f96;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #003b70;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.student-tag--readonly {
+  padding-right: 14px;
+}
+
+.student-tag__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-tag__remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid #fca5a5;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.student-empty-text {
+  color: #64748b;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.schedule-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 18px 48px 32px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+
+.schedule-dialog__btn {
+  min-width: 108px;
+  height: 42px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.schedule-dialog__btn--secondary {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.schedule-dialog__btn--primary {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.schedule-dialog__btn--danger {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+@media (max-width: 760px) {
+  .schedule-dialog {
+    border-radius: 28px;
+  }
+
+  .schedule-dialog__header,
+  .schedule-dialog__body,
+  .schedule-dialog__footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .schedule-dialog__body {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-field--full {
+    grid-column: 1;
+  }
+
+  .schedule-dialog__footer {
+    flex-wrap: wrap;
+  }
+
+  .schedule-dialog__btn {
+    flex: 1 1 120px;
+  }
+}
+.time-error {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.schedule-dialog__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

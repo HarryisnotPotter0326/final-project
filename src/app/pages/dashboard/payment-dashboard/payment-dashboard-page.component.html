@@ -1,0 +1,263 @@
+<section class="page">
+  <app-page-title title="學生繳費儀表板"></app-page-title>
+
+  <section class="metrics-grid">
+    <button
+      type="button"
+      class="metric-card metric-card--unpaid"
+      [class.is-active]="isQuickFilterActive('unpaid')"
+      (click)="onQuickFilterChange('unpaid')"
+    >
+      <div class="metric-card__value">{{ unpaidCount() }}</div>
+      <div class="metric-card__label">尚未繳費</div>
+    </button>
+
+    <button
+      type="button"
+      class="metric-card metric-card--soon"
+      [class.is-active]="isQuickFilterActive('soon')"
+      (click)="onQuickFilterChange('soon')"
+    >
+      <div class="metric-card__value">{{ expiringSoonCount() }}</div>
+      <div class="metric-card__label">即將到期</div>
+    </button>
+
+    <button
+      type="button"
+      class="metric-card metric-card--overdue"
+      [class.is-active]="isQuickFilterActive('overdue')"
+      (click)="onQuickFilterChange('overdue')"
+    >
+      <div class="metric-card__value">{{ overdueCount() }}</div>
+      <div class="metric-card__label">已到期</div>
+    </button>
+
+    <button
+      type="button"
+      class="metric-card metric-card--paid"
+      [class.is-active]="isQuickFilterActive('paid')"
+      (click)="onQuickFilterChange('paid')"
+    >
+      <div class="metric-card__value">{{ paidCount() }}</div>
+      <div class="metric-card__label">已繳費</div>
+    </button>
+  </section>
+
+  <app-query-filter
+    title="查詢條件"
+    [collapsible]="true"
+    [fields]="filterFields()"
+    [values]="filterValues()"
+    (search)="onSearch($event)"
+    (reset)="onReset()"
+  ></app-query-filter>
+
+  @if (selectedCount()) {
+    <section class="bulk-actions" aria-label="批次操作">
+      <div class="bulk-actions__summary">已選取 {{ selectedCount() }} 筆</div>
+
+      <div class="bulk-actions__buttons">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-print"
+          label="批次列印"
+          severity="warn"
+          (click)="onOpenBatchPrintDialog()"
+          [disabled]="isPrinting()"
+        ></button>
+
+        <button
+          pButton
+          type="button"
+          icon="pi pi-times"
+          label="清除選取"
+          severity="secondary"
+          (click)="onClearSelection()"
+          [disabled]="isPrinting()"
+        ></button>
+      </div>
+    </section>
+  }
+
+  <div class="list-region">
+    <div class="table-shell" [class.is-empty]="!rows().length" aria-label="繳費儀表板資料表">
+      <div class="table-scroll" [class.is-empty]="!rows().length">
+        <app-data-list
+          class="list-fill"
+          [class.is-empty]="!rows().length"
+          [columns]="columns()"
+          [rows]="rows()"
+          [selectable]="true"
+          rowKey="id"
+          [selectedKeys]="selectedBillIds()"
+          (selectedKeysChange)="onSelectedBillIdsChange($event)"
+          [actions]="actions()"
+          emptyMessage="目前尚無繳費單資料"
+        ></app-data-list>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="hint loading">載入中…</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="hint error">{{ errorMessage() }}</div>
+  }
+
+  <div class="pager" aria-label="分頁區塊">
+    <p-paginator
+      [first]="pageIndex() * pageSize()"
+      [rows]="pageSize()"
+      [totalRecords]="totalElements()"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      (onPageChange)="onPageChange($event)"
+    ></p-paginator>
+
+    <div class="pager-right" aria-label="分頁資訊">
+      {{ pageInfoText() }}
+    </div>
+  </div>
+
+  <p-dialog
+    header="列印檔案"
+    styleClass="bill-print-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [visible]="printDialogVisible()"
+    (visibleChange)="onPrintDialogVisibleChange($event)"
+  >
+    <div class="print-dialog">
+      <div class="print-dialog__meta">
+        <div class="print-dialog__title">{{ printDialogTitle() }}</div>
+        <div class="print-dialog__subtitle">{{ printDialogSubtitle() }}</div>
+      </div>
+
+      <div class="print-dialog__actions">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-receipt"
+          label="列印收據"
+          severity="success"
+          (click)="onPrintReceipt()"
+          [disabled]="isPrinting()"
+        ></button>
+
+        <button
+          pButton
+          type="button"
+          icon="pi pi-file-excel"
+          label="列印繳費單"
+          severity="info"
+          (click)="onPrintTuitionFee()"
+          [disabled]="isPrinting()"
+        ></button>
+      </div>
+
+      @if (isPrinting()) {
+        <div class="print-dialog__hint">檔案產生中…</div>
+      }
+    </div>
+  </p-dialog>
+
+  <p-dialog
+    header="通知分部"
+    styleClass="department-notify-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="!updatingNotificationId()"
+    [visible]="departmentNotifyDialogVisible()"
+    (visibleChange)="onDepartmentNotifyDialogVisibleChange($event)"
+  >
+    <div class="print-dialog">
+      <div class="print-dialog__meta">
+        <div class="print-dialog__title">
+          {{ selectedDepartmentNotifyRow()?.studentName || '-' }}
+        </div>
+        <div class="print-dialog__subtitle">確定要通知該學生所屬分部此筆繳費單嗎？</div>
+      </div>
+
+      <div class="print-dialog__actions">
+        <button
+          pButton
+          type="button"
+          label="取消"
+          severity="secondary"
+          (click)="onDepartmentNotifyDialogVisibleChange(false)"
+          [disabled]="!!updatingNotificationId()"
+        ></button>
+
+        <button
+          pButton
+          type="button"
+          icon="pi pi-send"
+          label="確認通知"
+          severity="help"
+          (click)="onConfirmDepartmentNotify()"
+          [loading]="!!updatingNotificationId()"
+        ></button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <p-dialog
+    header="家長通知"
+    styleClass="parent-message-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [visible]="notifyDialogVisible()"
+    (visibleChange)="onNotifyDialogVisibleChange($event)"
+  >
+    <div class="parent-message-dialog__body">
+      <div class="print-dialog__meta">
+        <div class="print-dialog__title">
+          {{ selectedNotifyRow()?.studentName || '-' }}
+        </div>
+        <div class="print-dialog__subtitle">
+          家長通知狀態：{{ selectedNotifyRow()?.parentNotified || '-' }}
+        </div>
+      </div>
+
+      <textarea
+        pTextarea
+        class="parent-message-dialog__textarea"
+        [value]="parentMessage()"
+        rows="9"
+        readonly
+      ></textarea>
+
+      @if (isLoadingParentMessage()) {
+        <div class="print-dialog__hint">通知文字載入中…</div>
+      }
+
+      <div class="parent-message-dialog__actions">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-arrow-left"
+          label="返回"
+          severity="secondary"
+          (click)="onNotifyDialogVisibleChange(false)"
+          [disabled]="isCopyingParentMessage()"
+        ></button>
+
+        <button
+          pButton
+          type="button"
+          icon="pi pi-copy"
+          label="複製"
+          severity="success"
+          (click)="onCopyParentMessage()"
+          [disabled]="isLoadingParentMessage() || !parentMessage()"
+          [loading]="isCopyingParentMessage()"
+        ></button>
+      </div>
+    </div>
+  </p-dialog>
+</section>

@@ -1,0 +1,243 @@
+<app-form-page-shell
+  [title]="titleText()"
+  [subtitle]="subtitleText()"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      icon="pi pi-arrow-left"
+      label="返回"
+      (click)="cancel()"
+      [disabled]="isLoading()"
+    ></button>
+
+    @if (mode() === 'view' && teacherId()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-pencil"
+        label="修改"
+        (click)="toEdit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <form shell-body class="form-grid" [formGroup]="form">
+    <div class="field">
+      <label>姓名</label>
+      <input
+        pInputText
+        formControlName="name"
+        placeholder="輸入姓名"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>老師級別</label>
+      <p-select
+        formControlName="teacherLevelId"
+        [options]="teacherLevelOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="請選擇"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+        [invalid]="form.controls.teacherLevelId.invalid && form.controls.teacherLevelId.touched"
+      ></p-select>
+    </div>
+
+    <div class="field">
+      <label>身分證字號</label>
+      <input
+        pInputText
+        formControlName="nationalId"
+        placeholder="輸入身分證字號"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.nationalId.invalid && form.controls.nationalId.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>電話</label>
+      <input
+        pInputText
+        formControlName="phone"
+        placeholder="例如：0912345678"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.phone.invalid && form.controls.phone.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>到職日</label>
+      <input
+        pInputText
+        type="date"
+        formControlName="hireDate"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.hireDate.invalid && form.controls.hireDate.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>研修日期</label>
+      <input
+        pInputText
+        type="date"
+        formControlName="trainingDate"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.trainingDate.invalid && form.controls.trainingDate.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input
+        pInputText
+        formControlName="email"
+        placeholder="輸入 Email"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.email.invalid && form.controls.email.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>銀行代碼</label>
+      <input
+        pInputText
+        formControlName="bankCode"
+        placeholder="例如：822"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>銀行帳號</label>
+      <input
+        pInputText
+        formControlName="bankAccount"
+        placeholder="輸入銀行帳號"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.bankAccount.invalid && form.controls.bankAccount.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>餐費</label>
+      <input
+        pInputText
+        type="number"
+        formControlName="mealFee"
+        placeholder="輸入餐費"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>城市</label>
+      <input
+        pInputText
+        [formControl]="form.controls.contactAddress.controls.city"
+        placeholder="例如：高雄市"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field">
+      <label>區域</label>
+      <input
+        pInputText
+        [formControl]="form.controls.contactAddress.controls.district"
+        placeholder="例如：楠梓區"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field full">
+      <label>詳細地址</label>
+      <input
+        pInputText
+        [formControl]="form.controls.contactAddress.controls.detail"
+        placeholder="例如：藍田路二段 123 號"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      />
+    </div>
+
+    <div class="field full">
+      <label>備註</label>
+      <textarea
+        pTextarea
+        formControlName="comment"
+        rows="8"
+        placeholder="輸入備註"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      ></textarea>
+    </div>
+  </form>
+
+  <div shell-footer-left>
+    @if (canDelete()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="danger"
+        icon="pi pi-trash"
+        label="刪除"
+        (click)="onDeleteClick()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <div shell-footer-right>
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

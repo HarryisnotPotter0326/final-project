@@ -1,0 +1,26 @@
+<div class="dev-settings-wrapper">
+  <button
+    pButton
+    type="button"
+    class="dev-settings-fab app-button"
+    label="Dev Settings"
+    icon="pi pi-sliders-h"
+    (click)="open()"
+  ></button>
+</div>
+
+<p-dialog
+  [visible]="isOpen()"
+  (visibleChange)="isOpen.set($event)"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  styleClass="dev-settings-modal"
+  header="Dev Settings"
+>
+  <div class="dev-settings-body">
+    <app-theme-toggle />
+    <app-mock-toggle />
+  </div>
+</p-dialog>

@@ -1,0 +1,17 @@
+<p-panel [toggleable]="true" styleClass="settings-card">
+  <ng-template pTemplate="header">
+    <div class="settings-header">
+      <div>
+        <div class="card-title">Mock data</div>
+        <div class="card-subtitle">Seeded API responses for demos</div>
+      </div>
+      <p-tag [value]="enabled() ? 'On' : 'Off'" severity="success"></p-tag>
+    </div>
+  </ng-template>
+  <div class="card-body">
+    <div class="toggle-row">
+      <span>Enable mock API</span>
+      <p-toggleswitch [ngModel]="enabled()" (ngModelChange)="setEnabled($event)"></p-toggleswitch>
+    </div>
+  </div>
+</p-panel>

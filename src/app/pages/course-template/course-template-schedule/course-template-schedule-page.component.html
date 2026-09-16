@@ -1,0 +1,192 @@
+<section class="page">
+  <section class="page-title-card">
+    <div class="page-title-card__content">
+      <div class="page-title-card__title">{{ title() }}</div>
+
+      <div class="page-title-card__subtitle">
+        @if (template(); as current) {
+          {{ current.startDate }} ~ {{ current.endDate }}｜{{ current.comment || '無備註' }}
+        } @else {
+          查看模板課表內容
+        }
+      </div>
+    </div>
+
+    <div class="page-title-card__actions">
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="返回"
+        severity="secondary"
+        icon="pi pi-arrow-left"
+        (click)="onBack()"
+      ></button>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <div class="content-card__toolbar">
+      <div class="content-card__toolbar-left">
+        <span class="toolbar-title">{{ title() }} 模板行事曆預覽</span>
+      </div>
+    </div>
+
+    <div class="calendar-shell">
+      @if (isLoading()) {
+        <div class="empty-state">載入中…</div>
+      } @else if (hasCalendarDays()) {
+        <div class="excel-calendar">
+          <div class="excel-calendar__boards">
+            @for (day of vm().dayBlocks; track day.key; let dayIndex = $index) {
+              <table class="excel-calendar__table" aria-label="模板 Excel 課表">
+                <thead>
+                  <tr>
+                    <th class="excel-calendar__left-title">日期</th>
+                    <th class="excel-calendar__date" [attr.colspan]="day.columns.length">
+                      {{ day.dateText }}
+                    </th>
+                  </tr>
+
+                  <tr>
+                    <th class="excel-calendar__left-title">時間</th>
+
+                    @for (column of day.columns; track column.key) {
+                      <th class="excel-calendar__ps">
+                        {{ column.label }}
+                      </th>
+                    }
+                  </tr>
+
+                  <tr>
+                    <th class="excel-calendar__time-header"></th>
+                    <th class="excel-calendar__teacher" [attr.colspan]="day.columns.length">
+                      <button
+                        type="button"
+                        class="teacher-header-button"
+                        (click)="openTutorView(day)"
+                      >
+                        {{ day.tutorNamesText }}
+                      </button>
+                    </th>
+                  </tr>
+
+                  <tr>
+                    <th class="excel-calendar__time-header"></th>
+                    <th class="excel-calendar__teacher-time" [attr.colspan]="day.columns.length">
+                      {{ day.tutorTimesText }}
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  @for (row of day.displayRows; track row.key; let rowIndex = $index) {
+                    <tr>
+                      @if (row.isPeriodStart) {
+                        <th class="excel-calendar__period" [attr.rowspan]="row.period.rowCount">
+                          <div class="excel-calendar__period-content">
+                            @for (line of row.period.labelLines; track line) {
+                              <span>{{ line }}</span>
+                            }
+
+                            @if (row.period.labelLines[0]) {
+                              <button
+                                type="button"
+                                class="period-add-row-button"
+                                aria-label="新增時間區段行"
+                                title="新增時間區段行"
+                                (click)="addPeriodRow(row.period.extraRowKey)"
+                              >
+                                +
+                              </button>
+                            }
+                          </div>
+                        </th>
+                      }
+
+                      @for (column of day.columns; track column.key; let colIndex = $index) {
+                        <td class="excel-calendar__cell">
+                          @if (getCell(dayIndex, rowIndex, colIndex); as cell) {
+                            <button
+                              type="button"
+                              class="lesson-card-button"
+                              (click)="openCourseView(cell)"
+                            >
+                              <table class="lesson-card" aria-label="課程格">
+                                <tbody>
+                                  <tr>
+                                    <td class="lesson-card__name">
+                                      {{ cell.studentName }}
+                                    </td>
+
+                                    <td class="lesson-card__time">
+                                      {{ cell.startTime.replace(':', '') }}-{{
+                                        cell.endTime.replace(':', '')
+                                      }}
+                                    </td>
+                                  </tr>
+
+                                  <tr>
+                                    <td class="lesson-card__course" colspan="2">
+                                      {{ cell.teacherName }}({{ cell.subjectName }}
+                                      @if (cell.teachingMethodName) {
+                                        ｜{{ cell.teachingMethodName }}
+                                      }
+                                      )
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </button>
+                          } @else {
+                            <button
+                              type="button"
+                              class="empty-cell-button"
+                              aria-label="新增模板課程"
+                              (click)="openCourseCreate(dayIndex, rowIndex)"
+                            ></button>
+                          }
+                        </td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state">目前尚無課表資料</div>
+      }
+    </div>
+  </section>
+
+  @if (errorMessage()) {
+    <div class="hint error">{{ errorMessage() }}</div>
+  }
+
+  <app-course-template-curriculum-dialog
+    [mode]="dialogMode()"
+    [draft]="curriculumDraft()"
+    [students]="students()"
+    [teachers]="teachers()"
+    [subjects]="subjects()"
+    [teachingMethods]="teachingMethods()"
+    (modeChange)="onDialogModeChange($event)"
+    (draftChange)="onCurriculumDraftChange($event)"
+    (saveCurriculum)="saveCurriculum($event)"
+    (deleteCurriculum)="deleteCurriculum($event)"
+    (closeDialog)="closeDialog()"
+  ></app-course-template-curriculum-dialog>
+
+  <app-course-template-tutor-dialog
+    [mode]="dialogMode()"
+    [tutorDraft]="tutorDraft()"
+    [teachers]="teachers()"
+    (modeChange)="onDialogModeChange($event)"
+    (tutorDraftChange)="onTutorDraftChange($event)"
+    (saveTutor)="saveTutor($event)"
+    (deleteTutor)="deleteTutor($event)"
+    (closeDialog)="closeDialog()"
+  ></app-course-template-tutor-dialog>
+</section>

@@ -1,0 +1,331 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.page-title-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.page-title-card__content {
+  min-width: 0;
+}
+
+.page-title-card__title {
+  font-size: 1.1rem;
+  font-weight: 850;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.page-title-card__subtitle {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.page-title-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.content-card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  overflow: hidden;
+}
+
+.content-card__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+.grade-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.worksheet-scroll {
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 18px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px), #ffffff;
+  background-size: 36px 28px;
+}
+
+.worksheet-board {
+  display: grid;
+  grid-template-columns: minmax(720px, 1fr) minmax(42px, 64px) minmax(720px, 1fr);
+  align-items: start;
+  min-width: 1500px;
+}
+
+.worksheet-panel {
+  border: 2px solid #111827;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.worksheet-panel--ps1 {
+  grid-column: 1;
+}
+
+.worksheet-panel--ps2 {
+  grid-column: 3;
+}
+
+.worksheet-panel--ps1 .tuition-table tbody {
+  background: #fde7d7;
+}
+
+.worksheet-panel--ps2 .tuition-table tbody {
+  background: #c7de9a;
+}
+
+.tuition-table {
+  width: 100%;
+  min-width: 704px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #1f2937;
+  background: #ffffff;
+  font-family: 'Times New Roman', 'Microsoft JhengHei', serif;
+}
+
+.tuition-table th,
+.tuition-table td {
+  border: 1px solid #111827;
+  box-sizing: border-box;
+}
+
+.tuition-table thead th {
+  height: 30px;
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: center;
+  background: #f4eadf;
+}
+
+.tuition-table__ps-label {
+  width: 92px;
+  color: #ff0000;
+  background: #ffff00 !important;
+}
+
+.tuition-table__method-header {
+  width: 150px;
+}
+
+.tuition-table__frequency-header {
+  width: 108px;
+}
+
+.tuition-table__grade-cell {
+  width: 92px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 1.08rem;
+  font-weight: 500;
+  background: inherit;
+}
+
+.tuition-table__method-cell {
+  height: 28px;
+  padding: 2px 8px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tuition-table__value-cell {
+  height: 28px;
+  padding: 2px 8px;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.fee-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  min-height: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.fee-edit-button i {
+  color: #2563eb;
+  font-size: 0.72rem;
+  opacity: 0.74;
+}
+
+.fee-edit-button:hover span,
+.fee-edit-button:focus-visible span {
+  text-decoration: underline;
+}
+
+.fee-edit-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.grade-row--first > th,
+.grade-row--first > td {
+  border-top-width: 2px;
+}
+
+.empty-state {
+  padding: 40px 16px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.hint.error {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+:host ::ng-deep .btn.p-button,
+:host ::ng-deep .switch-btn.p-button {
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+:host ::ng-deep .initial-fee-dialog {
+  width: min(420px, calc(100vw - 32px));
+}
+
+.initial-fee-form {
+  display: grid;
+  gap: 18px;
+}
+
+.initial-fee-form__title {
+  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.initial-fee-form__subtitle {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.initial-fee-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.initial-fee-field {
+  display: grid;
+  gap: 6px;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.initial-fee-field input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  text-align: right;
+  font-weight: 800;
+}
+
+.initial-fee-hint {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.initial-fee-hint--error {
+  color: #b91c1c;
+}
+
+.initial-fee-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .page-title-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-title-card__actions {
+    justify-content: flex-start;
+  }
+
+  .worksheet-board {
+    grid-template-columns: minmax(720px, 1fr);
+    gap: 18px;
+    min-width: 720px;
+  }
+
+  .worksheet-panel--ps1,
+  .worksheet-panel--ps2 {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,245 @@
+/* src/app/pages/assistant/assistant-query/assistant-query-page.component.scss */
+.page {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px;
+
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .data-row,
+:host ::ng-deep .data-header {
+  align-items: center !important;
+}
+
+:host ::ng-deep .data-row > *,
+:host ::ng-deep .data-header > * {
+  display: flex;
+  align-items: center;
+}
+// 狀態 pill 的顏色
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 12px;
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+// 狀態顏色定義
+.status-active {
+  background: #e6f4ea;
+  color: #1e7d3f;
+}
+
+.status-inactive {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.status-locked {
+  background: #fff4e5;
+  color: #b26a00;
+}
+
+.status-deleted {
+  background: #fdeaea;
+  color: #b42318;
+}
+
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.hint.loading {
+  opacity: 0.9;
+}
+
+.hint.error {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+/* ===== 狀態 pill ===== */
+:host ::ng-deep .status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+}
+
+:host ::ng-deep .status-active {
+  border-color: color-mix(in srgb, #16a34a 35%, transparent);
+  background: color-mix(in srgb, #16a34a 12%, transparent);
+  color: #166534;
+}
+
+:host ::ng-deep .status-inactive {
+  border-color: color-mix(in srgb, #f59e0b 35%, transparent);
+  background: color-mix(in srgb, #f59e0b 12%, transparent);
+  color: #92400e;
+}
+
+:host ::ng-deep .status-locked {
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  color: #991b1b;
+}
+
+:host ::ng-deep .status-deleted {
+  border-color: color-mix(in srgb, #6b7280 35%, transparent);
+  background: color-mix(in srgb, #6b7280 12%, transparent);
+  color: #374151;
+}
+
+/* =========================================================
+ * paginator
+ * ========================================================= */
+.pager {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px 0 6px;
+}
+
+.pager-right {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+:host ::ng-deep .p-paginator {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-first,
+:host ::ng-deep .p-paginator .p-paginator-prev,
+:host ::ng-deep .p-paginator .p-paginator-next,
+:host ::ng-deep .p-paginator .p-paginator-last,
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 10px;
+  margin: 0 2px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-first:hover,
+:host ::ng-deep .p-paginator .p-paginator-prev:hover,
+:host ::ng-deep .p-paginator .p-paginator-next:hover,
+:host ::ng-deep .p-paginator .p-paginator-last:hover,
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+:host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  font-weight: 800;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: transparent;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown .p-dropdown-label {
+  padding: 0 10px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+:host ::ng-deep .p-paginator .p-dropdown .p-dropdown-trigger {
+  width: 34px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+@media (max-width: 680px) {
+  .pager {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .pager-right {
+    height: auto;
+    padding-left: 0;
+    border-left: 0;
+    white-space: normal;
+  }
+}
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 10px;
+}
+
+.list-fill {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}

@@ -1,0 +1,245 @@
+<section class="page">
+  <app-page-title title="學年轉換設定"></app-page-title>
+
+  @if (message()) {
+    <div class="message" [class.message--error]="messageType() === 'error'" role="status">
+      <i
+        class="pi"
+        [class.pi-check-circle]="messageType() === 'success'"
+        [class.pi-exclamation-circle]="messageType() === 'error'"
+      ></i>
+      {{ message() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading-panel"><i class="pi pi-spin pi-spinner"></i> 資料載入中…</div>
+  } @else if (dashboard()) {
+    <section class="status-grid" aria-label="學年轉換狀態">
+      <article class="status-card">
+        <span class="status-card__label">目前轉換年度</span>
+        <strong class="status-card__value">{{ currentYear() }} 年</strong>
+      </article>
+      <article class="status-card">
+        <span class="status-card__label">本年度狀態</span>
+        <strong class="status-card__value" [class.status-card__value--done]="executedThisYear()">
+          {{ executedThisYear() ? '已完成' : '尚未執行' }}
+        </strong>
+      </article>
+      <article class="status-card status-card--wide">
+        <span class="status-card__label">下次自動執行</span>
+        <strong class="status-card__value status-card__value--date">{{
+          formatNextTrigger()
+        }}</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="left-column">
+        <article class="panel">
+          <header class="panel__header">
+            <div>
+              <h2>自動轉換設定</h2>
+              <p>系統每年會在指定日期與時間執行一次。</p>
+            </div>
+          </header>
+
+          <div class="schedule-fields">
+            <label class="field">
+              <span>執行日期</span>
+              <p-datepicker
+                [ngModel]="transferDate()"
+                (ngModelChange)="transferDate.set($event)"
+                dateFormat="mm/dd"
+                placeholder="選擇月、日"
+                [showIcon]="true"
+                appendTo="body"
+              ></p-datepicker>
+              <small>每年固定於此月、日執行</small>
+            </label>
+
+            <label class="field">
+              <span>執行時間</span>
+              <p-datepicker
+                [ngModel]="transferTime()"
+                (ngModelChange)="transferTime.set($event)"
+                [timeOnly]="true"
+                hourFormat="24"
+                placeholder="選擇時間"
+                [showIcon]="true"
+                appendTo="body"
+              ></p-datepicker>
+              <small>建議設定於非營業時段</small>
+            </label>
+          </div>
+
+          <div class="panel__actions">
+            <button
+              pButton
+              type="button"
+              icon="pi pi-save"
+              label="儲存設定"
+              severity="success"
+              [disabled]="!canSave() || isSaving()"
+              [loading]="isSaving()"
+              (click)="saveSettings()"
+            ></button>
+          </div>
+        </article>
+
+        <article class="panel manual-panel">
+          <header class="panel__header">
+            <div>
+              <h2>手動執行</h2>
+              <p>立即依右側規則更新所有分部學生的年級。</p>
+            </div>
+          </header>
+
+          <div class="manual-summary">
+            <div>
+              <span>預計轉換</span>
+              <strong>{{ affectedStudentCount() }} 位學生</strong>
+            </div>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-play"
+              [label]="executedThisYear() ? '本年度已執行' : '立即執行轉換'"
+              severity="warn"
+              [disabled]="executedThisYear() || isTriggering()"
+              (click)="openConfirmDialog()"
+            ></button>
+          </div>
+
+          <div class="notice" [class.notice--done]="executedThisYear()">
+            <i
+              class="pi"
+              [class.pi-info-circle]="!executedThisYear()"
+              [class.pi-check-circle]="executedThisYear()"
+            ></i>
+            <span>
+              {{
+                executedThisYear()
+                  ? '本年度已完成轉換，為避免重複升級，系統已停用手動執行。'
+                  : '執行後無法由此畫面復原，請先確認升級規則與影響人數。'
+              }}
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel rules-panel">
+        <header class="panel__header">
+          <div>
+            <h2>升級規則預覽</h2>
+            <p>依年級的升級排序，自動轉換至下一個連續年級。</p>
+          </div>
+          <span class="count-badge">共 {{ affectedStudentCount() }} 人</span>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>目前年級</th>
+                <th class="arrow-column"></th>
+                <th>轉換後年級</th>
+                <th class="number-column">影響人數</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (rule of dashboard()!.gradeTransferRules; track rule.currentGradeId) {
+                <tr [class.is-terminal]="!rule.nextGradeId">
+                  <td>{{ rule.currentGradeName }}</td>
+                  <td class="arrow-column"><i class="pi pi-arrow-right"></i></td>
+                  <td>{{ rule.nextGradeName || '不轉換' }}</td>
+                  <td class="number-column">{{ rule.affectedStudentCount }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="empty-cell">尚未設定年級升級排序</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <article class="panel history-panel">
+      <header class="panel__header">
+        <div>
+          <h2>執行紀錄</h2>
+          <p>每一年度僅允許成功執行一次。</p>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>轉換年度</th>
+              <th>執行方式</th>
+              <th>轉換人數</th>
+              <th>執行時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (history of dashboard()!.histories; track history.transferYear) {
+              <tr>
+                <td>{{ history.transferYear }} 年</td>
+                <td>
+                  <span class="type-badge">{{ triggerTypeLabel(history) }}</span>
+                </td>
+                <td>{{ history.transferredStudentCount }} 人</td>
+                <td>{{ formatHistoryDate(history.triggeredAt) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty-cell">目前尚無執行紀錄</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+  }
+</section>
+
+<p-dialog
+  header="確認執行學年轉換"
+  styleClass="transfer-confirm-dialog"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="!isTriggering()"
+  [visible]="confirmDialogVisible()"
+  (visibleChange)="$event ? confirmDialogVisible.set(true) : closeConfirmDialog()"
+>
+  <div class="confirm-dialog">
+    <div class="confirm-dialog__warning"><i class="pi pi-exclamation-triangle"></i></div>
+    <div>
+      <strong>確定要執行 {{ currentYear() }} 年學年轉換嗎？</strong>
+      <p>預計更新 {{ affectedStudentCount() }} 位學生。執行後，本年度將不能再次執行。</p>
+    </div>
+    <div class="confirm-dialog__actions">
+      <button
+        pButton
+        type="button"
+        label="取消"
+        severity="secondary"
+        [disabled]="isTriggering()"
+        (click)="closeConfirmDialog()"
+      ></button>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-play"
+        label="確認執行"
+        severity="warn"
+        [loading]="isTriggering()"
+        (click)="triggerTransfer()"
+      ></button>
+    </div>
+  </div>
+</p-dialog>

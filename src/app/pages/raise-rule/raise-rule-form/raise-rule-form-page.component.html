@@ -1,0 +1,174 @@
+<app-form-page-shell
+  [title]="titleText()"
+  [subtitle]="subtitleText()"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      icon="pi pi-arrow-left"
+      label="返回"
+      (click)="backToList()"
+      [disabled]="isLoading()"
+    ></button>
+
+    @if (mode() === 'view' && raiseRuleId()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-pencil"
+        label="修改"
+        (click)="toEdit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <form shell-body class="form-grid" [formGroup]="form">
+    <div class="field">
+      <label>老師</label>
+      <p-select
+        formControlName="teacherId"
+        [options]="teacherOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="不限"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+      @if (mode() !== 'create') {
+        <span class="field-hint">{{ teacherNameText() }}</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>學生</label>
+      <p-select
+        formControlName="studentId"
+        [options]="studentOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="不限"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+      @if (mode() !== 'create') {
+        <span class="field-hint">{{ studentNameText() }}</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>儲備/正式</label>
+      <p-select
+        formControlName="formal"
+        [options]="formalOptions"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="不限"
+        [showClear]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+    </div>
+
+    <div class="field">
+      <label>加薪金額</label>
+      <input
+        pInputText
+        type="number"
+        formControlName="amount"
+        placeholder="輸入加薪金額"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.amount.invalid && form.controls.amount.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label>老師等級</label>
+      <p-select
+        formControlName="teacherLevelId"
+        [options]="teacherLevelOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="不限"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+      @if (mode() !== 'create') {
+        <span class="field-hint">{{ teacherLevelNameText() }}</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>科目</label>
+      <p-select
+        formControlName="subjectId"
+        [options]="subjectOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="不限"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        [disabled]="isLoading() || mode() === 'view'"
+      ></p-select>
+      @if (mode() !== 'create') {
+        <span class="field-hint">{{ subjectNameText() }}</span>
+      }
+    </div>
+  </form>
+
+  <div shell-footer-left>
+    @if (canDelete()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="danger"
+        icon="pi pi-trash"
+        label="刪除"
+        (click)="onDeleteClick()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <div shell-footer-right>
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

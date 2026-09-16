@@ -1,0 +1,32 @@
+<section class="page">
+  <div class="page-head">
+    <div class="titles">
+      <div class="title">{{ title }}</div>
+    </div>
+
+    <div class="head-actions">
+      <ng-content select="[shell-actions]"></ng-content>
+    </div>
+  </div>
+
+  <ng-content select="[shell-tabs]"></ng-content>
+
+  @if (errorMessage) {
+    <div class="hint error">{{ errorMessage }}</div>
+  }
+
+  <div class="card">
+    <ng-content select="[shell-body]"></ng-content>
+
+    <div class="footer">
+      <div class="left">
+        <ng-content select="[shell-footer-left]"></ng-content>
+        <ng-content select="[shell-footer-right]"></ng-content>
+      </div>
+
+      <div class="right">
+        <ng-content select="[shell-footer-extra]"></ng-content>
+      </div>
+    </div>
+  </div>
+</section>

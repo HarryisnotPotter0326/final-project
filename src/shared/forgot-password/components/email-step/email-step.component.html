@@ -1,0 +1,26 @@
+<div class="step">
+  <div class="hint">請輸入註冊 Email，我們會寄送驗證碼給您</div>
+
+  <label class="field">
+    <span class="label">Email</span>
+    <input
+      pInputText
+      type="email"
+      [ngModel]="email"
+      (ngModelChange)="emailChange.emit($event)"
+      name="email"
+      placeholder="name@example.com"
+      autocomplete="email"
+      [disabled]="disabled"
+    />
+  </label>
+
+  <button
+    pButton
+    type="button"
+    class="app-button primary-btn"
+    label="寄送驗證碼"
+    [disabled]="disabled"
+    (click)="submit.emit()"
+  ></button>
+</div>

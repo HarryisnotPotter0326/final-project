@@ -1,0 +1,25 @@
+<div class="otp-wrap" (click)="hidden?.focus()" (paste)="onPaste($event)" aria-label="驗證碼輸入">
+  <div class="otp-grid" role="group" aria-label="6 碼驗證碼">
+    @for (d of digits; track $index) {
+      <div class="otp-cell" [class.filled]="!!d" [class.active]="$index === activeIndex">
+        {{ d || '' }}
+      </div>
+    }
+  </div>
+
+  <input
+    #hidden
+    class="otp-hidden"
+    type="text"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+    autocapitalize="off"
+    spellcheck="false"
+    [disabled]="disabled"
+    [value]="value"
+    (focus)="activeIndex = clampIndex(value.length || 0)"
+    (blur)="activeIndex = -1"
+    (keydown)="onKeyDownHidden($event)"
+    (input)="onInputHidden($event)"
+  />
+</div>

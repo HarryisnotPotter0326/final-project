@@ -1,0 +1,29 @@
+<section class="page-title">
+  <h1 class="title">{{ title }}</h1>
+
+  <div class="actions">
+    @if (secondaryActionLabel) {
+      <button
+        pButton
+        type="button"
+        class="action-btn"
+        [label]="secondaryActionLabel"
+        [icon]="secondaryActionIcon"
+        [severity]="secondaryActionSeverity"
+        (click)="secondaryActionClick.emit()"
+      ></button>
+    }
+
+    @if (actionLabel) {
+      <button
+        pButton
+        type="button"
+        class="action-btn"
+        [label]="actionLabel"
+        [icon]="actionIcon"
+        [severity]="actionSeverity"
+        (click)="actionClick.emit()"
+      ></button>
+    }
+  </div>
+</section>

@@ -1,0 +1,142 @@
+@if (mode === 'teacher-view' && teacherDraft; as teacher) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">輔導老師 {{ teacher.classDate }}</div>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body">
+        @for (row of teacher.teachers; track row.id) {
+          <label class="schedule-field">
+            <span>開始時間</span>
+            <input type="text" [value]="row.startTime" readonly />
+          </label>
+
+          <label class="schedule-field">
+            <span>結束時間</span>
+            <input type="text" [value]="row.endTime" readonly />
+          </label>
+
+          <label class="schedule-field">
+            <span>輔導老師</span>
+            <input type="text" [value]="row.teacherName" readonly />
+          </label>
+        }
+      </div>
+
+      <div class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--danger"
+          (click)="onClose()"
+        >
+          關閉
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="openEdit()"
+        >
+          編輯
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+@if (mode === 'teacher-edit' && teacherDraft; as teacher) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">輔導老師變更 {{ teacher.classDate }}</div>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body schedule-dialog__body--teacher-edit">
+        <label class="schedule-field">
+          <span>日期</span>
+          <input
+            type="date"
+            [ngModel]="teacher.classDate"
+            (ngModelChange)="updateTeacherDraft('classDate', $event)"
+          />
+        </label>
+
+        <div class="schedule-field"></div>
+        <div class="schedule-field"></div>
+
+        @for (row of teacher.teachers; track row.id) {
+          <label class="schedule-field">
+            <span>開始時間</span>
+            <input
+              type="time"
+              [ngModel]="row.startTime"
+              (ngModelChange)="updateTeacherRow(row.id, 'startTime', $event)"
+            />
+          </label>
+
+          <label class="schedule-field">
+            <span>結束時間</span>
+            <input
+              type="time"
+              [ngModel]="row.endTime"
+              (ngModelChange)="updateTeacherRow(row.id, 'endTime', $event)"
+            />
+          </label>
+
+          <label class="schedule-field">
+            <span>輔導老師</span>
+            <select
+              [ngModel]="row.teacherId"
+              (ngModelChange)="updateTeacherRow(row.id, 'teacherId', $event)"
+            >
+              <option value="">請選擇輔導老師</option>
+
+              @for (option of getTeacherOptions(row); track option.key) {
+                <option [value]="option.key">{{ option.value }}</option>
+              }
+            </select>
+          </label>
+
+          @if (teacher.teachers.length > 1) {
+            <div class="schedule-field schedule-field--full">
+              <button
+                type="button"
+                class="schedule-dialog__btn schedule-dialog__btn--danger"
+                (click)="removeTeacherRow(row.id)"
+              >
+                刪除此筆輔導老師
+              </button>
+            </div>
+          }
+        }
+
+        <div class="teacher-add-row">
+          <button type="button" class="split-add-button" (click)="addTeacherRow()">＋</button>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="backToView()"
+        >
+          返回
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--primary"
+          (click)="onSave()"
+        >
+          儲存
+        </button>
+      </div>
+    </div>
+  </section>
+}

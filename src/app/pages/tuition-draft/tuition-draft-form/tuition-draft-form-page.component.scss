@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.tuition-version-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-card {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.form-card__title {
+  color: var(--color-text);
+  font-size: 0.98rem;
+  font-weight: 850;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  color: color-mix(in srgb, var(--color-text) 76%, transparent);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep textarea {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 1rem !important;
+}
+
+:host ::ng-deep textarea {
+  resize: vertical;
+}
+
+:host ::ng-deep .p-button {
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field--full {
+    grid-column: 1;
+  }
+}

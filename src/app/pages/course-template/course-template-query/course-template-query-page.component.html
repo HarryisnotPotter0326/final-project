@@ -1,0 +1,254 @@
+<section class="page">
+  <app-page-title
+    title="課表模板查詢"
+    actionLabel="新增模板"
+    actionIcon="pi pi-plus"
+    actionSeverity="success"
+    secondaryActionLabel="複製模板"
+    secondaryActionIcon="pi pi-copy"
+    secondaryActionSeverity="info"
+    (actionClick)="onCreateTemplate()"
+    (secondaryActionClick)="onOpenDuplicateDialog()"
+  ></app-page-title>
+
+  @if (alertMessage()) {
+    <div class="hint warning">
+      {{ alertMessage() }}
+    </div>
+  }
+
+  <app-query-filter
+    title="查詢條件"
+    [collapsible]="true"
+    [fields]="filterFields()"
+    [values]="filterValues()"
+    (search)="onSearch($event)"
+    (reset)="onReset()"
+  ></app-query-filter>
+
+  <div class="list-region">
+    <div class="table-shell" aria-label="課表模板資料表">
+      <div class="table-scroll">
+        <app-data-list
+          class="list-fill"
+          [columns]="columns"
+          [rows]="rows()"
+          [sortOptions]="sortOptions"
+          [sortValue]="sortValue()"
+          (sortChange)="onSortChange($event)"
+          [actions]="actions"
+          emptyMessage="目前尚無課表模板"
+        ></app-data-list>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="hint loading">載入中…</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="hint error">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <div class="pager" aria-label="分頁區塊">
+      <p-paginator
+        [first]="pageIndex() * pageSize()"
+        [rows]="pageSize()"
+        [totalRecords]="totalElements()"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        (onPageChange)="onPageChange($event)"
+      ></p-paginator>
+
+      <div class="pager-right" aria-label="分頁資訊">
+        {{ pageInfoText() }}
+      </div>
+    </div>
+  </div>
+
+  <p-dialog
+    header="複製模板"
+    styleClass="duplicate-template-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="!isDuplicating()"
+    [visible]="duplicateDialogVisible()"
+    (visibleChange)="onDuplicateDialogVisibleChange($event)"
+  >
+    <div class="duplicate-dialog">
+      <label for="duplicate-template-select">選擇要複製的模板</label>
+      <p-select
+        inputId="duplicate-template-select"
+        [options]="duplicateTemplateOptions()"
+        optionLabel="value"
+        optionValue="key"
+        placeholder="請選擇模板"
+        [filter]="true"
+        [showClear]="true"
+        [disabled]="isDuplicating()"
+        [ngModel]="selectedTemplateId()"
+        (ngModelChange)="selectedTemplateId.set($event)"
+        appendTo="body"
+      ></p-select>
+
+      <div class="duplicate-dialog__dates">
+        <label>
+          <span>開始日期</span>
+          <p-datepicker
+            inputId="duplicate-start-date"
+            [ngModel]="duplicateStartDate()"
+            (ngModelChange)="onDuplicateStartDateChange($event)"
+            (onShow)="forceOverlayBelow($event, 'duplicate-start-date')"
+            dateFormat="yy-mm-dd"
+            placeholder="請選擇開始日期"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            appendTo="body"
+          />
+        </label>
+
+        <label>
+          <span>結束日期</span>
+          <p-datepicker
+            inputId="duplicate-end-date"
+            [ngModel]="duplicateEndDate()"
+            (ngModelChange)="duplicateEndDate.set($event)"
+            (onShow)="forceOverlayBelow($event, 'duplicate-end-date')"
+            dateFormat="yy-mm-dd"
+            placeholder="請選擇結束日期"
+            [showIcon]="true"
+            [readonlyInput]="true"
+            appendTo="body"
+          />
+        </label>
+      </div>
+
+      @if (duplicateErrorMessage()) {
+        <div class="hint error">{{ duplicateErrorMessage() }}</div>
+      }
+
+      <div class="duplicate-dialog__actions">
+        <button
+          pButton
+          type="button"
+          label="取消"
+          severity="secondary"
+          [disabled]="isDuplicating()"
+          (click)="onDuplicateDialogVisibleChange(false)"
+        ></button>
+        <button
+          pButton
+          type="button"
+          label="複製並編輯"
+          icon="pi pi-copy"
+          severity="success"
+          [loading]="isDuplicating()"
+          [disabled]="!selectedTemplateId() || !isDuplicateDateRangeValid() || isDuplicating()"
+          (click)="onDuplicateTemplate()"
+        ></button>
+      </div>
+    </div>
+  </p-dialog>
+
+  <p-dialog
+    header="由模板建立課程"
+    styleClass="generation-week-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="!isGenerating()"
+    [visible]="generateDialogVisible()"
+    (visibleChange)="onGenerateDialogVisibleChange($event)"
+  >
+    <div class="generation-dialog">
+      <div class="generation-week-dialog__summary">
+        <div>
+          <strong>{{ generateTemplate()?.name }}</strong>
+          <span class="generation-dialog__range">
+            <i class="pi pi-calendar"></i>
+            {{ generateTemplate()?.startDate }} ～ {{ generateTemplate()?.endDate }}
+          </span>
+        </div>
+        <div class="generation-dialog__selection-summary">
+          已選取 {{ selectedGenerationWeeks().length }} 週
+        </div>
+      </div>
+
+      <div class="generation-week-dialog__legend">
+        <span><i class="status-dot status-dot--empty"></i>未建立</span>
+        <span><i class="status-dot status-dot--done"></i>已建立</span>
+      </div>
+
+      @if (isLoadingGenerationWeeks()) {
+        <div class="hint loading">正在整理各週建立狀態…</div>
+      } @else {
+        <div class="generation-week-list" role="list" aria-label="可建立課程的週次">
+          @for (week of generationWeeks(); track week.weekNumber) {
+            <button
+              type="button"
+              class="generation-week"
+              [class.is-selected]="isGenerationWeekSelected(week.weekNumber)"
+              [class.is-completed]="week.status === 'COMPLETED'"
+              [disabled]="week.status === 'COMPLETED' || isGenerating()"
+              (click)="toggleGenerationWeek(week)"
+            >
+              <span class="generation-week__check">
+                @if (week.status === 'COMPLETED') {
+                  <i class="pi pi-check-circle"></i>
+                } @else if (isGenerationWeekSelected(week.weekNumber)) {
+                  <i class="pi pi-check"></i>
+                }
+              </span>
+              <span class="generation-week__main">
+                <strong>第 {{ week.weekNumber }} 週</strong>
+                <span>{{ week.startDate }} ～ {{ week.endDate }}</span>
+              </span>
+              <span class="generation-week__count">
+                @if (week.status === 'COMPLETED') {
+                  已建立 {{ week.generatedCourseCount }} 堂
+                } @else {
+                  預計建立 {{ week.expectedCourseCount }} 堂
+                }
+              </span>
+              <span class="generation-week__status">{{ generationStatusLabel(week) }}</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (generateErrorMessage()) {
+        <div class="hint error">{{ generateErrorMessage() }}</div>
+      }
+
+      <div class="generation-dialog__actions">
+        <span
+          >已選擇 {{ selectedGenerationWeeks().length }} / {{ generationWeeks().length }} 週</span
+        >
+        <div>
+          <button
+            pButton
+            type="button"
+            label="取消"
+            severity="secondary"
+            [disabled]="isGenerating()"
+            (click)="onGenerateDialogVisibleChange(false)"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-calendar-plus"
+            severity="success"
+            [loading]="isGenerating()"
+            [label]="'建立選取的 ' + selectedGenerationWeeks().length + ' 週'"
+            [disabled]="
+              !selectedGenerationWeeks().length || isGenerating() || isLoadingGenerationWeeks()
+            "
+            (click)="onGenerateCourses()"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </p-dialog>
+</section>

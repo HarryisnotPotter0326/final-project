@@ -1,0 +1,99 @@
+<app-form-page-shell
+  [title]="titleText()"
+  [subtitle]="subtitleText()"
+  [errorMessage]="errorMessage()"
+>
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      icon="pi pi-arrow-left"
+      label="返回"
+      (click)="backToList()"
+      [disabled]="isLoading()"
+    ></button>
+
+    @if (mode() === 'view' && gradeId()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-pencil"
+        label="修改"
+        (click)="toEdit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <form shell-body class="form-grid" [formGroup]="form">
+    <div class="field">
+      <label>年級名稱</label>
+      <input
+        pInputText
+        formControlName="name"
+        placeholder="輸入年級名稱"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+        [invalid]="form.controls.name.invalid && form.controls.name.touched"
+      />
+    </div>
+
+    <div class="field full">
+      <label>備註</label>
+      <textarea
+        pTextarea
+        formControlName="comment"
+        rows="8"
+        placeholder="輸入備註"
+        [readonly]="mode() === 'view'"
+        [disabled]="isLoading()"
+      ></textarea>
+    </div>
+  </form>
+
+  <div shell-footer-left>
+    @if (canDelete()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="danger"
+        icon="pi pi-trash"
+        label="刪除"
+        (click)="onDeleteClick()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+
+  <div shell-footer-right>
+    @if (canEdit()) {
+      <button
+        pButton
+        type="button"
+        class="btn"
+        severity="success"
+        icon="pi pi-save"
+        label="儲存"
+        (click)="submit()"
+        [disabled]="isLoading()"
+      ></button>
+    }
+  </div>
+</app-form-page-shell>

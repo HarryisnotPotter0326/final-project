@@ -1,0 +1,449 @@
+@if (mode === 'course-view' && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">查看課程</div>
+          <div class="schedule-dialog__subtitle">
+            {{ current.classDate }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body">
+        <label class="schedule-field">
+          <span>課程類別</span>
+          <input type="text" [value]="current.category" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>教學科目</span>
+          <input type="text" [value]="current.subjectName" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>教學方式</span>
+          <input type="text" [value]="current.teachingMethodName" readonly />
+        </label>
+
+        <div class="schedule-field schedule-field--students">
+          <span>學生</span>
+
+          <div class="student-tag-panel student-tag-panel--readonly">
+            @for (student of selectedStudents(current); track student.key) {
+              <span class="student-tag student-tag--readonly">
+                <span class="student-tag__name">{{ student.value }}</span>
+              </span>
+            } @empty {
+              <span class="student-empty-text">尚未選擇學生</span>
+            }
+          </div>
+        </div>
+
+        <label class="schedule-field">
+          <span>日期</span>
+          <input type="date" [value]="current.classDate" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>開始時間</span>
+          <input type="time" [value]="current.startTime" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>結束時間</span>
+          <input type="time" [value]="current.endTime" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>老師</span>
+          <input type="text" [value]="current.teacherName" readonly />
+        </label>
+
+        <label class="schedule-field schedule-field--full">
+          <span>備註</span>
+          <textarea rows="4" [value]="current.comment" readonly></textarea>
+        </label>
+      </div>
+
+      <div class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--danger"
+          (click)="onClose()"
+        >
+          關閉
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="openAttendance()"
+        >
+          點名
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="openEdit()"
+        >
+          編輯
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+@if ((mode === 'course-edit' || mode === 'course-create') && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">
+            {{ mode === 'course-create' ? '新增課程' : '修改課程' }}
+          </div>
+          <div class="schedule-dialog__subtitle">
+            {{ current.classDate }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body">
+        <label class="schedule-field">
+          <span>課程類別</span>
+          <select [ngModel]="current.category" (ngModelChange)="updateDraft('category', $event)">
+            @for (option of categoryOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="schedule-field">
+          <span>教學科目</span>
+          <select [ngModel]="current.subjectId || ''" (ngModelChange)="updateSubject($event)">
+            <option value="">請選擇教學科目</option>
+            @for (option of subjects; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="schedule-field">
+          <span>教學方式</span>
+          <select
+            [ngModel]="current.teachingMethodId || ''"
+            (ngModelChange)="updateTeachingMethod($event)"
+          >
+            <option value="">請選擇教學方式</option>
+            @for (option of teachingMethods; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="schedule-field schedule-field--students">
+          <span>學生</span>
+
+          <select [ngModel]="studentPicker()" (ngModelChange)="addStudent($event)">
+            <option value="">請選擇學生</option>
+            @for (option of students; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+
+          <div class="student-tag-panel">
+            @for (student of selectedStudents(current); track student.key) {
+              <span class="student-tag">
+                <span class="student-tag__name">{{ student.value }}</span>
+                <button
+                  type="button"
+                  class="student-tag__remove"
+                  aria-label="移除學生"
+                  (click)="removeStudent(student.key)"
+                >
+                  ×
+                </button>
+              </span>
+            } @empty {
+              <span class="student-empty-text">尚未選擇學生</span>
+            }
+          </div>
+        </div>
+
+        <label class="schedule-field">
+          <span>日期</span>
+          <input
+            type="date"
+            [ngModel]="current.classDate"
+            (ngModelChange)="updateDraft('classDate', $event)"
+          />
+        </label>
+
+        <label class="schedule-field">
+          <span>開始時間</span>
+          <input
+            type="time"
+            [ngModel]="current.startTime"
+            (ngModelChange)="updateDraft('startTime', $event)"
+          />
+        </label>
+
+        <label class="schedule-field">
+          <span>結束時間</span>
+          <input
+            type="time"
+            [ngModel]="current.endTime"
+            (ngModelChange)="updateDraft('endTime', $event)"
+          />
+        </label>
+
+        <label class="schedule-field">
+          <span>老師</span>
+          <select [ngModel]="current.teacherId || ''" (ngModelChange)="updateTeacher($event)">
+            <option value="">請選擇老師</option>
+            @for (option of teachers; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="schedule-field schedule-field--full">
+          <span>備註</span>
+          <textarea
+            rows="4"
+            [ngModel]="current.comment"
+            (ngModelChange)="updateDraft('comment', $event)"
+          ></textarea>
+        </label>
+      </div>
+
+      <div class="schedule-dialog__footer">
+        @if (mode === 'course-edit') {
+          <span
+            class="split-action-wrapper"
+            [class.split-action-wrapper--disabled]="hasRegisteredAttendance()"
+            [pTooltip]="'因為點名了，所以不能再拆課了。'"
+            [tooltipDisabled]="!hasRegisteredAttendance()"
+            tooltipPosition="top"
+          >
+            <button
+              type="button"
+              class="schedule-dialog__btn schedule-dialog__btn--warning"
+              [class.schedule-dialog__btn--blocked]="hasRegisteredAttendance()"
+              [disabled]="hasRegisteredAttendance()"
+              (click)="openSplit()"
+            >
+              拆課
+            </button>
+          </span>
+
+          <button
+            type="button"
+            class="schedule-dialog__btn schedule-dialog__btn--danger"
+            (click)="onDeleteCourse()"
+          >
+            刪除
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="schedule-dialog__btn schedule-dialog__btn--danger"
+            (click)="onClose()"
+          >
+            取消
+          </button>
+        }
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="mode === 'course-edit' ? backToView() : onClose()"
+        >
+          返回
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--primary"
+          (click)="onSaveCourse()"
+        >
+          {{ mode === 'course-create' ? '新增' : '儲存' }}
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+@if (mode === 'course-attendance' && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">課程點名</div>
+          <div class="schedule-dialog__subtitle">
+            {{ current.classDate }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body schedule-dialog__body--attendance">
+        @for (row of attendanceRows(); track row.id) {
+          <label class="schedule-field">
+            <span>身分</span>
+            <input type="text" [value]="row.type === 'Teacher' ? '老師' : '學生'" readonly />
+          </label>
+
+          <label class="schedule-field">
+            <span>姓名</span>
+            <input type="text" [value]="row.personName" readonly />
+          </label>
+
+          <label class="schedule-field">
+            <span>出席狀況</span>
+            <select
+              [ngModel]="row.status"
+              (ngModelChange)="updateAttendanceRow(row.id, 'status', $event || '出席')"
+            >
+              @for (option of attendanceOptions; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="schedule-field">
+            <span>時數</span>
+            <input
+              type="number"
+              step="0.5"
+              min="0"
+              [ngModel]="row.hours"
+              (ngModelChange)="updateAttendanceRow(row.id, 'hours', +$event)"
+            />
+          </label>
+        }
+
+        <!-- <div class="schedule-attendance-warning">
+          點名狀態預設為出席，時數預設為課程結束時間減開始時間，請使用者可依實際情況手動修正
+        </div> -->
+      </div>
+
+      <div class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="backToView()"
+        >
+          返回
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--primary"
+          (click)="onSaveAttendance()"
+        >
+          儲存
+        </button>
+      </div>
+    </div>
+  </section>
+}
+
+@if (mode === 'course-split' && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <div class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">拆課</div>
+          <div class="schedule-dialog__subtitle">
+            原課程：{{ current.classDate }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+
+        <div
+          class="split-summary split-summary--header"
+          [class.split-summary--valid]="splitRemainingMinutes() === 0"
+          [class.split-summary--invalid]="splitRemainingMinutes() < 0"
+        >
+          {{ splitSummaryText() }}
+        </div>
+      </div>
+
+      <div class="schedule-dialog__body schedule-dialog__body--split">
+        @for (row of splitRows(); track row.id; let index = $index) {
+          <div class="split-course-row">
+            <div class="split-row-index">{{ index + 1 }}</div>
+
+            <label class="schedule-field">
+              <span>日期</span>
+              <input
+                type="date"
+                [ngModel]="row.classDate"
+                (ngModelChange)="updateSplitRow(row.id, 'classDate', $event)"
+              />
+            </label>
+
+            <label class="schedule-field">
+              <span>開始時間</span>
+              <input
+                type="time"
+                [ngModel]="row.startTime"
+                (ngModelChange)="updateSplitRow(row.id, 'startTime', $event)"
+              />
+            </label>
+
+            <label class="schedule-field">
+              <span>結束時間</span>
+              <input
+                type="time"
+                [ngModel]="row.endTime"
+                (ngModelChange)="updateSplitRow(row.id, 'endTime', $event)"
+              />
+            </label>
+
+            <div class="split-remove-cell">
+              @if (splitRows().length > 1) {
+                <button
+                  type="button"
+                  class="schedule-dialog__btn schedule-dialog__btn--danger"
+                  (click)="removeSplitRow(row.id)"
+                >
+                  移除此筆
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (splitErrorMessage()) {
+          <div class="schedule-attendance-warning">
+            {{ splitErrorMessage() }}
+          </div>
+        }
+
+        <div class="split-add-row">
+          <button type="button" class="split-add-button" (click)="addSplitRow()">＋</button>
+        </div>
+      </div>
+
+      <div class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="backToView()"
+        >
+          返回
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--primary"
+          [disabled]="!isSplitValid()"
+          (click)="onSaveSplit()"
+        >
+          儲存拆課
+        </button>
+      </div>
+    </div>
+  </section>
+}

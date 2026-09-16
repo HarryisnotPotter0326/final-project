@@ -1,0 +1,101 @@
+<p-panel [toggleable]="true" styleClass="settings-card">
+  <ng-template pTemplate="header">
+    <div class="settings-header">
+      <div class="settings-header__text">
+        <div class="card-title">Theme</div>
+        <div class="card-subtitle">管理系統主題、模式與配色設定</div>
+      </div>
+
+      <p-tag
+        [value]="mode() === 'light' ? 'Day' : 'Night'"
+        [severity]="mode() === 'light' ? 'info' : 'contrast'"
+      ></p-tag>
+    </div>
+  </ng-template>
+
+  <div class="card-body">
+    <section class="setting-section">
+      <div class="setting-section__label">顯示模式</div>
+
+      <p-selectButton
+        [options]="modeOptions"
+        [ngModel]="mode()"
+        (ngModelChange)="setMode($event)"
+        optionLabel="label"
+        optionValue="value"
+      ></p-selectButton>
+    </section>
+
+    <section class="setting-section">
+      <div class="setting-section__label">Preset</div>
+
+      <p-selectButton
+        [options]="themeOptions"
+        [ngModel]="preset()"
+        (ngModelChange)="setThemePreset($event)"
+        optionLabel="label"
+        optionValue="value"
+      ></p-selectButton>
+    </section>
+
+    <section class="setting-section">
+      <div class="setting-section__head">
+        <span class="setting-section__label">Primary</span>
+
+        <div class="color-meta">
+          <p-colorPicker
+            [ngModel]="primary()"
+            (ngModelChange)="setPrimaryColor($event)"
+            format="hex"
+            appendTo="body"
+          ></p-colorPicker>
+
+          <span class="hex">{{ primary() }}</span>
+        </div>
+      </div>
+
+      <div class="swatch-row">
+        @for (color of primarySwatches; track color) {
+          <button
+            type="button"
+            class="swatch-button"
+            [class.is-active]="isPrimaryActive(color)"
+            [style.backgroundColor]="color"
+            [attr.aria-label]="'Set primary to ' + color"
+            (click)="setPrimaryColor(color)"
+          ></button>
+        }
+      </div>
+    </section>
+
+    <section class="setting-section">
+      <div class="setting-section__head">
+        <span class="setting-section__label">Surface</span>
+
+        <div class="color-meta">
+          <p-colorPicker
+            [ngModel]="surface()"
+            (ngModelChange)="setSurfaceColor($event)"
+            format="hex"
+            appendTo="body"
+          ></p-colorPicker>
+
+          <span class="hex">{{ surface() }}</span>
+        </div>
+      </div>
+
+      <div class="swatch-row">
+        @for (color of surfaceSwatches; track color) {
+          <button
+            type="button"
+            class="swatch-button"
+            [class.is-active]="isSurfaceActive(color)"
+            [style.backgroundColor]="color"
+            [attr.aria-label]="'Set surface to ' + color"
+            (click)="setSurfaceColor(color)"
+          ></button>
+        }
+      </div>
+    </section>
+  </div>
+</p-panel>

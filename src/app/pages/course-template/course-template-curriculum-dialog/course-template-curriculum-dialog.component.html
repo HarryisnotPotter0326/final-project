@@ -1,0 +1,244 @@
+@if (mode === 'curriculum-view' && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <header class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">查看模板課程</div>
+          <div class="schedule-dialog__subtitle">
+            {{ current.weekLabel }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+      </header>
+
+      <div class="schedule-dialog__body">
+        <label class="schedule-field">
+          <span>教學科目</span>
+          <input type="text" [value]="current.subjectName || '-'" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>教學方式</span>
+          <input type="text" [value]="current.teachingMethodName || '-'" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>老師</span>
+          <input type="text" [value]="current.teacherName || '-'" readonly />
+        </label>
+
+        <div class="schedule-field schedule-field--full">
+          <span>學生</span>
+
+          <div class="student-tag-panel student-tag-panel--readonly">
+            @for (student of selectedStudents(current); track student.key) {
+              <span class="student-tag student-tag--readonly">
+                <span class="student-tag__name">{{ student.value }}</span>
+              </span>
+            } @empty {
+              <span class="student-empty-text">尚未選擇學生</span>
+            }
+          </div>
+        </div>
+
+        <label class="schedule-field">
+          <span>星期</span>
+          <input type="text" [value]="current.weekLabel" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>開始時間</span>
+          <input type="time" [value]="current.startTime" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>結束時間</span>
+          <input type="time" [value]="current.endTime" readonly />
+        </label>
+
+        <label class="schedule-field schedule-field--full">
+          <span>備註</span>
+          <textarea rows="4" [value]="current.comment" readonly></textarea>
+        </label>
+      </div>
+
+      <footer class="schedule-dialog__footer">
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--danger"
+          (click)="onClose()"
+        >
+          關閉
+        </button>
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--secondary"
+          (click)="openEdit()"
+        >
+          編輯
+        </button>
+      </footer>
+    </div>
+  </section>
+}
+
+@if ((mode === 'curriculum-create' || mode === 'curriculum-edit') && draft; as current) {
+  <section class="schedule-dialog-backdrop">
+    <div class="schedule-dialog" role="dialog" aria-modal="true">
+      <header class="schedule-dialog__header">
+        <div>
+          <div class="schedule-dialog__title">{{ title() }}</div>
+          <div class="schedule-dialog__subtitle">
+            {{ current.weekLabel }} {{ current.startTime }}-{{ current.endTime }}
+          </div>
+        </div>
+      </header>
+
+      <div class="schedule-dialog__body">
+        <label class="schedule-field">
+          <span>教學科目</span>
+          <select [ngModel]="current.subjectId" (ngModelChange)="updateSubject($event)">
+            <option value="">請選擇教學科目</option>
+            @for (option of subjects; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="schedule-field">
+          <span>教學方式</span>
+          <select
+            [ngModel]="current.teachingMethodId"
+            (ngModelChange)="updateTeachingMethod($event)"
+          >
+            <option value="">請選擇教學方式</option>
+            @for (option of teachingMethods; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="schedule-field">
+          <span>老師</span>
+          <select [ngModel]="current.teacherId" (ngModelChange)="updateTeacher($event)">
+            <option value="">請選擇老師</option>
+            @for (option of teachers; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="schedule-field schedule-field--full">
+          <span>學生</span>
+
+          <select [ngModel]="studentPicker()" (ngModelChange)="addStudent($event)">
+            <option value="">請選擇學生</option>
+            @for (option of students; track option.key) {
+              <option [value]="option.key">{{ option.value }}</option>
+            }
+          </select>
+
+          <div class="student-tag-panel">
+            @for (student of selectedStudents(current); track student.key) {
+              <span class="student-tag">
+                <span class="student-tag__name">{{ student.value }}</span>
+
+                <button
+                  type="button"
+                  class="student-tag__remove"
+                  aria-label="移除學生"
+                  (click)="removeStudent(student.key)"
+                >
+                  ×
+                </button>
+              </span>
+            } @empty {
+              <span class="student-empty-text">尚未選擇學生</span>
+            }
+          </div>
+        </div>
+
+        <label class="schedule-field">
+          <span>星期</span>
+          <input type="text" [value]="current.weekLabel" readonly />
+        </label>
+
+        <label class="schedule-field">
+          <span>開始時間</span>
+          <input
+            type="time"
+            step="60"
+            min="00:00"
+            [max]="minuteBefore(current.endTime)"
+            [ngModel]="current.startTime"
+            (ngModelChange)="updateDraft('startTime', $event)"
+          />
+        </label>
+
+        <label class="schedule-field">
+          <span>結束時間</span>
+          <input
+            type="time"
+            step="60"
+            [min]="minuteAfter(current.startTime)"
+            max="23:59"
+            [ngModel]="current.endTime"
+            (ngModelChange)="updateDraft('endTime', $event)"
+          />
+        </label>
+
+        @if (!isTimeRangeValid(current.startTime, current.endTime)) {
+          <div class="schedule-field schedule-field--full">
+            <span class="time-error">開始時間必須早於結束時間。</span>
+          </div>
+        }
+
+        <label class="schedule-field schedule-field--full">
+          <span>備註</span>
+          <textarea
+            rows="4"
+            [ngModel]="current.comment"
+            (ngModelChange)="updateDraft('comment', $event)"
+          ></textarea>
+        </label>
+      </div>
+
+      <footer class="schedule-dialog__footer">
+        @if (mode === 'curriculum-edit') {
+          <button
+            type="button"
+            class="schedule-dialog__btn schedule-dialog__btn--danger"
+            (click)="onDelete()"
+          >
+            刪除
+          </button>
+
+          <button
+            type="button"
+            class="schedule-dialog__btn schedule-dialog__btn--secondary"
+            (click)="backToView()"
+          >
+            返回
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="schedule-dialog__btn schedule-dialog__btn--danger"
+            (click)="onClose()"
+          >
+            取消
+          </button>
+        }
+
+        <button
+          type="button"
+          class="schedule-dialog__btn schedule-dialog__btn--primary"
+          (click)="onSave()"
+          [disabled]="!isTimeRangeValid(current.startTime, current.endTime)"
+        >
+          {{ mode === 'curriculum-create' ? '新增' : '儲存' }}
+        </button>
+      </footer>
+    </div>
+  </section>
+}

@@ -1,0 +1,85 @@
+<section class="filter-card" [class.is-collapsed]="collapsed()" [formGroup]="form">
+  <div class="filter-head">
+    <div class="filter-title">
+      <span class="filter-title-text">{{ title }}</span>
+
+      @if (collapsible) {
+        <button
+          pButton
+          type="button"
+          class="toggle-btn"
+          severity="secondary"
+          text
+          [icon]="collapsed() ? 'pi pi-angle-down' : 'pi pi-angle-up'"
+          [label]="collapsed() ? '展開' : '收合'"
+          (click)="toggleCollapsed()"
+        ></button>
+      }
+    </div>
+  </div>
+
+  @if (!collapsed()) {
+    <div class="fields-grid">
+      @for (f of fields; track f.key) {
+        <div class="field" [class]="fieldSpanClass(f)">
+          <label class="label">{{ f.label }}</label>
+
+          @switch (f.type) {
+            @case ('text') {
+              <input
+                pInputText
+                class="control"
+                [formControlName]="f.key"
+                [placeholder]="f.placeholder ?? ''"
+              />
+            }
+
+            @case ('select') {
+              <p-select
+                class="control"
+                [formControlName]="f.key"
+                [options]="f.options"
+                optionLabel="label"
+                optionValue="value"
+                [placeholder]="f.placeholder ?? '請選擇'"
+                [showClear]="true"
+              ></p-select>
+            }
+
+            @case ('date') {
+              <p-datePicker
+                class="control"
+                [formControlName]="f.key"
+                [placeholder]="f.placeholder ?? '選擇日期'"
+                [dateFormat]="f.dateFormat ?? 'yy/mm/dd'"
+                [showIcon]="true"
+              ></p-datePicker>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    <div class="actions-row">
+      <button
+        pButton
+        type="button"
+        class="btn-reset"
+        severity="secondary"
+        text
+        label="清除"
+        icon="pi pi-refresh"
+        (click)="onReset()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn-search"
+        label="搜尋"
+        icon="pi pi-search"
+        (click)="onSearch()"
+      ></button>
+    </div>
+  }
+</section>

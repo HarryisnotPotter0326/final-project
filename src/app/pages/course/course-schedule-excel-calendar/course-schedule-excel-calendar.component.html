@@ -1,0 +1,143 @@
+<div class="excel-calendar">
+  <div class="excel-calendar__boards">
+    @for (day of vm().dayBlocks; track day.fullDate; let dayIndex = $index) {
+      <table class="excel-calendar__table" aria-label="課程 Excel 課表">
+        <thead>
+          <tr>
+            <th class="excel-calendar__left-title">日期</th>
+            <th class="excel-calendar__date" [attr.colspan]="day.columns.length">
+              {{ day.dateText }}({{ day.weekdayLabel }})
+            </th>
+          </tr>
+
+          <tr>
+            <th class="excel-calendar__left-title">時間</th>
+
+            @for (column of day.columns; track column.key) {
+              <th class="excel-calendar__ps">
+                {{ column.label }}
+              </th>
+            }
+          </tr>
+
+          <tr>
+            <th class="excel-calendar__time-header"></th>
+            <th class="excel-calendar__teacher" [attr.colspan]="day.columns.length">
+              <button
+                type="button"
+                class="teacher-header-button"
+                (click)="openTeacherView(day.fullDate, day.tutorNamesText)"
+              >
+                {{ day.tutorNamesText }}
+              </button>
+            </th>
+          </tr>
+
+          <tr>
+            <th class="excel-calendar__time-header"></th>
+            <th class="excel-calendar__teacher-time" [attr.colspan]="day.columns.length">
+              {{ day.tutorTimesText }}
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of day.displayRows; track row.key; let rowIndex = $index) {
+            <tr>
+              @if (row.isPeriodStart) {
+                <th class="excel-calendar__period" [attr.rowspan]="row.period.rowCount">
+                  <div class="excel-calendar__period-content">
+                    @for (line of row.period.labelLines; track line) {
+                      <span>{{ line }}</span>
+                    }
+
+                    @if (row.period.labelLines[0]) {
+                      <button
+                        type="button"
+                        class="period-add-row-button"
+                        aria-label="新增時間區段行"
+                        title="新增時間區段行"
+                        (click)="addPeriodRow(row.period.extraRowKey)"
+                      >
+                        +
+                      </button>
+                    }
+                  </div>
+                </th>
+              }
+
+              @for (column of day.columns; track column.key; let colIndex = $index) {
+                <td class="excel-calendar__cell">
+                  @if (getCell(dayIndex, rowIndex, colIndex); as cell) {
+                    <button type="button" class="lesson-card-button" (click)="openCourseView(cell)">
+                      <table class="lesson-card" aria-label="課程格">
+                        <tbody>
+                          <tr>
+                            <td class="lesson-card__name">
+                              {{ cell.studentName }}
+                            </td>
+
+                            <td class="lesson-card__time">
+                              {{ cell.startTime.replace(':', '') }}-{{
+                                cell.endTime.replace(':', '')
+                              }}
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td class="lesson-card__course" colspan="2">
+                              {{ cell.teacherName }}({{ cell.subjectName }}
+                              @if (cell.teachingMethodName) {
+                                ｜{{ cell.teachingMethodName }}
+                              }
+                              )
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="empty-cell-button"
+                      aria-label="新增課程"
+                      (click)="openCourseCreate(dayIndex, rowIndex)"
+                    ></button>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>
+
+<app-course-schedule-course-dialog
+  [mode]="dialogMode()"
+  [draft]="draft()"
+  [students]="students()"
+  [teachers]="teachers()"
+  [subjects]="subjects()"
+  [teachingMethods]="teachingMethods()"
+  [attends]="courseAttends()"
+  (modeChange)="onDialogModeChange($event)"
+  (draftChange)="onDraftChange($event)"
+  (saveCourse)="saveCourse($event)"
+  (deleteCourse)="deleteCourse($event)"
+  (saveAttendance)="saveAttendance($event)"
+  (splitCourse)="onSplitCourse($event)"
+  (closeDialog)="closeDialog()"
+></app-course-schedule-course-dialog>
+
+<app-course-schedule-teacher-dialog
+  [mode]="dialogMode()"
+  [teacherDraft]="teacherDraft()"
+  [teachers]="teachers()"
+  [teacherOptionsByRow]="teacherOptionsByRow()"
+  (modeChange)="onDialogModeChange($event)"
+  (teacherDraftChange)="onTeacherDraftChange($event)"
+  (saveTeacher)="saveTeacher($event)"
+  (closeDialog)="closeDialog()"
+></app-course-schedule-teacher-dialog>

@@ -1,0 +1,60 @@
+<app-form-page-shell [title]="title()" [subtitle]="subtitle()" [errorMessage]="errorMessage()">
+  <div shell-body>
+    <form class="tuition-version-form" [formGroup]="form">
+      <section class="form-card">
+        <div class="form-card__title">版本資料</div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>版本名稱</label>
+            <input
+              pInputText
+              type="text"
+              formControlName="name"
+              placeholder="例如：預設計費版本、2027 學年度版本"
+            />
+          </div>
+
+          <div class="field">
+            <label>生效日期</label>
+            <input pInputText type="date" formControlName="effectiveDate" />
+          </div>
+
+          <div class="field field--full">
+            <label>備註</label>
+            <textarea
+              pTextarea
+              rows="5"
+              formControlName="comment"
+              placeholder="請輸入版本備註"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div shell-footer-right>
+    <button
+      pButton
+      type="button"
+      class="btn"
+      label="返回"
+      severity="info"
+      icon="pi pi-arrow-left"
+      [disabled]="isSaving()"
+      (click)="onBack()"
+    ></button>
+
+    <button
+      pButton
+      type="button"
+      class="btn"
+      [label]="isSaving() ? '儲存中' : '儲存'"
+      severity="success"
+      icon="pi pi-save"
+      [disabled]="isSaving() || isLoading()"
+      (click)="onSave()"
+    ></button>
+  </div>
+</app-form-page-shell>

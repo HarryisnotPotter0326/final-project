@@ -1,0 +1,192 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  font-size: 16px;
+}
+
+.bill-form {
+  display: grid;
+  gap: 20px;
+  font-size: 1rem;
+}
+
+.items-block {
+  display: grid;
+  gap: 16px;
+}
+
+.bill-item-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.bill-item-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bill-item-card__title,
+.summary-card__title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.bill-item-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.field {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  line-height: 1.4;
+}
+
+.item-total-field input,
+.total-field input {
+  font-weight: 800;
+}
+
+.add-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.summary-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.comment-block {
+  display: grid;
+  gap: 8px;
+}
+
+.mini-btn {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-select-label,
+:host ::ng-deep .p-inputtextarea,
+:host ::ng-deep .p-select-option,
+:host ::ng-deep .p-dropdown-label {
+  font-size: 1rem !important;
+  line-height: 1.5;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-select .p-select-label,
+:host ::ng-deep .p-inputtextarea {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+:host ::ng-deep input::placeholder,
+:host ::ng-deep textarea::placeholder,
+:host ::ng-deep .p-inputtext::placeholder,
+:host ::ng-deep .p-inputtextarea::placeholder {
+  color: color-mix(in srgb, var(--color-text) 40%, transparent);
+  opacity: 1;
+}
+
+.field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #dc2626;
+  line-height: 1.4;
+}
+
+:host ::ng-deep .p-select-label {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  display: flex;
+  align-items: center;
+}
+:host ::ng-deep .p-inputtext.ng-invalid {
+  border-color: color-mix(in srgb, #dc2626 70%, var(--color-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, #dc2626 18%, transparent);
+}
+
+:host ::ng-deep .p-select {
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .p-inputtextarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+:host ::ng-deep .p-button {
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-inputtext[readonly],
+:host ::ng-deep textarea[readonly] {
+  opacity: 1;
+}
+
+@media (max-width: 1280px) {
+  .bill-item-row {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .bill-item-row,
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bill-item-row,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bill-item-card__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-row > button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,8 @@
+@if (visible) {
+  <div class="confirm-hint" [class.ok]="ok">
+    <span class="dot" [class.ok]="ok" aria-hidden="true"></span>
+    <span class="rule-text" [class.ok]="ok">
+      {{ ok ? '確認密碼相符' : '確認密碼需與密碼一致' }}
+    </span>
+  </div>
+}

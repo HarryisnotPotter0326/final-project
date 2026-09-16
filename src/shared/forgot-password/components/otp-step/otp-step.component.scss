@@ -1,0 +1,39 @@
+.step {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0; 
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.email {
+  color: color-mix(in srgb, var(--color-text) 92%, transparent);
+}
+
+/* OTP 元件本體置中 */
+.otp {
+  display: block;
+  min-width: 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+:host ::ng-deep .secondary-btn.p-button {
+  border-radius: 14px;
+  background: transparent;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+:host ::ng-deep .secondary-btn.p-button:hover {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}

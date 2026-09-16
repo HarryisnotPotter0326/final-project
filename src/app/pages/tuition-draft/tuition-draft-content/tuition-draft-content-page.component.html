@@ -1,0 +1,242 @@
+<section class="page">
+  <section class="page-title-card">
+    <div class="page-title-card__content">
+      <div class="page-title-card__title">{{ pageTitle() }}</div>
+      <div class="page-title-card__subtitle">{{ pageSubtitle() }}</div>
+    </div>
+
+    <div class="page-title-card__actions">
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="返回"
+        severity="info"
+        icon="pi pi-arrow-left"
+        (click)="onBack()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="修改版本"
+        severity="success"
+        icon="pi pi-pencil"
+        (click)="onEditVersion()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        class="btn"
+        label="列印"
+        severity="secondary"
+        icon="pi pi-print"
+        (click)="onPrint()"
+      ></button>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <div class="content-card__toolbar">
+      <div class="grade-switch">
+        @for (group of gradeGroups; track group.value) {
+          <button
+            pButton
+            type="button"
+            class="switch-btn"
+            [severity]="activeGroup() === group.value ? 'info' : 'secondary'"
+            [text]="activeGroup() !== group.value"
+            [label]="group.label"
+            (click)="setActiveGroup(group.value)"
+          ></button>
+        }
+      </div>
+    </div>
+
+    <div class="worksheet-scroll">
+      @if (content()) {
+        <div class="worksheet-board">
+          <section class="worksheet-panel worksheet-panel--ps1">
+            <table class="tuition-table" aria-label="PS1 學費工作底稿">
+              <thead>
+                <tr>
+                  <th class="tuition-table__ps-label">PS1</th>
+                  <th class="tuition-table__method-header">師資別</th>
+
+                  @for (frequency of frequencyColumns; track frequency) {
+                    <th class="tuition-table__frequency-header">{{ frequency }}</th>
+                  }
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (grade of activeGradeGroup().grades; track grade) {
+                  @for (method of methodRows; track method; let isFirst = $first) {
+                    <tr class="grade-row" [class.grade-row--first]="isFirst">
+                      @if (isFirst) {
+                        <th class="tuition-table__grade-cell" [attr.rowspan]="methodRows.length">
+                          {{ grade }}
+                        </th>
+                      }
+
+                      <td class="tuition-table__method-cell">{{ method }}</td>
+
+                      @for (frequency of frequencyColumns; track frequency) {
+                        <td class="tuition-table__value-cell">
+                          @if (canEditInitialFee('ps1', grade, method, frequency)) {
+                            <button
+                              type="button"
+                              class="fee-edit-button"
+                              [attr.aria-label]="'修改 PS1 ' + grade + method + '週一回價錢'"
+                              (click)="openInitialFeeDialog('ps1', grade)"
+                            >
+                              <span>{{ getFeeValue('ps1', grade, method, frequency) }}</span>
+                              <i class="pi pi-pencil" aria-hidden="true"></i>
+                            </button>
+                          } @else {
+                            {{ getFeeValue('ps1', grade, method, frequency) }}
+                          }
+                        </td>
+                      }
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </section>
+
+          <section class="worksheet-panel worksheet-panel--ps2">
+            <table class="tuition-table" aria-label="PS2 學費工作底稿">
+              <thead>
+                <tr>
+                  <th class="tuition-table__ps-label">PS2</th>
+                  <th class="tuition-table__method-header">師資別</th>
+
+                  @for (frequency of frequencyColumns; track frequency) {
+                    <th class="tuition-table__frequency-header">{{ frequency }}</th>
+                  }
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (grade of activeGradeGroup().grades; track grade) {
+                  @for (method of methodRows; track method; let isFirst = $first) {
+                    <tr class="grade-row" [class.grade-row--first]="isFirst">
+                      @if (isFirst) {
+                        <th class="tuition-table__grade-cell" [attr.rowspan]="methodRows.length">
+                          {{ grade }}
+                        </th>
+                      }
+
+                      <td class="tuition-table__method-cell">{{ method }}</td>
+
+                      @for (frequency of frequencyColumns; track frequency) {
+                        <td class="tuition-table__value-cell">
+                          @if (canEditInitialFee('ps2', grade, method, frequency)) {
+                            <button
+                              type="button"
+                              class="fee-edit-button"
+                              [attr.aria-label]="'修改 PS2 ' + grade + method + '週一回價錢'"
+                              (click)="openInitialFeeDialog('ps2', grade)"
+                            >
+                              <span>{{ getFeeValue('ps2', grade, method, frequency) }}</span>
+                              <i class="pi pi-pencil" aria-hidden="true"></i>
+                            </button>
+                          } @else {
+                            {{ getFeeValue('ps2', grade, method, frequency) }}
+                          }
+                        </td>
+                      }
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </section>
+        </div>
+      } @else if (isLoading()) {
+        <div class="empty-state">學費工作底稿載入中...</div>
+      } @else {
+        <div class="empty-state">目前尚無學費工作底稿內容</div>
+      }
+    </div>
+  </section>
+
+  @if (errorMessage()) {
+    <div class="hint error">{{ errorMessage() }}</div>
+  }
+
+  <p-dialog
+    header="修改週一回初始價錢"
+    styleClass="initial-fee-dialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [visible]="initialFeeDialogVisible()"
+    (visibleChange)="onInitialFeeDialogVisibleChange($event)"
+  >
+    @if (initialFeeDraft(); as draft) {
+      <div class="initial-fee-form">
+        <div class="initial-fee-form__meta">
+          <div class="initial-fee-form__title">
+            {{ draft.panel.toUpperCase() }} {{ draft.gradeName }}
+          </div>
+          <div class="initial-fee-form__subtitle">
+            只需修改週一回，其他回數會依後端規則重新計算。
+          </div>
+        </div>
+
+        <div class="initial-fee-fields">
+          @for (row of draft.rows; track row.methodName) {
+            <label class="initial-fee-field">
+              <span>{{ row.methodName }}</span>
+              <input
+                pInputText
+                type="number"
+                min="1"
+                step="100"
+                inputmode="numeric"
+                [ngModel]="row.fee"
+                (ngModelChange)="updateInitialFee(row.methodName, $event)"
+                [disabled]="isLoadingFeeDetails() || isSavingInitialFee()"
+              />
+            </label>
+          }
+        </div>
+
+        @if (isLoadingFeeDetails()) {
+          <div class="initial-fee-hint">單筆學費資料載入中...</div>
+        }
+
+        @if (editErrorMessage()) {
+          <div class="initial-fee-hint initial-fee-hint--error">{{ editErrorMessage() }}</div>
+        }
+
+        <div class="initial-fee-actions">
+          <button
+            pButton
+            type="button"
+            icon="pi pi-arrow-left"
+            label="返回"
+            severity="secondary"
+            (click)="closeInitialFeeDialog()"
+            [disabled]="isSavingInitialFee()"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            icon="pi pi-save"
+            label="儲存"
+            severity="success"
+            (click)="saveInitialFees()"
+            [disabled]="isLoadingFeeDetails()"
+            [loading]="isSavingInitialFee()"
+          ></button>
+        </div>
+      </div>
+    }
+  </p-dialog>
+</section>

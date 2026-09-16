@@ -1,0 +1,391 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.page-title-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.page-title-card__content {
+  min-width: 0;
+}
+
+.page-title-card__title {
+  font-size: 1.1rem;
+  font-weight: 850;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.page-title-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.content-card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  overflow: hidden;
+}
+
+.content-card__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+.content-card__toolbar-left,
+.content-card__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.content-card__toolbar-left {
+  justify-content: flex-start;
+}
+
+.content-card__toolbar-right {
+  justify-content: flex-end;
+}
+
+:host ::ng-deep .sort-select,
+:host ::ng-deep .sort-select .p-select {
+  width: 180px;
+}
+
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-region {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.table-shell {
+  min-height: 0;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  overflow: hidden;
+}
+
+.table-scroll {
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+.list-fill {
+  height: 100%;
+  display: block;
+}
+
+.calendar-shell {
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+}
+
+.empty-state {
+  padding: 40px 16px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.hint.error {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #ef4444 35%, transparent);
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  color: #b91c1c;
+  font-weight: 650;
+}
+
+.pager {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 6px;
+}
+
+.pager-right {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-paginator {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .btn.p-button,
+:host ::ng-deep .switch-btn.p-button {
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+@media print {
+  :host {
+    height: auto;
+  }
+
+  .page {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .page-title-card,
+  app-query-filter,
+  .content-card__toolbar,
+  .hint.error,
+  .calendar-preview-overlay {
+    display: none !important;
+  }
+
+  .content-card,
+  .calendar-shell {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+  }
+
+  :host ::ng-deep .excel-calendar {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-select,
+:host ::ng-deep .p-select-label,
+:host ::ng-deep .p-datepicker-input,
+:host ::ng-deep .p-dropdown-label {
+  font-size: 0.95rem !important;
+}
+
+:host ::ng-deep app-data-list thead tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+:host ::ng-deep app-data-list tbody tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+:host ::ng-deep app-data-list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+.calendar-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--color-primary, #2563eb) 10%, transparent),
+      transparent 34%
+    ),
+    color-mix(in srgb, var(--color-surface) 98%, #ffffff);
+}
+
+.calendar-preview-overlay__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.calendar-preview-overlay__heading {
+  min-width: 0;
+}
+
+.calendar-preview-overlay__title {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.calendar-preview-overlay__subtitle {
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.calendar-preview-overlay__close {
+  flex: 0 0 auto;
+}
+
+.calendar-preview-overlay__body {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+}
+
+.calendar-preview-overlay__stage {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calendar-preview-overlay__calendar {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+
+.calendar-preview-overlay__calendar ::ng-deep .excel-calendar {
+  max-height: none;
+  overflow: visible;
+}
+
+.calendar-preview-overlay__calendar ::ng-deep .excel-calendar__boards {
+  width: max-content;
+  min-width: max-content;
+}
+
+@media (max-width: 980px) {
+  .page-title-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-title-card__actions {
+    justify-content: flex-start;
+  }
+
+  .content-card__toolbar {
+    justify-content: stretch;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content-card__toolbar-left,
+  .content-card__toolbar-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :host ::ng-deep .sort-select,
+  :host ::ng-deep .sort-select .p-select {
+    width: 100%;
+  }
+
+  .view-switch {
+    width: 100%;
+  }
+
+  :host ::ng-deep .switch-btn.p-button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .content-card__toolbar-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-preview-overlay {
+    padding: 8px;
+  }
+
+  .calendar-preview-overlay__header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-preview-overlay__close {
+    width: 100%;
+  }
+
+  .calendar-preview-overlay__stage {
+    padding: 8px;
+  }
+}
