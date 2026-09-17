@@ -52,6 +52,12 @@ export class GradeFormPageComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required]],
+    order: this.fb.control<number | null>(null, [
+      Validators.required,
+      Validators.min(1),
+      Validators.max(2147483647),
+      Validators.pattern(/^\d+$/),
+    ]),
     comment: [''],
   });
 
@@ -81,7 +87,7 @@ export class GradeFormPageComponent {
     this.form.markAllAsTouched();
 
     if (this.form.invalid) {
-      this.errorMessage.set('請先完成必填欄位（年級名稱）。');
+      this.errorMessage.set('請填寫年級名稱與升級排序（1 至 2147483647 的正整數）。');
       return;
     }
 
@@ -182,6 +188,7 @@ export class GradeFormPageComponent {
     this.form.patchValue(
       {
         name: grade.name ?? '',
+        order: grade.order ?? null,
         comment: grade.comment ?? '',
       },
       { emitEvent: false },
@@ -193,6 +200,7 @@ export class GradeFormPageComponent {
 
     return {
       name: String(value.name ?? '').trim(),
+      order: value.order!,
       comment: String(value.comment ?? '').trim() || undefined,
     };
   }

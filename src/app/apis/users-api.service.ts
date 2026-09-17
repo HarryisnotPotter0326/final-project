@@ -27,6 +27,7 @@ export type DepartmentItem = {
 
 export type DepartmentUpsert = {
   name: string;
+  parentId?: string;
   comment?: string;
 };
 

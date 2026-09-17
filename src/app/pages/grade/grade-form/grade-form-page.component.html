@@ -54,6 +54,25 @@
       />
     </div>
 
+    <div class="field">
+      <label for="grade-order">升級排序</label>
+      <input
+        id="grade-order"
+        pInputText
+        type="number"
+        formControlName="order"
+        min="1"
+        max="2147483647"
+        step="1"
+        placeholder="輸入升級排序，例如國一為 7"
+        [readonly]="mode() === 'view'"
+        [invalid]="form.controls.order.invalid && form.controls.order.touched"
+      />
+      @if (form.controls.order.invalid && form.controls.order.touched) {
+        <small>請輸入 1 至 2147483647 的正整數。</small>
+      }
+    </div>
+
     <div class="field full">
       <label>備註</label>
       <textarea

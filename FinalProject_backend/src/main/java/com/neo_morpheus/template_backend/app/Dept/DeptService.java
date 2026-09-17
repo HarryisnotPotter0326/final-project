@@ -57,6 +57,7 @@ public class DeptService {
 
     @Transactional
     public DeptViewModal create(DeptCreateModal request) {
+        validateManageableParent(request.parentId());
         try {
             return uuidRetryExecutor.executeWithUuid(id -> {
                 Dept dept = deptMapper.toEntity(request);
@@ -72,6 +73,8 @@ public class DeptService {
             throw new DataIntegrityViolationException("部門建立失敗：資料完整性衝突。", ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("部門建立失敗：資料驗證不通過。", ex.getConstraintViolations());
+        } catch (SecurityException | EntityNotFoundException ex) {
+            throw ex;
         } catch (Exception ex) {
             throw new RuntimeException("部門建立失敗：發生未預期錯誤。", ex);
         }
@@ -176,5 +179,15 @@ public class DeptService {
         }
 
         deptClosureRepository.saveAll(closures);
+    }
+
+    private void validateManageableParent(UUID parentId) {
+        if (parentId == null) {
+            throw new IllegalArgumentException("建立分部時必須指定上層分部。");
+        }
+        findOrThrow(parentId);
+        if (!deptScopeService.resolveDeptIdsForCurrentUserRole().contains(parentId)) {
+            throw new SecurityException("無權在指定的上層分部下建立分部。");
+        }
     }
 }

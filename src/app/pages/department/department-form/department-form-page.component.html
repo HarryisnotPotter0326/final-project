@@ -54,6 +54,22 @@
       />
     </div>
 
+    @if (mode() === 'create') {
+      <div class="field">
+        <label for="parent-department">上層分部</label>
+        <p-select
+          inputId="parent-department"
+          formControlName="parentId"
+          [options]="parentDepartments()"
+          optionLabel="name"
+          optionValue="id"
+          placeholder="請選擇可管理的上層分部"
+          [filter]="true"
+          appendTo="body"
+        ></p-select>
+      </div>
+    }
+
     <div class="field full">
       <label>備註</label>
       <textarea

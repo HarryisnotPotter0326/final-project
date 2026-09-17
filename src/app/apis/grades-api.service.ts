@@ -46,6 +46,7 @@ export type Page<T> = {
 export type GradeItem = {
   id: string;
   name: string;
+  order: number;
   comment?: string | null;
 };
 
@@ -60,6 +61,7 @@ export type GradeListQuery = {
 
 export type GradeUpsert = {
   name: string;
+  order: number;
   comment?: string;
 };
 

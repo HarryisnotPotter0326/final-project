@@ -13,8 +13,10 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
@@ -99,7 +101,7 @@ public class GradeService {
     public List<GradeViewModal> listOrdered() {
         return gradeRepository.findAllByOrderBySortOrderAsc().stream()
             .map(gradeMapper::toViewModal)
-            .toList();
+            .collect(Collectors.toCollection(ArrayList::new));
     }
 
     @Transactional

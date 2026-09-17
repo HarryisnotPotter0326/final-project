@@ -12,6 +12,7 @@ import {
 } from '../../../apis/courses-api.service';
 import { FormPageShellComponent } from '../../../../shared/ui/form-page-shell/form-page-shell.component';
 import { StudentTabsComponent } from '../../../../shared/ui/student-tabs/student-tabs.component';
+import { StudentsApiService } from '../../../apis/students-api.service';
 
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -41,6 +42,7 @@ export class StudentScheduleCourseFormPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly coursesApi = inject(CoursesApiService);
+  private readonly studentsApi = inject(StudentsApiService);
 
   protected readonly studentId = signal<string | null>(this.route.snapshot.paramMap.get('id'));
   protected readonly scheduleId = signal<string | null>(
@@ -107,7 +109,9 @@ export class StudentScheduleCourseFormPageComponent {
       this.addStudent(studentId);
     });
 
-    if (this.mode() !== 'create') {
+    if (this.mode() === 'create') {
+      this.loadRouteStudent();
+    } else {
       this.loadCourse();
     }
 
@@ -202,6 +206,24 @@ export class StudentScheduleCourseFormPageComponent {
     });
   }
 
+  private loadRouteStudent(): void {
+    const id = this.studentId();
+    if (!id) return;
+
+    this.studentsApi.getStudent(id).subscribe((res) => {
+      if (!res.ok || !res.data) {
+        this.errorMessage.set('學生資料載入失敗，請重新載入頁面。');
+        return;
+      }
+
+      this.students.update((options) => [
+        ...options.filter((option) => option.key !== id),
+        { key: id, value: res.data!.name },
+      ]);
+      this.addStudent(id);
+    });
+  }
+
   private loadSelections(): void {
     forkJoin({
       subjects: this.coursesApi.getSubjectSelections(),
@@ -278,6 +300,7 @@ export class StudentScheduleCourseFormPageComponent {
           { key: course.teacherId, value: course.teacherName },
           ...this.teachers().filter((option) => option.key !== course.teacherId),
         ]);
+        this.selectedStudentIds.set(studentIdList);
         this.form.patchValue({
           category: course.type === '試聽' ? '試聽' : '正式',
           subjectId: course.subjectId,
@@ -290,7 +313,6 @@ export class StudentScheduleCourseFormPageComponent {
           endTime: this.normalizeTimeForInput(course.endTime),
           comment: course.comment ?? '',
         });
-        this.selectedStudentIds.set(studentIdList);
       },
       error: (error) => {
         this.errorMessage.set(error?.error?.message || '課程資料載入失敗。');

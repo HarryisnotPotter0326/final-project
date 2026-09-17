@@ -2,6 +2,7 @@ package com.neo_morpheus.template_backend.app.Dept.Domain.Dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.util.UUID;
 
@@ -9,7 +10,8 @@ import com.neo_morpheus.template_backend.domain.Status;
 
 @Schema(description = "建立部門請求")
 public record DeptCreateModal(
-    @Schema(description = "上層部門 ID，頂層部門可為 null", example = "550e8400-e29b-41d4-a716-446655440000", nullable = true)
+    @NotNull
+    @Schema(description = "上層部門 ID", example = "550e8400-e29b-41d4-a716-446655440000")
     UUID parentId,
     @NotBlank
     @Size(max = 255)
