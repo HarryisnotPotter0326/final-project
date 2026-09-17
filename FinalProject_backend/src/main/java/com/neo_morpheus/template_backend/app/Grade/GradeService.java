@@ -56,7 +56,7 @@ public class GradeService {
             return uuidRetryExecutor.executeWithUuid(id -> {
                 Grade grade = gradeMapper.toEntity(request);
                 grade.setId(id);
-                Grade saved = gradeRepository.save(grade);
+                Grade saved = gradeRepository.saveAndFlush(grade);
                 return gradeMapper.toViewModal(saved);
             });
         } catch (DataIntegrityViolationException ex) {
@@ -118,7 +118,7 @@ public class GradeService {
         try {
             Grade grade = findOrThrow(id);
             gradeMapper.updateEntity(request, grade);
-            Grade saved = gradeRepository.save(grade);
+            Grade saved = gradeRepository.saveAndFlush(grade);
             return gradeMapper.toViewModal(saved);
         } catch (DataIntegrityViolationException ex) {
             if (isOrderUniqueConstraintViolation(ex)) {
