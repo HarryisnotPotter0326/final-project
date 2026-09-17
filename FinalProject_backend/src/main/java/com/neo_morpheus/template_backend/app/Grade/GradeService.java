@@ -60,6 +60,9 @@ public class GradeService {
                 return gradeMapper.toViewModal(saved);
             });
         } catch (DataIntegrityViolationException ex) {
+            if (isOrderUniqueConstraintViolation(ex)) {
+                throw duplicateOrder(request.order());
+            }
             throw new DataIntegrityViolationException("年級建立失敗：資料完整性衝突。", ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("年級建立失敗：資料驗證不通過。", ex.getConstraintViolations());
@@ -118,6 +121,9 @@ public class GradeService {
             Grade saved = gradeRepository.save(grade);
             return gradeMapper.toViewModal(saved);
         } catch (DataIntegrityViolationException ex) {
+            if (isOrderUniqueConstraintViolation(ex)) {
+                throw duplicateOrder(request.order());
+            }
             throw new DataIntegrityViolationException("年級更新失敗：資料完整性衝突。id=" + id, ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("年級更新失敗：資料驗證不通過。id=" + id, ex.getConstraintViolations());
@@ -140,5 +146,21 @@ public class GradeService {
     private Grade findOrThrow(UUID id) {
         return gradeRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("找不到年級，id=" + id));
+    }
+
+    private IllegalArgumentException duplicateOrder(Integer order) {
+        return new IllegalArgumentException("升級排序 " + order + " 已被其他年級使用，請輸入其他數字。");
+    }
+
+    private boolean isOrderUniqueConstraintViolation(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            String message = current.getMessage();
+            if (message != null && message.contains("uk_grade_order")) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
     }
 }
