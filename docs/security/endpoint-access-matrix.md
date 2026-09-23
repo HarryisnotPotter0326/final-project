@@ -49,7 +49,7 @@
 | TuitionFeeController | 6 | 6 | 0 | 全域版本內容；不修改費用公式 | OK |
 | TuitionFeeVersionController | 5 | 5 | 0 | 全域版本主檔；不修改費用公式 | OK |
 | TutorCurriculumController | 5 | 5 | class | CRUD/list 以 scope 內 Template IDs 限制；generation helper 僅在已 scoped Template 後呼叫 | OK |
-| TutorDutyController | 6 | 6 | 0 | 全域輔導職務主檔 | OK |
+| TutorDutyController | 6 | 6 | class | 值班透過 Template 歸屬部門；所有 CRUD/list/attendance 皆驗證 Template scope | OK |
 | UserController | 17 | 17 | 0 | 系統管理資料，不是部門擁有的業務列；所有 mapping 由 `USER:*` 限制 | OK |
 
 ## 高風險 endpoint 群組逐項覆蓋
@@ -64,6 +64,7 @@
 | Curriculum | CRUD／list | `CURRICULUM:*` | class `@DeptRequire` | `CurriculumService` template scope | OK |
 | CurriculumAlert | alert query | `CURRICULUM:READ` | class `@DeptRequire` | `CurriculumService` template scope | OK |
 | TutorCurriculum | CRUD／list | `TUTOR_CURRICULUM:*` | class `@DeptRequire` | `TutorCurriculumService` template scope | OK |
+| TutorDuty | CRUD、list、attendance | `TUTOR_DUTY:*` | class `@DeptRequire` | `TutorDutyService` template scope | OK |
 | Bill | CRUD、history、preview、trigger、export | `BILL:*` | class `@DeptRequire` | `BillService` student/course scope | OK |
 | Statistic | dashboard query | `STATISTIC:READ` | class `@DeptRequire` | `StatisticService` scoped aggregation | OK |
 | SemesterTransfer | dashboard/settings/trigger | `SEMESTER_TRANSFER:TRIGGER` | class `@DeptRequire` | headquarters-only validation | OK |
@@ -76,8 +77,9 @@
 | AUTH-01 | 高 | 多個 401 會各自呼叫 `refreshAccessToken()` | Task 2 並行 refresh 測試 |
 | AUTH-02 | 中 | `clearTokens()` 不通知 `FrontendAccessService` 清除狀態 | Task 3 session-change 測試 |
 | AUTH-03 | 中 | `PermissionAspect` 未先拒絕 null role，且把完整 permission set 寫到 stdout | Task 4 fail-closed／無輸出測試 |
+| SCOPE-01 | 高 | `TutorDuty` 透過 `templateId` 間接屬於部門，但 Controller 與 Service 原先皆未限制部門 | Task 5 空 scope／跨部門拒絕、同部門成功測試 |
 
-部門範圍靜態稽核未發現需要改碼的 `GAP`：所有部門擁有資料的 Controller 均建立 scope，公開 Service endpoint 均先要求非空 scope，再以 scoped repository/specification 限制。`CurriculumService.findByTemplateId`、`findMembersByCurriculumId` 與 `TutorCurriculumService.findByTemplateId` 是 course generation 的內部 helper；呼叫前已由 `TemplateService.findForGeneration` 驗證 Template scope，未直接暴露為 Controller endpoint。
+部門範圍稽核發現 `TutorDuty` 的間接歸屬缺口：資料列本身沒有 `dept_id`，但 `templateId` 指向具部門歸屬的 Template。修復後 Controller 會建立 `DeptScopeContext`，Service 的新增、單筆、列表、修改、出席更新、刪除與日期查詢都會以 Template 部門再次限制；當請求只提供 `tutorCurriculumId` 時，也會解析其 Template 並驗證兩者一致。`CurriculumService.findByTemplateId`、`findMembersByCurriculumId` 與 `TutorCurriculumService.findByTemplateId` 則是 course generation 的內部 helper；呼叫前已由 `TemplateService.findForGeneration` 驗證 Template scope，未直接暴露為 Controller endpoint。
 
 ## Runtime 驗證
 

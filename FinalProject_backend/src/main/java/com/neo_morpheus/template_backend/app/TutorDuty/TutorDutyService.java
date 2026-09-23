@@ -6,6 +6,7 @@ import com.neo_morpheus.template_backend.app.Teacher.Domain.Teacher;
 import com.neo_morpheus.template_backend.app.Teacher.TeacherRepository;
 import com.neo_morpheus.template_backend.app.Template.TemplateRepository;
 import com.neo_morpheus.template_backend.app.TutorCurriculum.TutorCurriculumRepository;
+import com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.TutorCurriculum;
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyAttendViewModal;
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyAttendanceBatchUpdateModal;
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyAttendanceUpdateItemModal;
@@ -17,6 +18,7 @@ import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Mapper.TutorDutyMa
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.TutorDuty;
 import com.neo_morpheus.template_backend.common.AttendanceStatus;
 import com.neo_morpheus.template_backend.common.AttendanceType;
+import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptScopeContext;
 import com.neo_morpheus.template_backend.common.UuidRetryExecutor;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -73,10 +75,12 @@ public class TutorDutyService {
     @Transactional
     public TutorDutyViewModal create(TutorDutyCreateModal request) {
         try {
-            validateRequest(request.templateId(), request.tutorCurriculumId(), request.teacherId(), request.date(), request.startTime(), request.endTime());
+            Set<UUID> manageableDeptIds = requireManageableDeptIds();
+            UUID templateId = validateRequest(request.templateId(), request.tutorCurriculumId(), request.teacherId(), request.date(), request.startTime(), request.endTime(), manageableDeptIds);
             return uuidRetryExecutor.executeWithUuid(id -> {
                 TutorDuty tutorDuty = tutorDutyMapper.toEntity(request);
                 tutorDuty.setId(id);
+                tutorDuty.setTemplateId(templateId);
                 return toViewModal(tutorDutyRepository.save(tutorDuty));
             });
         } catch (EntityNotFoundException ex) {
@@ -92,21 +96,23 @@ public class TutorDutyService {
 
     @Transactional
     public TutorDutyViewModal get(UUID id) {
-        return toViewModal(findOrThrow(id));
+        return toViewModal(findOrThrowInScope(id, requireManageableDeptIds()));
     }
 
     @Transactional
     public Page<TutorDutyViewModal> list(UUID teacherId, LocalDate dateFrom, LocalDate dateTo, Pageable pageable) {
-        return tutorDutyRepository.search(teacherId, dateFrom, dateTo, pageable)
+        return tutorDutyRepository.searchByTemplateDeptIdIn(requireManageableDeptIds(), teacherId, dateFrom, dateTo, pageable)
             .map(this::toViewModal);
     }
 
     @Transactional
     public TutorDutyViewModal update(UUID id, TutorDutyUpdateModal request) {
         try {
-            validateRequest(request.templateId(), request.tutorCurriculumId(), request.teacherId(), request.date(), request.startTime(), request.endTime());
-            TutorDuty tutorDuty = findOrThrow(id);
+            Set<UUID> manageableDeptIds = requireManageableDeptIds();
+            TutorDuty tutorDuty = findOrThrowInScope(id, manageableDeptIds);
+            UUID templateId = validateRequest(request.templateId(), request.tutorCurriculumId(), request.teacherId(), request.date(), request.startTime(), request.endTime(), manageableDeptIds);
             tutorDutyMapper.updateEntity(request, tutorDuty);
+            tutorDuty.setTemplateId(templateId);
             return toViewModal(tutorDutyRepository.save(tutorDuty));
         } catch (EntityNotFoundException ex) {
             throw ex;
@@ -122,7 +128,7 @@ public class TutorDutyService {
     @Transactional
     public List<TutorDutyAttendViewModal> updateAttendance(TutorDutyAttendanceBatchUpdateModal request) {
         UUID tutorId = request.tutorId();
-        TutorDuty tutorDuty = findOrThrow(tutorId);
+        TutorDuty tutorDuty = findOrThrowInScope(tutorId, requireManageableDeptIds());
         List<TutorDutyAttendanceUpdateItemModal> updates = request.updates();
         List<TutorDutyAttend> existingAttends = tutorDutyAttendRepository.findByTutorDutyId(tutorId);
         Map<String, TutorDutyAttend> attendMap = new HashMap<>();
@@ -166,12 +172,16 @@ public class TutorDutyService {
 
     @Transactional
     public void delete(UUID id) {
-        tutorDutyRepository.delete(findOrThrow(id));
+        tutorDutyRepository.delete(findOrThrowInScope(id, requireManageableDeptIds()));
     }
 
     @Transactional
     public List<TutorDuty> findByDateBetween(LocalDate startDate, LocalDate endDate) {
-        return tutorDutyRepository.findByDateBetween(startDate, endDate);
+        return tutorDutyRepository.findByDateBetweenAndTemplateDeptIdIn(
+            startDate,
+            endDate,
+            requireManageableDeptIds()
+        );
     }
 
     private TutorDuty findOrThrow(UUID id) {
@@ -179,20 +189,34 @@ public class TutorDutyService {
             .orElseThrow(() -> new EntityNotFoundException("找不到課程輔導，id=" + id));
     }
 
-    private void validateRequest(
+    private TutorDuty findOrThrowInScope(UUID id, Set<UUID> manageableDeptIds) {
+        TutorDuty tutorDuty = findOrThrow(id);
+        findTemplateInScope(tutorDuty.getTemplateId(), manageableDeptIds);
+        return tutorDuty;
+    }
+
+    private UUID validateRequest(
         UUID templateId,
         UUID tutorCurriculumId,
         UUID teacherId,
         LocalDate date,
         LocalTime startTime,
-        LocalTime endTime
+        LocalTime endTime,
+        Set<UUID> manageableDeptIds
     ) {
-        if (templateId != null && !templateRepository.existsById(templateId)) {
-            throw new EntityNotFoundException("找不到課表，id=" + templateId);
+        UUID resolvedTemplateId = templateId;
+        if (tutorCurriculumId != null) {
+            TutorCurriculum tutorCurriculum = tutorCurriculumRepository.findById(tutorCurriculumId)
+                .orElseThrow(() -> new EntityNotFoundException("找不到課表輔導，id=" + tutorCurriculumId));
+            if (resolvedTemplateId != null && !resolvedTemplateId.equals(tutorCurriculum.getTemplateId())) {
+                throw new IllegalArgumentException("templateId 與 tutorCurriculumId 所屬課表不一致");
+            }
+            resolvedTemplateId = tutorCurriculum.getTemplateId();
         }
-        if (tutorCurriculumId != null && !tutorCurriculumRepository.existsById(tutorCurriculumId)) {
-            throw new EntityNotFoundException("找不到課表輔導，id=" + tutorCurriculumId);
+        if (resolvedTemplateId == null) {
+            throw new IllegalArgumentException("templateId 或 tutorCurriculumId 至少需要一項");
         }
+        findTemplateInScope(resolvedTemplateId, manageableDeptIds);
         teacherRepository.findById(teacherId)
             .orElseThrow(() -> new EntityNotFoundException("找不到老師，id=" + teacherId));
         if (date == null) {
@@ -201,6 +225,20 @@ public class TutorDutyService {
         if (startTime == null || endTime == null || !startTime.isBefore(endTime)) {
             throw new IllegalArgumentException("開始時間必須早於結束時間");
         }
+        return resolvedTemplateId;
+    }
+
+    private void findTemplateInScope(UUID templateId, Set<UUID> manageableDeptIds) {
+        templateRepository.findByIdAndDeptIdIn(templateId, manageableDeptIds)
+            .orElseThrow(() -> new SecurityException("無權限存取此課表資料。id=" + templateId));
+    }
+
+    private Set<UUID> requireManageableDeptIds() {
+        Set<UUID> manageableDeptIds = DeptScopeContext.getDeptIds();
+        if (manageableDeptIds.isEmpty()) {
+            throw new SecurityException("目前角色沒有可管理的分部。");
+        }
+        return manageableDeptIds;
     }
 
     private void validateAttendanceItem(TutorDutyAttendanceUpdateItemModal item) {

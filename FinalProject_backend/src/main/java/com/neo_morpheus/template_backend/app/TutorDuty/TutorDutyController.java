@@ -6,6 +6,7 @@ import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyCreat
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyUpdateModal;
 import com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyViewModal;
 import com.neo_morpheus.template_backend.common.Annotation.Permission.RequirePermission;
+import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptRequire;
 import com.neo_morpheus.template_backend.common.ApiResponse;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
@@ -27,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@DeptRequire
 @RequestMapping("/api/course/tutor")
 public class TutorDutyController {
 

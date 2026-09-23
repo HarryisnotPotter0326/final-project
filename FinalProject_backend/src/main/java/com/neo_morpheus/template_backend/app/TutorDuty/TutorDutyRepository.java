@@ -28,6 +28,23 @@ public interface TutorDutyRepository extends JpaRepository<TutorDuty, UUID> {
         Pageable pageable
     );
 
+    @Query("""
+        select td
+        from TutorDuty td
+        join Template t on t.id = td.templateId
+        where t.deptId in :deptIds
+          and (:teacherId is null or td.teacherId = :teacherId)
+          and (:dateFrom is null or td.date >= :dateFrom)
+          and (:dateTo is null or td.date <= :dateTo)
+        """)
+    Page<TutorDuty> searchByTemplateDeptIdIn(
+        @Param("deptIds") Collection<UUID> deptIds,
+        @Param("teacherId") UUID teacherId,
+        @Param("dateFrom") LocalDate dateFrom,
+        @Param("dateTo") LocalDate dateTo,
+        Pageable pageable
+    );
+
     boolean existsByTutorCurriculumIdAndDateAndStartTimeAndEndTime(UUID tutorCurriculumId, LocalDate date, LocalTime startTime, LocalTime endTime);
 
     List<TutorDuty> findByDateBetween(LocalDate startDate, LocalDate endDate);
