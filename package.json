@@ -8,7 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:once": "vitest run",
+    "test:once": "ng test --watch=false",
     "prepare": "husky"
   },
   "prettier": {

@@ -4,20 +4,15 @@ import '@angular/compiler';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
-import { Router, UrlTree, provideRouter } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { GuardResult, Router, UrlTree, provideRouter } from '@angular/router';
+import { Observable, firstValueFrom } from 'rxjs';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { AuthSessionService } from './auth-session.service';
 import { FrontendAccessService } from './frontend-access.service';
 import { headquartersGuard } from './headquarters.guard';
 
 describe('FrontendAccessService security-context cache', () => {
-  beforeAll(() => {
-    TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
-  });
-
   beforeEach(() => {
     TestBed.resetTestingModule();
     localStorage.clear();
@@ -91,7 +86,9 @@ describe('FrontendAccessService security-context cache', () => {
     authSession.setTokens('token-one', 'refresh-one');
 
     const resultPromise = firstValueFrom(
-      TestBed.runInInjectionContext(() => headquartersGuard({} as never, {} as never)),
+      TestBed.runInInjectionContext(
+        () => headquartersGuard({} as never, {} as never) as Observable<GuardResult>,
+      ),
     );
     http
       .expectOne('/api/frontend-route-access')
