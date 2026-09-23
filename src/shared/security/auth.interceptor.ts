@@ -35,7 +35,6 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
           return authSession.refreshAccessToken().pipe(
             switchMap((newToken) => {
               if (!newToken) {
-                authSession.redirectToLogin();
                 return EMPTY;
               }
 

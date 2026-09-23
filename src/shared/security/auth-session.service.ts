@@ -1,7 +1,7 @@
 // src/shared/security/auth-session.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, map, of, tap } from 'rxjs';
+import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
 
 import { ApiEndpoints, buildApiUrl } from '../config/api.config';
 
@@ -23,6 +23,7 @@ export class AuthSessionService {
   private readonly refreshTokenKey = 'refresh-token';
   private readonly storageModeKey = 'auth-storage-mode';
   private readonly userNameKey = 'auth-user-name';
+  private refreshInFlight$?: Observable<string | null>;
   private getStorage(): Storage {
     const mode = localStorage.getItem(this.storageModeKey);
 
@@ -117,7 +118,9 @@ export class AuthSessionService {
    * - 失敗（例如 refresh token 無效或過期）：回 null，讓 caller 知道需要導向登入頁
    */
   refreshAccessToken(): Observable<string | null> {
-    return this.http.post<RefreshEnvelope>(this.refreshEndpoint, {}).pipe(
+    if (this.refreshInFlight$) return this.refreshInFlight$;
+
+    this.refreshInFlight$ = this.http.post<RefreshEnvelope>(this.refreshEndpoint, {}).pipe(
       tap((res) => {
         const token = res?.status ? (res?.data?.accessToken ?? null) : null;
         if (token) {
@@ -126,8 +129,17 @@ export class AuthSessionService {
         }
       }),
       map((res) => (res?.status ? (res?.data?.accessToken ?? null) : null)),
-      catchError(() => of(null)),
+      catchError(() => {
+        this.redirectToLogin();
+        return of(null);
+      }),
+      finalize(() => {
+        this.refreshInFlight$ = undefined;
+      }),
+      shareReplay({ bufferSize: 1, refCount: false }),
     );
+
+    return this.refreshInFlight$;
   }
 
   redirectToLogin(): void {
