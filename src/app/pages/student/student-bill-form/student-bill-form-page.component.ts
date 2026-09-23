@@ -722,7 +722,7 @@ export class StudentBillFormPageComponent {
   }
 
   protected addBillItem(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isSubmitting()) return;
 
     const rowIndex = this.billItems.length;
     const group = this.createBillItem(rowIndex);
@@ -736,7 +736,7 @@ export class StudentBillFormPageComponent {
   }
 
   protected removeBillItem(index: number): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isSubmitting()) return;
     if (this.billItems.length <= 1) return;
 
     this.billItems.removeAt(index);
@@ -825,7 +825,7 @@ export class StudentBillFormPageComponent {
   }
 
   protected onSave(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isSubmitting()) return;
 
     this.errorMessage.set('');
 

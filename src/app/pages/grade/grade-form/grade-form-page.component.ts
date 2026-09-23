@@ -81,7 +81,7 @@ export class GradeFormPageComponent {
   }
 
   protected submit(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isLoading()) return;
 
     this.errorMessage.set('');
     this.form.markAllAsTouched();

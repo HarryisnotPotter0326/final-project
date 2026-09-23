@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { describe, it, expect, vi } from 'vitest';
 import { GradesApiService } from '../../../apis/grades-api.service';
 import { GradeFormPageComponent } from './grade-form-page.component';
@@ -52,5 +52,17 @@ describe('年級升級排序', () => {
     const { component, api } = setup('edit');
     component['submit']();
     expect(api.updateGrade).toHaveBeenCalledWith('grade-1', expect.objectContaining({ order: 7 }));
+  });
+
+  it('儲存尚未完成時忽略重複送出', () => {
+    const { component, api, form } = setup();
+    const pending = new Subject<{ ok: boolean }>();
+    api.createGrade.mockReturnValue(pending);
+    form.patchValue({ name: '國一', order: 7 });
+
+    component['submit']();
+    component['submit']();
+
+    expect(api.createGrade).toHaveBeenCalledTimes(1);
   });
 });
