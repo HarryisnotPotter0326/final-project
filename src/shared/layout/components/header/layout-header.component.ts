@@ -98,10 +98,10 @@ export class LayoutHeaderComponent implements AfterViewInit {
     const url = this.router.url.split('?')[0].split('#')[0];
     const segments = url.split('/').filter(Boolean);
 
-    const items: BreadcrumbItem[] = [{ label: '向品內部管理系統', route: '/assistants' }];
+    const items: BreadcrumbItem[] = [{ label: '中央補習班內部管理系統', route: '/assistants' }];
 
     if (segments.length === 0) {
-      this.breadcrumbs.set([{ label: '向品內部管理系統', isCurrent: true }]);
+      this.breadcrumbs.set([{ label: '中央補習班內部管理系統', isCurrent: true }]);
       return;
     }
 

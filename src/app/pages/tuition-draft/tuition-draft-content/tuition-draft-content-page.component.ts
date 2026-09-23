@@ -338,7 +338,7 @@ export class TuitionDraftContentPageComponent {
 <head>
   <meta charset="utf-8" />
   <title>${title}</title>
-  <link rel="icon" type="image/png" href="/assets/images/xiangpin-logo.jpg" />
+  <link rel="icon" type="image/png" href="/assets/images/central-academy-logo.png" />
   <style>
     @page { size: A4 portrait; margin: 8mm; }
     * { box-sizing: border-box; }

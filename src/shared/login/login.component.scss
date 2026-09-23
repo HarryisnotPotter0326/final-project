@@ -12,8 +12,9 @@
   padding: 24px;
 
   background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.4)),
-    url('/assets/images/xiangpin-background.jpg');
+    radial-gradient(circle at 18% 18%, rgba(255, 229, 0, 0.22), transparent 34%),
+    radial-gradient(circle at 82% 78%, rgba(24, 77, 146, 0.22), transparent 38%),
+    linear-gradient(145deg, #f7f9fc 0%, #eef3fa 48%, #fff9d9 100%);
 
   background-size: cover;
   background-position: center;
@@ -44,7 +45,7 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
   flex: 0 0 48px;
   border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
   background: #fff;
