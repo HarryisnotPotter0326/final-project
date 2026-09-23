@@ -83,9 +83,15 @@ export class FrontendAccessService {
       this.loadedForAccessToken = accessToken;
       this.load$ = this.http.get<ApiEnvelope<FrontendAccess>>(this.endpoint).pipe(
         map((res) => (res?.status ? (res.data ?? null) : null)),
-        tap((access) => this.accessState.set(access)),
+        tap((access) => {
+          if (this.authSession.getAccessToken() === accessToken) {
+            this.accessState.set(access);
+          }
+        }),
         catchError(() => {
-          this.accessState.set(null);
+          if (this.authSession.getAccessToken() === accessToken) {
+            this.accessState.set(null);
+          }
           return of(null);
         }),
         shareReplay({ bufferSize: 1, refCount: true }),

@@ -63,4 +63,27 @@ describe('AuthSessionService refresh lifecycle', () => {
     expect(redirect).toHaveBeenCalledTimes(1);
     http.verify();
   });
+
+  it('refresh 回傳失敗狀態時清除憑證並導向登入', () => {
+    const service = new AuthSessionService(TestBed.inject(HttpClient));
+    const http = TestBed.inject(HttpTestingController);
+    service.setTokens('expired-token', 'invalid-refresh-token');
+    const redirect = vi
+      .spyOn(service, 'redirectToLogin')
+      .mockImplementation(() => service.clearTokens());
+    const received: Array<string | null> = [];
+
+    service.refreshAccessToken().subscribe((token) => received.push(token));
+    http.expectOne('/api/auth/refresh').flush({
+      status: false,
+      message: 'refresh token invalid',
+      timestamp: 1,
+    });
+
+    expect(received).toEqual([null]);
+    expect(redirect).toHaveBeenCalledTimes(1);
+    expect(service.getAccessToken()).toBeNull();
+    expect(service.getRefreshToken()).toBeNull();
+    http.verify();
+  });
 });

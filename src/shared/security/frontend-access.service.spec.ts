@@ -79,6 +79,26 @@ describe('FrontendAccessService security-context cache', () => {
     http.verify();
   });
 
+  it('token 切換後忽略舊請求延遲回傳的存取設定', () => {
+    const authSession = TestBed.inject(AuthSessionService);
+    const service = TestBed.runInInjectionContext(() => new FrontendAccessService());
+    const http = TestBed.inject(HttpTestingController);
+    authSession.setTokens('token-one', 'refresh-one');
+    service.load().subscribe();
+    const staleRequest = http.expectOne('/api/frontend-route-access');
+
+    authSession.setTokens('token-two', 'refresh-two');
+    staleRequest.flush({
+      status: true,
+      message: 'SUCCESS',
+      data: { context: { roleId: 'stale-role', deptLevel: 1 } },
+      timestamp: 1,
+    });
+
+    expect(service.access()).toBeNull();
+    http.verify();
+  });
+
   it('前端存取設定載入失敗時 headquarters guard 拒絕進入', async () => {
     const authSession = TestBed.inject(AuthSessionService);
     const http = TestBed.inject(HttpTestingController);

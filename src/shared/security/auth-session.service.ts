@@ -133,6 +133,8 @@ export class AuthSessionService {
         if (token) {
           const rotatedRefreshToken = res?.data?.refreshToken;
           this.setTokens(token, rotatedRefreshToken ?? this.getRefreshToken() ?? undefined);
+        } else {
+          this.redirectToLogin();
         }
       }),
       map((res) => (res?.status ? (res?.data?.accessToken ?? null) : null)),

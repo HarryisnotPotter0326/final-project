@@ -2,7 +2,7 @@
 title: '認證與權限稽核修復'
 type: 'bugfix'
 created: '2026-09-23'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'a3e95fb5b99d2073fc0aa50c71bcecda81d2bc21'
@@ -80,6 +80,19 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+| Verdict | Route | Finding and evidence |
+|---|---|---|
+| medium | patch | `AuthSessionService.refreshAccessToken` 對 HTTP 200／`status:false` 或缺 token 僅回傳 null，而 guard/interceptor 已不再導頁；測試證實憑證未清。已在共享 refresh pipeline 統一清除並導頁。 |
+| medium | patch | `TutorDutyService.create/update` 的廣泛 catch 會把新增的 `SecurityException` 包成 `RuntimeException`，破壞既有 403 契約；測試證實空 scope 變成錯誤型別。已保留安全例外。 |
+| high | patch | `updateAttendance` 雖驗證 duty 的 Template scope，新增／更新 Student attendance 仍可使用任意部門 student ID。已改用 `findByIdAndDeptIdIn` 並以跨部門測試驗證。 |
+| medium | patch | token 切換時，舊的 FrontendAccess HTTP 請求仍可延遲完成並覆寫新 session 狀態；測試證實 stale role 被寫入。已用請求所屬 token 比對隔離 stale success/error。 |
+| false | reject | 審查懷疑 scoped TutorDuty 列表 JPQL 可能無法解析；focused repository 所在模組已成功編譯，Hibernate 支援 entity join 語法，未發現呼叫契約錯誤。 |
+| false | reject | 審查懷疑 `finalize` 會在每個訂閱者結束時提早清掉共享 refresh；`finalize` 位於 `shareReplay` 上游，只隨共享來源結束執行，並行測試證實單一請求。 |
+| false | reject | 審查懷疑 session-change Subject 造成循環注入；依賴方向只有 `FrontendAccessService` 注入 `AuthSessionService`，反向僅為 Observable 事件，沒有 DI cycle。 |
+| false | reject | 審查懷疑 PermissionAspect 的空 publisher 會放行；實作將空結果轉成空集合，既有缺 permission 測試確認拒絕。 |
+| false | reject | 審查懷疑 role/token 改變未涵蓋 storage mode；`setTokens`、`setStorageMode`、`clearTokens` 都發出 session change，15 項完整前端測試通過。 |
+| low | reject | Maven Java agent 路徑依賴 local repository layout；這是 Maven 標準 `${settings.localRepository}` 路徑且已在目前 JDK 執行全部 Mockito 單元測試，另加 abstraction 的收益很低。 |
 
 ## Design Notes
 

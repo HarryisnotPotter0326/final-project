@@ -83,7 +83,7 @@ public class TutorDutyService {
                 tutorDuty.setTemplateId(templateId);
                 return toViewModal(tutorDutyRepository.save(tutorDuty));
             });
-        } catch (EntityNotFoundException ex) {
+        } catch (EntityNotFoundException | SecurityException ex) {
             throw ex;
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("課程輔導建立失敗：資料完整性衝突。", ex);
@@ -114,7 +114,7 @@ public class TutorDutyService {
             tutorDutyMapper.updateEntity(request, tutorDuty);
             tutorDuty.setTemplateId(templateId);
             return toViewModal(tutorDutyRepository.save(tutorDuty));
-        } catch (EntityNotFoundException ex) {
+        } catch (EntityNotFoundException | SecurityException ex) {
             throw ex;
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("課程輔導更新失敗：資料完整性衝突。id=" + id, ex);
@@ -128,7 +128,8 @@ public class TutorDutyService {
     @Transactional
     public List<TutorDutyAttendViewModal> updateAttendance(TutorDutyAttendanceBatchUpdateModal request) {
         UUID tutorId = request.tutorId();
-        TutorDuty tutorDuty = findOrThrowInScope(tutorId, requireManageableDeptIds());
+        Set<UUID> manageableDeptIds = requireManageableDeptIds();
+        TutorDuty tutorDuty = findOrThrowInScope(tutorId, manageableDeptIds);
         List<TutorDutyAttendanceUpdateItemModal> updates = request.updates();
         List<TutorDutyAttend> existingAttends = tutorDutyAttendRepository.findByTutorDutyId(tutorId);
         Map<String, TutorDutyAttend> attendMap = new HashMap<>();
@@ -146,9 +147,12 @@ public class TutorDutyService {
             if (!requestKeys.add(key)) {
                 throw new IllegalArgumentException("簽到名單不可重複。type=" + item.type() + ", personId=" + item.personId());
             }
+            Student scopedStudent = normalizedRole == AttendanceType.Student
+                ? findStudentInScope(item.personId(), manageableDeptIds)
+                : null;
             TutorDutyAttend attend = attendMap.get(key);
             if (attend == null) {
-                attend = createTutorDutyAttend(tutorDuty, normalizedRole, item.personId());
+                attend = createTutorDutyAttend(tutorDuty, normalizedRole, item.personId(), scopedStudent);
             }
             attend.setAttendStatus(item.status());
             attend.setAttendHours(item.hours().setScale(2));
@@ -253,7 +257,12 @@ public class TutorDutyService {
         }
     }
 
-    private TutorDutyAttend createTutorDutyAttend(TutorDuty tutorDuty, AttendanceType role, UUID personId) {
+    private TutorDutyAttend createTutorDutyAttend(
+        TutorDuty tutorDuty,
+        AttendanceType role,
+        UUID personId,
+        Student scopedStudent
+    ) {
         if (AttendanceType.Teacher == role) {
             if (!tutorDuty.getTeacherId().equals(personId)) {
                 throw new IllegalArgumentException("teacher personId 必須等於 tutor duty 的 teacherId");
@@ -273,8 +282,7 @@ public class TutorDutyService {
             });
         }
 
-        Student student = studentRepository.findById(personId)
-            .orElseThrow(() -> new EntityNotFoundException("找不到學生，id=" + personId));
+        Student student = scopedStudent;
         return uuidRetryExecutor.executeWithUuid(id -> {
             TutorDutyAttend attend = new TutorDutyAttend();
             attend.setId(id);
@@ -286,6 +294,11 @@ public class TutorDutyService {
             attend.setAttendHours(BigDecimal.ZERO.setScale(2));
             return attend;
         });
+    }
+
+    private Student findStudentInScope(UUID studentId, Set<UUID> manageableDeptIds) {
+        return studentRepository.findByIdAndDeptIdIn(studentId, manageableDeptIds)
+            .orElseThrow(() -> new SecurityException("無權限存取此學生資料。id=" + studentId));
     }
 
     private String buildAttendanceKey(AttendanceType role, UUID personId) {
