@@ -4,9 +4,9 @@
 
 - 清冊命令：`bash scripts/audit-controller-access.sh`
 - 清冊結果：31 個 Controller、389 筆 mapping／permission／dept annotation 記錄。
-- 前端測試：失敗（3 個 spec、6 個測試）；共同原因為 Vitest 未呼叫 Angular `TestBed.initTestEnvironment()`，屬既有測試環境問題。
+- 前端測試基準：失敗（3 個 spec、6 個測試）；共同原因為 `test:once` 繞過 Angular 測試建置器，未初始化 TestBed。Task 6 已修復，最終 6 個 spec／13 項測試全數通過。
 - 前端 production build：成功；既有 3 筆 SCSS budget warning。
-- 後端測試：失敗（19 errors）；18 筆因目前 JDK 無法讓 Mockito inline Byte Buddy self-attach，1 筆 `TemplateBackendApplicationTests` 因 PostgreSQL 連線被環境阻擋。
+- 後端測試基準：失敗（19 errors）；18 筆 Mockito inline Byte Buddy self-attach 問題已於 Task 6 以測試 Java agent 修復。最終 27 項單元測試通過，僅 `TemplateBackendApplicationTests` 因 PostgreSQL 連線被沙箱阻擋。
 - 此基準不代表產品行為失敗；後續新增測試必須使用可在目前環境獨立執行的設定，完整套件結果仍會如實回報。
 
 ## 判定原則
@@ -83,4 +83,9 @@
 
 ## Runtime 驗證
 
-尚未執行。最終任務會記錄啟動結果，以及無 token、缺 permission、合法 scope、跨部門 ID 四種請求證據；若外部 PostgreSQL／Redis／帳號不可用，保留具體阻擋訊息。
+- `npm run test:once`：成功，6 個 test files、13 項測試全數通過；涵蓋並行 401 refresh、refresh 失敗、登入狀態切換後權限快取清除，以及 guard fail-closed。
+- `npm run build`：成功；保留 3 筆既有 component SCSS budget warning，無 build error。
+- `./mvnw -Dtest=PermissionAspectTest,TutorDutyServiceScopeTest test`：成功，9 項測試全數通過；涵蓋無使用者、無角色、缺 permission、合法 permission、空部門 scope、跨部門 ID 與合法部門 scope。
+- `./mvnw test`：27 項通過、1 項環境錯誤。Mockito 18 項既有阻擋已排除；唯一錯誤為 `TemplateBackendApplicationTests.contextLoads` 的 PostgreSQL socket `Operation not permitted`。
+- `./mvnw org.springframework.boot:spring-boot-maven-plugin:4.0.7:run`：應用程式進入 dev profile 並載入 Controller／Repository，但 Liquibase 連 PostgreSQL 時收到 `java.net.SocketException: Operation not permitted`，因此無法在本環境取得可用 HTTP server。
+- 因後端未能完成啟動，無 token、缺 permission、合法 scope、跨部門 ID 的真實 HTTP request 未執行；相同行為改由上述 focused unit tests 驗證，未宣稱完成 runtime E2E。

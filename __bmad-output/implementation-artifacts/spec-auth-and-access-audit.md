@@ -2,9 +2,10 @@
 title: '認證與權限稽核修復'
 type: 'bugfix'
 created: '2026-09-23'
-status: 'draft'
+status: 'in-progress'
 route: 'dispatch'
 review_loop_iteration: 0
+baseline_commit: 'a3e95fb5b99d2073fc0aa50c71bcecda81d2bc21'
 context:
   - 'AGENTS.md'
   - 'FinalProject_backend/AGENTS.md'
@@ -54,12 +55,12 @@ context:
 ## Tasks & Acceptance
 
 **Execution：**
-- [ ] 建立 `scripts/audit-controller-access.sh` 與 `docs/security/endpoint-access-matrix.md`，記錄所有 endpoint 的 permission、部門屬性與 Service enforcement。
-- [ ] 為 `AuthSessionService`／interceptor 新增並行 refresh 與失敗測試，實作單一共享 refresh lifecycle。
-- [ ] 為 `FrontendAccessService` 新增 token／角色變更與登出失效測試，使用無循環依賴的 session-change 介面。
-- [ ] 為 `PermissionAspect` 新增 null user、null role、空權限、允許與拒絕測試，移除 stdout 權限輸出。
-- [ ] 依端點矩陣對每個已證實的 scope 缺口補測試與最小 Controller／Service／Repository 修正。
-- [ ] 執行 Angular 測試與 build、Spring 測試，以及環境允許時的受影響 API runtime 驗證。
+- [x] 建立 `scripts/audit-controller-access.sh` 與 `docs/security/endpoint-access-matrix.md`，記錄所有 endpoint 的 permission、部門屬性與 Service enforcement。
+- [x] 為 `AuthSessionService`／interceptor 新增並行 refresh 與失敗測試，實作單一共享 refresh lifecycle。
+- [x] 為 `FrontendAccessService` 新增 token／角色變更與登出失效測試，使用無循環依賴的 session-change 介面。
+- [x] 為 `PermissionAspect` 新增 null user、null role、空權限、允許與拒絕測試，移除 stdout 權限輸出。
+- [x] 依端點矩陣對每個已證實的 scope 缺口補測試與最小 Controller／Service／Repository 修正。
+- [x] 執行 Angular 測試與 build、Spring 測試，以及環境允許時的受影響 API runtime 驗證。
 
 **Acceptance Criteria：**
 - Given 多個請求同時觸發 token refresh，when refresh 成功或失敗，then 後端 refresh 僅被呼叫一次且所有等待者得到一致結果。
@@ -69,6 +70,12 @@ context:
 - Given 合法 token、角色、權限與部門範圍，when 執行既有操作，then 成功回應契約維持不變。
 
 ## Implementation Notes
+
+- 前端 refresh 改為共享單一 in-flight Observable；session 變更會同步清除前端權限內容。
+- 後端 permission 在缺 user／role 時 fail closed，且不再輸出完整 permission set。
+- 修復 TutorDuty 經 Template 間接歸屬部門卻未 scoped 的缺口，涵蓋 CRUD、列表與出席更新。
+- 修復 Angular 測試入口與 Mockito Java agent，使 13 項前端測試及 27 項後端單元測試可執行。
+- PostgreSQL socket 受執行環境限制，context test 與真實 HTTP runtime 驗證未完成；細節記於權限矩陣。
 
 ## Spec Change Log
 
@@ -83,7 +90,7 @@ context:
 **Commands：**
 - `npm run test:once` — 所有 Angular/Vitest 測試通過。
 - `npm run build` — production build 成功。
-- `cd FinalProject_backend && ./mvnw test` — 所有後端測試通過。
+- `cd FinalProject_backend && ./mvnw test` — 27 項通過；唯一 context test 因 PostgreSQL socket 被環境阻擋。
 - `bash scripts/audit-controller-access.sh` — 所有 mapping 可在權限矩陣找到且沒有未處理缺口。
 
 **Manual checks：**
