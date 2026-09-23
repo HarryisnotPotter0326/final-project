@@ -12,6 +12,7 @@ import com.neo_morpheus.template_backend.app.Grade.Domain.Mapper.GradeMapper;
 import com.neo_morpheus.template_backend.common.UuidRetryExecutor;
 import java.util.Optional;
 import java.util.UUID;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -64,5 +65,23 @@ class GradeServiceTest {
         );
 
         assertEquals("升級排序 5 已被其他年級使用，請輸入其他數字。", error.getMessage());
+    }
+
+    @Test
+    void updatePreservesNotFoundException() {
+        UUID gradeId = UUID.randomUUID();
+        when(gradeRepository.findById(gradeId)).thenReturn(Optional.empty());
+        GradeService service = new GradeService(
+            gradeRepository,
+            gradeMapper,
+            new UuidRetryExecutor()
+        );
+
+        EntityNotFoundException error = assertThrows(
+            EntityNotFoundException.class,
+            () -> service.update(gradeId, new GradeUpdateModal("小五", null, 5))
+        );
+
+        assertEquals("找不到年級，id=" + gradeId, error.getMessage());
     }
 }

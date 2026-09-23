@@ -65,6 +65,8 @@ public class TutorCurriculumService {
             throw new DataIntegrityViolationException("課表輔導建立失敗：資料完整性衝突。", ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("課表輔導建立失敗：資料驗證不通過。", ex.getConstraintViolations());
+        } catch (IllegalArgumentException ex) {
+            throw ex;
         } catch (Exception ex) {
             throw new RuntimeException("課表輔導建立失敗：發生未預期錯誤。", ex);
         }
@@ -101,6 +103,8 @@ public class TutorCurriculumService {
             throw new DataIntegrityViolationException("課表輔導更新失敗：資料完整性衝突。id=" + id, ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("課表輔導更新失敗：資料驗證不通過。id=" + id, ex.getConstraintViolations());
+        } catch (IllegalArgumentException ex) {
+            throw ex;
         } catch (Exception ex) {
             throw new RuntimeException("課表輔導更新失敗：發生未預期錯誤。id=" + id, ex);
         }
