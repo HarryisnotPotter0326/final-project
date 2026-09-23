@@ -22,10 +22,10 @@
 |---|---:|---:|---:|---|---|
 | AuthController | 6 | 0 | 0 | login/captcha/password/refresh/logout 公開流程 | EXEMPT |
 | BasicGuidanceFeeController | 6 | 6 | 0 | 全域費用主檔；不含 `dept_id` | OK |
-| BillController | 17 | 17 | class | BillService 由學生／課程關聯解析 scope；不檢查金額公式 | REVIEW |
-| CourseController | 8 | 8 | class | CourseService 使用 `DeptScopeContext` 與 `course.dept_id` | REVIEW |
-| CurriculumAlertController | 1 | 1 | class | 由 Template/Curriculum 部門範圍產生提醒 | REVIEW |
-| CurriculumController | 5 | 5 | class | CurriculumService 由 Template 部門範圍限制 | REVIEW |
+| BillController | 17 | 17 | class | BillService 以學生部門 scoped lookup/specification 限制所有 endpoint；歷史明細先驗證 bill scope | OK |
+| CourseController | 8 | 8 | class | CourseService 先要求非空 scope，再以 `findByIdAndDeptIdIn`／dept specification 限制 | OK |
+| CurriculumAlertController | 1 | 1 | class | alert candidate 接收 manageable dept IDs | OK |
+| CurriculumController | 5 | 5 | class | CRUD/list 先解析 scope 內 Template IDs；generation helper 僅在已 scoped Template 後呼叫 | OK |
 | DeptController | 6 | 6 | 0 | 組織主檔；自身不是單一部門擁有資料 | OK |
 | FrontendRouteAccessController | 1 | 0 | class | 解析目前 user/role/dept 的前端設定，不提供他人資料 | EXEMPT |
 | GradeController | 6 | 6 | 0 | 全域主檔 | OK |
@@ -38,19 +38,19 @@
 | RaiseRuleController | 5 | 5 | 0 | 全域規則主檔；不修改調薪公式 | OK |
 | RoleController | 10 | 10 | 0 | 全域角色／permission 管理 | OK |
 | SchoolController | 6 | 6 | 0 | 全域學校主檔 | OK |
-| SemesterTransferController | 3 | 3 | class | SemesterTransferService 讀取 scope 並要求總部 | REVIEW |
-| StatisticController | 1 | 1 | class | StatisticService 依可管理部門彙總 | REVIEW |
-| StudentController | 7 | 7 | 每 method | StudentService 以 `findByIdAndDeptIdIn`／scoped specification 限制 | REVIEW |
+| SemesterTransferController | 3 | 3 | class | 每個人工入口先執行 headquarters scope 驗證 | OK |
+| StatisticController | 1 | 1 | class | 所有 student/bill count 與 revenue specification 皆含 manageable dept IDs | OK |
+| StudentController | 7 | 7 | 每 method | 所有 CRUD/list/selection 使用 `findByIdAndDeptIdIn`／scoped specification | OK |
 | SubjectController | 6 | 6 | 0 | 全域主檔 | OK |
 | TeacherController | 7 | 7 | 0 | Teacher entity 不含 `dept_id` | OK |
 | TeacherLevelController | 7 | 7 | 0 | 全域主檔 | OK |
 | TeachingMethodController | 6 | 6 | 0 | 全域主檔 | OK |
-| TemplateController | 11 | 11 | class | TemplateService 使用 `template.dept_id` 與 scope | REVIEW |
+| TemplateController | 11 | 11 | class | 所有 Controller 入口要求 scope；CRUD/generate/preview/schedule 先 scoped Template lookup | OK |
 | TuitionFeeController | 6 | 6 | 0 | 全域版本內容；不修改費用公式 | OK |
 | TuitionFeeVersionController | 5 | 5 | 0 | 全域版本主檔；不修改費用公式 | OK |
-| TutorCurriculumController | 5 | 5 | class | TutorCurriculumService 透過 Template scope 限制 | REVIEW |
+| TutorCurriculumController | 5 | 5 | class | CRUD/list 以 scope 內 Template IDs 限制；generation helper 僅在已 scoped Template 後呼叫 | OK |
 | TutorDutyController | 6 | 6 | 0 | 全域輔導職務主檔 | OK |
-| UserController | 17 | 17 | 0 | 帳號／角色／部門關聯由 `USER:*` 管理權限限制 | REVIEW |
+| UserController | 17 | 17 | 0 | 系統管理資料，不是部門擁有的業務列；所有 mapping 由 `USER:*` 限制 | OK |
 
 ## 高風險 endpoint 群組逐項覆蓋
 
@@ -58,15 +58,15 @@
 
 | Controller | Endpoint 群組 | Permission | Scope 入口 | Service 最終限制 | 結果 |
 |---|---|---|---|---|---|
-| Student | create/get/list/selections/course-selection/update/delete | `STUDENT:CREATE/READ/UPDATE/DELETE` | 每 method `@DeptRequire` | `StudentService` scoped CRUD/list | REVIEW |
-| Course | schedule CRUD、calendar/query | `COURSE:*` | class `@DeptRequire` | `CourseService` scope + deptId | REVIEW |
-| Template | CRUD、duplicate、generate、preview、schedule、selection、alert | `TEMPLATE:*` | class `@DeptRequire` | `TemplateService` scope + deptId | REVIEW |
-| Curriculum | CRUD／list | `CURRICULUM:*` | class `@DeptRequire` | `CurriculumService` template scope | REVIEW |
-| CurriculumAlert | alert query | `CURRICULUM:READ` | class `@DeptRequire` | `CurriculumService` template scope | REVIEW |
-| TutorCurriculum | CRUD／list | `TUTOR_CURRICULUM:*` | class `@DeptRequire` | `TutorCurriculumService` template scope | REVIEW |
-| Bill | CRUD、history、preview、trigger、export | `BILL:*` | class `@DeptRequire` | `BillService` student/course scope | REVIEW |
-| Statistic | dashboard query | `STATISTIC:READ` | class `@DeptRequire` | `StatisticService` scoped aggregation | REVIEW |
-| SemesterTransfer | dashboard/settings/trigger | `SEMESTER_TRANSFER:TRIGGER` | class `@DeptRequire` | headquarters-only validation | REVIEW |
+| Student | create/get/list/selections/course-selection/update/delete | `STUDENT:CREATE/READ/UPDATE/DELETE` | 每 method `@DeptRequire` | `StudentService` scoped CRUD/list | OK |
+| Course | schedule CRUD、calendar/query | `COURSE:*` | class `@DeptRequire` | `CourseService` scope + deptId | OK |
+| Template | CRUD、duplicate、generate、preview、schedule、selection、alert | `TEMPLATE:*` | class `@DeptRequire` | `TemplateService` scope + deptId | OK |
+| Curriculum | CRUD／list | `CURRICULUM:*` | class `@DeptRequire` | `CurriculumService` template scope | OK |
+| CurriculumAlert | alert query | `CURRICULUM:READ` | class `@DeptRequire` | `CurriculumService` template scope | OK |
+| TutorCurriculum | CRUD／list | `TUTOR_CURRICULUM:*` | class `@DeptRequire` | `TutorCurriculumService` template scope | OK |
+| Bill | CRUD、history、preview、trigger、export | `BILL:*` | class `@DeptRequire` | `BillService` student/course scope | OK |
+| Statistic | dashboard query | `STATISTIC:READ` | class `@DeptRequire` | `StatisticService` scoped aggregation | OK |
+| SemesterTransfer | dashboard/settings/trigger | `SEMESTER_TRANSFER:TRIGGER` | class `@DeptRequire` | headquarters-only validation | OK |
 | FrontendRouteAccess | resolve current context | authenticated only | class `@DeptRequire` | current user/role/dept only | EXEMPT |
 
 ## 已確認的缺陷與後續證據
@@ -76,6 +76,8 @@
 | AUTH-01 | 高 | 多個 401 會各自呼叫 `refreshAccessToken()` | Task 2 並行 refresh 測試 |
 | AUTH-02 | 中 | `clearTokens()` 不通知 `FrontendAccessService` 清除狀態 | Task 3 session-change 測試 |
 | AUTH-03 | 中 | `PermissionAspect` 未先拒絕 null role，且把完整 permission set 寫到 stdout | Task 4 fail-closed／無輸出測試 |
+
+部門範圍靜態稽核未發現需要改碼的 `GAP`：所有部門擁有資料的 Controller 均建立 scope，公開 Service endpoint 均先要求非空 scope，再以 scoped repository/specification 限制。`CurriculumService.findByTemplateId`、`findMembersByCurriculumId` 與 `TutorCurriculumService.findByTemplateId` 是 course generation 的內部 helper；呼叫前已由 `TemplateService.findForGeneration` 驗證 Template scope，未直接暴露為 Controller endpoint。
 
 ## Runtime 驗證
 
