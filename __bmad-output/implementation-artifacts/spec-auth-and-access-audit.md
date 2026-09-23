@@ -2,7 +2,7 @@
 title: '認證與權限稽核修復'
 type: 'bugfix'
 created: '2026-09-23'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'a3e95fb5b99d2073fc0aa50c71bcecda81d2bc21'
