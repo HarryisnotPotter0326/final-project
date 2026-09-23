@@ -25,15 +25,17 @@ public class PermissionAspect {
         UUID userId = SecurityContextUtil.getUserId();
         UUID roleId = SecurityContextUtil.getRoleId();
 
-        if (userId == null) {
+        if (userId == null || roleId == null) {
             throw new SecurityException("您尚未被授權.");
         }
 
         String requiredPermission = requirePermission.value();
-        Set<Permission> userPermissions = permissionService.fetchPermissionsByUserIdAndRoleId(userId, roleId).block();
-        System.out.print(userPermissions.toArray());
+        Set<Permission> userPermissions = permissionService
+                .fetchPermissionsByUserIdAndRoleId(userId, roleId)
+                .blockOptional()
+                .orElseGet(Set::of);
         boolean hasPermission = userPermissions.stream()
-                .anyMatch(permission -> permission.getCode().equals(requiredPermission));
+                .anyMatch(permission -> requiredPermission.equals(permission.getCode()));
         
         if (!hasPermission) {
             throw new SecurityException("您沒有此功能的權限: " + requiredPermission);
