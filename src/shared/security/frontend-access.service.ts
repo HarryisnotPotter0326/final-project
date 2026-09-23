@@ -69,6 +69,10 @@ export class FrontendAccessService {
   });
   readonly isHeadquarters = computed(() => this.dashboardVariant() === 'HEADQUARTERS');
 
+  constructor() {
+    this.authSession.sessionChanges$.subscribe(() => this.clear());
+  }
+
   load(): Observable<FrontendAccess | null> {
     const accessToken = this.authSession.getAccessToken();
     if (this.load$ && this.loadedForAccessToken !== accessToken) {
