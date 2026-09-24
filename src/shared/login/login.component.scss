@@ -12,12 +12,11 @@
   padding: 24px;
 
   background:
-    radial-gradient(circle at 18% 18%, rgba(255, 229, 0, 0.22), transparent 34%),
-    radial-gradient(circle at 82% 78%, rgba(24, 77, 146, 0.22), transparent 38%),
-    linear-gradient(145deg, #f7f9fc 0%, #eef3fa 48%, #fff9d9 100%);
+    linear-gradient(rgba(11, 31, 54, 0.18), rgba(11, 31, 54, 0.18)),
+    url('/assets/images/central-university-campus.webp');
 
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
 }
 
@@ -25,8 +24,9 @@
   width: min(460px, 100%);
   border-radius: 22px;
   border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
-  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.14);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
   overflow: hidden;
 }
 

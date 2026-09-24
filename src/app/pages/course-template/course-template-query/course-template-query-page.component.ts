@@ -257,6 +257,7 @@ export class CourseTemplateQueryPageComponent {
 
   protected generationStatusLabel(week: TemplateGenerationWeekDto): string {
     if (week.status === 'COMPLETED') return '已建立';
+    if (week.status === 'PARTIAL') return '部分建立';
     return '未建立';
   }
 

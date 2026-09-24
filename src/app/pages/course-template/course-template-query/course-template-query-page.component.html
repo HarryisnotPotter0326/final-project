@@ -178,6 +178,7 @@
 
       <div class="generation-week-dialog__legend">
         <span><i class="status-dot status-dot--empty"></i>未建立</span>
+        <span><i class="status-dot status-dot--partial"></i>部分建立</span>
         <span><i class="status-dot status-dot--done"></i>已建立</span>
       </div>
 
@@ -190,6 +191,7 @@
               type="button"
               class="generation-week"
               [class.is-selected]="isGenerationWeekSelected(week.weekNumber)"
+              [class.is-partial]="week.status === 'PARTIAL'"
               [class.is-completed]="week.status === 'COMPLETED'"
               [disabled]="week.status === 'COMPLETED' || isGenerating()"
               (click)="toggleGenerationWeek(week)"
@@ -208,6 +210,8 @@
               <span class="generation-week__count">
                 @if (week.status === 'COMPLETED') {
                   已建立 {{ week.generatedCourseCount }} 堂
+                } @else if (week.status === 'PARTIAL') {
+                  已建立 {{ week.generatedCourseCount }} / {{ week.expectedCourseCount }} 堂
                 } @else {
                   預計建立 {{ week.expectedCourseCount }} 堂
                 }

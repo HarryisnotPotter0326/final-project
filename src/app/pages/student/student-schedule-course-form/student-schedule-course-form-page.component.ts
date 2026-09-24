@@ -3,7 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, forkJoin, of } from 'rxjs';
-import { startWith, switchMap } from 'rxjs/operators';
+import { catchError, startWith, switchMap, tap } from 'rxjs/operators';
 
 import {
   CourseMutationRequestDto,
@@ -88,6 +88,12 @@ export class StudentScheduleCourseFormPageComponent {
   });
 
   protected readonly selectedStudentIds = signal<string[]>([]);
+
+  protected studentSelectionEmptyMessage(): string {
+    return this.form.controls.subjectId.value && this.form.controls.teachingMethodId.value
+      ? '目前沒有該科目與教學方式尚有剩餘堂數的學生'
+      : '請先選擇教學科目與教學方式';
+  }
 
   protected readonly selectedStudents = computed(() => {
     const selectedIds = this.selectedStudentIds();
@@ -210,17 +216,13 @@ export class StudentScheduleCourseFormPageComponent {
     const id = this.studentId();
     if (!id) return;
 
-    this.studentsApi.getStudent(id).subscribe((res) => {
-      if (!res.ok || !res.data) {
-        this.errorMessage.set('學生資料載入失敗，請重新載入頁面。');
-        return;
-      }
-
-      this.students.update((options) => [
-        ...options.filter((option) => option.key !== id),
-        { key: id, value: res.data!.name },
-      ]);
-      this.addStudent(id);
+    this.studentsApi.getStudent(id).subscribe({
+      next: (res) => {
+        if (!res.ok || !res.data) {
+          this.errorMessage.set('學生資料載入失敗，請重新載入頁面。');
+        }
+      },
+      error: () => this.errorMessage.set('學生資料載入失敗，請重新載入頁面。'),
     });
   }
 
@@ -249,11 +251,21 @@ export class StudentScheduleCourseFormPageComponent {
       .pipe(
         switchMap(([subjectId, teachingMethodId]) =>
           subjectId && teachingMethodId
-            ? this.coursesApi.getStudentSelections(subjectId, teachingMethodId)
+            ? this.coursesApi.getStudentSelections(subjectId, teachingMethodId).pipe(
+                tap(() => {
+                  if (this.errorMessage() === '學生選項載入失敗，請稍後再試。') {
+                    this.errorMessage.set('');
+                  }
+                }),
+                catchError(() => {
+                  this.errorMessage.set('學生選項載入失敗，請稍後再試。');
+                  return of(this.students());
+                }),
+              )
             : of([]),
         ),
       )
-      .subscribe((students) => this.students.set(this.keepSelectedOptions(students, 'student')));
+      .subscribe((students) => this.applyAvailableStudentSelections(students));
 
     combineLatest([
       this.form.controls.classDate.valueChanges.pipe(startWith(this.form.controls.classDate.value)),
@@ -283,6 +295,28 @@ export class StudentScheduleCourseFormPageComponent {
     );
     const keys = new Set(options.map((option) => option.key));
     return [...existing.filter((option) => !keys.has(option.key)), ...options];
+  }
+
+  private applyAvailableStudentSelections(students: SelectionOptionDto[]): void {
+    if (this.mode() !== 'create') {
+      this.students.set(this.keepSelectedOptions(students, 'student'));
+      return;
+    }
+
+    const eligibleIds = new Set(students.map((student) => student.key));
+    const selectedIds = this.selectedStudentIds().filter((id) => eligibleIds.has(id));
+    const routeStudentId = this.studentId();
+    if (
+      routeStudentId &&
+      eligibleIds.has(routeStudentId) &&
+      !selectedIds.includes(routeStudentId)
+    ) {
+      selectedIds.push(routeStudentId);
+    }
+
+    this.students.set(students);
+    this.selectedStudentIds.set(selectedIds);
+    this.form.controls.studentIdList.setValue(selectedIds);
   }
 
   private loadCourse(): void {

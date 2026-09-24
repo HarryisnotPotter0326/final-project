@@ -1,7 +1,8 @@
 package com.neo_morpheus.template_backend.app.Template;
 
-import com.neo_morpheus.template_backend.app.Course.CourseService;
+import com.neo_morpheus.template_backend.app.Course.Domain.Course;
 import com.neo_morpheus.template_backend.app.Course.CourseRepository;
+import com.neo_morpheus.template_backend.app.Course.CourseService;
 import com.neo_morpheus.template_backend.app.Curriculum.CurriculumService;
 import com.neo_morpheus.template_backend.app.Curriculum.Domain.Curriculum;
 import com.neo_morpheus.template_backend.app.Curriculum.Domain.CurriculumMember;
@@ -15,9 +16,12 @@ import com.neo_morpheus.template_backend.app.TutorDuty.TutorDutyService;
 import jakarta.transaction.Transactional;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 
@@ -78,13 +82,21 @@ public class TemplateCourseGenerationService {
             }
 
             LocalDate currentWeekEnd = weekEnd;
-            long expectedCount = curriculums.stream()
-                .filter(curriculum -> hasMatchingDate(curriculum, weekStart, currentWeekEnd))
-                .count();
-            long generatedCount = courseRepository
-                .findByTemplateIdAndDateBetween(templateId, weekStart, currentWeekEnd)
-                .size();
-            String status = generatedCount == 0 ? "NOT_GENERATED" : "COMPLETED";
+            Set<CourseGenerationKey> expectedCourses = expectedCourses(curriculums, weekStart, currentWeekEnd);
+            Set<CourseGenerationKey> generatedCourses = new LinkedHashSet<>();
+            for (Course course : courseRepository.findByTemplateIdAndDateBetween(templateId, weekStart, currentWeekEnd)) {
+                generatedCourses.add(new CourseGenerationKey(
+                    course.getCurriculumId(),
+                    course.getDate(),
+                    course.getStartTime(),
+                    course.getEndTime()
+                ));
+            }
+            long expectedCount = expectedCourses.size();
+            long generatedCount = expectedCourses.stream().filter(generatedCourses::contains).count();
+            String status = generatedCount == 0
+                ? "NOT_GENERATED"
+                : generatedCount >= expectedCount ? "COMPLETED" : "PARTIAL";
             weeks.add(new TemplateGenerationWeekViewModal(
                 weekNumber++, weekStart, currentWeekEnd, expectedCount, generatedCount, status
             ));
@@ -93,13 +105,25 @@ public class TemplateCourseGenerationService {
         return weeks;
     }
 
-    private boolean hasMatchingDate(Curriculum curriculum, LocalDate startDate, LocalDate endDate) {
-        for (LocalDate date = startDate; !date.isAfter(endDate); date = date.plusDays(1)) {
-            if (matchesWeek(date, curriculum.getWeek())) {
-                return true;
+    private Set<CourseGenerationKey> expectedCourses(
+        List<Curriculum> curriculums,
+        LocalDate startDate,
+        LocalDate endDate
+    ) {
+        Set<CourseGenerationKey> expected = new LinkedHashSet<>();
+        for (Curriculum curriculum : curriculums) {
+            for (LocalDate date = startDate; !date.isAfter(endDate); date = date.plusDays(1)) {
+                if (matchesWeek(date, curriculum.getWeek())) {
+                    expected.add(new CourseGenerationKey(
+                        curriculum.getId(),
+                        date,
+                        curriculum.getStartTime(),
+                        curriculum.getEndTime()
+                    ));
+                }
             }
         }
-        return false;
+        return expected;
     }
 
     private void generateCoursesForTemplate(Template template, LocalDate startDate, LocalDate endDate) {
@@ -146,4 +170,11 @@ public class TemplateCourseGenerationService {
         DayOfWeek dayOfWeek = date.getDayOfWeek();
         return dayOfWeek.getValue() == week;
     }
+
+    private record CourseGenerationKey(
+        UUID curriculumId,
+        LocalDate date,
+        LocalTime startTime,
+        LocalTime endTime
+    ) {}
 }
