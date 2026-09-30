@@ -2,6 +2,7 @@ package com.neo_morpheus.template_backend.app.HourlyWage;
 
 import com.neo_morpheus.template_backend.app.HourlyWage.Domain.Dto.HourlyWageCalculateModal;
 import com.neo_morpheus.template_backend.common.Annotation.Permission.RequirePermission;
+import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptRequire;
 import com.neo_morpheus.template_backend.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @Tag(name = "Hourly Wage", description = "老師時薪計算 API")
 @RestController
+@DeptRequire
 @RequestMapping("/api/hourly-wages")
 public class HourlyWageController {
 
@@ -34,5 +36,14 @@ public class HourlyWageController {
         @Valid @RequestBody HourlyWageCalculateModal request
     ) {
         return ResponseEntity.ok(ApiResponse.success(hourlyWageService.calculate(request)));
+    }
+
+    @RequirePermission("HOURLY_WAGE:READ")
+    @PostMapping(value = "/calculate/detail", consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<HourlyWageService.WageDetail>> calculateDetail(
+        @Valid @RequestBody HourlyWageCalculateModal request
+    ) {
+        return ResponseEntity.ok(ApiResponse.success(hourlyWageService.calculateDetail(request)));
     }
 }

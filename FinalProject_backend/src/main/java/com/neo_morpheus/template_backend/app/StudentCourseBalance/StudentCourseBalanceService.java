@@ -18,6 +18,8 @@ import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.Duration;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -84,6 +86,39 @@ public class StudentCourseBalanceService {
         recalculateBalances(Set.of(new BalanceKey(studentId, subjectId, teachingMethodId)));
     }
 
+    /** The caller holds the student row lock until its course transaction commits. */
+    public void requireSchedulingHours(UUID studentId, UUID subjectId, UUID teachingMethodId,
+                                       LocalTime startTime, LocalTime endTime, UUID excludedCourseId) {
+        BigDecimal requested = BigDecimal.valueOf(Duration.between(startTime, endTime).toMinutes());
+        BigDecimal available = availableSchedulingMinutes(studentId, subjectId, teachingMethodId, excludedCourseId);
+        if (available.compareTo(requested) < 0) {
+            throw new IllegalArgumentException("已付款課程額度不足：可排 "
+                + available.max(ZERO).divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP)
+                + " 小時，需 " + requested.divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP) + " 小時。");
+        }
+    }
+
+    private BigDecimal availableSchedulingMinutes(UUID studentId, UUID subjectId, UUID teachingMethodId, UUID excludedCourseId) {
+        StudentCourseBalanceSnapshot snapshot = calculateSnapshot(
+            new BalanceKey(studentId, subjectId, teachingMethodId), resolveClassHours());
+        BigDecimal available = snapshot.purchasedHours().subtract(snapshot.consumedHours())
+            .multiply(BigDecimal.valueOf(60));
+        for (CourseAttend attend : courseAttendRepository.findStudentReservations(studentId, subjectId, teachingMethodId)) {
+            BigDecimal registered = attend.getRegisteredHours() == null ? ZERO : attend.getRegisteredHours();
+            if (excludedCourseId != null && excludedCourseId.equals(attend.getCourseId())) {
+                available = available.add(registered.multiply(BigDecimal.valueOf(60)));
+                continue;
+            }
+            Course course = courseRepository.findById(attend.getCourseId()).orElse(null);
+            if (course != null) {
+                BigDecimal unregistered = BigDecimal.valueOf(Duration.between(course.getStartTime(), course.getEndTime()).toMinutes())
+                    .subtract(registered.multiply(BigDecimal.valueOf(60))).max(ZERO);
+                available = available.subtract(unregistered);
+            }
+        }
+        return available;
+    }
+
     @Transactional
     public List<AlertMessageView> listAlertCandidates(Set<UUID> manageableDeptIds) {
         List<StudentCourseBalance> balances = studentCourseBalanceRepository.findPositiveBalancesByDeptIds(manageableDeptIds, ZERO);
@@ -138,6 +173,7 @@ public class StudentCourseBalanceService {
                 teachingMethodId,
                 ZERO
             ).stream()
+            .filter(balance -> availableSchedulingMinutes(balance.getStudentId(), subjectId, teachingMethodId, null).compareTo(ZERO) > 0)
             .map(balance -> studentRepository.findById(balance.getStudentId()).orElse(null))
             .filter(student -> student != null)
             .map(student -> new SelectionView(student.getId(), student.getName()))

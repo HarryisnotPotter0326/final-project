@@ -12,6 +12,7 @@ import com.neo_morpheus.template_backend.app.Teacher.Domain.Teacher;
 import com.neo_morpheus.template_backend.app.Teacher.TeacherRepository;
 import com.neo_morpheus.template_backend.app.TeachingMethod.Domain.TeachingMethod;
 import com.neo_morpheus.template_backend.app.TeachingMethod.TeachingMethodRepository;
+import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptScopeContext;
 import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -52,6 +53,11 @@ public class HourlyWageService {
 
     @Transactional(readOnly = true)
     public BigDecimal calculate(HourlyWageCalculateModal request) {
+        return calculateDetail(request).total();
+    }
+
+    @Transactional(readOnly = true)
+    public WageDetail calculateDetail(HourlyWageCalculateModal request) {
         List<UUID> studentIds = request.studentIds() == null ? List.of() : request.studentIds();
         Set<UUID> uniqueStudentIds = new HashSet<>(studentIds);
         if (uniqueStudentIds.size() != studentIds.size()) {
@@ -68,6 +74,12 @@ public class HourlyWageService {
         if (students.size() != studentIds.size()) {
             throw new EntityNotFoundException("有部分學生找不到。requested=" + studentIds);
         }
+        if (!studentIds.isEmpty()) {
+            Set<UUID> scope = DeptScopeContext.getDeptIds();
+            if (scope.isEmpty() || students.stream().anyMatch(student -> !scope.contains(student.getDeptId()))) {
+                throw new SecurityException("無權限使用此學生資料計算時薪。");
+            }
+        }
 
         UUID teacherLevelId = teacher == null ? null : teacher.getTeacherLevelId();
         UUID teachingMethodId = resolveTeachingMethodId(students.size());
@@ -75,16 +87,33 @@ public class HourlyWageService {
 
         BigDecimal baseFee = lookupBaseFee(request.formal(), teacherLevelId, teachingMethodId, gradeIds);
 
-        BigDecimal raiseTotal = BigDecimal.ZERO;
+        List<AppliedRaise> appliedRaises = new java.util.ArrayList<>();
         for (RaiseRule rule : raiseRuleRepository.findAll()) {
             if (matches(rule, request.teacherId(), uniqueStudentIds, request.formal(),
                 teacherLevelId, request.subjectId())) {
-                raiseTotal = raiseTotal.add(rule.getAmount());
+                appliedRaises.add(new AppliedRaise(rule.getId(), describeRule(rule, teacher, students), rule.getAmount()));
             }
         }
-
-        return baseFee.add(raiseTotal);
+        BigDecimal raiseTotal = appliedRaises.stream().map(AppliedRaise::amount)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        return new WageDetail(baseFee, appliedRaises, baseFee.add(raiseTotal),
+            baseFee.signum() == 0 ? "無適用基本費率" : null);
     }
+
+    private String describeRule(RaiseRule rule, Teacher teacher, List<Student> students) {
+        List<String> conditions = new java.util.ArrayList<>();
+        if (rule.getTeacherId() != null) conditions.add("指定老師：" + (teacher == null ? "未知" : teacher.getName()));
+        if (rule.getStudentId() != null) students.stream()
+            .filter(student -> student.getId().equals(rule.getStudentId()))
+            .findFirst().ifPresent(student -> conditions.add("指定學生：" + student.getName()));
+        if (rule.getFormal() != null) conditions.add(rule.getFormal() + "課");
+        if (rule.getTeacherLevelId() != null) conditions.add("指定教師等級");
+        if (rule.getSubjectId() != null) conditions.add("指定科目");
+        return conditions.isEmpty() ? "所有課程適用" : String.join("、", conditions);
+    }
+
+    public record AppliedRaise(UUID ruleId, String description, BigDecimal amount) {}
+    public record WageDetail(BigDecimal baseFee, List<AppliedRaise> appliedRaises, BigDecimal total, String note) {}
 
     private boolean matches(
         RaiseRule rule,

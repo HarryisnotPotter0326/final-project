@@ -102,6 +102,22 @@ export const routes: Routes = [
         data: { title: '授課紀錄' },
       },
       {
+        path: 'teachers/:id/wage',
+        loadComponent: () =>
+          import('./pages/teacher/teacher-wage/teacher-wage-page.component').then(
+            (m) => m.TeacherWagePageComponent,
+          ),
+        data: { title: '單堂時薪試算' },
+      },
+      {
+        path: 'department-notifications',
+        loadComponent: () =>
+          import('./pages/dashboard/department-notification-inbox/department-notification-inbox-page.component').then(
+            (m) => m.DepartmentNotificationInboxPageComponent,
+          ),
+        data: { title: '分部繳費通知' },
+      },
+      {
         path: 'raise-rules',
         loadComponent: () =>
           import('./pages/raise-rule/raise-rule-query/raise-rule-query-page.component').then(

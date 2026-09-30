@@ -79,6 +79,12 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
         route: '/payment-dashboard',
         accessKey: 'paymentDashboard',
       },
+      {
+        label: '分部繳費通知',
+        icon: 'pi pi-inbox',
+        route: '/department-notifications',
+        accessKey: 'paymentDashboard',
+      },
     ],
   },
   {

@@ -135,6 +135,7 @@ public class CourseService {
                 request.studentIdList(),
                 manageableDeptIds
             );
+            requireSchedulingHours(students, request.subjectId(), request.teachingMethodId(), request.startTime(), request.endTime(), null);
             UUID deptId = resolveCourseDeptId(request.templateId(), students, manageableDeptIds);
             return uuidRetryExecutor.executeWithUuid(id -> {
                 Course course = courseMapper.toEntity(request);
@@ -147,6 +148,8 @@ public class CourseService {
         } catch (EntityNotFoundException ex) {
             throw ex;
         } catch (SecurityException ex) {
+            throw ex;
+        } catch (IllegalArgumentException ex) {
             throw ex;
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("課程建立失敗：資料完整性衝突。", ex);
@@ -367,6 +370,7 @@ public class CourseService {
                 manageableDeptIds
             );
             Course course = findOrThrowInScope(id, manageableDeptIds);
+            requireSchedulingHours(students, request.subjectId(), request.teachingMethodId(), request.startTime(), request.endTime(), id);
             UUID deptId = resolveCourseDeptId(request.templateId(), students, manageableDeptIds);
             reverseStudentAttendBalances(courseAttendRepository.findByCourseId(id));
             courseAttendRepository.deleteByCourseId(id);
@@ -379,6 +383,8 @@ public class CourseService {
         } catch (EntityNotFoundException ex) {
             throw ex;
         } catch (SecurityException ex) {
+            throw ex;
+        } catch (IllegalArgumentException ex) {
             throw ex;
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("課程更新失敗：資料完整性衝突。id=" + id, ex);
@@ -409,6 +415,8 @@ public class CourseService {
             reverseStudentAttendBalances(originalAttends);
             courseAttendRepository.deleteByCourseId(id);
             courseRepository.delete(course);
+            courseAttendRepository.flush();
+            courseRepository.flush();
 
             List<CourseViewModal> result = new ArrayList<>();
             for (CourseSplitModal.SubCourseModal subCourse : request.subCourses()) {
@@ -543,6 +551,8 @@ public class CourseService {
         Template template = templateRepository.findById(curriculum.getTemplateId())
             .orElseThrow(() -> new EntityNotFoundException("找不到課表，id=" + curriculum.getTemplateId()));
         List<Student> students = loadStudentsForGeneration(studentIds, template.getDeptId());
+        requireSchedulingHours(students, curriculum.getSubjectId(), curriculum.getTeachingMethodId(),
+            curriculum.getStartTime(), curriculum.getEndTime(), null);
 
         CourseCreateModal request = new CourseCreateModal(
             DEFAULT_GENERATED_COURSE_TYPE,
@@ -570,6 +580,16 @@ public class CourseService {
     private Course findOrThrow(UUID id) {
         return courseRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("找不到課程，id=" + id));
+    }
+
+    private void requireSchedulingHours(List<Student> students, UUID subjectId, UUID teachingMethodId,
+                                        LocalTime startTime, LocalTime endTime, UUID excludedCourseId) {
+        for (Student student : students.stream().sorted(Comparator.comparing(Student::getId)).toList()) {
+            studentRepository.lockById(student.getId())
+                .orElseThrow(() -> new EntityNotFoundException("找不到學生，id=" + student.getId()));
+            studentCourseBalanceService.requireSchedulingHours(student.getId(), subjectId, teachingMethodId,
+                startTime, endTime, excludedCourseId);
+        }
     }
 
     private Course findOrThrowInScope(UUID id, Set<UUID> manageableDeptIds) {

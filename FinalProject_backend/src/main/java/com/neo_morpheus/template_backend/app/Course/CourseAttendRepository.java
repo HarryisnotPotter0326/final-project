@@ -11,6 +11,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface CourseAttendRepository extends JpaRepository<CourseAttend, UUID> {
+    @Query("""
+        select ca from CourseAttend ca join Course c on c.id = ca.courseId
+        where ca.role = com.neo_morpheus.template_backend.common.AttendanceType.Student
+          and ca.personId = :studentId and c.subjectId = :subjectId
+          and c.teachingMethodId = :teachingMethodId
+        """)
+    List<CourseAttend> findStudentReservations(
+        @Param("studentId") UUID studentId,
+        @Param("subjectId") UUID subjectId,
+        @Param("teachingMethodId") UUID teachingMethodId
+    );
     List<CourseAttend> findByCourseId(UUID courseId);
 
     List<CourseAttend> findByCourseIdIn(List<UUID> courseIds);

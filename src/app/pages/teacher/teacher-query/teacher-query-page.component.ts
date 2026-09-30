@@ -108,6 +108,11 @@ export class TeacherQueryPageComponent {
   protected readonly actions: DataListAction<TeacherRow>[] = [
     { label: '查看', severity: 'info', onClick: (row) => this.onView(row) },
     { label: '修改', severity: 'success', onClick: (row) => this.onEdit(row) },
+    {
+      label: '時薪試算',
+      severity: 'help',
+      onClick: (row) => void this.router.navigate(['/teachers', row.id, 'wage']),
+    },
   ];
 
   protected readonly pageInfoText = computed(() => {

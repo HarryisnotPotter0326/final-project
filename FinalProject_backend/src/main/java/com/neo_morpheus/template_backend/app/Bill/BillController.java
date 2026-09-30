@@ -1,6 +1,7 @@
 package com.neo_morpheus.template_backend.app.Bill;
 
 import com.neo_morpheus.template_backend.app.Bill.Domain.Bill;
+import com.neo_morpheus.template_backend.app.Bill.Domain.BillDepartmentNotification;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillHistoryDetailViewModal;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillCreateModal;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillHistoryViewModal;
@@ -52,12 +53,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class BillController {
 
     private final BillService billService;
+    private final BillDepartmentNotificationService departmentNotifications;
 
     String TUITION_FEE_FILE_NAME = "學費單.xlsm";
     String RECEIPTS_FILE_NAME = "收據.xlsx";
 
-    public BillController(BillService billService) {
+    public BillController(BillService billService, BillDepartmentNotificationService departmentNotifications) {
         this.billService = billService;
+        this.departmentNotifications = departmentNotifications;
     }
 
     @RequirePermission("BILL:CREATE")
@@ -94,8 +97,20 @@ public class BillController {
     public ResponseEntity<ApiResponse<Void>> markDepartmentMessageSent(
         @Valid @RequestBody BillMarkDepartmentMessageSentModal request
     ) {
-        billService.markDepartmentMessageSent(request.idList());
+        departmentNotifications.deliver(request.idList());
         return ResponseEntity.ok(ApiResponse.success(null));
+    }
+
+    @RequirePermission("BILL:READ")
+    @GetMapping(value = "/{id}/message/department", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<List<BillDepartmentNotification>>> departmentNotificationHistory(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success(departmentNotifications.history(id)));
+    }
+
+    @RequirePermission("BILL:READ")
+    @GetMapping(value = "/message/department/inbox", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<List<BillDepartmentNotification>>> departmentNotificationInbox() {
+        return ResponseEntity.ok(ApiResponse.success(departmentNotifications.inbox()));
     }
 
     @RequirePermission("BILL:UPDATE")
