@@ -7,3 +7,9 @@
 - source_spec: `__bmad-output/implementation-artifacts/spec-course-billing-notification-wage-dashboard.md`
   summary: 改善選生 API，依欲排時長篩選並為通知收件匣加入分頁。
   evidence: 目前選生 API 僅篩選可用額度大於零，儲存時仍由後端阻擋不足；收件匣一次載入全部紀錄。
+- source_spec: `__bmad-output/implementation-artifacts/spec-remove-login-captcha.md`
+  summary: 若要徹底退役後端圖形驗證碼，需刪除設定覆寫風險、舊登入 DTO 欄位、驗證碼端點與產生器。
+  evidence: 本次兩份環境設定已停用，但後端仍保留可由外部設定重新啟用的驗證碼流程。
+- source_spec: `__bmad-output/implementation-artifacts/spec-remove-login-captcha.md`
+  summary: 以實際後端環境驗證只送帳密的登入，並補忘記密碼 Email 驗證碼測試。
+  evidence: 前端 HTTP 請求測試已通過；目前無可用資料庫進行真實登入整合測試，忘記密碼流程未在此變更。

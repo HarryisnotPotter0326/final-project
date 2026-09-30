@@ -78,7 +78,6 @@ export function apiDelete<T>(path: string, options: ApiOptions = {}): Observable
 
 export const ApiEndpoints = {
   auth: {
-    captcha: () => '/api/auth/captcha',
     login: () => '/api/auth/login',
     refresh: () => '/api/auth/refresh',
     logout: () => '/api/auth/logout',
