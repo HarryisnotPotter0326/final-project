@@ -35,6 +35,8 @@ const ROUTE_LABELS: Record<string, string> = {
   'raise-rules': '加薪規則查詢',
   'tuition-drafts': '學費工作底稿查詢',
   'payment-dashboard': '繳費儀表板',
+  'department-notifications': '分部繳費通知',
+  'semester-transfer': '學年轉換設定',
   'course-templates': '課表模板查詢',
   courses: '課程查詢',
   profile: '身份設定',
@@ -138,6 +140,12 @@ export class LayoutHeaderComponent implements AfterViewInit {
       case 'payment-dashboard':
         items.push({ label: '繳費儀表板', route: '/payment-dashboard' });
         break;
+      case 'department-notifications':
+        items.push({ label: '分部繳費通知', route: '/department-notifications' });
+        break;
+      case 'semester-transfer':
+        items.push({ label: '學年轉換設定', route: '/semester-transfer' });
+        break;
       case 'course-templates':
         items.push(...this.buildCourseTemplatesBreadcrumbs(segments));
         break;
@@ -193,6 +201,11 @@ export class LayoutHeaderComponent implements AfterViewInit {
     if (segments.length >= 3 && segments[2] === 'teaching-records') {
       items.push({ label: '查看老師', route: `/teachers/${segments[1]}` });
       items.push({ label: '授課紀錄', route: `/teachers/${segments[1]}/teaching-records` });
+      return items;
+    }
+    if (segments.length >= 3 && segments[2] === 'wage') {
+      items.push({ label: '查看老師', route: `/teachers/${segments[1]}` });
+      items.push({ label: '單堂時薪試算', route: `/teachers/${segments[1]}/wage` });
       return items;
     }
 

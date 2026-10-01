@@ -12,7 +12,7 @@
   <ng-content select="[shell-tabs]"></ng-content>
 
   @if (errorMessage) {
-    <div class="hint error">{{ errorMessage }}</div>
+    <div class="hint error" role="alert">{{ errorMessage }}</div>
   }
 
   <div class="card">

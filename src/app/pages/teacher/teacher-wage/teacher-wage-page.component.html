@@ -1,0 +1,138 @@
+<app-form-page-shell title="單堂時薪試算" [errorMessage]="error()">
+  <div shell-actions>
+    <button
+      pButton
+      type="button"
+      icon="pi pi-arrow-left"
+      label="返回老師查詢"
+      (click)="backToTeachers()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      icon="pi pi-calculator"
+      label="計算時薪"
+      severity="success"
+      [loading]="isCalculating()"
+      [disabled]="isCalculating()"
+      (click)="calculate()"
+    ></button>
+  </div>
+
+  <div shell-body class="wage-content">
+    <p class="description">
+      選擇課程條件，查看這一堂課的基本費、適用加薪與合計；此試算不代表歷史結薪。
+    </p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="wage-teacher">老師</label>
+        <p-select
+          inputId="wage-teacher"
+          name="teacherId"
+          [options]="teacherOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="teacherId"
+          (ngModelChange)="invalidate()"
+          placeholder="選擇老師"
+          [filter]="true"
+          appendTo="body"
+        ></p-select>
+      </div>
+
+      <div class="field">
+        <label for="wage-formal">課程類別</label>
+        <p-select
+          inputId="wage-formal"
+          name="formal"
+          [options]="formalOptions"
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="formal"
+          (ngModelChange)="invalidate()"
+          appendTo="body"
+        ></p-select>
+      </div>
+
+      <div class="field">
+        <label for="wage-subject">科目</label>
+        <p-select
+          inputId="wage-subject"
+          name="subjectId"
+          [options]="subjectOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [(ngModel)]="subjectId"
+          (ngModelChange)="invalidate()"
+          placeholder="選擇科目"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+        ></p-select>
+      </div>
+
+      <div class="field">
+        <label for="wage-student-one">學生一</label>
+        <p-select
+          inputId="wage-student-one"
+          name="studentOne"
+          [options]="studentOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="studentIds[0]"
+          (ngModelChange)="setStudent(0, $event)"
+          placeholder="選擇學生"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+        ></p-select>
+      </div>
+
+      <div class="field">
+        <label for="wage-student-two">學生二（選填）</label>
+        <p-select
+          inputId="wage-student-two"
+          name="studentTwo"
+          [options]="studentOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="studentIds[1]"
+          (ngModelChange)="setStudent(1, $event)"
+          placeholder="一對二課程再選擇"
+          [showClear]="true"
+          [filter]="true"
+          [disabled]="!studentIds[0]"
+          appendTo="body"
+        ></p-select>
+      </div>
+    </div>
+
+    @if (detail(); as result) {
+      <section class="result" aria-label="時薪計算結果">
+        <div class="result__heading">
+          <h2>計算明細</h2>
+          <span>單堂時薪</span>
+        </div>
+        <div class="result__row">
+          <span>基本費</span
+          ><strong>{{ result.baseFee | currency: 'TWD' : 'symbol-narrow' }}</strong>
+        </div>
+        @for (raise of result.appliedRaises; track raise.ruleId) {
+          <div class="result__row">
+            <span>{{ raise.description }}</span
+            ><strong>+{{ raise.amount | currency: 'TWD' : 'symbol-narrow' }}</strong>
+          </div>
+        } @empty {
+          <p class="result__empty">無適用加薪規則</p>
+        }
+        <div class="result__total">
+          <span>合計</span><strong>{{ result.total | currency: 'TWD' : 'symbol-narrow' }}</strong>
+        </div>
+        @if (result.note) {
+          <p class="result__note">{{ result.note }}</p>
+        }
+      </section>
+    }
+  </div>
+</app-form-page-shell>
