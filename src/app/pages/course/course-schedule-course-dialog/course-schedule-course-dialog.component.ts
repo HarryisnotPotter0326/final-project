@@ -379,7 +379,7 @@ export class CourseScheduleCourseDialogComponent {
 
   private findAttendHours(type: 'Teacher' | 'Student', personId: string, fallback: number): number {
     const attend = this.attends.find((item) => item.role === type && item.personId === personId);
-    return attend?.attendHours && attend.attendHours > 0 ? attend.attendHours : fallback;
+    return attend?.attendHours ?? fallback;
   }
 
   private calculateHours(startTime: string, endTime: string): number {

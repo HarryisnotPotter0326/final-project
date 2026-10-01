@@ -472,9 +472,8 @@ public class CourseService {
 
         Set<String> requestKeys = new LinkedHashSet<>();
         List<CourseAttend> matchedAttends = new ArrayList<>();
-
         for (CourseAttendanceUpdateItemModal item : updates) {
-            validateAttendanceItem(item);
+            validateAttendanceItem(item, course);
             AttendanceType normalizedRole = item.type();
             String key = buildAttendanceKey(normalizedRole, item.personId());
             if (!requestKeys.add(key)) {
@@ -484,6 +483,12 @@ public class CourseService {
             if (attend == null) {
                 throw new EntityNotFoundException("找不到課程簽到資料。courseId=" + courseId + ", type=" + item.type() + ", personId=" + item.personId());
             }
+            matchedAttends.add(attend);
+        }
+
+        for (int index = 0; index < updates.size(); index++) {
+            CourseAttendanceUpdateItemModal item = updates.get(index);
+            CourseAttend attend = matchedAttends.get(index);
             attend.setAttendStatus(item.status());
             attend.setAttendHours(item.hours().setScale(2));
             if (AttendanceType.Student == attend.getRole()) {
@@ -496,7 +501,6 @@ public class CourseService {
                 attend.setRegisteredHours(ZERO_HOURS);
                 attend.setIsRegistered(Boolean.FALSE);
             }
-            matchedAttends.add(attend);
         }
 
         List<CourseAttend> saved = courseAttendRepository.saveAll(matchedAttends);
@@ -624,7 +628,7 @@ public class CourseService {
         return loadStudents(studentIdList, manageableDeptIds);
     }
 
-    private void validateAttendanceItem(CourseAttendanceUpdateItemModal item) {
+    private void validateAttendanceItem(CourseAttendanceUpdateItemModal item, Course course) {
         if (item.type() == null) {
             throw new IllegalArgumentException("type 不可為空");
         }
@@ -633,6 +637,10 @@ public class CourseService {
         }
         if (item.hours() == null || item.hours().compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("hours 不可小於 0");
+        }
+        long courseSeconds = Duration.between(course.getStartTime(), course.getEndTime()).getSeconds();
+        if (item.hours().multiply(BigDecimal.valueOf(3600)).compareTo(BigDecimal.valueOf(courseSeconds)) > 0) {
+            throw new IllegalArgumentException("點名時數不可超過課程長度");
         }
     }
 

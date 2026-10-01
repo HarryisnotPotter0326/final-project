@@ -9,6 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:once": "ng test --watch=false",
+    "test:quality": "npm run test:once && node --test scripts/read-only-load.test.mjs",
     "prepare": "husky"
   },
   "prettier": {
