@@ -13,3 +13,6 @@
 - source_spec: `__bmad-output/implementation-artifacts/spec-remove-login-captcha.md`
   summary: 以實際後端環境驗證只送帳密的登入，並補忘記密碼 Email 驗證碼測試。
   evidence: 前端 HTTP 請求測試已通過；目前無可用資料庫進行真實登入整合測試，忘記密碼流程未在此變更。
+- source_spec: `__bmad-output/implementation-artifacts/spec-payment-title-notification-labels.md`
+  summary: 為通知操作者建立投遞當下的姓名快照，避免帳號改名影響歷史紀錄的顯示。
+  evidence: 目前通知資料僅有 sentBy UUID，查詢時會讀取使用者現名；需要新增持久化欄位及遷移策略。

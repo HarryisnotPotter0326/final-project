@@ -3,6 +3,7 @@ package com.neo_morpheus.template_backend.app.Bill;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Bill;
 import com.neo_morpheus.template_backend.app.Bill.Domain.BillDepartmentNotification;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillHistoryDetailViewModal;
+import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillDepartmentNotificationView;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillCreateModal;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillHistoryViewModal;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillListViewModal;
@@ -19,11 +20,15 @@ import com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillViewModal;
 import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptRequire;
 import com.neo_morpheus.template_backend.common.Annotation.Permission.RequirePermission;
 import com.neo_morpheus.template_backend.common.ApiResponse;
+import com.neo_morpheus.template_backend.app.User.UserRepository;
+import com.neo_morpheus.template_backend.app.User.Domain.User;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.UUID;
 import java.nio.charset.StandardCharsets;
 import org.springframework.data.domain.Page;
@@ -54,13 +59,16 @@ public class BillController {
 
     private final BillService billService;
     private final BillDepartmentNotificationService departmentNotifications;
+    private final UserRepository users;
 
     String TUITION_FEE_FILE_NAME = "學費單.xlsm";
     String RECEIPTS_FILE_NAME = "收據.xlsx";
 
-    public BillController(BillService billService, BillDepartmentNotificationService departmentNotifications) {
+    public BillController(BillService billService, BillDepartmentNotificationService departmentNotifications,
+                          UserRepository users) {
         this.billService = billService;
         this.departmentNotifications = departmentNotifications;
+        this.users = users;
     }
 
     @RequirePermission("BILL:CREATE")
@@ -103,14 +111,22 @@ public class BillController {
 
     @RequirePermission("BILL:READ")
     @GetMapping(value = "/{id}/message/department", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<List<BillDepartmentNotification>>> departmentNotificationHistory(@PathVariable UUID id) {
-        return ResponseEntity.ok(ApiResponse.success(departmentNotifications.history(id)));
+    public ResponseEntity<ApiResponse<List<BillDepartmentNotificationView>>> departmentNotificationHistory(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success(notificationViews(departmentNotifications.history(id))));
     }
 
     @RequirePermission("BILL:READ")
     @GetMapping(value = "/message/department/inbox", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<List<BillDepartmentNotification>>> departmentNotificationInbox() {
-        return ResponseEntity.ok(ApiResponse.success(departmentNotifications.inbox()));
+    public ResponseEntity<ApiResponse<List<BillDepartmentNotificationView>>> departmentNotificationInbox() {
+        return ResponseEntity.ok(ApiResponse.success(notificationViews(departmentNotifications.inbox())));
+    }
+
+    private List<BillDepartmentNotificationView> notificationViews(List<BillDepartmentNotification> entries) {
+        Map<UUID, String> names = users.findAllById(entries.stream().map(BillDepartmentNotification::getSentBy)
+            .filter(java.util.Objects::nonNull).distinct().toList()).stream()
+            .collect(Collectors.toMap(User::getId, User::getName));
+        return entries.stream().map(entry -> BillDepartmentNotificationView.from(entry,
+            names.getOrDefault(entry.getSentBy(), "未知操作者"))).toList();
     }
 
     @RequirePermission("BILL:UPDATE")

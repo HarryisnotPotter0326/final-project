@@ -26,7 +26,7 @@ public class BillDepartmentNotificationAuditService {
         entry.setSentAt(LocalDateTime.now());
         entry.setSentBy(SecurityContextUtil.getUserId());
         entry.setStatus("失敗");
-        entry.setContent("繳費單 " + billId + " 投遞失敗：" + reason);
+        entry.setContent("繳費單投遞失敗：" + reason);
         repository.save(entry);
     }
 }

@@ -48,7 +48,7 @@ export class DepartmentNotificationInboxPageComponent {
       width: '170px',
     },
     { header: '狀態', field: 'status', width: '90px' },
-    { header: '操作者', field: 'sentBy', width: '200px' },
+    { header: '操作者', field: 'sentByName', width: '200px' },
   ];
   protected readonly actions: DataListAction<DepartmentNotification>[] = [
     { label: '查看繳費單', severity: 'secondary', onClick: (row) => this.openBill(row) },

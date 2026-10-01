@@ -41,6 +41,7 @@ export type DepartmentNotification = {
   deptId: string;
   sentAt: string;
   sentBy: string;
+  sentByName: string;
   status: string;
   content: string;
 };

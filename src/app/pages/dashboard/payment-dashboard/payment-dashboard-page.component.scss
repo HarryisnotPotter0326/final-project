@@ -15,6 +15,10 @@
   box-sizing: border-box;
 }
 
+.page > app-page-title {
+  align-self: stretch;
+}
+
 .bulk-actions {
   display: flex;
   align-items: center;

@@ -78,6 +78,7 @@ class BillDepartmentNotificationServiceTest {
         Student student = new Student();
         student.setId(studentId);
         student.setDeptId(deptId);
+        student.setName("王小明");
         Bill bill = new Bill();
         bill.setId(billId);
         bill.setStudent(student);
@@ -86,7 +87,7 @@ class BillDepartmentNotificationServiceTest {
         var service = new BillDepartmentNotificationService(bills, notifications, audit, deptClosure);
         assertThatThrownBy(() -> service.deliver(List.of(billId)))
             .isInstanceOf(IllegalStateException.class).hasMessageContaining("投遞儲存失敗");
-        verify(audit).recordFailure(billId, studentId, deptId, "批次投遞失敗，已回滾：投遞儲存失敗");
+        verify(audit).recordFailure(billId, studentId, deptId, "學生 王小明，批次投遞失敗，已回滾：投遞儲存失敗");
     }
 
     @Test

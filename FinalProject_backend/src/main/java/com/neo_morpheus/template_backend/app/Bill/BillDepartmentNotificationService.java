@@ -49,7 +49,7 @@ public class BillDepartmentNotificationService {
             notification.setSentAt(LocalDateTime.now());
             notification.setSentBy(SecurityContextUtil.getUserId());
             notification.setStatus("已投遞");
-            notification.setContent("繳費單 " + id + "：學生 " + bill.getStudent().getName()
+            notification.setContent("繳費單：學生 " + bill.getStudent().getName()
                 + "，金額 " + bill.getTotalFee() + "，繳費期限 " + bill.getPaymentDeadline());
             notifications.saveAndFlush(notification);
             bill.setBranchNotified(true);
@@ -59,7 +59,7 @@ public class BillDepartmentNotificationService {
             for (Bill bill : batch) {
                 try {
                     audit.recordFailure(bill.getId(), bill.getStudent().getId(), bill.getStudent().getDeptId(),
-                        "批次投遞失敗，已回滾：" + ex.getMessage());
+                        "學生 " + bill.getStudent().getName() + "，批次投遞失敗，已回滾：" + ex.getMessage());
                 } catch (RuntimeException auditFailure) {
                     ex.addSuppressed(auditFailure);
                 }
