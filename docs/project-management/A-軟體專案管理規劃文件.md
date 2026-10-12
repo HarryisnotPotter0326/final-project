@@ -333,7 +333,7 @@
 2. **業務操作介面**（首頁統計、主檔維護、老師與加薪規則、時薪試算、學生與繳費單、課表模板、課程行事曆、點名與拆課、繳費儀表板、分部繳費通知）。
 3. **總部專屬介面**（學年轉換設定，以 `headquartersGuard` 限制僅總部可進入）。
 4. **後端 Spring Boot 4 系統**（Controller / Service / Repository 分層架構，32 個業務模組）。
-5. **資料庫 Schema**（PostgreSQL 16，以 Liquibase 建立；41 個 JPA 實體對應資料表，另有 `group_permission`、`role_permission` 關聯表與 `permission_seed` 種子表，如 `STUDENT`、`TEACHER`、`COURSE`、`TEMPLATE`、`CURRICULUM`、`BILL`、`BILL_ITEM`、`BILL_REFUND`、`TUITION_FEE_VERSION`、`STUDENT_COURSE_BALANCE`、`USER`、`ROLE`、`DEPT`…）。
+5. **資料庫 Schema**（PostgreSQL 16，以 Liquibase 建立；40 個 JPA 實體對應資料表，另有 `group_permission`、`role_permission` 關聯表與 `permission_seed` 種子表，如 `STUDENT`、`TEACHER`、`COURSE`、`TEMPLATE`、`CURRICULUM`、`BILL`、`BILL_ITEM`、`BILL_REFUND`、`TUITION_FEE_VERSION`、`STUDENT_COURSE_BALANCE`、`USER`、`ROLE`、`DEPT`…）。
 6. **安全與稽核模組**（JWT 驗證、Email 驗證碼重設密碼、角色權限、分部範圍隔離、Operation Log）。
 7. **課堂餘額管理**（`STUDENT_COURSE_BALANCE` + `STUDENT_CLASS_BALANCE_LEDGER` 流水帳，排課額度檢查）。
 8. **自動排程**（每日自動開立續費繳費單、學年轉換自動執行）。
