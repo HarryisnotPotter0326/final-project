@@ -97,7 +97,7 @@
 1. 於首頁檢視本月學生數、本月收益、近 12 個月趨勢與分部待辦統計。
 2. 維護學費工作底稿版本與內容、加薪規則等計費與薪資規則。
 3. 設定並執行學年轉換（依年級排序將學生升至下一年級），此功能僅限總部身分使用。
-4. 維護分部組織與助理帳號。
+4. 維護分部組織，並以「新增助理」建立所有使用者帳號（系統不開放自行註冊）。
 
 因此，總部管理者最在乎的是「**全局掌握**」、「**規則一致**」與「**權限可控**」。
 
@@ -156,8 +156,8 @@
 | 功能 | 說明 | 前端 | 後端 API |
 | --- | --- | --- | --- |
 | 登入／登出 | 帳號密碼登入，採 JWT Access Token 與 Refresh Token；Token 到期時自動刷新。 | `/login` | `POST /api/auth/login`、`/refresh`、`/logout` |
-| 忘記密碼 | 以 Email 寄送驗證碼，輸入驗證碼後重設密碼。 | `/forgot-password` | `GET /api/auth/password/change/code`、`POST /api/auth/password/change` |
-| 頁面存取控管 | 依目前角色與分部載入可用選單與路由；未登入導回登入頁；學年轉換頁僅限總部。 | `authGuard`、`headquartersGuard` | `GET /api/frontend-route-access` |
+| 帳號建立與密碼重設 | 系統不開放自行註冊；帳號一律由總部於「助理管理」新增（帳號、密碼、角色、所屬分部、狀態）。使用者忘記密碼時，由總部於修改助理頁重設密碼；停用帳號則將狀態改為停用。 | `/assistants/new`、`/assistants/:id/edit` | `POST /api/users`、`PUT /api/users/{id}` |
+| 頁面存取控管 | 依目前角色與分部載入可用選單與路由：「系統管理員」角色開放全部頁面，其他角色依 `frontend_route_access_rule` 的設定開放，未設定者只能看到首頁；未登入導回登入頁；學年轉換頁僅限總部。 | `authGuard`、`headquartersGuard` | `GET /api/frontend-route-access` |
 | API 權限與分部範圍 | 每支業務 API 以 `@RequirePermission` 檢查權限，持有分部資料者再以分部範圍（`user_role_dept`、`dept_closure`）限制查詢。 | — | 全部業務 Controller |
 
 ### （二）首頁
@@ -172,7 +172,7 @@
 
 | 功能 | 說明 | 前端 | 後端 API |
 | --- | --- | --- | --- |
-| 助理管理 | 維護助理帳號，設定所屬分部與角色。 | `/assistants` | `/api/users`、`/api/roles/selections`、`/api/depts/selections` |
+| 助理管理 | 系統唯一的帳號建立入口。設定姓名、帳號、密碼、角色、所屬分部、狀態與備註，並可查看最後登入時間。 | `/assistants` | `/api/users`、`/api/roles/selections`、`/api/depts/selections` |
 | 分部管理 | 維護分部組織資料。 | `/departments` | `/api/depts` |
 | 學校管理 | 維護學生就讀學校。 | `/schools` | `/api/schools` |
 | 科目管理 | 維護授課科目。 | `/subjects` | `/api/subjects` |
@@ -193,7 +193,7 @@
 | --- | --- | --- | --- |
 | 學生管理 | 查詢、新增、檢視、修改、刪除學生，設定學校、年級與適用學費版本。 | `/students` | `/api/students` |
 | 學生課表 | 以行事曆檢視單一學生課程，可新增、修改、刪除課程，並可建立學生課表模板。 | `/students/:id/schedules` | `/api/course`、`/api/course/schedule` |
-| 繳費單管理 | 依學費工作底稿與週堂數、教師等級、授課方式試算學費，開立、檢視、修改、刪除繳費單。 | `/students/:studentId/bills` | `/api/bills`、`POST /api/bills/fee/tuition` |
+| 繳費單管理 | 每列明細選定科目、授課方式、週堂數與教師等級後，依學費工作底稿自動試算學費，可另填補充費；開立、檢視、修改、刪除繳費單。 | `/students/:studentId/bills` | `/api/bills`、`POST /api/bills/fee/tuition` |
 | 匯入歷史繳費單 | 選擇過去的繳費單版本作為範本，建立新繳費單。 | `/students/:studentId/bills/new/history` | `/api/bills/students/{id}/history`、`/api/bills/history/{historyId}/{version}` |
 | 列印繳費單與收據 | 勾選多筆繳費單，批次產生繳費單與收據 Excel 檔。 | 繳費單列表、繳費儀表板 | `POST /api/bills/file/tuition-fee`、`/file/reciepts` |
 
@@ -249,6 +249,8 @@
 | 課程提醒訊息 | `GET /api/template/curriculum/alert-message` | 前端未使用 |
 | 繳費統計 | `GET /api/bills/stat` | 前端已定義路徑但未使用 |
 | 登入驗證碼 | `GET /api/auth/captcha` | 後端預設關閉（`captcha-enabled: false`），前端未顯示 |
+| 忘記密碼（Email 驗證碼重設） | `GET /api/auth/password/change/code`、`POST /api/auth/password/change` | `/forgot-password` 頁面仍保留，但登入頁入口已移除，改由總部重設密碼 |
+| 自行註冊 | — | 登入頁的註冊功能已移除，帳號改由總部新增 |
 | 老師授課紀錄 | — | `/teachers/:id/teaching-records` 為空白頁 |
 
 功能設計的重點在於「**降低人工流程並保護金額規則**」，協助行政人員以最少操作完成最大量的工作，同時確保計費、排課額度與學年轉換由系統統一執行。
@@ -334,7 +336,7 @@
 3. **總部專屬介面**（學年轉換設定，以 `headquartersGuard` 限制僅總部可進入）。
 4. **後端 Spring Boot 4 系統**（Controller / Service / Repository 分層架構，32 個業務模組）。
 5. **資料庫 Schema**（PostgreSQL 16，以 Liquibase 建立；40 個 JPA 實體對應資料表，另有 `group_permission`、`role_permission` 關聯表與 `permission_seed` 種子表，如 `STUDENT`、`TEACHER`、`COURSE`、`TEMPLATE`、`CURRICULUM`、`BILL`、`BILL_ITEM`、`BILL_REFUND`、`TUITION_FEE_VERSION`、`STUDENT_COURSE_BALANCE`、`USER`、`ROLE`、`DEPT`…）。
-6. **安全與稽核模組**（JWT 驗證、Email 驗證碼重設密碼、角色權限、分部範圍隔離、Operation Log）。
+6. **安全與稽核模組**（JWT 驗證、總部集中建立帳號、角色權限、分部範圍隔離、Operation Log）。
 7. **課堂餘額管理**（`STUDENT_COURSE_BALANCE` + `STUDENT_CLASS_BALANCE_LEDGER` 流水帳，排課額度檢查）。
 8. **自動排程**（每日自動開立續費繳費單、學年轉換自動執行）。
 9. **部署設定**（Dockerfile、Docker Compose、Nginx 反向代理、Redis 快取）。

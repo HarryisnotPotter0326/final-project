@@ -62,7 +62,7 @@ flowchart LR
 - **分部行政人員與助理**：透過瀏覽器維護其可管理分部內的學生、老師與主檔資料，以課表模板建立課程、點名與拆課，開立繳費單、列印繳費單與收據，並發送家長與分部繳費通知。
 - **總部管理者**：除上述功能外，可透過分部階層（`dept_closure`）管理所有下層分部資料，維護學費工作底稿與加薪規則，並獨有學年轉換設定與執行權限。
 
-系統依「角色 → 權限」與「使用者 → 角色 → 分部」兩條關係設計差異化的選單與資料範圍：前端依權限動態顯示選單與路由，後端再於每支 API 檢查權限與分部範圍，確保每位使用者只能完成其職責內的任務。
+系統**不開放自行註冊**，所有使用者帳號都由總部在「助理管理」中新增，並指定角色與所屬分部；使用者忘記密碼時，同樣由總部於修改助理頁重設。系統依「角色 → 權限」與「使用者 → 角色 → 分部」兩條關係設計差異化的選單與資料範圍：前端依權限動態顯示選單與路由，後端再於每支 API 檢查權限與分部範圍，確保每位使用者只能完成其職責內的任務。
 
 ---
 
@@ -74,7 +74,7 @@ flowchart LR
 flowchart TB
     subgraph Client["前端層（瀏覽器）"]
         SPA["Angular 21 單頁應用程式<br/>PrimeNG 元件 / 延遲載入路由"]
-        INT["HTTP 攔截器<br/>mockApi → loading → auth"]
+        INT["HTTP 攔截器<br/>loading → auth"]
         SPA --> INT
     end
 
@@ -104,18 +104,13 @@ flowchart TB
 
     subgraph Data["資料庫層"]
         PG[("PostgreSQL 16<br/>Liquibase 版本控管")]
-        RD[("Redis 7<br/>主檔快取 / Refresh Token<br/>驗證碼 / 重設密碼碼")]
-    end
-
-    subgraph Ext["外部服務"]
-        SMTP["SMTP 郵件伺服器<br/>忘記密碼驗證碼"]
+        RD[("Redis 7<br/>主檔快取 / Refresh Token<br/>登入失敗次數")]
     end
 
     INT -- "HTTPS / REST + JWT" --> NGX
     NGX -- "proxy_pass :8080" --> JWTF
     REPO -- "JDBC / Hibernate" --> PG
     SVC -- "Spring Cache / ReactiveStringRedisTemplate" --> RD
-    SVC -- "JavaMailSender" --> SMTP
 ```
 
 本系統整體採用**前後端分離之三層式架構**，將使用者介面、應用程式邏輯與資料儲存明確區隔，以提升系統的可維護性、擴充性與安全性。系統主要可分為前端層、後端應用層與資料庫層，各層所使用之技術與職責說明如下。
@@ -124,7 +119,7 @@ flowchart TB
 
 第二，**後端應用層為系統核心**，負責**處理所有商業邏輯與系統流程**。本系統後端**採用 Java 17 搭配 Spring Boot 4 框架建構**，內部依職責劃分為 **Controller 層、Service 層與 Repository 層**，並依業務領域切分為 32 個模組（如 `Student`、`Course`、`Bill`、`Template`、`SemesterTransfer`）。後端同時負責**使用者身分驗證與授權（JWT + Spring Security）**，並以 AOP 切面在每支 API 執行前檢查功能權限與分部資料範圍。週期性工作（自動開立續費繳費單、學年轉換）由 Spring `@Scheduled` 排程器在背景執行。
 
-最後，**資料庫層負責系統所有資料的持久化儲存**。本系統**採用 PostgreSQL 16 作為關聯式資料庫，儲存學生、老師、課程、課表模板、繳費單、學費版本、課程餘額、使用者權限與操作紀錄等資料**，透過 **Spring Data JPA（Hibernate）存取，並以 Liquibase 進行資料表版本控管**。系統同時**搭配 Redis 7**，作為年級、科目、授課方式、教師等級、週堂數等主檔的快取，並儲存 Refresh Token、登入驗證碼、登入失敗次數與重設密碼驗證碼等具時效性的資料，降低主資料庫存取壓力。
+最後，**資料庫層負責系統所有資料的持久化儲存**。本系統**採用 PostgreSQL 16 作為關聯式資料庫，儲存學生、老師、課程、課表模板、繳費單、學費版本、課程餘額、使用者權限與操作紀錄等資料**，透過 **Spring Data JPA（Hibernate）存取，並以 Liquibase 進行資料表版本控管**。系統同時**搭配 Redis 7**，作為年級、科目、授課方式、教師等級、週堂數等主檔的快取，並儲存 Refresh Token 與登入失敗次數等具時效性的資料，降低主資料庫存取壓力。
 
 ### （一）Nginx 反向代理（系統入口）
 
@@ -171,7 +166,7 @@ flowchart TB
    - **資料一致性**：排課前以 `StudentRepository.lockById`（`PESSIMISTIC_WRITE`，即 `SELECT ... FOR UPDATE`）鎖定學生資料列，並依學生 ID 排序後依序加鎖，避免多人同時排課時超額或死結。
    - **分部範圍限制**：由 `DeptScopeService` 解析目前角色可管理的分部（含 `dept_closure` 所有下層分部），查詢時以 `findByIdAndDeptIdIn` 或分部 Specification 過濾。
    - **快取管理**：年級、科目、授課方式、教師等級、週堂數等主檔以 `@Cacheable`／`@CacheEvict` 存取 Redis 快取。
-   - 呼叫 Repository 執行資料庫操作，呼叫 `MailUtils` 寄送忘記密碼郵件。
+   - 呼叫 Repository 執行資料庫操作。
 3. **例外處理**
    - Service 拋出的例外由 `GlobalExceptionHandler` 統一轉為 `ApiResponse` 錯誤格式：
 
@@ -187,7 +182,7 @@ flowchart TB
 
 4. **跨表流程例子**
    - **排課**：鎖定學生資料列 → 計算「已付款時數 − 已消耗時數 − 已預約時數」→ 額度足夠才建立 `course`。
-   - **開立繳費單**：試算學費 → 儲存 `bill` 與 `bill_item` → 建立 `bill_history` 版本快照 → 重新計算 `student_course_balance` → 寫入 `student_class_balance_ledger` 流水帳。
+   - **開立繳費單**：每列明細選定科目、授課方式、週堂數與教師等級後，由試算 API（`POST /api/bills/fee/tuition`）帶入學費 → 儲存 `bill` 與 `bill_item` → 建立 `bill_history` 版本快照 → 重新計算 `student_course_balance` → 寫入 `student_class_balance_ledger` 流水帳。
    - **點名**：驗證點名名單不重複、時數不超過課程長度 → 儲存 `course_attend` → 同步該學生在該科目與授課方式下的課程餘額。
    - **學年轉換**：檢查總部身分與 `semester_transfer_history` 本年度是否已執行 → 依年級排序建立「目前年級 → 下一年級」對照 → 批次更新 `student.grade_id` → 寫入轉換紀錄。
 
@@ -228,11 +223,11 @@ flowchart TB
 
 ### （五）通知與背景排程
 
-其範圍是架構圖中的「排程器」與「外部服務」，詳細內容如下所示：
+其範圍是架構圖中的「排程器」，詳細內容如下所示：
 
 1. **角色與定位**
    - 處理週期性背景工作與通知，避免使用者手動逐筆處理。
-   - 本系統的繳費通知採**系統內投遞**（寫入資料庫，由收件匣查詢），不依賴外部推播服務。
+   - 本系統的繳費通知採**系統內投遞**（寫入資料庫，由收件匣查詢），不依賴 Email、簡訊或推播等外部服務。
 2. **背景排程**
 
    | 排程 | 觸發時間 | 處理內容 |
@@ -246,7 +241,6 @@ flowchart TB
    | --- | --- | --- |
    | 家長繳費通知 | 系統產生通知文字，由行政人員複製後傳送，並標記已通知 | `GET /api/bills/{id}/message/parents`、`POST /api/bills/message/parents` |
    | 分部繳費通知 | 系統內投遞至學生所屬分部收件匣，可查看投遞紀錄與重新投遞 | `BillDepartmentNotificationService`、`bill_department_notification` |
-   | 忘記密碼驗證碼 | Email（SMTP） | `MailUtils` + `JavaMailSender`，驗證碼暫存於 Redis |
 
 4. **可靠性設計**
    - 學年轉換以 `synchronized` 鎖與 `existsByTransferYear` 檢查，確保每年度只成功執行一次。
@@ -256,15 +250,20 @@ flowchart TB
 
 其範圍是架構圖中的「安全過濾鏈」與「AOP 切面」，位於 `config/` 與 `common/` 套件，詳細內容如下所示：
 
-1. **身分驗證**
+1. **帳號管理**
+   - 系統不開放自行註冊（登入頁的註冊區塊已移除），所有帳號由總部透過「新增助理」（`POST /api/users`，需 `USER:CREATE` 權限）建立，同時指定角色與所屬分部（寫入 `user_role_dept`）。
+   - 忘記密碼由總部在修改助理頁重設密碼（`PUT /api/users/{id}`）；停用帳號則將狀態改為停用。
+   - 後端仍保留以 Email 寄送驗證碼的忘記密碼 API（`MailUtils` + SMTP），但登入頁入口已移除，目前不屬於使用流程。
+2. **身分驗證**
    - 登入成功後發給 Access Token（預設 15 分鐘）與 Refresh Token（預設 7 天），Refresh Token 存於 Redis（`auth:refresh:` 前綴），登出時刪除。
    - `JwtAuthenticationFilter` 於每個請求驗證 Access Token；`SecurityConfig` 停用 CSRF，僅開放 `/api/auth/**` 與 Swagger 文件路徑，其餘一律需登入。
    - 密碼以 `BCryptPasswordEncoder` 雜湊儲存；登入驗證碼（Hutool Captcha）已實作但預設關閉（`captcha-enabled: false`）。
-2. **授權**
+3. **授權**
+   - 頁面權限：「系統管理員」角色開放全部頁面；其他角色依 `frontend_route_access_rule`（以分部與角色比對 JSON 設定）開放，未設定者只能看到首頁。
    - `PermissionAspect`：攔截 `@RequirePermission`，比對目前使用者角色的權限代碼，不符則拋出 `SecurityException`。
    - `DeptScopeAspect`：攔截 `@DeptRequire`，建立 `DeptScopeContext`；若目前角色沒有任何可管理分部則直接拒絕（fail closed）。
    - 前端另以 `GET /api/frontend-route-access` 取得可用選單，並以 `authGuard`、`headquartersGuard` 保護頁面，但真正的權限判斷仍以後端為準。
-3. **稽核**
+4. **稽核**
    - `OperationLogFilter`：將每次 API 操作依 HTTP 方法記錄為 READ／CREATE／UPDATE／DELETE（登入、登出另記為 LOGIN／LOGOUT），寫入 `operation_log`。
    - `AuthLoginAuditService`：記錄登入失敗。
    - `BaseEntity` 的 JPA Auditing 欄位記錄每筆資料的建立者與修改者。
@@ -285,14 +284,14 @@ flowchart TB
    | `src/shared/ui/` | 共用元件：`PageTitle`、`QueryFilter`、`DataList`、`FormPageShell`、學生與老師頁籤 |
    | `src/shared/security/` | `AuthSessionService`、`FrontendAccessService`、`authGuard`、`headquartersGuard`、攔截器 |
    | `src/shared/config/` | `api.config.ts`（API 路徑集中定義）、`runtime-config.ts`、品牌與 PrimeNG 中文語系設定 |
-   | `src/shared/mock-api/` | 開發用 Mock API 攔截器，可在沒有後端時操作畫面 |
 
 3. **頁面設計模式**
    - 每個領域分為 `*-query-page`（查詢、篩選、分頁、操作）與 `*-form-page`（新增、檢視、修改）。
    - 同一個表單頁依路由 `data.mode`（`create`／`view`／`edit`）切換行為，例如 `/students/new`、`/students/:id`、`/students/:id/edit`。
    - 表單送出時鎖定 loading 狀態，避免重複送出。
 4. **HTTP 攔截器鏈**
-   - `mockApiInterceptor` → `loadingInterceptor` → `authInterceptor`：依序處理 Mock 模式、全域載入狀態，以及附加 JWT；收到 401 時以序列化方式刷新 Token 後重送請求。
+   - `loadingInterceptor` → `authInterceptor`：依序處理全域載入狀態，以及附加 JWT；收到 401 時以序列化方式刷新 Token 後重送請求。
+   - 註：專案中的 `src/shared/mock-api/` 是開發團隊在後端 API 尚未完成時用來測試前端畫面的工具，不屬於系統功能，因此不列入架構。
 
 ## 二、軟體設計架構
 
@@ -313,19 +312,17 @@ flowchart TB
         A["AOP 切面<br/>功能權限 / 分部範圍"]
         S["Service 層<br/>業務規則 / 交易 / 列鎖定"]
         SC["Scheduler<br/>自動開單 / 學年轉換"]
-        M["Mail 服務<br/>忘記密碼"]
         R["Repository 層<br/>Spring Data JPA / Specification"]
         F1 --> C
         C -.-> A
         C --> S
         SC --> S
-        S --> M
         S --> R
     end
 
     subgraph L4["資料儲存層"]
         PG[("PostgreSQL 16<br/>主資料庫 / Liquibase")]
-        RD[("Redis 7<br/>快取 / Token / 驗證碼")]
+        RD[("Redis 7<br/>快取 / Token")]
     end
 
     W -- HTTPS --> N1
@@ -352,5 +349,5 @@ flowchart TB
 | 文件匯出 | Apache POI（poi-ooxml） | 繳費單與收據 Excel |
 | API 文件 | springdoc-openapi | Swagger UI |
 | 資料庫 | PostgreSQL 16、Liquibase | 主資料庫與 Schema 版本控管 |
-| 快取 | Redis 7 | 主檔快取、Refresh Token、驗證碼 |
+| 快取 | Redis 7 | 主檔快取、Refresh Token、登入失敗次數 |
 | 部署 | Docker（多階段建置）、Docker Compose（PostgreSQL、Redis） | 容器化部署 |
