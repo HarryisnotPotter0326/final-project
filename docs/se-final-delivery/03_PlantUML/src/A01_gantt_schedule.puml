@@ -1,0 +1,50 @@
+@startgantt A01_gantt_schedule
+!include _style.iuml
+skinparam dpi 200
+title 專案工作時程重建與後續規劃甘特圖（2026-10-01 至 2026-11-18）
+Project starts 2026-10-01
+printscale daily zoom 1
+2026-11-04 is colored in #FFE8A3
+-- 階段一：系統修正與品質強化（依提交紀錄） --
+[T01 繳費儀表板與分部通知介面修正] as [T01] starts 2026-10-01 and ends 2026-10-01
+[T01] is colored in #6FA36F
+[T02 點名驗證強化與唯讀壓測腳本] as [T02] starts 2026-10-01 and ends 2026-10-01
+[T02] is colored in #6FA36F
+-- 階段二：A–D 文件 Markdown 初稿（依提交紀錄） --
+[T03 A 文件初稿與程式逐項核對] as [T03] starts 2026-10-12 and ends 2026-10-12
+[T03] is colored in #6FA36F
+[T04 C 文件初稿] as [T04] starts 2026-10-12 and ends 2026-10-12
+[T04] is colored in #6FA36F
+[T05 B、D 文件初稿] as [T05] starts 2026-10-12 and ends 2026-10-12
+[T05] is colored in #6FA36F
+[M1 A–D 初稿提交] happens 2026-10-12
+-- 階段三：Word 整編、G 文件與規則修正（本次，2026-11-04～11-05） --
+[T06 資料盤點、範本與簡報對照] as [T06] starts 2026-11-04 and ends 2026-11-04
+[T06] is colored in #4F81BD
+[T07 程式證據核對與修訂清單] as [T07] starts 2026-11-04 and ends 2026-11-04
+[T07] is colored in #4F81BD
+[T08 PlantUML 圖形重繪與渲染檢查] as [T08] starts 2026-11-04 and ends 2026-11-04
+[T08] is colored in #4F81BD
+[T09 A–D Word 整編] as [T09] starts 2026-11-04 and ends 2026-11-04
+[T09] is colored in #4F81BD
+[T10 G 文件與佐證整理] as [T10] starts 2026-11-04 and ends 2026-11-04
+[T10] is colored in #4F81BD
+[T11 依使用者決議修正繳費單規則並更新文件] as [T11] starts 2026-11-04 and ends 2026-11-05
+[T11] is colored in #4F81BD
+-- 階段四：後續預定工作 --
+[T12 文件提交人審查（預定）] as [T12] starts 2026-11-05 and ends 2026-11-09
+[T12] is colored in #D9D9D9
+[T13 依審查意見修訂 A–D、G（預定）] as [T13] starts at [T12]'s end and ends 2026-11-13
+[T13] is colored in #D9D9D9
+[T14 Word 欄位更新與最終排版檢查（預定）] as [T14] starts 2026-11-14 and ends 2026-11-17
+[T14] is colored in #D9D9D9
+[T13] -> [T14]
+[M2 文件定稿繳交（預定）] happens 2026-11-18
+legend bottom left
+  綠色：有提交紀錄佐證之完成項目（完成日期依提交日；開始日期為推估，以同日表示）
+  藍色：2026-11-04 至 11-05 完成之整編與修正項目（以交付檔案與測試紀錄為證）
+  灰色：預定工作，尚未執行
+  黃色欄：文件編製日（2026-11-04）
+  2026-10-02 至 2026-10-11、2026-10-13 至 2026-11-03 無版本控制紀錄，未列推估工作
+endlegend
+@endgantt

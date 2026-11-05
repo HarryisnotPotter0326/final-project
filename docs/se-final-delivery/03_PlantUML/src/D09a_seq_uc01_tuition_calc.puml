@@ -1,0 +1,45 @@
+@startuml D09a_seq_uc01_tuition_calc
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":StudentBillForm\nPageComponent\n(student-bill-form-\npage.component.ts)" as P
+participant ":BillsApiService\n(bills-api.\nservice.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":TuitionFeeVersion\nService" as V
+participant ":TuitionFee\nRepository" as TR
+note over C : @RequirePermission：BILL:READ\n@DeptRequire
+loop 每一列明細（選定條件即觸發 tryCalculateFee）
+  A -> P : <<科目、授課方式、週堂數、教師等級、堂數>>
+  activate P
+  P -> API : calculateTuitionFee(body)
+  activate API
+  API -> C : POST /api/bills/fee/tuition
+  activate C
+  C -> S : calculateTuitionFee(request)
+  activate S
+  S -> S : findStudentOrThrowInScope(…)
+  opt 學生未綁定年級
+    S --> C : EntityNotFoundException（404）
+  end
+  loop 每個教師等級（teacherLevel 次數 > 0）
+    S -> V : resolveBillVersion(student)
+    activate V
+    V --> S : versionId
+    deactivate V
+    S -> TR : findByVersionIdAndGradeId\nAndTeachingMethodIdAndTeacherLevelId(…)
+    activate TR
+    TR --> S : unitFee
+    deactivate TR
+  end
+  S -> S : 扣除 (總次數−1)×100、乘月數與月數折扣率、\n補充費 = 月數×200
+  S --> C : BillTuitionFeeViewModal
+  deactivate S
+  C --> API : 200 ApiResponse
+  deactivate C
+  API --> P : 學費、補充費
+  deactivate API
+  P --> A : <<帶入該列學費>>
+  deactivate P
+end
+@enduml

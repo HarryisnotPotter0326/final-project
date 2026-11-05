@@ -1,0 +1,138 @@
+@startuml B08_erd_billing_quota
+!include _style.iuml
+hide circle
+hide methods
+skinparam linetype ortho
+entity "student\n學生" as student {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * dept_id : UUID <<FK>>
+  grade_id : UUID <<FK>>
+  school_id : UUID <<FK>>
+  tuition_fee_version_id : UUID <<FK>>
+  * is_continuing : BOOLEAN
+}
+entity "tuition_fee_version\n學費版本" as tfv {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * effective_date : DATE
+}
+entity "tuition_fee\n學費單價" as tf {
+  * id : UUID <<PK>>
+  --
+  * version_id : UUID <<FK>>
+  * grade_id : UUID <<FK>>
+  * teaching_method_id : UUID <<FK>>
+  * teacher_level_id : UUID <<FK>>
+  * fee : NUMERIC
+}
+entity "bill\n繳費單" as bill {
+  * id : UUID <<PK>>
+  --
+  * student : UUID <<FK>>
+  grade : UUID <<FK>>
+  tuition_fee_version_id : UUID <<FK>>
+  * proxy_payment : NUMERIC
+  * deposit_paid : NUMERIC
+  * addtional_take_off : NUMERIC
+  * total_fee : NUMERIC
+  * status : VARCHAR(20)
+  payment_time : TIMESTAMP
+  * payment_deadline : TIMESTAMP
+  * branch_notified : BOOLEAN
+  * parent_notified : BOOLEAN
+}
+entity "bill_item\n繳費單明細" as bi {
+  * id : UUID <<PK>>
+  --
+  * bill_id : UUID <<FK>>
+  * subject : UUID <<FK>>
+  * teaching_method : UUID <<FK>>
+  * numbers_of_week : UUID <<FK>>
+  * teacher_level : JSONB
+  * number_of_classes : INTEGER
+  * tuition_fee : NUMERIC
+  * supplement_fee : NUMERIC
+}
+entity "bill_history\n繳費單版本" as bh {
+  * bill_id : UUID <<PK,FK>>
+  * version : INTEGER <<PK>>
+  --
+  * total_fee : NUMERIC
+  * created_at : TIMESTAMP
+  * created_by : UUID
+}
+entity "bill_history_item\n版本明細" as bhi {
+  * id : UUID <<PK>>
+  --
+  * bill_history_id, version <<FK>>
+  * number_of_classes : INTEGER
+  * tuition_fee : NUMERIC
+}
+entity "bill_department_notification\n分部繳費通知" as bdn {
+  * id : UUID <<PK>>
+  --
+  * bill_id : UUID
+  * student_id : UUID
+  * dept_id : UUID
+  * sent_at : TIMESTAMP
+  * sent_by : UUID
+  * status : VARCHAR
+  * content : VARCHAR
+}
+entity "bill_refund\n退費" as br {
+  * id : UUID <<PK>>
+  --
+  * bill_id : UUID <<FK>>
+  * student_id : UUID <<FK>>
+  refund_total_hours : NUMERIC
+  refund_total_amount : NUMERIC
+}
+entity "bill_refund_item\n退費明細" as bri {
+  * id : UUID <<PK>>
+  --
+  * refund_id : UUID <<FK>>
+  * bill_item_id : UUID <<FK>>
+  refund_hours : NUMERIC
+}
+entity "student_course_balance\n學生課程額度" as scb {
+  * id : UUID <<PK>>
+  --
+  * student_id : UUID <<FK>>
+  * subject_id : UUID <<FK>>
+  * teaching_method_id : UUID <<FK>>
+  latest_numbers_of_week_id : UUID <<FK>>
+  * purchased_hours : NUMERIC
+  * consumed_hours : NUMERIC
+  * remaining_hours : NUMERIC
+}
+entity "student_class_balance_ledger\n額度流水帳" as led {
+  * id : UUID <<PK>>
+  --
+  * student_id : UUID <<FK>>
+  * source_type : VARCHAR(50)
+  * source_id : UUID
+  * source_version : INTEGER
+  * delta_hours : NUMERIC
+}
+tfv ||--o{ tf
+tfv |o--o{ student : 適用版本
+tfv |o--o{ bill
+student ||--o{ bill
+bill ||--|{ bi
+bill ||--|{ bh
+bh ||--o{ bhi
+bill ||--o{ br
+br ||--o{ bri
+bi ||--o{ bri
+student ||--o{ scb
+student ||--o{ led
+bill ||..o{ bdn : 邏輯參照\n（無外鍵約束）
+bill ||..o{ led : source_type=BILL\n（邏輯參照）
+note bottom of scb
+  已購時數 = Σ（已繳費繳費單明細堂數 × CLASS_HOURS）− 退費時數；
+  已消耗時數 = Σ 已點名出席之 registered_hours。
+end note
+@enduml

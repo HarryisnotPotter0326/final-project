@@ -1,0 +1,94 @@
+# 一致性檢核：讀取最終 Word 檔、PlantUML 原始檔與原始碼，輸出檢核紀錄
+import re, os, sys, glob, zipfile, json, subprocess, datetime
+ROOT = '/Users/mai0326/Angular_Project/向品補習班/FinalProject'
+DEL = ROOT + '/docs/se-final-delivery'
+SRC = DEL + '/03_PlantUML/src'
+out = []
+def log(s=''): out.append(s)
+def docx_xml(name):
+    with zipfile.ZipFile(f'{DEL}/01_Word文件/{name}.docx') as z: return z.read('word/document.xml').decode('utf-8')
+def plain(xml): return re.sub(r'<[^>]+>', '', re.sub(r'</w:p>', '\n', xml))
+names = [os.path.basename(f)[:-5] for f in sorted(glob.glob(DEL + '/01_Word文件/*.docx'))]
+log(f'一致性檢核紀錄　執行時間：{datetime.datetime.now():%Y-%m-%d %H:%M:%S}')
+log(f'檢核對象：{", ".join(names)}')
+fails = 0
+# C1 循序圖方法存在於原始碼
+log('\n[C1] 細部循序圖訊息之方法名稱是否存在於原始碼')
+code_files = [f for f in glob.glob(ROOT + '/src/**/*.ts', recursive=True) if not f.endswith('.spec.ts')] + glob.glob(ROOT + '/FinalProject_backend/src/main/java/**/*.java', recursive=True)
+code = '\n'.join(open(f, encoding='utf-8').read() for f in code_files)
+ids = set()
+for f in sorted(glob.glob(SRC + '/D09*.puml') + glob.glob(SRC + '/D1*.puml') + glob.glob(SRC + '/C04*.puml') + glob.glob(SRC + '/C06*.puml')):
+    for m in re.finditer(r'(?:->|-->)\s*\w+\s*:\s*([^\n]*)', open(f, encoding='utf-8').read().replace('\\n', ' ')):
+        for ident in re.findall(r'\b([a-z][A-Za-z0-9]+)\(', m.group(1)):
+            ids.add((os.path.basename(f), ident))
+missing = sorted({i for f, i in ids if not re.search(r'\b' + i + r'\s*\(', code)})
+log(f'  訊息中的方法識別字共 {len({i for _, i in ids})} 個；原始碼找不到者：{missing if missing else "無"}')
+fails += bool(missing)
+# C2 ERD 資料表存在
+log('\n[C2] 實體關聯圖之資料表是否存在於實體或 Liquibase')
+tables = set(re.findall(r'@Table\(name\s*=\s*"([^"]+)"', '\n'.join(open(f, encoding='utf-8').read() for f in glob.glob(ROOT + '/FinalProject_backend/src/main/java/**/*.java', recursive=True))))
+tables.add('group_permission')
+erd = set()
+for f in glob.glob(SRC + '/B0[678]*.puml'):
+    erd |= set(re.findall(r'^entity "([a-z_]+)', open(f, encoding='utf-8').read(), re.M))
+erd_missing = sorted(t for t in erd if t not in tables and not t.startswith('subject'))
+log(f'  資料庫資料表 {len(tables)} 張；ERD 實體 {len(erd)} 個；不存在者：{erd_missing if erd_missing else "無"}')
+fails += bool(erd_missing)
+# C3 FR／UC 識別碼一致
+log('\n[C3] 功能需求與使用案例識別碼跨文件一致性')
+common = open(os.path.dirname(__file__) + '/common.js', encoding='utf-8').read()
+frs = re.findall(r"id: '(FR-\d\.\d)'", common)
+texts = {n: plain(docx_xml(n)) for n in names}
+for n in names:
+    if n.startswith('A-') or n.startswith('B-'):
+        miss = [f for f in frs if f not in texts[n]]
+        log(f'  {n}：FR {len(frs)} 項，缺漏 {miss if miss else "無"}'); fails += bool(miss)
+for n in names:
+    if n.startswith('B-') or n.startswith('D-'):
+        miss = [u for u in ['UC-01', 'UC-02', 'UC-03', 'UC-04', 'UC-05'] if u not in texts[n]]
+        log(f'  {n}：UC-01～UC-05 缺漏 {miss if miss else "無"}'); fails += bool(miss)
+# C4 題注、交互參照與目錄欄位
+log('\n[C4] 題注、交互參照與目錄欄位')
+for n in names:
+    x = docx_xml(n)
+    bms = set(re.findall(r'<w:bookmarkStart [^>]*w:name="([^"]+)"', x))
+    instr = ''.join(re.findall(r'<w:instrText[^>]*>([^<]*)</w:instrText>', x)) + ''.join(re.findall(r'w:instr="([^"]*)"', x))
+    refs = re.findall(r'REF (_Ref\w+)', instr)
+    bad = [r for r in refs if r not in bms]
+    seq = len(re.findall(r'SEQ\s*(圖|表)', instr)); toc = len(re.findall(r'TOC \\', instr))
+    log(f'  {n}：SEQ 題注 {seq}、REF 交互參照 {len(refs)}（失效 {len(bad)}）、TOC 欄位 {toc}')
+    fails += bool(bad) or toc < 3
+# C5 三線表
+log('\n[C5] 表格框線（三線表：不得有垂直框線）')
+for n in names:
+    x = docx_xml(n)
+    tbls = re.findall(r'<w:tbl>.*?</w:tbl>', x, re.S)
+    vert = sum(1 for t in tbls if re.search(r'<w:(insideV|left|right|start|end) w:val="(single|thick|double)"', t))
+    log(f'  {n}：表格 {len(tbls)} 個（含封面版面表），出現垂直框線者 {vert}')
+    fails += bool(vert)
+# C6 機密資訊
+log('\n[C6] 機密資訊（以設定檔實際值比對，不輸出其值）')
+yaml = open(ROOT + '/FinalProject_backend/src/main/resources/application.yaml', encoding='utf-8').read()
+secrets = [s for s in re.findall(r'\$\{[A-Z_]+:([^}]{6,})\}', yaml) if not s.isdigit()]
+hit = [n for n in names for s in secrets if s in texts[n]]
+log(f'  比對設定檔預設值 {len(secrets)} 項，出現於文件者：{hit if hit else "無"}')
+fails += bool(hit)
+# C7 用語檢核（列出需人工判讀之位置）
+log('\n[C7] 需人工判讀之用語出現次數（應僅出現在「不屬系統」「已移除」「未使用」等說明脈絡）')
+for term in ['Mock', 'SMTP', 'role_permission', 'permission_seed', '已通知', '已退費', '忘記密碼', 'RabbitMQ']:
+    log('  ' + term + '：' + '、'.join(f'{n[:1]}={texts[n].count(term)}' for n in names))
+# C8 圖檔使用
+log('\n[C8] PlantUML 原始檔與渲染檔對應')
+pumls = sorted(os.path.basename(f)[:-5] for f in glob.glob(SRC + '/[A-Z]*.puml'))
+nopng = [p for p in pumls if not os.path.exists(f'{DEL}/03_PlantUML/png/{p}.png')]
+nosvg = [p for p in pumls if not os.path.exists(f'{DEL}/03_PlantUML/svg/{p}.svg')]
+labels = json.load(open(os.path.dirname(__file__) + '/out/labels.json', encoding='utf-8'))
+used = {v['file'][:-4] for v in labels.values() if v.get('file')}
+unused = [p for p in pumls if p not in used]
+log(f'  原始檔 {len(pumls)}；缺 PNG {nopng if nopng else "無"}；缺 SVG {nosvg if nosvg else "無"}；未插入任何文件 {unused if unused else "無"}')
+fails += bool(nopng or nosvg)
+log(f'\n結論：自動檢核失敗項目 {fails} 個（C7 為人工判讀項，不計入）。')
+os.makedirs(DEL + '/05_G文件佐證/檢核紀錄', exist_ok=True)
+fn = DEL + '/05_G文件佐證/檢核紀錄/一致性檢核紀錄.txt'
+open(fn, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+print('\n'.join(out))

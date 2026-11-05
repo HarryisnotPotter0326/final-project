@@ -1,0 +1,29 @@
+@startuml B11_ssd_uc03_create_course
+!include _style.iuml
+hide footbox
+autonumber "<b>0."
+actor "行政人員" as A
+participant ":課程行事曆\n（前端）" as UI
+participant ":系統後端\n（/api/course）" as SYS
+A -> UI : 點選空白時段新增課程
+activate UI
+A -> UI : <<日期、時段、科目、授課方式>>
+UI -> SYS : 取得可排學生與可排老師\n（/api/students/course/selection、/api/teachers/course/selection）
+activate SYS
+SYS --> UI : 尚有剩餘時數的學生、該時段未被佔用的老師
+deactivate SYS
+A -> UI : <<老師、學生、課程類別>> 送出
+UI -> SYS : 建立課程（POST /api/course）
+activate SYS
+alt 時間或資料驗證失敗
+  SYS --> UI : 400／404 錯誤訊息
+else 任一學生可排時數不足
+  SYS --> UI : 400「已付款課程額度不足：可排 X 小時，需 Y 小時」
+else 驗證與額度檢查通過
+  SYS -> SYS : 鎖定學生、建立課程\n與出席紀錄（未點名）
+  SYS --> UI : 課程資料
+end
+deactivate SYS
+UI --> A : <<行事曆更新或錯誤訊息>>
+deactivate UI
+@enduml

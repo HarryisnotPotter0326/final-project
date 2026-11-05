@@ -1,0 +1,101 @@
+@startuml B06_erd_identity_org
+!include _style.iuml
+hide circle
+hide methods
+skinparam linetype ortho
+entity "user\n使用者" as user {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * account : VARCHAR <<UQ>>
+  * password_hash : VARCHAR
+  email : VARCHAR <<UQ>>
+  * status : user_status_enum
+  current_role_id : UUID <<FK>>
+  last_login_at : TIMESTAMP
+  last_failed_login_at : TIMESTAMP
+  comment : VARCHAR
+}
+entity "user_role_dept\n使用者角色分部" as urd {
+  * user_id : UUID <<PK,FK>>
+  * role_id : UUID <<PK,FK>>
+  * dept_id : UUID <<PK,FK>>
+}
+entity "role\n角色" as role {
+  * id : UUID <<PK>>
+  --
+  * group_id : UUID <<FK>>
+  * name : VARCHAR
+  * status : status_active_inactive
+}
+entity "group\n權限群組" as grp {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * status : status_active_inactive
+}
+entity "group_permission\n群組權限" as gp {
+  * group_id : UUID <<PK,FK>>
+  * perm_id : UUID <<PK,FK>>
+}
+entity "permission\n權限代碼" as perm {
+  * id : UUID <<PK>>
+  --
+  * code : VARCHAR
+  * name : VARCHAR
+  module : VARCHAR
+  * status : status_active_inactive
+}
+entity "dept\n分部" as dept {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * status : status_active_inactive
+  comment : VARCHAR
+}
+entity "dept_closure\n分部階層" as dc {
+  * ancestor_id : UUID <<PK,FK>>
+  * descendant_id : UUID <<PK,FK>>
+  --
+  * depth : INTEGER
+}
+entity "frontend_route_access_rule\n前端頁面存取規則" as fra {
+  * id : UUID <<PK>>
+  --
+  dept_id : UUID <<FK>>
+  role_id : UUID <<FK>>
+  * config : JSONB
+  * priority : INTEGER
+  * status : status_active_inactive
+}
+entity "operation_log\n操作紀錄" as ol {
+  * id : UUID <<PK>>
+  --
+  * occurred_at : TIMESTAMP
+  actor_user_id : UUID
+  actor_role_name : VARCHAR
+  * http_method : VARCHAR
+  * path : VARCHAR
+  * action : VARCHAR
+  status_code : INTEGER
+  * success : BOOLEAN
+  client_ip : VARCHAR
+  latency_ms : INTEGER
+}
+user ||--o{ urd
+role ||--o{ urd
+dept ||--o{ urd
+user }o--o| role : current_role_id
+grp ||--o{ role
+grp ||--o{ gp
+perm ||--o{ gp
+dept ||--o{ dc : ancestor_id
+dept ||--o{ dc : descendant_id
+dept |o--o{ fra
+role |o--o{ fra
+user ||..o{ ol : 邏輯參照\n（無外鍵約束）
+note bottom of ol
+  另記錄 trace_id、query_string、module、target_type、target_id、
+  request_headers、request_body（敏感欄位遮蔽）、error_code、user_agent 等欄位。
+end note
+@enduml

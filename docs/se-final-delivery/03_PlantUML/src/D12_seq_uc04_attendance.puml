@@ -1,0 +1,68 @@
+@startuml D12_seq_uc04_attendance
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":CourseSchedule\nExcelCalendarComponent\n(course-schedule-excel-\ncalendar.component.ts)" as P
+participant ":CourseQuery\nApiService\n(course-query-\napi.service.ts)" as API
+participant ":CourseController\n(CourseController.java)" as C
+participant ":CourseService\n(CourseService.java)" as S
+participant ":CourseAttend\nRepository" as AR
+participant ":StudentClassBalance\nLedgerService" as LG
+participant ":StudentCourse\nBalanceService" as CB
+note over C : @RequirePermission：COURSE_ATTENDANCE:UPDATE\n@DeptRequire
+A -> P : <<各人出席狀況與時數>>\nsaveAttendance(rows)
+activate P
+P -> API : updateCourseAttendance(payload)
+activate API
+API -> C : PUT /api/course/attendance
+activate C
+C -> S : updateAttendance(request)
+activate S
+S -> S : findOrThrowInScope(courseId, requireManageableDeptIds())
+S -> AR : findByCourseId(courseId)
+activate AR
+AR --> S : attends
+deactivate AR
+loop 每一筆點名資料
+  S -> S : validateAttendanceItem(item, course)
+  alt 時數 < 0 或超過課程長度
+    S --> C : IllegalArgumentException\n「點名時數不可超過課程長度」（400）
+  else 同一人重複
+    S --> C : IllegalArgumentException「簽到名單不可重複」（400）
+  else 查無該人出席紀錄
+    S --> C : EntityNotFoundException（404）
+  end
+end
+loop 每一筆點名資料（全部驗證通過後才套用）
+  S -> S : setAttendStatus(status)、setAttendHours(hours)
+  alt 學生
+    S -> S : registeredHours＝hours；isRegistered＝hours > 0
+    S -> LG : resolveNextSourceVersion(COURSE_ATTEND, attendId)
+    activate LG
+    LG --> S : version
+    S -> LG : syncCourseAttendBalance(attend, studentId, version)
+    LG --> S
+    deactivate LG
+  else 老師
+    S -> S : registeredHours＝0；isRegistered＝false
+  end
+end
+S -> AR : saveAll(matchedAttends)
+activate AR
+AR --> S : saved
+deactivate AR
+loop 每位學生（同一學生只同步一次）
+  S -> CB : syncForCourseAttend(studentId,\nsubjectId, teachingMethodId)
+  activate CB
+  CB --> S : 已消耗時數更新
+  deactivate CB
+end
+S --> C : List<CourseAttendViewModal>
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 點名結果
+deactivate API
+P --> A : <<更新課程視窗>>
+deactivate P
+@enduml

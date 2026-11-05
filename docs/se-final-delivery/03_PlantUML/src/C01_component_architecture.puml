@@ -1,0 +1,43 @@
+@startuml C01_component_architecture
+!include _style.iuml
+skinparam componentStyle rectangle
+actor "行政人員／總部管理者" as user
+node "瀏覽器" {
+  component "Angular 21 單頁應用程式" as spa {
+    [路由與版面\n(app.routes.ts、LayoutComponent)] as routes
+    [業務頁面\n(pages/*：查詢頁、表單頁)] as pages
+    [API 服務\n(apis/*ApiService、api.config.ts)] as apis
+    [安全模組\n(authGuard、headquartersGuard、\nAuthSessionService、FrontendAccessService)] as fsec
+    [HTTP 攔截器\n(loadingInterceptor → authInterceptor)] as intc
+  }
+}
+node "前端容器（nginx:alpine）" {
+  [Nginx\n靜態檔案／SPA fallback／/api 反向代理] as nginx
+}
+node "後端應用（Spring Boot 4／Java 17）" {
+  [Security Filter Chain\n(JwtAuthenticationFilter、OperationLogFilter)] as filters
+  [Controller 層\n(32 個 REST Controller)] as ctrl
+  [AOP 切面\n(PermissionAspect、DeptScopeAspect)] as aop
+  [Service 層\n(業務規則、交易、列鎖定)] as svc
+  [Repository 層\n(Spring Data JPA、Specification、軟刪除)] as repo
+  [排程器\n(BillAutoAddScheduler、SemesterTransferScheduler)] as sch
+  [GlobalExceptionHandler\n(統一 ApiResponse 錯誤格式)] as geh
+}
+database "PostgreSQL 16\n（Liquibase 版本控管）" as pg
+database "Redis 7\n（主檔快取、Refresh Token、登入失敗次數）" as redis
+user --> routes
+routes --> pages
+pages --> apis
+routes ..> fsec : guard
+apis --> intc
+intc --> nginx : HTTPS／REST + JWT
+nginx --> filters : proxy_pass :8080
+filters --> ctrl
+ctrl ..> aop : 方法執行前檢查
+ctrl --> svc
+sch --> svc
+svc --> repo
+repo --> pg : JDBC／Hibernate
+svc --> redis : Spring Cache／ReactiveStringRedisTemplate
+ctrl ..> geh : 例外
+@enduml

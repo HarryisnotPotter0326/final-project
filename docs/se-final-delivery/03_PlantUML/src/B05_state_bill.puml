@@ -1,0 +1,24 @@
+@startuml B05_state_bill
+!include _style.iuml
+hide empty description
+state "繳費狀態（bill.status）" as ST {
+  [*] --> 未繳費 : 開立繳費單（UC-01）\n或自動續費開單（FR-7.3）
+  未繳費 --> 已繳費 : 列印收據（批次）\n或修改狀態為已繳費（UC-02）\n／寫入繳費時間、計入已購時數
+  已繳費 --> 未繳費 : 修改狀態為未繳費\n／清除繳費時間、扣回已購時數
+}
+state "通知旗標（branch_notified、parent_notified）" as NT {
+  [*] --> 未通知分部
+  未通知分部 --> 已通知分部 : 總部投遞分部通知（FR-6.3）
+  已通知分部 --> 已通知家長 : 標記已通知家長（FR-6.2）
+}
+note bottom of ST
+  1. 列舉值「已通知」「已退費」存在於 BillStatus，
+     但目前程式碼沒有任何流程設定此二狀態。
+  2. 退費（後端 API，前端無畫面）要求繳費單為「已繳費」，
+     退費後狀態不變，以退費時數扣減已購時數。
+end note
+note bottom of NT
+  修改繳費單（編輯模式）將 parent_notified 由 false 改為 true 時，
+  同樣須已通知分部，否則回應 400（2026-11-04 修正）。
+end note
+@enduml

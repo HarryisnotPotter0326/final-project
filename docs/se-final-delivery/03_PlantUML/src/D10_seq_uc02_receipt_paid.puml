@@ -1,0 +1,65 @@
+@startuml D10_seq_uc02_receipt_paid
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":PaymentDashboard\nPageComponent\n(payment-dashboard-\npage.component.ts)" as P
+participant ":BillsApiService\n(bills-api.\nservice.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":BillRepository" as BR
+participant ":BillHistory\nRepository" as HR
+participant ":StudentCourse\nBalanceService" as CB
+participant ":StudentClassBalance\nLedgerService" as LG
+note over C : @RequirePermission：BILL:UPDATE\n@DeptRequire
+A -> P : <<勾選繳費單>> onPrintReceipt()
+activate P
+P -> P : exportSelectedBillFile('receipt')
+P -> API : exportReceiptFile(idList)
+activate API
+API -> C : POST /api/bills/file/reciepts
+activate C
+C -> S : exportReceiptFile(idList)
+activate S
+loop 每個 id
+  S -> BR : findByIdAndStudentDeptIdIn(id, deptIds)
+  activate BR
+  BR --> S : bill
+  deactivate BR
+end
+S -> S : 讀取收據範本，逐筆 fillReceiptSheet(...)（Apache POI）
+S -> S : markBillsPaidAfterReceiptExport(bills)
+loop 每張繳費單
+  opt 狀態不是「已繳費」
+    S -> S : copyBillSnapshot(bill)\nsetStatus(已繳費)、設定 paymentTime
+    S -> BR : save(bill)
+    activate BR
+    BR --> S : savedBill
+    deactivate BR
+    S -> HR : save(history)（snapshotHistory）
+    activate HR
+    HR --> S : version
+    deactivate HR
+    S -> CB : syncForBill(previousBillSnapshot, savedBill)
+    activate CB
+    CB --> S : 已購時數增加
+    deactivate CB
+    S -> LG : syncBillBalance(savedBill, version)
+    activate LG
+    LG --> S : 寫入 BILL 流水帳（+堂數×CLASS_HOURS）
+    deactivate LG
+  end
+end
+S --> C : byte[]（收據 Excel）
+deactivate S
+C --> API : 檔案下載
+deactivate C
+API --> P : Blob
+deactivate API
+P --> A : <<下載收據；儀表板顯示已繳費>>
+deactivate P
+note over S
+  替代路徑：於修改繳費單頁將狀態改為「已繳費」，
+  BillService.update → applyBillStatusUpdate(bill, 已繳費)，
+  其後同樣執行 snapshotHistory、syncForBill、syncBillBalance。
+end note
+@enduml

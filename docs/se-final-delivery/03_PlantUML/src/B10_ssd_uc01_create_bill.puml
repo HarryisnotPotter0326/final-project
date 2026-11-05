@@ -1,0 +1,37 @@
+@startuml B10_ssd_uc01_create_bill
+!include _style.iuml
+hide footbox
+autonumber "<b>0."
+actor "行政人員" as A
+participant ":新增繳費單頁面\n（前端）" as UI
+participant ":系統後端\n（/api/bills）" as SYS
+A -> UI : 開啟「新增繳費單」
+activate UI
+UI -> SYS : 取得學生、科目、授課方式、週堂數、教師等級選單
+activate SYS
+SYS --> UI : 選單資料
+deactivate SYS
+loop 每一列明細
+  A -> UI : <<科目、授課方式、週堂數、教師等級、堂數>>
+  UI -> SYS : 試算學費（POST /api/bills/fee/tuition）
+  activate SYS
+  alt 學生未綁定年級或查無學費設定
+    SYS --> UI : 404 錯誤訊息
+  else 試算成功
+    SYS --> UI : 學費、補充費
+  end
+  deactivate SYS
+end
+A -> UI : <<代收款、訂金、額外折扣、繳費期限>> 送出
+UI -> SYS : 建立繳費單（POST /api/bills）
+activate SYS
+alt 無 BILL:CREATE 權限或學生不在可管理分部
+  SYS --> UI : 403 拒絕
+else 建立成功
+  SYS -> SYS : 計算總額、儲存繳費單（未繳費）\n建立版本快照、重算額度
+  SYS --> UI : 繳費單資料
+end
+deactivate SYS
+UI --> A : <<建立結果>>
+deactivate UI
+@enduml

@@ -1,0 +1,67 @@
+@startuml C06_auth_login_refresh
+!include _style.iuml
+hide footbox
+actor "使用者" as U
+participant ":LoginPageComponent" as L
+participant ":AuthApiService" as AA
+participant ":AuthController" as AC
+participant ":AuthService" as AS
+participant ":UserRepository" as UR
+participant ":JwtUtils" as JU
+database "Redis" as RD
+participant ":authInterceptor" as AI
+participant ":AuthSessionService" as SE
+== 登入 ==
+U -> L : <<帳號、密碼>>
+activate L
+L -> AA : login(account, password, rememberMe)
+activate AA
+AA -> AC : POST /api/auth/login
+activate AC
+AC -> AS : login(request)
+activate AS
+AS -> RD : isLoginLocked(account)
+alt 15 分鐘內失敗已達 5 次
+  AS --> AC : BadCredentialsException「登入失敗次數過多」
+else 未鎖定
+  AS -> UR : findByAccount(account)
+  UR --> AS : user
+  alt 查無帳號、帳號停用或密碼不符
+    AS -> RD : 失敗次數 +1
+    AS --> AC : BadCredentialsException「帳號或密碼錯誤」
+  else 驗證成功
+    AS -> RD : resetLoginFail(account)
+    AS -> JU : generateAccessToken(userId)
+    JU --> AS : accessToken（15 分鐘）
+    AS -> JU : generateRefreshToken(userId)
+    JU -> RD : storeRefreshToken（auth:refresh:，7 天）
+    JU --> AS : refreshToken
+    AS --> AC : AuthTokenPair
+    deactivate AS
+  end
+end
+AC --> AA : 200 accessToken\nSet-Cookie: refresh_token（HttpOnly、SameSite=Strict）
+deactivate AC
+AA --> L : 登入結果
+deactivate AA
+L --> U : 進入首頁
+deactivate L
+== Access Token 過期時 ==
+AI -> AI : 收到 401
+activate AI
+AI -> SE : refreshAccessToken()（多個請求共用同一次刷新）
+activate SE
+SE -> AC : POST /api/auth/refresh（附 refresh_token Cookie）
+activate AC
+AC -> AS : refresh(refreshToken)
+activate AS
+AS -> JU : validateRefreshToken → 簽發新 Access Token\n→ deleteRefreshToken（舊）→ generateRefreshToken（新）
+AS --> AC : AuthTokenPair
+deactivate AS
+AC --> SE : 新 accessToken＋新 Cookie
+deactivate AC
+SE --> AI : 新 Token（失敗則清除憑證並導向登入頁）
+deactivate SE
+AI -> AI : 以新 Token 重送原請求
+deactivate AI
+@enduml

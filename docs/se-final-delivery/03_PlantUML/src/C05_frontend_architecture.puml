@@ -1,0 +1,48 @@
+@startuml C05_frontend_architecture
+!include _style.iuml
+skinparam componentStyle rectangle
+package "src/app" {
+  component "app.routes.ts\nloadComponent() 延遲載入" as routes
+  package "pages／各業務領域" {
+    component "*-query-page\n查詢、篩選、分頁、操作" as qp
+    component "*-form-page\ndata.mode：create／view／edit" as fp
+  }
+  package "apis" {
+    component "BillsApiService、CourseQueryApiService、\nStudentsApiService、TemplatesApiService …" as api
+  }
+}
+package "src/shared" {
+  package "layout" {
+    component "LayoutComponent\n側邊選單 LAYOUT_SIDE_MENU_ITEMS" as lay
+  }
+  package "security" {
+    component "authGuard／headquartersGuard" as guard
+    component "AuthSessionService\n（Token 保存與共用刷新）" as sess
+    component "FrontendAccessService\n（GET /api/frontend-route-access）" as acc
+    component "authInterceptor／loadingInterceptor" as intc
+  }
+  package "ui" {
+    component "PageTitle、QueryFilter、DataList、\nFormPageShell、學生／老師頁籤" as uic
+  }
+  package "config" {
+    component "api.config.ts（ApiEndpoints）\nruntime-config.ts（app-config.json）" as cfg
+  }
+}
+routes --> lay
+routes ..> guard : canActivate
+guard --> acc
+lay --> acc : 依可見頁面顯示選單
+routes --> qp
+routes --> fp
+qp --> uic
+fp --> uic
+qp --> api
+fp --> api
+api --> cfg
+api --> intc : HttpClient
+intc --> sess : 附加 JWT／401 時刷新
+note bottom of intc
+  app.config.ts 另註冊開發用 mockApiInterceptor（src/shared/mock-api），
+  僅供後端 API 未完成時測試前端，不屬於系統功能，故不列入本圖。
+end note
+@enduml

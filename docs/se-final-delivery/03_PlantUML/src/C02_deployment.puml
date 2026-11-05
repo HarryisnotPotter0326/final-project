@@ -1,0 +1,27 @@
+@startuml C02_deployment
+!include _style.iuml
+node "使用者電腦" {
+  artifact "瀏覽器\n（載入 Angular 靜態檔）" as browser
+}
+node "前端容器\n映像：nginx:alpine\n（Dockerfile 多階段建置：node:20-alpine → nginx）" as fe {
+  artifact "dist/frontend/browser" as dist
+  artifact "nginx.conf" as nconf
+  artifact "40-runtime-config.sh\n→ assets/app-config.json（API_BASE_URL）" as rc
+}
+node "後端容器\n映像：eclipse-temurin:17-jre\n（FinalProject_backend/Dockerfile）" as be {
+  artifact "app.jar\n埠 8080（API）、8081（Actuator）" as jar
+}
+node "Docker Compose（FinalProject_backend/docker-compose.yml）" as dc {
+  database "postgres:16-alpine\n埠 5432" as pg
+  database "redis:7-alpine\n埠 6379" as redis
+}
+browser --> fe : HTTP(S) 80
+fe --> be : /api/ → http://backend:8080
+be --> pg : JDBC
+be --> redis : Redis 協定
+note right of dc
+  目前 docker-compose.yml 僅定義 postgres 與 redis 兩個服務；
+  後端與前端以各自的 Dockerfile 建置映像，
+  實際部署拓樸（主機、網域、HTTPS 憑證）待確認。
+end note
+@enduml

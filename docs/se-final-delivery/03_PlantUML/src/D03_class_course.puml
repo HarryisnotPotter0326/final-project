@@ -1,0 +1,130 @@
+@startuml D03_class_course
+!include _style.iuml
+!include _class_style.iuml
+class TemplateController {
+  +create(request)
+  +duplicate(request)
+  +generate(id, request)
+  +generationPreview(id)
+  +schedule(id)
+  +alert()
+}
+class TemplateService {
+  +create(request)
+  +update(id, request)
+  +duplicate(request)
+  +getSchedule(id)
+  +getAlert()
+  -ensureNoOverlap(deptId, start, end)
+}
+class TemplateCourseGenerationService {
+  +preview(templateId)
+  +generate(templateId, startDate, endDate)
+}
+class CurriculumService {
+  +create(request)
+  +findByTemplateId(templateId)
+}
+class TutorCurriculumService {
+  +create(request)
+  +findByTemplateId(templateId)
+}
+class CourseController {
+  +create(request)
+  +update(id, request)
+  +schedule(...)
+  +updateAttendance(request)
+  +split(id, request)
+  +delete(id)
+}
+class CourseService {
+  +create(request)
+  +update(id, request)
+  +updateAttendance(request)
+  +split(id, request)
+  +createGeneratedCourseFromCurriculum(curriculum, members, date)
+  -validateRequest(...)
+  -requireSchedulingHours(students, ...)
+  -replaceAttends(course, teacherId, students)
+  -validateAttendanceItem(item, course)
+}
+class TutorDutyService {
+  +create(request)
+  +updateAttendance(request)
+}
+interface CourseRepository {
+  +findByIdAndDeptIdIn(id, deptIds)
+  +existsByCurriculumIdAndDateAndStartTimeAndEndTime(...)
+}
+interface CourseAttendRepository {
+  +findByCourseId(courseId)
+  +saveAll(attends)
+}
+class Template <<Entity>> {
+  id : UUID
+  name : String
+  deptId : UUID
+  startDate : LocalDate
+  endDate : LocalDate
+}
+class Curriculum <<Entity>> {
+  templateId : UUID
+  subjectId : UUID
+  teachingMethodId : UUID
+  week : Integer
+  startTime : LocalTime
+  endTime : LocalTime
+}
+class CurriculumMember <<Entity>> {
+  curriculumId : UUID
+  role : String
+  personId : UUID
+}
+class TutorCurriculum <<Entity>> {
+  templateId : UUID
+  teacherId : UUID
+  week : Integer
+}
+class Course <<Entity>> {
+  id : UUID
+  type : String
+  deptId : UUID
+  curriculumId : UUID
+  subjectId : UUID
+  teachingMethodId : UUID
+  date : LocalDate
+  startTime : LocalTime
+  endTime : LocalTime
+}
+class CourseAttend <<Entity>> {
+  courseId : UUID
+  role : AttendanceType
+  personId : UUID
+  attendStatus : AttendanceStatus
+  attendHours : BigDecimal
+  registeredHours : BigDecimal
+  isRegistered : Boolean
+}
+class TutorDuty <<Entity>> {
+  tutorCurriculumId : UUID
+  teacherId : UUID
+  date : LocalDate
+}
+TemplateController --> TemplateService
+TemplateController --> TemplateCourseGenerationService
+TemplateCourseGenerationService --> CurriculumService
+TemplateCourseGenerationService --> TutorCurriculumService
+TemplateCourseGenerationService --> CourseService : 產生課程
+TemplateCourseGenerationService --> TutorDutyService : 產生值班
+CourseController --> CourseService
+CourseService --> CourseRepository
+CourseService --> CourseAttendRepository
+CourseRepository ..> Course : 對應
+CourseAttendRepository ..> CourseAttend : 對應
+Template "1" *-- "0..*" Curriculum
+Template "1" *-- "0..*" TutorCurriculum
+Curriculum "1" *-- "1..*" CurriculumMember
+Curriculum "0..1" -- "0..*" Course : 依週次產生
+TutorCurriculum "0..1" -- "0..*" TutorDuty : 依週次產生
+Course "1" *-- "0..*" CourseAttend
+@enduml

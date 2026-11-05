@@ -1,0 +1,28 @@
+@startuml C03_backend_layers
+!include _style.iuml
+set separator none
+skinparam rectangleBorderColor #2F3B4C
+skinparam rectangleBackgroundColor #F7F9FC
+rectangle "app：業務模組（32 個，依 D 文件歸納為 7 組；各模組皆為 Controller → Service → Repository → Domain）" as app #FFFFFF {
+  rectangle "身分與權限\nAuth、User、Role、Group、\nPermission、Dept、\nFrontendRouteAccess" as m1 #EAF1F8
+  rectangle "人員主檔\nStudent、Teacher、School、\nGrade、Subject、TeachingMethod、\nTeacherLevel、NumbersOfWeek、\nMasterData" as m2 #EAF1F8
+  rectangle "課表模板與排課\nTemplate、Curriculum、\nTutorCurriculum、Course、\nTutorDuty" as m3 #EAF1F8
+  rectangle "學費與繳費\nBill、TuitionFee、\nTuitionFeeVersion、\nBasicGuidanceFee" as m4 #EAF1F8
+  rectangle "課程額度\nStudentCourseBalance、\nStudentClassBalanceLedger" as m5 #EAF1F8
+  rectangle "教師薪資\nRaiseRule、HourlyWage" as m6 #EAF1F8
+  rectangle "學年轉換、統計與稽核\nSemesterTransfer、Statistic、\nOperationLog、Report" as m7 #EAF1F8
+}
+rectangle "common：共用元件與橫切機制\nApiResponse、GlobalExceptionHandler、\nBaseEntity、BaseRepositoryImpl、\nPermissionAspect（@RequirePermission）、\nDeptScopeAspect／DeptScopeService（@DeptRequire）" as cmn
+rectangle "config：框架設定\nSecurityConfig、JwtAuthenticationFilter、\nRedisCacheConfig、JpaConfig、OpenApiConfig" as cfg
+rectangle "utils：工具類別\nJwtUtils、MailUtils、\nSecurityContextUtil、SpecUtils" as utl
+m1 -[hidden]right- m2
+m2 -[hidden]right- m3
+m3 -[hidden]right- m4
+m1 -[hidden]down- m5
+m5 -[hidden]right- m6
+m6 -[hidden]right- m7
+app -down-> cmn : 使用註記、回應格式、基底類別
+app -down-> utl
+cfg -right-> cmn
+cfg -down-> utl
+@enduml

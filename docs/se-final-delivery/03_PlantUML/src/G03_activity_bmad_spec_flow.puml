@@ -1,0 +1,30 @@
+@startuml G03_activity_bmad_spec_flow
+!include _style.iuml
+|開發者（人）|
+start
+:提出問題與意圖;
+|AI 代理（BMAD 工作流）|
+:產生實作規格 spec-*.md\n（frontmatter：type、route、baseline_commit）;
+|開發者（人）|
+:核准 Intent（規格以 frozen-after-approval\n標記「human-owned intent」；核准紀錄未保存）;
+|AI 代理（BMAD 工作流）|
+:撰寫 Boundaries & Constraints、\nI/O & Edge-Case Matrix、Code Map、Tasks & Acceptance;
+:依 route（dispatch／oneshot）實作並記錄 Implementation Notes;
+:審查並分級（Review Triage Log）;
+if (發現的處置) then (patch)
+  :修補程式並補回歸測試;
+else (defer)
+  :寫入 deferred-work.md\n（source_spec、summary、evidence）;
+endif
+:列出 Verification 命令與人工檢查項目;
+|開發者（人）|
+:提交程式與規格（例：d4e6035、f273ac4）;
+stop
+note right
+  依現存 7 份規格檔、deferred-work.md
+  與提交紀錄整理；
+  Verification 段落僅列命令；只有部分規格
+  於 Implementation Notes 記載執行結果
+  （如 f273ac4），本圖不代表每次驗證均已執行。
+end note
+@enduml

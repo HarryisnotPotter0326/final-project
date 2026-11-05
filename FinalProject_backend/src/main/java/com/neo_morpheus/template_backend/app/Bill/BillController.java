@@ -214,8 +214,12 @@ public class BillController {
             .body(fileBytes);
     }
 
-    @RequirePermission("BILL:READ")
-    @Operation(summary = "Export receipt excel", description = "Export receipt excel by bill id list")
+    // 列印收據會把未繳費的繳費單改為已繳費，所以需要更新權限
+    @RequirePermission("BILL:UPDATE")
+    @Operation(
+        summary = "Export receipt excel",
+        description = "Export receipt excel by bill id list and mark unpaid bills as paid"
+    )
     @PostMapping(
         value = "/file/reciepts",
         consumes = MediaType.APPLICATION_JSON_VALUE,

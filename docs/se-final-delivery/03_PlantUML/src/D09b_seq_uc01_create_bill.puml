@@ -1,0 +1,54 @@
+@startuml D09b_seq_uc01_create_bill
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":StudentBillForm\nPageComponent\n(student-bill-form-\npage.component.ts)" as P
+participant ":BillsApiService\n(bills-api.\nservice.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":TuitionFeeVersion\nService" as V
+participant ":BillRepository" as BR
+participant ":BillHistory\nRepository" as HR
+participant ":StudentCourse\nBalanceService" as CB
+participant ":StudentClassBalance\nLedgerService" as LG
+note over C : @RequirePermission：BILL:CREATE\n@DeptRequire
+A -> P : <<代收款、訂金、額外折扣、繳費期限>> onSave()
+activate P
+P -> API : createBill(payload)
+activate API
+API -> C : POST /api/bills
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()\nfindStudentOrThrowInScope(...)
+S -> V : resolveBillVersion(student)
+activate V
+V --> S : versionId
+deactivate V
+S -> S : calculateTotalFee(bill)\n＝Σ(學費＋補充費)＋代收款−訂金−額外折扣
+S -> BR : save(bill)〔status＝未繳費〕
+activate BR
+BR --> S : savedBill
+deactivate BR
+S -> S : snapshotHistory(savedBill)
+S -> HR : save(history)
+activate HR
+HR --> S : version＝1
+deactivate HR
+S -> CB : syncForBill(null, savedBill)
+activate CB
+CB --> S : 未繳費者不計入已購時數
+deactivate CB
+S -> LG : syncBillBalance(savedBill, version)
+activate LG
+LG --> S : 時數差為 0，不新增流水帳
+deactivate LG
+S --> C : BillViewModal
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 繳費單
+deactivate API
+P --> A : <<建立成功>>
+deactivate P
+@enduml

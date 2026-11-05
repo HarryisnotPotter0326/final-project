@@ -1,0 +1,4 @@
+hide footbox
+skinparam ParticipantFontSize 11
+skinparam ArrowFontSize 11
+skinparam SequenceMessageAlignment left

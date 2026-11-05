@@ -1,0 +1,115 @@
+@startuml B07_erd_course
+!include _style.iuml
+hide circle
+hide methods
+skinparam linetype ortho
+entity "dept\n分部" as dept {
+  * id : UUID <<PK>>
+}
+entity "template\n課表模板" as tpl {
+  * id : UUID <<PK>>
+  --
+  * name : VARCHAR
+  * dept_id : UUID <<FK>>
+  * start_date : DATE
+  * end_date : DATE
+}
+entity "curriculum\n模板課程" as cur {
+  * id : UUID <<PK>>
+  --
+  * template_id : UUID <<FK>>
+  * subject_id : UUID <<FK>>
+  * teaching_method_id : UUID <<FK>>
+  * week : INTEGER
+  * start_time : TIME
+  * end_time : TIME
+}
+entity "curriculum_member\n模板課程成員" as cm {
+  * id : UUID <<PK>>
+  --
+  * curriculum_id : UUID <<FK>>
+  * role : VARCHAR
+  * person_id : UUID
+  grade_id : UUID <<FK>>
+}
+entity "tutor_curriculum\n模板值班" as tc {
+  * id : UUID <<PK>>
+  --
+  * template_id : UUID <<FK>>
+  * teacher_id : UUID <<FK>>
+  * week : INTEGER
+  * start_time : TIME
+  * end_time : TIME
+}
+entity "course\n課程" as course {
+  * id : UUID <<PK>>
+  --
+  * type : VARCHAR(20)
+  * dept_id : UUID <<FK>>
+  template_id : UUID <<FK>>
+  curriculum_id : UUID <<FK>>
+  * subject_id : UUID <<FK>>
+  * teaching_method_id : UUID <<FK>>
+  * date : DATE
+  * start_time : TIME
+  * end_time : TIME
+}
+entity "course_attend\n課程出席" as ca {
+  * id : UUID <<PK>>
+  --
+  * course_id : UUID <<FK>>
+  * role : VARCHAR(20)
+  * person_id : UUID
+  grade_id : UUID <<FK>>
+  * attend_status : VARCHAR(20)
+  * attend_hours : NUMERIC
+  * registered_hours : NUMERIC(5,2)
+  * is_registered : BOOLEAN
+}
+entity "tutor_duty\n值班" as td {
+  * id : UUID <<PK>>
+  --
+  template_id : UUID <<FK>>
+  tutor_curriculum_id : UUID <<FK>>
+  * teacher_id : UUID <<FK>>
+  * date : DATE
+  * start_time : TIME
+  * end_time : TIME
+}
+entity "tutor_duty_attend\n值班出席" as tda {
+  * id : UUID <<PK>>
+  --
+  * tutor_duty_id : UUID <<FK>>
+  * role : VARCHAR
+  * person_id : UUID
+  attend_status : VARCHAR
+  attend_hours : NUMERIC
+}
+entity "teacher\n老師" as teacher {
+  * id : UUID <<PK>>
+}
+entity "student\n學生" as student {
+  * id : UUID <<PK>>
+}
+entity "subject／teaching_method\n科目／授課方式" as subj {
+  * id : UUID <<PK>>
+}
+dept ||--o{ tpl
+dept ||--o{ course
+tpl ||--o{ cur
+tpl ||--o{ tc
+tpl |o--o{ course
+tpl |o--o{ td
+cur ||--o{ cm
+cur |o--o{ course : 由模板產生
+tc |o--o{ td : 由模板產生
+course ||--o{ ca
+td ||--o{ tda
+teacher ||--o{ tc
+teacher ||--o{ td
+subj ||--o{ cur
+subj ||--o{ course
+student ||..o{ ca : person_id\n（邏輯參照）
+teacher ||..o{ ca : person_id\n（邏輯參照）
+student ||..o{ cm : person_id\n（邏輯參照）
+@enduml

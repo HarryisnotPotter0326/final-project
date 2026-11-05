@@ -41,6 +41,8 @@ import com.neo_morpheus.template_backend.app.TeachingMethod.TeachingMethodServic
 import com.neo_morpheus.template_backend.app.TuitionFee.TuitionFeeRepository;
 import com.neo_morpheus.template_backend.app.TuitionFeeVersion.TuitionFeeVersionService;
 import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptScopeContext;
+import com.neo_morpheus.template_backend.common.BusinessException;
+import com.neo_morpheus.template_backend.common.ErrorCode;
 import com.neo_morpheus.template_backend.common.SelectionView;
 import com.neo_morpheus.template_backend.common.UuidRetryExecutor;
 import com.neo_morpheus.template_backend.utils.SpecUtils;
@@ -417,12 +419,7 @@ public class BillService {
             .map(id -> findOrThrowInScope(id, manageableDeptIds))
             .toList();
 
-        bills.stream()
-            .filter(bill -> !Boolean.TRUE.equals(bill.getBranchNotified()))
-            .findFirst()
-            .ifPresent(bill -> {
-                throw new IllegalStateException("繳費單尚未通知分部，無法通知家長。id=" + bill.getId());
-            });
+        bills.forEach(this::requireBranchNotified);
 
         bills.forEach(bill -> bill.setParentNotified(true));
         billRepository.saveAll(bills);
@@ -664,6 +661,13 @@ public class BillService {
         try {
             Set<UUID> manageableDeptIds = requireManageableDeptIds();
             Bill bill = findOrThrowInScope(id, manageableDeptIds);
+            // 只檢查「未通知 → 已通知」；已標記的舊資料仍可修改其他欄位
+            boolean markingParentNotified = Boolean.TRUE.equals(request.parentNotified())
+                && !Boolean.TRUE.equals(bill.getParentNotified());
+            if (markingParentNotified) {
+                requireBranchNotified(bill);
+            }
+
             Bill previousBillSnapshot = copyBillSnapshot(bill);
             UUID originalStudentId = bill.getStudent() != null ? bill.getStudent().getId() : null;
             billMapper.updateEntity(request, bill);
@@ -692,7 +696,7 @@ public class BillService {
             studentCourseBalanceService.syncForBill(previousBillSnapshot, savedBill);
             studentClassBalanceLedgerService.syncBillBalance(savedBill, version);
             return toViewModal(savedBill);
-        } catch (EntityNotFoundException | SecurityException ex) {
+        } catch (EntityNotFoundException | SecurityException | BusinessException ex) {
             throw ex;
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("帳單更新失敗：資料完整性衝突。id=" + id, ex);
@@ -1268,6 +1272,16 @@ public class BillService {
                 }
                 return new SecurityException("無權限操作此學生資料。studentId=" + studentId);
             });
+    }
+
+    // 家長通知需先完成分部通知；違反時回應 400，而非 500
+    private void requireBranchNotified(Bill bill) {
+        if (!Boolean.TRUE.equals(bill.getBranchNotified())) {
+            throw new BusinessException(
+                ErrorCode.INVALID_PARAMETER,
+                "繳費單尚未通知分部，無法通知家長。id=" + bill.getId()
+            );
+        }
     }
 
     private Set<UUID> requireManageableDeptIds() {

@@ -1,0 +1,75 @@
+@startuml D07_class_transfer_audit
+!include _style.iuml
+!include _class_style.iuml
+class SemesterTransferController {
+  +dashboard()
+  +updateSettings(request)
+  +trigger()
+}
+class SemesterTransferService {
+  +getDashboard()
+  +updateSettings(request)
+  +triggerManually()
+  +triggerAutomaticallyIfDue()
+  -requireHeadquarters()
+  -executeTransfer(year, now, triggerType)
+  -transferStudentsToNextGrade() : int
+  -buildNextGradeMap(grades)
+}
+class SemesterTransferScheduler {
+  +triggerIfDue() «每分鐘»
+}
+interface SemesterTransferHistoryRepository {
+  +existsByTransferYear(year)
+  +findAllByOrderByTransferYearDesc()
+}
+class SemesterTransferHistory <<Entity>> {
+  transferYear : Integer
+  triggerType : SemesterTransferTriggerType
+  transferredStudentCount : Integer
+}
+class GradeService {
+  +listOrdered()
+}
+interface StudentRepository {
+  +findByGradeIdIn(gradeIds)
+}
+class StatisticController {
+  +get()
+}
+class StatisticService {
+  +get() : StatisticViewModal
+}
+class OperationLogFilter {
+  #doFilterInternal(request, response, chain)
+  -shouldSkip(path)
+  -writeOperationLog(...)
+}
+class OperationLogService {
+  +save(operationLog)
+  +resolveActorSnapshot(userId, roleId)
+}
+class OperationLog <<Entity>> {
+  traceId : String
+  occurredAt : LocalDateTime
+  actorUserId : UUID
+  httpMethod : String
+  path : String
+  action : String
+  statusCode : Integer
+  success : Boolean
+  clientIp : String
+  latencyMs : Integer
+}
+SemesterTransferController --> SemesterTransferService
+SemesterTransferScheduler --> SemesterTransferService : triggerAutomaticallyIfDue()
+SemesterTransferService --> SemesterTransferHistoryRepository
+SemesterTransferService --> GradeService : 年級排序
+SemesterTransferService --> StudentRepository : 批次更新年級
+SemesterTransferHistoryRepository ..> SemesterTransferHistory : 對應
+StatisticController --> StatisticService
+StatisticService ..> BillRepository : 收益
+StatisticService ..> StudentRepository : 學生數
+OperationLogFilter --> OperationLogService
+OperationLogService ..> OperationLog : 儲存
+@enduml

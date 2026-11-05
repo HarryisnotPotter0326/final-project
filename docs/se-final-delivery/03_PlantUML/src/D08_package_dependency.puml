@@ -1,0 +1,26 @@
+@startuml D08_package_dependency
+!include _style.iuml
+set separator none
+skinparam packageStyle rectangle
+package "1 身分與權限\n（Auth、User、Role、Group、Permission、Dept、FrontendRouteAccess）" as P1
+package "2 人員主檔\n（Student、Teacher 及其他主檔）" as P2
+package "3 課表模板與排課\n（Template、Curriculum、Course、TutorDuty）" as P3
+package "4 學費與繳費\n（Bill、TuitionFee、TuitionFeeVersion）" as P4
+package "5 課程額度\n（StudentCourseBalance、StudentClassBalanceLedger）" as P5
+package "6 教師薪資\n（RaiseRule、HourlyWage）" as P6
+package "7 學年轉換、統計與稽核\n（SemesterTransfer、Statistic、OperationLog）" as P7
+P2 ..> P1 : 分部範圍
+P3 ..> P1 : 分部範圍
+P4 ..> P1 : 分部範圍、總部限定投遞
+P7 ..> P1 : 總部限定、操作者
+P3 ..> P2 : 學生、老師
+P4 ..> P2 : 學生、學費版本
+P2 ..> P5 : 可排學生選單
+P3 ..> P5 : 排課檢查、點名同步
+P4 ..> P5 : 收款後計入已購時數
+P5 ..> P4 : 讀取已繳費繳費單
+P5 ..> P3 : 讀取出席紀錄
+P6 ..> P2 : 老師、學生
+P7 ..> P2 : 學生年級
+P7 ..> P4 : 收益統計
+@enduml
