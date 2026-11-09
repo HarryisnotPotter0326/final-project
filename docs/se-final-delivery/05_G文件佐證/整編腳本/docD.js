@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Doc } = require('./lib');
-const { base, ROOT } = require('./common');
+const { bump, base, ROOT } = require('./common');
 const BE = 'FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/';
 // 方法宣告行號：用於附錄方法對照表與一致性檢核
 function lineOf(rel, method) {
@@ -124,7 +124,7 @@ const SCEN = {
   ]),
 };
 module.exports = function () {
-const d = new Doc(base('D', '物件設計文件', 'Object Design Document', [], '繳費單規則修正後同步更新：UC-02 情境與循序圖權限（BILL:UPDATE）、設計觀察第 2～4 項改為已修正、方法行號重新擷取'));
+const d = new Doc(bump(base('D', '物件設計文件', 'Object Design Document', [], '繳費單規則修正後同步更新：UC-02 情境與循序圖權限（BILL:UPDATE）、設計觀察第 2～4 項改為已修正、方法行號重新擷取'), 'v1.2', '2026-11-09', '中華民國 115 年 11 月 9 日', '更新對應系統版本：繳費單規則修正已於 2026-11-05 提交（c21fd93）', '提交紀錄'));
 d.h1('系統簡介');
 d.h2('系統簡介與特色');
 d.p('本系統為連鎖補習班總部與分部的內部營運管理平台，整合人員主檔、課表模板與排課、點名與拆課、學費試算與繳費單、收款確認、家長與分部繳費通知、教師時薪試算與學年轉換。物件設計以交易控制、學生資料列悲觀鎖定與課程額度檢查避免超額排課，並以繳費單版本快照與額度流水帳保留金額與時數之異動軌跡。');
@@ -216,7 +216,7 @@ d.table('mapD', 'D 文件範本章節與整編處理對照表', [{ h: '範本章
 d.landscape();
 d.appendix('B', '循序圖方法與原始碼對照表');
 const rows = METHODS.map(([uc, rel, m]) => { const ln = lineOf(rel, m); return [uc, m, rel.replace('FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/', 'backend/…/'), ln ? String(ln) : '未找到']; });
-d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-05 工作目錄（提交 8d8d2f9 加未提交之繳費單規則修正）之原始碼於建置時自動擷取。' });
+d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-09 工作目錄（提交 c21fd93）之原始碼於建置時自動擷取。' });
 d.portrait();
 d.appendix('C', '文件修訂清單');
 d.table('revD', 'D 文件初稿修訂與驗證清單', [{ h: '#', w: 0.5 }, { h: '初稿敘述', w: 3.3 }, { h: '程式證據', w: 3.5 }, { h: '修訂結果', w: 3.2 }], [

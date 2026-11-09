@@ -1,7 +1,7 @@
 const { Doc } = require('./lib');
-const { base } = require('./common');
+const { bump, base } = require('./common');
 module.exports = function () {
-const d = new Doc(base('C', '軟體設計文件', 'Software Design Document', [], '繳費單規則修正後同步更新：例外對應表（家長通知前置條件改為 BusinessException，回應 400）與設計限制（列印收據改需 BILL:UPDATE）'));
+const d = new Doc(bump(base('C', '軟體設計文件', 'Software Design Document', [], '繳費單規則修正後同步更新：例外對應表（家長通知前置條件改為 BusinessException，回應 400）與設計限制（列印收據改需 BILL:UPDATE）'), 'v1.2', '2026-11-09', '中華民國 115 年 11 月 9 日', '更新對應系統版本：繳費單規則修正已於 2026-11-05 提交（c21fd93）', '提交紀錄'));
 d.h1('系統簡介');
 d.h2('專案動機與目的');
 d.p('連鎖補習班之學生、老師、課程與帳務資料若分散於試算表與紙本，會造成重複輸入、排課與繳費狀態無法即時掌握，以及總部與分部資訊不同步。本系統以統一的主檔管理、課表模板批次排課、點名與課程額度同步、依學費工作底稿自動試算之繳費單、收款確認、家長與分部繳費通知及學年轉換，提升日常行政效率並確保金額與時數計算一致（需求見 B 文件第 2 章）。');

@@ -11,7 +11,7 @@ const base = (code, title, titleEn, extraInfo = [], rev = '') => ({
     ['版本', 'v1.1（Word 整編版）'],
     ['文件狀態', '整編完成，待文件提交人審查（見待確認事項）'],
     ['編製日期', '2026-11-05（v1.0：2026-11-04）'],
-    ['對應系統版本', '程式基準：提交 f273ac4（2026-10-01）加 2026-11-04 繳費單規則修正（工作目錄，尚未提交）；文件初稿：提交 8d8d2f9（2026-10-12）'],
+    ['對應系統版本', '程式基準：提交 c21fd93（2026-11-05，含繳費單規則修正）；文件初稿：提交 8d8d2f9（2026-10-12）'],
     ['相關文件', 'A 軟體專案管理規劃文件、B 軟體需求分析文件、C 軟體設計文件、D 物件設計文件、G AI 應用文件'],
     ['編製方式', '以生成式 AI（Claude Code）依程式碼證據整編，過程與檢核紀錄見 G 文件'],
     ...extraInfo,
@@ -128,4 +128,11 @@ const GLOSSARY = [
   ['續讀', 'student.is_continuing；自動續費開單僅針對續讀學生。'],
 ];
 
-module.exports = { ROOT, base, FR, MODULES, BX, NFR, UC, GLOSSARY };
+// 版本更新：加修訂列並更新版本、編製日期與封面日期
+const bump = (meta, ver, date, roc, desc, basis) => {
+  meta.revisions.push([ver, date, desc, basis]);
+  meta.info = meta.info.map((r) => (r[0] === '版本' ? ['版本', `${ver}（Word 整編版）`] : r[0] === '編製日期' ? ['編製日期', `${date}（v1.0：2026-11-04）`] : r));
+  meta.rocDate = roc;
+  return meta;
+};
+module.exports = { ROOT, base, bump, FR, MODULES, BX, NFR, UC, GLOSSARY };

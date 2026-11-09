@@ -1,5 +1,5 @@
 const { Doc } = require('./lib');
-const { base, FR, MODULES, BX, UC, GLOSSARY } = require('./common');
+const { bump, base, FR, MODULES, BX, UC, GLOSSARY } = require('./common');
 const STORIES = {
   1: [['US-1.1', 'FR-1.1', '行政人員', '以帳號密碼登入並在結束時登出', '安全地使用系統，Token 到期時不中斷操作'],
       ['US-1.2', 'FR-1.2', '總部管理者', '新增助理帳號並指定角色與分部，必要時重設密碼', '系統不需開放註冊，帳號集中控管'],
@@ -88,7 +88,7 @@ const UCSPEC = {
     post: ['學生年級更新且本年度不可再執行；最後一個年級之學生不變。'], impl: 'SemesterTransferService.triggerManually、executeTransfer（D 文件第 3.6 節）' },
 };
 module.exports = function () {
-const d = new Doc(base('B', '軟體需求分析文件', 'Software Requirements Specification', [], '繳費單規則修正後同步更新：FR-4.5 列印收據需 BILL:UPDATE；FR-6.2 修改繳費單亦須先通知分部、違反時回應 400；UC-02 前置條件；繳費單狀態圖；追溯矩陣測試欄'));
+const d = new Doc(bump(base('B', '軟體需求分析文件', 'Software Requirements Specification', [], '繳費單規則修正後同步更新：FR-4.5 列印收據需 BILL:UPDATE；FR-6.2 修改繳費單亦須先通知分部、違反時回應 400；UC-02 前置條件；繳費單狀態圖；追溯矩陣測試欄'), 'v1.2', '2026-11-09', '中華民國 115 年 11 月 9 日', '更新對應系統版本：繳費單規則修正已於 2026-11-05 提交（c21fd93）', '提交紀錄'));
 d.h1('系統整體概述');
 d.p('本章界定「中央補習班內部管理系統」之定位、使用者構成、系統邊界與共用詞彙。專案目標、利害關係人與時程見 A 文件。');
 d.h2('系統定位');
