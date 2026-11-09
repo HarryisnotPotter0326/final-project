@@ -2,6 +2,8 @@ const { Doc } = require('./lib');
 const { bump, base } = require('./common');
 module.exports = function () {
 const d = new Doc(bump(base('C', '軟體設計文件', 'Software Design Document', [], '繳費單規則修正後同步更新：例外對應表（家長通知前置條件改為 BusinessException，回應 400）與設計限制（列印收據改需 BILL:UPDATE）'), 'v1.2', '2026-11-09', '中華民國 115 年 11 月 9 日', '更新對應系統版本：繳費單規則修正已於 2026-11-05 提交（c21fd93）', '提交紀錄'));
+d.meta.revisions.push(['v1.3', '2026-11-09', '未認證之請求改回 401（ApiResponse UNAUTHORIZED）：更新圖 2-3（補上 Token 無效 → 401 → 前端刷新後重送之分支，及 DeptScopeAspect 無可管理之分部回 403 之分支）與表 2-1', '後端 SecurityConfig、ApiAuthenticationEntryPoint、DeptScopeAspect；測試紀錄 2026-11-09']);
+d.meta.info = d.meta.info.map((r) => (r[0] === '版本' ? ['版本', 'v1.3（Word 整編版）'] : r));
 d.h1('系統簡介');
 d.h2('專案動機與目的');
 d.p('連鎖補習班之學生、老師、課程與帳務資料若分散於試算表與紙本，會造成重複輸入、排課與繳費狀態無法即時掌握，以及總部與分部資訊不同步。本系統以統一的主檔管理、課表模板批次排課、點名與課程額度同步、依學費工作底稿自動試算之繳費單、收款確認、家長與分部繳費通知及學年轉換，提升日常行政效率並確保金額與時數計算一致（需求見 B 文件第 2 章）。');
@@ -47,7 +49,8 @@ d.table('exc', '例外類型與 HTTP 回應對照表', [{ h: '例外', w: 3 }, {
   ['IllegalArgumentException', '400', '已付款課程額度不足、點名時數超過課程長度、已點名課程不可拆課、學年已轉換、時間順序錯誤'],
   ['MethodArgumentNotValidException、ConstraintViolationException', '400', '請求欄位驗證失敗'],
   ['BadCredentialsException', '401', '帳號或密碼錯誤、登入失敗次數過多'],
-  ['SecurityException、AccessDeniedException', '401／403', '未登入、無權限、非可管理分部、非總部執行學年轉換或分部通知投遞'],
+  ['未認證（Spring Security 由 ApiAuthenticationEntryPoint 處理）', '401', '未登入、Access Token 無效或過期；回應 ApiResponse(UNAUTHORIZED) 並附 WWW-Authenticate: Bearer，前端攔截器據此刷新 Token 後重送'],
+  ['SecurityException、AccessDeniedException', '403', '無權限、非可管理分部、非總部執行學年轉換或分部通知投遞（SecurityException 訊息含 not authenticated 者回 401）'],
   ['EntityNotFoundException', '404', '學生、課程、繳費單、學費設定不存在；學生未綁定年級'],
   ['BusinessException', '依 ErrorCode', 'Refresh Token 無效（401）；未通知分部即通知家長或於修改繳費單標記家長已通知（INVALID_PARAMETER，400）'],
   ['DataIntegrityViolationException', '500', '資料完整性衝突'],
@@ -79,14 +82,14 @@ d.table('notify', '系統內通知設計表', [{ h: '通知', w: 2 }, { h: '機�
   ['家長繳費通知', '系統產生通知文字由行政人員複製傳送，標記已通知；須先通知分部', 'BillService.getParentPaymentMessage、markParentMessageSent'],
 ], { note: '註：系統不串接 Email、簡訊或推播。後端保留之忘記密碼 Email 驗證碼程式（MailUtils、SMTP）因登入頁入口已移除，不屬於目前使用流程。' });
 d.h3('安全與橫切機制');
-d.p('{{ref:pipeline}}呈現一個 API 請求經過之安全與橫切元件；{{ref:auth}}呈現登入與 Token 刷新之細部流程。');
+d.p('{{ref:pipeline}}呈現一個 API 請求經過之安全與橫切元件：未認證（Token 無效、過期或未提供）時回 401，前端刷新 Token 後重送原請求；已認證但權限不符或無可管理之分部時回 403。{{ref:auth}}呈現登入與 Token 刷新之細部流程。');
 d.landscape();
 d.fig('pipeline', 'API 請求處理與橫切機制循序圖', 'C04_request_pipeline.png');
 d.fig('auth', '登入與 Access Token 刷新循序圖', 'C06_auth_login_refresh.png');
 d.portrait();
 d.table('sec', '安全機制設計表', [{ h: '面向', w: 1.6 }, { h: '設計', w: 6 }, { h: '實作與參數', w: 3 }], [
   ['帳號', '不開放註冊；帳號由總部新增助理建立並指定角色與分部；忘記密碼由總部重設', 'UserService；POST /api/users'],
-  ['驗證', 'Access Token 15 分鐘、Refresh Token 7 天；Refresh Token 存 Redis 並以 HttpOnly、SameSite=Strict Cookie 傳遞，刷新時輪替；密碼 BCrypt', 'JwtUtils、AuthService、SecurityConfig'],
+  ['驗證', 'Access Token 15 分鐘、Refresh Token 7 天；Refresh Token 存 Redis 並以 HttpOnly、SameSite=Strict Cookie 傳遞，刷新時輪替；密碼 BCrypt', 'JwtUtils、AuthService、SecurityConfig、ApiAuthenticationEntryPoint（未認證回 401）'],
   ['登入保護', '15 分鐘內失敗 5 次暫時鎖定；圖形驗證碼已實作但預設關閉', 'app.auth.login-fail-max、captcha-enabled: false'],
   ['授權', '權限代碼比對與分部範圍切面；無可管理分部即拒絕；頁面依 frontend_route_access_rule 開放', 'PermissionAspect、DeptScopeAspect、FrontendRouteAccessService'],
   ['稽核', '所有 /api/ 請求於回應後寫入 operation_log，遮蔽密碼與 Token，請求本文上限 64 KB', 'OperationLogFilter'],
