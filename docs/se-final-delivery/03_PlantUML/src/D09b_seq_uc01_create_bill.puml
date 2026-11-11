@@ -12,7 +12,7 @@ participant ":BillHistory\nRepository" as HR
 participant ":StudentCourse\nBalanceService" as CB
 participant ":StudentClassBalance\nLedgerService" as LG
 note over C : @RequirePermission：BILL:CREATE\n@DeptRequire
-A -> P : <<代收款、訂金、額外折扣、繳費期限>> onSave()
+A -> P : <<代收款、訂金、額外折扣、備註>> onSave()
 activate P
 P -> API : createBill(payload)
 activate API
@@ -26,7 +26,7 @@ activate V
 V --> S : versionId
 deactivate V
 S -> S : calculateTotalFee(bill)\n＝Σ(學費＋補充費)＋代收款−訂金−額外折扣
-S -> BR : save(bill)〔status＝未繳費〕
+S -> BR : save(bill)〔status＝未繳費；繳費期限＝建立時間＋7 天〕
 activate BR
 BR --> S : savedBill
 deactivate BR

@@ -1,0 +1,18 @@
+@startuml B48_ucc_uc04
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "5.0 課程管理模組" {
+    usecase "UC-04 課程點名\n（FR-5.8 課程點名）" as UC #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> UC
+note bottom of UC
+  前置條件：具 COURSE_ATTENDANCE:UPDATE 權限；
+  課程屬可管理分部且已有出席紀錄。
+  後置條件：出席紀錄與學生之已消耗時數、
+  剩餘時數更新；已點名之課程不可拆課。
+end note
+@enduml

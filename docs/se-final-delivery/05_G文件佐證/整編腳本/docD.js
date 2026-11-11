@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Doc } = require('./lib');
-const { bump, base, ROOT, FR, MODULES } = require('./common');
+const { bump, base, ROOT, FR, MODULES, UC } = require('./common');
 const BE = 'FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/';
 // 方法宣告行號：用於附錄方法對照表與一致性檢核
 function lineOf(rel, method) {
@@ -65,7 +65,7 @@ const METHODS = [
 const SC = (rows) => rows.map((r, i) => [String(i + 1), ...r]);
 const SCEN = {
   'UC-01': SC([
-    ['行政人員', '送出繳費單', '明細、代收款、訂金、額外折扣、繳費期限', ':StudentBillFormPageComponent'],
+    ['行政人員', '送出繳費單', '明細、代收款、訂金、額外折扣、備註', ':StudentBillFormPageComponent'],
     [':StudentBillFormPageComponent', '請求建立繳費單', 'payload', ':BillsApiService → :BillController'],
     [':BillController', '委派建立（權限 BILL:CREATE、分部範圍）', 'request', ':BillService'],
     [':BillService', '確認學生屬可管理分部', 'studentId、deptIds', ':BillService'],
@@ -164,7 +164,7 @@ d.p('{{ref:pkg}}呈現七大模組之相依方向：身分與權限模組提供�
 
 d.h1('核心使用案例之細部設計');
 d.h2('設計方法');
-d.p('本章依老師〈AI 時代的細部設計〉簡報第 2 部分之流程（第 35 頁）：先以情境表列出需要後端處理之步驟並完成責任指派（第 36 頁），再繪製每個訊息皆對應一個方法之循序圖（第 37 頁），最後依程式反畫並以審查清單比對差異（第 40、41 頁）。循序圖之生命線標示為「類別（檔名）」，訊息名稱取自實際方法（宣告位置見{{ref:methods}}）；HTTP 請求以「POST /api/…」表示前端 API 服務與 Controller 之間的呼叫；計算細節以自呼叫加註說明。');
+d.p('本章依老師〈AI 時代的細部設計〉簡報第 2 部分之流程（第 35 頁）：先以使用案例圖確認角色與相關之使用案例（對應流程之「擴充的 use case」），再以情境表列出需要後端處理之步驟並完成責任指派（第 36 頁），再繪製每個訊息皆對應一個方法之循序圖（第 37 頁），最後依程式反畫並以審查清單比對差異（第 40、41 頁）。循序圖之生命線標示為「類別（檔名）」，訊息名稱取自實際方法（宣告位置見{{ref:methods}}）；HTTP 請求以「POST /api/…」表示前端 API 服務與 Controller 之間的呼叫；計算細節以自呼叫加註說明。');
 d.p('本專案之文件分工：B 文件之系統循序圖為「邏輯層級」（使用者、畫面、系統三者之黑箱互動），本章為「細部設計層級」（類別、方法與交易邊界）。此分工為本專案文件之用法，簡報並未對兩者提出明確定義。');
 const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '學費試算細部循序圖'], ['D09b_seq_uc01_create_bill.png', '建立繳費單細部循序圖'], '總額由 BillService.calculateTotalFee 計算（非 Bill 實體）；繳費單建立、版本快照與額度同步在同一交易內；新繳費單為未繳費，syncForBill 與 syncBillBalance 執行後時數差為 0。'],
   ['UC-02', '確認收款（列印收據）', ['D10_seq_uc02_receipt_paid.png', '列印收據與收款確認細部循序圖'], null, '列印收據會同時將未繳費者改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；替代路徑為修改繳費單狀態（同為 BILL:UPDATE）。兩路徑均重算已購時數並寫入流水帳。'],
@@ -174,6 +174,11 @@ const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '�
 ];
 UCS.forEach(([id, name, f1, f2, impl], i) => {
   d.h2(`${id} ${name}`);
+  d.h3('使用案例圖');
+  const ucFile = `B${45 + i}_ucc_${id.replace('-', '').toLowerCase()}.png`;
+  const ucBuf = fs.readFileSync(require('path').join(process.env.PNG_DIR, ucFile));
+  d.fig(`ucc${i + 1}`, `${id} ${name}使用案例圖（與 B 文件相同）`, ucFile, { maxWcm: Math.min(15.9, ucBuf.readUInt32BE(16) * 0.0075), maxHcm: ucBuf.readUInt32BE(20) * 0.0075 });
+  d.p(`{{ref:ucc${i + 1}}}與 {{xref:B:ucc${id.slice(3)}}} 相同，使用案例規格見 {{xref:B:${UC[i].b}}}。`);
   d.h3('情境表');
   d.table(`sc${i + 1}`, `${id} ${name}情境表`, [{ h: '#', w: 0.5 }, { h: '主詞', w: 3 }, { h: '動作', w: 3 }, { h: '其他資料／物件', w: 2.6 }, { h: '受詞', w: 3 }], SCEN[id], { fontSize: 17 });
   d.landscape();

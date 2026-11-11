@@ -1,37 +1,94 @@
 @startuml B10_ssd_uc01_create_bill
 !include _style.iuml
-hide footbox
-autonumber "<b>0."
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
 actor "行政人員" as A
-participant ":新增繳費單頁面\n（前端）" as UI
-participant ":系統後端\n（/api/bills）" as SYS
-A -> UI : 開啟「新增繳費單」
+participant "前端頁面\n«student-bill-form-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«bills-api.service.ts»" as HC
+participant "API 路由\n«BillController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«BillService.java»" as SVC
+participant "資料存取\n«BillRepository、\nBillHistoryRepository»" as REPO
+database "資料庫\n«student、\ntuition_fee、\nbill、\nbill_item、\nbill_history、\nstudent_course_balance»" as DB
+== 載入開單表單 ==
+A -> UI : 1. 於學生繳費單列表點選「新增繳費單」
 activate UI
-UI -> SYS : 取得學生、科目、授課方式、週堂數、教師等級選單
-activate SYS
-SYS --> UI : 選單資料
-deactivate SYS
+UI -> HC : GET /api/students/{id}、/api/subjects/selections、\n/api/teaching-methods/selections、/api/numbers-of-week/selections、\n/api/teacher-levels/selections
+activate HC
+HC --> UI : 學生資料與明細選單
+deactivate HC
+UI --> A : 顯示學生、年級與明細欄位
+== 逐列試算學費 ==
 loop 每一列明細
-  A -> UI : <<科目、授課方式、週堂數、教師等級、堂數>>
-  UI -> SYS : 試算學費（POST /api/bills/fee/tuition）
-  activate SYS
+  A -> UI : 2. 選定科目、授課方式、週堂數、教師等級與堂數
+  UI -> HC : 3. POST /api/bills/fee/tuition
+  activate HC
+  HC -> API : 試算請求（Authorization: Bearer）
+  activate API
+  API -> AUTH : 檢查 BILL:READ 與可管理分部
+  AUTH --> API : 通過
+  API -> SVC : calculateTuitionFee(request)
+  activate SVC
+  SVC -> DB : SELECT student（限可管理分部）
+  DB --> SVC : 學生（年級、學費版本）
   alt 學生未綁定年級或查無學費設定
-    SYS --> UI : 404 錯誤訊息
-  else 試算成功
-    SYS --> UI : 學費、補充費
+    SVC --> API : 404 Not Found
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息（該列無法試算）
+  else 可試算
+    SVC -> DB : SELECT tuition_fee\n（學費版本、年級、授課方式、教師等級）
+    DB --> SVC : 單價
+    SVC -> SVC : 計算學費與補充費
+    SVC --> API : 學費、補充費
+    deactivate SVC
+    API --> HC : 200 OK
+    deactivate API
+    HC --> UI : 試算結果
+    deactivate HC
+    UI --> A : 帶入該列學費與補充費
   end
-  deactivate SYS
 end
-A -> UI : <<代收款、訂金、額外折扣、繳費期限>> 送出
-UI -> SYS : 建立繳費單（POST /api/bills）
-activate SYS
-alt 無 BILL:CREATE 權限或學生不在可管理分部
-  SYS --> UI : 403 拒絕
-else 建立成功
-  SYS -> SYS : 計算總額、儲存繳費單（未繳費）\n建立版本快照、重算額度
-  SYS --> UI : 繳費單資料
+== 送出繳費單 ==
+A -> UI : 4. 填寫代收款、訂金、額外折扣與備註後按「儲存」
+UI -> HC : POST /api/bills\n{studentId, billItems, proxyPayment, depositPaid, addtionalTakeOff, comment}
+activate HC
+HC -> API : 建立請求
+activate API
+alt 欄位驗證失敗
+  API --> HC : 400 Bad Request（列出欄位）
+  HC --> UI : 錯誤回應
+  UI --> A : 顯示錯誤訊息
+else 欄位正確
+  API -> AUTH : 檢查 BILL:CREATE 與可管理分部
+  alt 無權限或學生不在可管理分部
+    AUTH --> API : 403 Forbidden
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 通過
+    API -> SVC : 5. create(request)
+    activate SVC
+    SVC -> SVC : calculateTotalFee(bill)\n總額＝Σ(學費＋補充費)＋代收款−訂金−額外折扣
+    SVC -> REPO : save(bill)
+    activate REPO
+    REPO -> DB : INSERT bill（未繳費；繳費期限＝建立時間＋7 天）、bill_item
+    DB --> REPO : 寫入成功
+    deactivate REPO
+    SVC -> REPO : 6. save(history)
+    activate REPO
+    REPO -> DB : INSERT bill_history（第 1 版快照）
+    deactivate REPO
+    SVC -> DB : 重算 student_course_balance 與流水帳\n（未繳費不計入已購時數，時數差為 0）
+    SVC -> SVC : 交易提交（任一步失敗整筆回滾）
+    SVC --> API : BillViewModal
+    deactivate SVC
+    API --> HC : 200 OK
+    HC --> UI : 繳費單
+    UI --> A : 7. 顯示建立成功並回到繳費單列表
+  end
 end
-deactivate SYS
-UI --> A : <<建立結果>>
+deactivate API
+deactivate HC
 deactivate UI
 @enduml

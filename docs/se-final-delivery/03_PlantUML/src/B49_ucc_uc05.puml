@@ -1,0 +1,21 @@
+@startuml B49_ucc_uc05
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（系統強制限總部）" as A0
+actor "系統排程" as A1
+rectangle "中央補習班內部管理系統" {
+  package "7.0 首頁與系統設定模組" {
+    usecase "UC-05 學年轉換（手動執行）\n（FR-7.2 學年轉換設定與手動執行）" as UC #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-7.4 學年轉換自動執行" as U74
+  }
+}
+A0 --> UC
+A1 --> U74
+U74 ..> UC : 依其設定時間
+note bottom of UC
+  前置條件：具 SEMESTER_TRANSFER:TRIGGER 權限且分部範圍含總部；
+  年級已設定連續排序。
+  後置條件：學生年級更新，本年度不可再執行。
+end note
+@enduml

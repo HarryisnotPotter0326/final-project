@@ -1,29 +1,86 @@
 @startuml B11_ssd_uc03_create_course
 !include _style.iuml
-hide footbox
-autonumber "<b>0."
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
 actor "行政人員" as A
-participant ":課程行事曆\n（前端）" as UI
-participant ":系統後端\n（/api/course）" as SYS
-A -> UI : 點選空白時段新增課程
+participant "前端頁面\n«course-schedule-excel-\ncalendar.component.ts»" as UI
+participant "HTTP 客戶端\n«course-query-\napi.service.ts»" as HC
+participant "API 路由\n«CourseController、\nStudentController、\nTeacherController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«CourseService、StudentService、\nTeacherService、\nStudentCourseBalanceService»" as SVC
+database "資料庫\n«student、\nstudent_course_balance、\ncourse、\ncourse_attend»" as DB
+== 選擇課程條件 ==
+A -> UI : 1. 於行事曆空白時段新增課程，\n選擇日期、時段、科目、授課方式與課程類別
 activate UI
-A -> UI : <<日期、時段、科目、授課方式>>
-UI -> SYS : 取得可排學生與可排老師\n（/api/students/course/selection、/api/teachers/course/selection）
-activate SYS
-SYS --> UI : 尚有剩餘時數的學生、該時段未被佔用的老師
-deactivate SYS
-A -> UI : <<老師、學生、課程類別>> 送出
-UI -> SYS : 建立課程（POST /api/course）
-activate SYS
-alt 時間或資料驗證失敗
-  SYS --> UI : 400／404 錯誤訊息
-else 任一學生可排時數不足
-  SYS --> UI : 400「已付款課程額度不足：可排 X 小時，需 Y 小時」
-else 驗證與額度檢查通過
-  SYS -> SYS : 鎖定學生、建立課程\n與出席紀錄（未點名）
-  SYS --> UI : 課程資料
+UI -> HC : 2. GET /api/students/course/selection?subjectId&teachingMethodId
+activate HC
+HC -> API : 查詢可排學生
+activate API
+API -> SVC : listCourseSelections(subjectId, teachingMethodId)
+activate SVC
+SVC -> DB : SELECT student JOIN student_course_balance（剩餘時數 > 0）
+DB --> SVC : 學生
+SVC --> API : 可選學生
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 學生選單
+deactivate HC
+UI -> HC : GET /api/teachers/course/selection?date&startTime&endTime
+activate HC
+HC -> API : 查詢可排老師
+activate API
+API -> SVC : listCourseSelections(date, startTime, endTime)
+activate SVC
+SVC -> DB : SELECT 老師（排除該時段已有課者）
+SVC --> API : 可選老師
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 老師選單
+deactivate HC
+UI --> A : 顯示可選學生與老師
+== 建立課程 ==
+A -> UI : 3. 選擇老師與學生後按「儲存」
+UI -> HC : POST /api/course\n{type, subjectId, teachingMethodId, date, startTime, endTime, teacherId, studentIdList}
+activate HC
+HC -> API : 建立請求（Authorization: Bearer）
+activate API
+API -> AUTH : 檢查 COURSE:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : 4. create(request)
+activate SVC
+SVC -> SVC : validateRequest(…)
+alt 日期為空或開始時間不早於結束時間
+  SVC --> API : 400 Bad Request
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 老師不存在或學生不在可管理分部
+  SVC --> API : 404 Not Found／403 Forbidden
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 驗證通過
+  loop 5. 依學生 ID 排序逐一處理
+    SVC -> DB : SELECT student … FOR UPDATE（鎖定學生資料列）
+    DB --> SVC : 學生
+    SVC -> SVC : requireSchedulingHours(…)\n可排時數＝已購−已消耗−已預約未點名
+    alt 可排時數不足
+      SVC --> API : 400「已付款課程額度不足：可排 X 小時，需 Y 小時。」
+      API --> UI : 錯誤回應（經 HTTP 客戶端）
+      UI --> A : 顯示錯誤訊息（不建立課程）
+    end
+  end
+  SVC -> DB : 6. INSERT course；INSERT course_attend（老師與學生，未點名）
+  SVC -> SVC : 7. 交易提交，釋放學生資料列鎖定
+  SVC --> API : CourseViewModal
+  deactivate SVC
+  API --> HC : 200 OK
+  HC --> UI : 課程
+  UI --> A : 行事曆顯示新課程
 end
-deactivate SYS
-UI --> A : <<行事曆更新或錯誤訊息>>
+deactivate API
+deactivate HC
 deactivate UI
 @enduml
