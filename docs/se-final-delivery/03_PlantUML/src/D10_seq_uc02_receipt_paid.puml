@@ -30,7 +30,7 @@ S -> S : 讀取收據範本，逐筆 fillReceiptSheet(...)（Apache POI）
 S -> S : markBillsPaidAfterReceiptExport(bills)
 loop 每張繳費單
   opt 狀態不是「已繳費」
-    S -> S : copyBillSnapshot(bill)\nsetStatus(已繳費)、設定 paymentTime
+    S -> S : copyBillSnapshot(bill)\nbill.setStatus(已繳費)、設定 paymentTime
     S -> BR : save(bill)
     activate BR
     BR --> S : savedBill

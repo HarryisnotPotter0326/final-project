@@ -6,7 +6,7 @@ def text(name):
     with zipfile.ZipFile(f'{DEL}/01_Word文件/{name}.docx') as z: xml = z.read('word/document.xml').decode('utf-8')
     t = re.sub(r'<[^>]+>', '', re.sub(r'</w:p>', ' ', xml))
     return re.sub(r'\s+', ' ', t)
-names = [os.path.basename(f)[:-5] for f in sorted(glob.glob(DEL + '/01_Word文件/*.docx'))]
+names = [os.path.basename(f)[:-5] for f in sorted(glob.glob(DEL + '/01_Word文件/*.docx')) if not os.path.basename(f).startswith('~$')]
 out = [f'用語上下文檢視紀錄（一致性檢核 C7 之人工判讀依據）　產生時間：{datetime.datetime.now():%Y-%m-%d %H:%M}',
        '判讀方式：列出每個需判讀用語前後 25 字，由 AI 逐筆確認是否僅出現在「已移除／未使用／不屬系統」、通知旗標或引用原文等說明脈絡；結果待文件提交人複核。', '']
 n = 0

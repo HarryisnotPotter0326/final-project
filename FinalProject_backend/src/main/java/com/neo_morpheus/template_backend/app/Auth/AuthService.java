@@ -9,6 +9,7 @@ import com.neo_morpheus.template_backend.app.User.UserRepository;
 import com.neo_morpheus.template_backend.domain.UserStatus;
 import com.neo_morpheus.template_backend.utils.MailUtils;
 import com.neo_morpheus.template_backend.utils.JwtUtils;
+import com.neo_morpheus.template_backend.utils.PasswordHasher;
 import cn.hutool.captcha.ShearCaptcha;
 import cn.hutool.captcha.generator.RandomGenerator;
 import jakarta.transaction.Transactional;
@@ -42,6 +43,7 @@ public class AuthService {
     private final String passwordResetUrl;
     private final String supportEmail;
     private final AuthLoginAuditService authLoginAuditService;
+    private final PasswordHasher passwordHasher;
 
     public AuthService(
         UserRepository userRepository,
@@ -56,7 +58,8 @@ public class AuthService {
         @Value("${spring.application.name:APP}") String appName,
         @Value("${app.auth.password-reset-url:}") String passwordResetUrl,
         @Value("${app.mail.support:}") String supportEmail,
-        AuthLoginAuditService authLoginAuditService
+        AuthLoginAuditService authLoginAuditService,
+        PasswordHasher passwordHasher
     ) {
         this.userRepository = userRepository;
         this.redis = redis;
@@ -71,6 +74,7 @@ public class AuthService {
         this.captchaEnabled = captchaEnabled;
         this.supportEmail = supportEmail;
         this.authLoginAuditService = authLoginAuditService;
+        this.passwordHasher = passwordHasher;
     }
 
     @Transactional
@@ -99,7 +103,7 @@ public class AuthService {
             throw new BadCredentialsException("帳號或密碼錯誤。");
         }
 
-        if (!user.getPassword().equals(password)) {
+        if (!passwordHasher.matches(password, user.getPassword())) {
             incrementLoginFailAndRecordFailedTime(user);
             System.out.println("登入失敗：帳號 " + account + " 密碼錯誤。");
             throw new BadCredentialsException("帳號或密碼錯誤。");
@@ -126,6 +130,10 @@ public class AuthService {
         }
 
         resetLoginFail(account);
+        if (!passwordHasher.isHashed(user.getPassword())) {
+            // 舊資料仍為明碼：登入成功時改存雜湊
+            user.setPassword(passwordHasher.hash(password));
+        }
         user.setLastLoginAt(LocalDateTime.now());
 
         String accessToken = jwtUtils.generateAccessToken(user.getId());
@@ -218,7 +226,7 @@ public class AuthService {
         User user = userRepository.findById(userId)
             .orElseThrow(() -> new BadCredentialsException("驗證碼無效或已過期。"));
 
-        user.setPassword(request.password());
+        user.setPassword(passwordHasher.hash(request.password()));
         userRepository.save(user);
         redis.delete(passwordResetKey(code)).block();
     }

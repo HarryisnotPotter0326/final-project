@@ -1,0 +1,47 @@
+@startuml D24_seq_fr41_student
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":StudentFormPageComponent\n(student-form-page.component.ts)" as P
+participant ":StudentsApiService\n(students-api.service.ts)" as API
+participant ":StudentController\n(StudentController.java)" as C
+participant ":StudentService\n(StudentService.java)" as S
+participant ":TuitionFeeVersion\nService\n(TuitionFeeVersionService.java)" as VS
+participant ":StudentMapper\n(StudentMapper.java)" as M
+participant ":StudentRepository\n(StudentRepository.java)" as R
+note over C : @RequirePermission：STUDENT:CREATE、STUDENT:UPDATE\n@DeptRequire
+A -> P : <<開啟學生表單>>
+activate P
+P -> API : listGradeSelections()、listSchoolSelections()、\nlistTuitionFeeVersions()
+API --> P : 年級、學校、學費版本選項
+A -> P : <<姓名、年級、學校、分部、聯絡人、續讀>>\nsubmit()
+P -> API : createStudent(body)
+activate API
+API -> C : POST /api/students
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+S -> M : toEntity(request)
+M --> S : student
+S -> S : resolveDeptIdOrDefault(deptId, manageableDeptIds)\n（未指定時用目前帳號之分部，並檢查在範圍內）
+note right of S : 未指定續讀時預設為 true
+alt 未指定學費版本
+  S -> VS : resolveVersionForNewStudent()
+  VS --> S : 今日已生效之最新版本
+else 已指定
+  S -> S : ensureTuitionFeeVersionExists(versionId)
+end
+S -> R : save(student)
+R --> S : saved
+S -> M : toViewModal(saved)
+S --> C : StudentViewModal
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<回到學生列表>>
+deactivate P
+note over S : 修改走 updateStudent(id, body) → PUT /api/students/{id} → update(id, request)：\nfindOrThrowInScope 只能修改範圍內學生，變更分部時再檢查 ensureDeptExistsAndInScope
+@enduml

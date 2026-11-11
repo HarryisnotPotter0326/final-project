@@ -1,0 +1,38 @@
+@startuml D34_seq_fr61_payment_dashboard
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":BillRepository\n(BillRepository.java)" as R
+note over C : @RequirePermission：BILL:READ；以學生所屬分部限制範圍
+A -> P : <<條件：學生、繳費狀態、期限、是否通知分部／家長>>\nonSearch(filter)
+activate P
+opt 快速篩選（已逾期、即將到期等）
+  A -> P : onQuickFilterChange(key)
+end
+P -> P : fetchBills()
+P -> API : listBills(query)
+activate API
+API -> C : GET /api/bills?…&page&size
+activate C
+C -> S : list(studentId, gradeId, subjectId, status, isExpired,\nisExpiredSoon, branchNotified, parentNotified, …, pageable)
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : buildExpirationSpec(isExpired, isExpiredSoon)
+S -> R : findAll(spec, pageable)\n（條件含 student.deptId 在可管理範圍內）
+R --> S : Page<Bill>
+S -> S : toListViewModal(bill)
+S --> C : Page<BillListViewModal>
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 分頁結果
+deactivate API
+P -> P : mapToRow(item)（標示狀態、期限、通知旗標）
+P --> A : <<顯示繳費儀表板>>
+deactivate P
+note over P : 由列上之動作進入列印繳費單與收據（FR-4.5）、家長通知（FR-6.2）與通知分部（FR-6.3）
+@enduml

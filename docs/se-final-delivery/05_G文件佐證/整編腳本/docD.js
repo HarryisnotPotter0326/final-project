@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Doc } = require('./lib');
-const { bump, base, ROOT } = require('./common');
+const { bump, base, ROOT, FR, MODULES } = require('./common');
 const BE = 'FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/';
 // 方法宣告行號：用於附錄方法對照表與一致性檢核
 function lineOf(rel, method) {
@@ -134,13 +134,13 @@ d.p('{{ref:arch}}與 {{xref:C:arch}} 相同；各層職責之完整說明見 C �
 d.h3('前端客戶端層');
 d.p('Angular 頁面元件只做流程協調，經 *ApiService 呼叫後端；金額計算與額度檢查一律由後端執行。');
 d.h3('Nginx 入口與安全邊界層');
-d.p('Nginx 提供靜態檔案並將 /api/ 轉送後端；後端以 JwtAuthenticationFilter 驗證 Token、OperationLogFilter 記錄操作。');
+d.p('部署時伺服器只對已加入補習班 Tailscale 網路之受信任裝置提供服務，作為第一層網路存取控制（見 C 文件第 2.2 節）；Nginx 提供靜態檔案並將 /api/ 轉送後端；後端以 JwtAuthenticationFilter 驗證 Token、OperationLogFilter 記錄操作。');
 d.h3('後端應用層');
 d.p('Controller 宣告權限與分部範圍並委派 Service；Service 負責交易、鎖定與跨模組協調；Repository 集中資料存取並以軟刪除保留歷史。');
 d.h3('背景排程與系統內通知');
 d.p('BillAutoAddScheduler 與 SemesterTransferScheduler 直接呼叫 Service；分部通知寫入資料庫，由收件匣查詢。');
 d.h3('資料儲存層');
-d.p('PostgreSQL 保存交易資料並以 Liquibase 管理版本；Redis 保存主檔快取、Refresh Token 與登入失敗次數。');
+d.p('PostgreSQL 保存交易資料並以 Liquibase 管理版本，資料預定每日備份至兩台 NAS（見 C 文件第 2.2 節）；Redis 保存主檔快取、Refresh Token 與登入失敗次數。');
 
 d.h1('物件設計');
 d.p('各模組類別圖皆依實際程式碼繪製。Controller、Service、Repository 只列主要方法（+ 公開、- 私有）；實體只列業務欄位，BaseEntity 之共同稽核欄位省略；Repository 為介面。學校、年級、科目、分部等主檔結構與學生、老師相同，不另繪製。');
@@ -150,7 +150,7 @@ const MODS = [
   ['課表模板與排課模組', 'D03_class_course.png', 'Template 定義分部與期間（ensureNoOverlap 確保同分部不重疊）；Curriculum 以星期、時段、科目、授課方式描述課程，成員記錄於 CurriculumMember；TutorCurriculum 描述值班。TemplateCourseGenerationService.preview 列出各週建立狀態，generate 呼叫 CourseService.createGeneratedCourseFromCurriculum 與 TutorDutyService 產生課程與值班。CourseService 負責排課額度檢查、點名與拆課。'],
   ['學費與繳費模組', 'D04_class_billing.png', 'TuitionFeeVersion 以生效日期區分版本，TuitionFee 依年級、授課方式、教師等級記錄單價。BillService.calculateTuitionFee 試算學費；create 儲存未繳費之繳費單並建立 BillHistory 快照；exportReceiptFile 產生收據並經 markBillsPaidAfterReceiptExport 將未繳費者改為已繳費；update 以 applyBillStatusUpdate 維護狀態。BillDepartmentNotificationService.deliver 僅總部可投遞，失敗時由 BillDepartmentNotificationAuditService 記錄。BillStatus 之「已通知」「已退費」未被使用。'],
   ['課程額度模組', 'D05_class_quota.png', 'StudentCourseBalance 以學生 × 科目 × 授課方式記錄已購、已消耗與剩餘時數；StudentClassBalanceLedger 以 BILL、COURSE_ATTEND、REFUND 記錄每次增減與來源版本。calculateSnapshot 只計已繳費繳費單；requireSchedulingHours 以（已購 − 已消耗）× 60 − 已預約未點名分鐘判斷可排。BillService 與 CourseService 為主要呼叫端。'],
-  ['教師薪資模組', 'D06_class_wage.png', 'RaiseRule 依老師、學生、正職／兼職、教師等級與科目設定加薪金額；HourlyWageService.calculateDetail 從 BasicGuidanceFee 取得基本費並套用符合條件之加薪規則，回傳基本費、適用加薪與合計，不寫入資料庫。'],
+  ['教師薪資模組', 'D06_class_wage.png', 'RaiseRule 依老師、學生、課程類別（正式／儲備）、教師等級與科目設定加薪金額；HourlyWageService.calculateDetail 從 BasicGuidanceFee 取得基本費並套用符合條件之加薪規則，回傳基本費、適用加薪與合計，不寫入資料庫。'],
   ['學年轉換、統計與稽核模組', 'D07_class_transfer_audit.png', 'SemesterTransferService.triggerManually 經 requireHeadquarters、existsByTransferYear 後，以 buildNextGradeMap 建立連續年級對照並批次更新學生；SemesterTransferScheduler 每分鐘呼叫 triggerAutomaticallyIfDue。StatisticService 從繳費單與學生資料統計首頁數據。OperationLogFilter 於回應後經 OperationLogService 寫入操作紀錄。'],
 ];
 MODS.forEach(([name, file, text], i) => {
@@ -204,6 +204,51 @@ d.table('obs', '設計觀察與建議設計表', [{ h: '#', w: 0.5 }, { h: '觀�
   ['5', '退費後既有未來排課可能超過剩餘額度（deferred-work.md）', '可能出現已排課但額度不足', '需產品規則；退費前端尚無畫面（BX-01）'],
 ], { fontSize: 18, split: true });
 
+d.h1('各使用案例之細部循序圖');
+d.p('依課程要求，每個使用案例皆須有對應之循序圖。B 文件三張使用案例圖共 33 個使用案例（FR-1.1～FR-7.4）：UC-01～UC-05 涵蓋其中 7 個，其細部循序圖連同情境表與責任指派見第 3 章；其餘 26 個使用案例與「列印繳費單」（FR-4.5 之另一路徑）共 27 張細部循序圖見本章。');
+d.p('繪製規則與第 3 章相同：生命線標示為「類別（檔名）」，每個訊息皆對應程式中之方法，HTTP 請求以「方法 路徑」表示前端 API 服務與 Controller 之間的呼叫，物件內部之判斷以註記說明；各訊息之方法皆已與原始碼比對，確認定義於接收訊息之類別。');
+d.h2('使用案例與循序圖對照');
+const UC_DIAG = { 1: 'uc1', 2: 'uc1', 3: 'uc1', 4: 'uc2', 5: 'uc2', 6: 'uc3', 7: 'uc3' };
+const SEQ_OF = {
+  'FR-1.1': ['fr11'], 'FR-1.2': ['fr12'], 'FR-1.3': ['fr13'], 'FR-1.4': ['fr14'],
+  'FR-2.1': ['fr21'], 'FR-2.2': ['fr22'], 'FR-2.3': ['fr23'],
+  'FR-3.1': ['fr31'], 'FR-3.2': ['fr32'], 'FR-3.3': ['fr33'],
+  'FR-4.1': ['fr41'], 'FR-4.2': ['fr42'], 'FR-4.3': ['seq1a', 'seq1b'], 'FR-4.4': ['fr44'], 'FR-4.5': ['fr45', 'seq2a'], 'FR-4.6': ['seq2a'],
+  'FR-5.1': ['fr51'], 'FR-5.2': ['fr52'], 'FR-5.3': ['fr53'], 'FR-5.4': ['fr54'], 'FR-5.5': ['fr55'], 'FR-5.6': ['seq3a'], 'FR-5.7': ['seq3a'], 'FR-5.8': ['seq4a'], 'FR-5.9': ['fr59'],
+  'FR-6.1': ['fr61'], 'FR-6.2': ['fr62'], 'FR-6.3': ['fr63'], 'FR-6.4': ['fr64'],
+  'FR-7.1': ['fr71'], 'FR-7.2': ['seq5a'], 'FR-7.3': ['fr73'], 'FR-7.4': ['fr74'],
+};
+d.table('ucmap', '使用案例與細部循序圖對照表', [{ h: '使用案例', w: 1.1 }, { h: '名稱', w: 3 }, { h: '使用案例圖', w: 2.2 }, { h: '細部循序圖', w: 2.6 }, { h: '核心使用案例', w: 1.3 }],
+  FR.map((f) => [f.id, f.name, `{{xref:B:${UC_DIAG[f.m]}}}`, SEQ_OF[f.id].map((r) => `{{ref:${r}}}`).join('、'), f.uc || '—']), { fontSize: 18, split: true });
+d.h2('各模組設計要點');
+d.bullets([
+  `**${MODULES[1]}**：登入由 AuthService 協調失敗鎖定（Redis）、密碼比對（PasswordHasher，BCrypt）與 Token 簽發（JwtUtils）；帳號一律由總部經 UserService 建立。頁面存取由前端守衛與 FrontendRouteAccessService 回傳之選單設定控制，真正之授權則由 PermissionAspect 與 DeptScopeAspect 於每支 API 檢查，缺漏時預設拒絕。`,
+  `**${MODULES[2]}**：分部以 dept_closure 保存祖先與後代關係，新增時由 DeptService.createClosure 寫入，供分部範圍查詢；學校、科目、年級為一般主檔，科目與年級另以 Redis 快取並於異動時清除；新學費版本複製最新單價表，單價依年級 × 授課方式 × 教師等級維護。`,
+  `**${MODULES[3]}**：老師以身分證字號檢查不重複；加薪規則以條件欄位描述（空值表示不限）；單堂時薪試算由 HourlyWageService 依學生人數決定授課方式、查詢基本輔導費並逐條比對加薪規則，只讀不寫。`,
+  `**${MODULES[4]}**：學生之分部與學費版本於建立時決定並檢查在可管理範圍內；學生課表依出席紀錄篩出該生之課程，新增課程沿用 UC-03 之排課額度檢查；匯入歷史繳費單只預填開單表單；列印繳費單只產生 Excel，不改變繳費狀態。`,
+  `**${MODULES[5]}**：課表模板屬於單一分部且同分部期間不得重疊；模板課程與值班以星期與時段描述；由模板建立課程時逐日呼叫 CourseService.createGeneratedCourseFromCurriculum，已建立者略過、可重複執行，並與手動排課共用排課額度檢查；拆課須總時數不變且尚未登入時數，先沖銷原課程再依子課程重新建立。`,
+  `**${MODULES[6]}**：繳費儀表板以 Specification 組合查詢條件並限於可管理分部；家長通知文字由主檔模板產生，由行政人員於系統外傳送，標記已通知前須已通知分部；通知分部限總部投遞，整批同一交易，失敗時記錄稽核並回滾；分部於收件匣查詢投遞至所屬分部之通知。`,
+  `**${MODULES[7]}**：首頁統計限可管理分部，營收只計已繳費之繳費單；自動續費開單與學年轉換由排程器觸發，以系統身分執行並保留稽核欄位，重複觸發不會重複建立。`,
+]);
+const SEQ_FIGS = {
+  1: [['fr11', 'FR-1.1', 'D14_seq_fr11_login_logout.png'], ['fr12', 'FR-1.2', 'D15_seq_fr12_user_account.png'], ['fr13', 'FR-1.3', 'D16_seq_fr13_route_access.png'], ['fr14', 'FR-1.4', 'D17_seq_fr14_api_permission.png']],
+  2: [['fr21', 'FR-2.1', 'D18_seq_fr21_department.png'], ['fr22', 'FR-2.2', 'D19_seq_fr22_school_subject_grade.png'], ['fr23', 'FR-2.3', 'D20_seq_fr23_tuition_draft.png']],
+  3: [['fr31', 'FR-3.1', 'D21_seq_fr31_teacher.png'], ['fr32', 'FR-3.2', 'D22_seq_fr32_raise_rule.png'], ['fr33', 'FR-3.3', 'D23_seq_fr33_hourly_wage.png']],
+  4: [['fr41', 'FR-4.1', 'D24_seq_fr41_student.png'], ['fr42', 'FR-4.2', 'D25_seq_fr42_student_schedule.png'], ['fr44', 'FR-4.4', 'D26_seq_fr44_bill_history_import.png'], ['fr45', 'FR-4.5', 'D27_seq_fr45_print_bill.png', '列印繳費單']],
+  5: [['fr51', 'FR-5.1', 'D28_seq_fr51_template.png'], ['fr52', 'FR-5.2', 'D29_seq_fr52_curriculum.png'], ['fr53', 'FR-5.3', 'D30_seq_fr53_duplicate_template.png'], ['fr54', 'FR-5.4', 'D31_seq_fr54_generate_courses.png'], ['fr55', 'FR-5.5', 'D32_seq_fr55_template_alert.png'], ['fr59', 'FR-5.9', 'D33_seq_fr59_split_course.png']],
+  6: [['fr61', 'FR-6.1', 'D34_seq_fr61_payment_dashboard.png', '繳費狀況查詢'], ['fr62', 'FR-6.2', 'D35_seq_fr62_parent_notice.png'], ['fr63', 'FR-6.3', 'D36_seq_fr63_branch_notice.png', '通知分部'], ['fr64', 'FR-6.4', 'D37_seq_fr64_branch_inbox.png']],
+  7: [['fr71', 'FR-7.1', 'D38_seq_fr71_home_statistic.png'], ['fr73', 'FR-7.3', 'D39_seq_fr73_auto_bill.png'], ['fr74', 'FR-7.4', 'D40_seq_fr74_semester_auto.png']],
+};
+d.landscape();
+for (let m = 1; m <= 7; m++) {
+  d.h2(`${MODULES[m]}`);
+  SEQ_FIGS[m].forEach(([id, fr, file, nm]) => {
+    const name = nm || FR.find((f) => f.id === fr).name;
+    d.fig(id, `${fr} ${name}細部循序圖`, file);
+  });
+}
+d.portrait();
+
 d.appendix('A', '範本章節對照表');
 d.table('mapD', 'D 文件範本章節與整編處理對照表', [{ h: '範本章節', w: 2.4 }, { h: '現有內容（初稿）', w: 2.4 }, { h: '缺漏項目', w: 2.4 }, { h: '補充依據', w: 2.4 }, { h: '處理方式', w: 2.2 }], [
   ['壹、系統簡介與特色', '已有', '收款確認', '程式核對', '保留並修正'],
@@ -212,6 +257,7 @@ d.table('mapD', 'D 文件範本章節與整編處理對照表', [{ h: '範本章
   ['貳、六大模組設計（整合）', '整合類別圖', '模組相依方向', '服務相依', '改為模組相依圖'],
   ['（範本無）情境表、細部循序圖', '無', '老師簡報要求之方法', '簡報第 35–42 頁', '新增第 3 章（UC-01～UC-05）'],
   ['（範本無）反畫審查、方法對照', '無', '設計與程式之一致性證據', '簡報第 41 頁、原始碼行號', '新增第 3.7、3.8 節與附錄 B'],
+  ['（範本無）各使用案例循序圖', '無', '每個使用案例對應一張循序圖', '老師要求、簡報第 35–41 頁', '新增第 4 章（27 張）與對照表'],
 ], { fontSize: 18 });
 d.landscape();
 d.appendix('B', '循序圖方法與原始碼對照表');

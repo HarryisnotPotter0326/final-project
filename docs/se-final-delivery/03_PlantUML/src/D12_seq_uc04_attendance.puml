@@ -34,7 +34,7 @@ loop 每一筆點名資料
   end
 end
 loop 每一筆點名資料（全部驗證通過後才套用）
-  S -> S : setAttendStatus(status)、setAttendHours(hours)
+  S -> S : attend.setAttendStatus(status)、attend.setAttendHours(hours)
   alt 學生
     S -> S : registeredHours＝hours；isRegistered＝hours > 0
     S -> LG : resolveNextSourceVersion(COURSE_ATTEND, attendId)

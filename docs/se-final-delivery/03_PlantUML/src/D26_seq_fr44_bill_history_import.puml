@@ -1,0 +1,54 @@
+@startuml D26_seq_fr44_bill_history_import
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":StudentBillHistoryImport\nPageComponent\n(student-bill-history-import-page.component.ts)" as H
+participant ":StudentBillFormPageComponent\n(student-bill-form-page.component.ts)" as F
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":BillHistoryRepository\n(BillHistoryRepository.java)" as HR
+note over C : @RequirePermission：BILL:READ；以學生所屬分部限制範圍
+A -> H : <<開立繳費單時選擇「從歷史匯入」>>
+activate H
+H -> H : fetchHistoryList()
+H -> API : getBillHistoryList(studentId)
+activate API
+API -> C : GET /api/bills/students/{studentId}/history
+activate C
+C -> S : listStudentBillHistory(studentId)
+activate S
+S -> S : findStudentOrThrowInScope(studentId, deptIds)
+S -> HR : findByStudentOrderByCreatedAtDesc(studentId)
+HR --> S : 歷次繳費單版本快照
+S --> C : List<BillHistoryViewModal>
+deactivate S
+C --> API : 200
+deactivate C
+API --> H : 版本清單（建立時間、總額、備註）
+deactivate API
+A -> H : <<選擇一筆歷史版本>>
+H -> H : importHistory(row)\n導向 /students/:id/bills/new/from-history/:historyId/:version
+deactivate H
+activate F
+F -> F : loadBillHistoryDetail(historyId, version)
+F -> API : getBillHistoryDetail(historyId, version)
+activate API
+API -> C : GET /api/bills/history/{historyId}/{version}
+activate C
+C -> S : getHistory(historyId, version)
+activate S
+S -> S : findOrThrowInScope(historyId, deptIds)
+S -> HR : findById(billId, version)
+HR --> S : BillHistory（含明細）
+S --> C : BillHistoryDetailViewModal（補上科目、授課方式名稱）
+deactivate S
+C --> API : 200
+deactivate C
+API --> F : 歷史明細
+deactivate API
+F -> F : patchBillHistoryToCreateForm(detail)
+F --> A : <<以歷史明細預填開單表單>>
+deactivate F
+note over F : 匯入只預填表單；按下儲存後依 UC-01 建立新繳費單
+@enduml

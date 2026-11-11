@@ -1,0 +1,38 @@
+@startuml D32_seq_fr55_template_alert
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
+participant ":TemplatesApiService\n(templates-api.service.ts)" as API
+participant ":TemplateController\n(TemplateController.java)" as C
+participant ":TemplateService\n(TemplateService.java)" as S
+participant ":TemplateRepository\n(TemplateRepository.java)" as R
+A -> P : <<進入課表模板頁>>
+activate P
+P -> P : loadTemplateAlert()
+P -> API : getTemplateAlert()
+activate API
+API -> C : GET /api/template/alert（TEMPLATE:READ）
+activate C
+C -> S : getAlert()
+activate S
+S -> S : requireManageableDeptIds()
+S -> R : findAll(spec：deptId 在範圍內, sort：startDate、endDate)
+R --> S : templates
+loop 本年度 1/1～12/31 每一天
+  note right of S : 檢查是否有課表涵蓋該日，\n累積未涵蓋之連續期間
+end
+alt 全年皆已涵蓋
+  S --> C : TemplateAlertViewModal("")
+else 有空檔
+  S -> S : formatRange(gapStart, gapEnd)
+  S --> C : 「目前 … 並無課表，請記得去新增或更新時間。」
+end
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 提醒文字
+deactivate API
+P --> A : <<顯示課表提醒>>
+deactivate P
+@enduml

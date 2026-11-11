@@ -1,0 +1,48 @@
+@startuml D36_seq_fr63_branch_notice
+!include _style.iuml
+!include _seq_style.iuml
+actor "總部管理者" as A
+participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillDepartmentNotification\nService\n(BillDepartmentNotificationService.java)" as S
+participant ":DeptClosureRepository\n(DeptClosureRepository.java)" as DC
+participant ":BillRepository\n(BillRepository.java)" as BR
+participant ":BillDepartmentNotification\nRepository\n(BillDepartmentNotificationRepository.java)" as NR
+participant ":BillDepartmentNotification\nAuditService\n(BillDepartmentNotificationAuditService.java)" as AU
+note over C : @RequirePermission：BILL:UPDATE；@DeptRequire
+A -> P : <<點選「通知分部」並確認>>\nonConfirmDepartmentNotify()
+activate P
+P -> P : markDepartmentNotified(row)
+P -> API : markDepartmentMessageSent([billId])
+activate API
+API -> C : POST /api/bills/message/department
+activate C
+C -> S : deliver(idList)
+activate S
+S -> DC : findLevelByDeptId(deptId)
+alt 可管理範圍中沒有層級 1（總部）
+  S --> C : SecurityException「只有總部可以投遞分部通知」（403）
+end
+loop 每張繳費單
+  S -> BR : findByIdAndStudentDeptIdIn(id, scope)
+  BR --> S : bill（不在範圍內則 SecurityException）
+end
+loop 每張繳費單（同一交易）
+  S -> NR : saveAndFlush(notification)\n（學生所屬分部、內容、投遞時間、已投遞）
+  S -> BR : saveAndFlush(bill)（branchNotified＝true）
+end
+alt 任一筆失敗
+  S -> AU : recordFailure(billId, studentId, deptId, 原因)
+  S --> C : 例外（整批回滾）
+end
+S --> C
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 結果
+deactivate API
+P -> P : fetchBills()
+P --> A : <<顯示已通知分部>>
+deactivate P
+@enduml

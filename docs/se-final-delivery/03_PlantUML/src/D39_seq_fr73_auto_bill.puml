@@ -1,0 +1,47 @@
+@startuml D39_seq_fr73_auto_bill
+!include _style.iuml
+!include _seq_style.iuml
+participant ":BillAutoAddScheduler\n(BillAutoAddScheduler.java)" as SC
+participant ":AuditorContext\n(AuditorContext.java)" as AC
+participant ":BillService\n(BillService.java)" as S
+participant ":MasterDataRepository\n(MasterDataRepository.java)" as MD
+participant ":StudentCourseBalance\nRepository\n(StudentCourseBalanceRepository.java)" as CB
+participant ":BillRepository\n(BillRepository.java)" as BR
+participant ":StudentRepository\n(StudentRepository.java)" as SR
+[-> SC : @Scheduled（預設每日 22:00）
+activate SC
+SC -> SC : runDaily()
+SC -> AC : runAs(系統使用者, …)（稽核欄位記為系統）
+activate AC
+AC -> S : triggerAutoAddBills()
+activate S
+S -> S : isAutoAddBillEnabled()
+S -> MD : findByName(自動開單開關)
+alt 開關未開啟
+  S --> AC : AutoBillRunResult(enabled＝false)
+end
+S -> CB : findAutoBillCandidates(zero, 0.25)
+CB --> S : 續讀學生且剩餘時數 > 0、≤ 已購時數 25% 之額度
+loop 每個候選額度
+  S -> BR : existsByStudentAndStatusAndCourseType(studentId, 未繳費, subjectId, teachingMethodId)
+  alt 已有同課程之未繳費繳費單
+    note right of S : 略過（skippedCount + 1）
+  else
+    S -> SR : findById(studentId)
+    S -> S : findLatestPaidBillItem(studentId, subjectId, teachingMethodId)
+    alt 找不到前一筆已繳費明細
+      note right of S : 略過並記錄訊息
+    else
+      S -> S : buildAutoBillItem(student, candidate, previousItem)
+      S -> S : createSystemBill(request)（狀態未繳費，備註 AUTO_ADD_BILL）
+    end
+  end
+end
+S --> AC : AutoBillRunResult(enabled, created, skipped, messages)
+deactivate S
+AC --> SC
+deactivate AC
+SC -> SC : log.info(…)（建立與略過筆數）
+deactivate SC
+note over S : 單筆失敗只計入略過，不影響其他學生；\n新繳費單為未繳費，收款確認後才計入已購時數
+@enduml

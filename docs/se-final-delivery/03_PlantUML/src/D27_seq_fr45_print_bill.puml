@@ -1,0 +1,48 @@
+@startuml D27_seq_fr45_print_bill
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+note over C : 列印繳費單：@RequirePermission BILL:READ\n列印收據：BILL:UPDATE（會改為已繳費，見 UC-02）
+A -> P : <<勾選繳費單，按「列印繳費單」>>\nonPrintTuitionFee()
+activate P
+P -> P : exportSelectedBillFile('tuitionFee')
+P -> API : exportTuitionFeeFile(idList)
+activate API
+API -> C : POST /api/bills/file/tuition-fee
+activate C
+C -> S : exportTuitionFeeFile(idList)
+activate S
+alt 清單為空
+  S --> C : IllegalArgumentException（400）
+end
+S -> S : requireManageableDeptIds()
+loop 每張繳費單
+  S -> S : findOrThrowInScope(id, deptIds)
+end
+note right of S : 讀取 Excel 範本「續班用」工作表（Apache POI）
+loop 每 3 張繳費單一個工作表
+  S -> S : buildTuitionFeeSheetName(…)
+  loop 每個區塊
+    alt 有繳費單
+      S -> S : buildTuitionFeeData(bill)
+      S -> S : fillTuitionFeeBlock(…)
+    else 區塊空白
+      S -> S : clearTuitionFeeBlock(…)
+    end
+  end
+end
+S --> C : byte[]（.xlsm）
+deactivate S
+C --> API : 200 application/vnd.ms-excel.sheet.macroEnabled.12\nContent-Disposition: attachment
+deactivate C
+API --> P : blob
+deactivate API
+P -> P : downloadBlob(blob, fileName)
+P --> A : <<下載繳費單檔案>>
+deactivate P
+note over S : 列印繳費單不改變繳費狀態
+@enduml

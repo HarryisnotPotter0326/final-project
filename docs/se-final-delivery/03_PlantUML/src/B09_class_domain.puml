@@ -16,7 +16,6 @@ class "學生" as C4 {
   續讀狀態
 }
 class "老師" as C5 {
-  正職／兼職
   教師等級
 }
 class "課表模板" as C6 {

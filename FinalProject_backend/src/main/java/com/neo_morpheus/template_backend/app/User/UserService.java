@@ -27,6 +27,7 @@ import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptScopeService
 import com.neo_morpheus.template_backend.common.SelectionView;
 import com.neo_morpheus.template_backend.common.UuidRetryExecutor;
 import com.neo_morpheus.template_backend.domain.UserStatus;
+import com.neo_morpheus.template_backend.utils.PasswordHasher;
 import com.neo_morpheus.template_backend.utils.SecurityContextUtil;
 import com.neo_morpheus.template_backend.utils.SpecUtils;
 
@@ -58,6 +59,7 @@ public class UserService {
     private final UuidRetryExecutor uuidRetryExecutor;
     private final UserMapper userMapper;
     private final DeptScopeService deptScopeService;
+    private final PasswordHasher passwordHasher;
 
     public UserService(
         UserRepository userRepository,
@@ -66,7 +68,8 @@ public class UserService {
         RoleRepository roleRepository,
         DeptRepository deptRepository,
         UuidRetryExecutor uuidRetryExecutor,
-        DeptScopeService deptScopeService
+        DeptScopeService deptScopeService,
+        PasswordHasher passwordHasher
     ) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
@@ -75,6 +78,7 @@ public class UserService {
         this.deptRepository = deptRepository;
         this.uuidRetryExecutor = uuidRetryExecutor;
         this.deptScopeService = deptScopeService;
+        this.passwordHasher = passwordHasher;
     }
 
     @Transactional
@@ -86,6 +90,7 @@ public class UserService {
             return uuidRetryExecutor.executeWithUuid(id -> {
                 User user = userMapper.toEntity(request);
                 user.setId(id);
+                user.setPassword(passwordHasher.hash(request.password()));
                 user.setCurrentRoleId(request.roleId());
 
                 // 綁定角色與部門
@@ -169,7 +174,9 @@ public class UserService {
             User user = findOrThrow(id);
             ensureRoleExists(request.roleId());
             ensureDeptsExist(request.deptIds());
+            String storedPassword = user.getPassword();
             userMapper.updateEntity(request, user);
+            user.setPassword(resolveUpdatedPassword(request.password(), storedPassword));
             user.setCurrentRoleId(request.roleId());
             User saved = userRepository.save(user);
             userRoleDeptRepository.deleteByIdUserId(id);
@@ -201,12 +208,20 @@ public class UserService {
         UUID id = SecurityContextUtil.getUserId();
         User user = findOrThrow(id);
 
-        if (!user.getPassword().equals(request.oldPassword())) {
+        if (!passwordHasher.matches(request.oldPassword(), user.getPassword())) {
             throw new BadCredentialsException("舊密碼不正確。");
         }
 
-        user.setPassword(request.newPassword());
+        user.setPassword(passwordHasher.hash(request.newPassword()));
         userRepository.save(user);
+    }
+
+    // 修改帳號表單會帶回目前的密碼值；未變更時保留原值，變更時才雜湊
+    private String resolveUpdatedPassword(String requestedPassword, String storedPassword) {
+        if (requestedPassword == null || requestedPassword.isBlank() || requestedPassword.equals(storedPassword)) {
+            return storedPassword;
+        }
+        return passwordHasher.hash(requestedPassword);
     }
 
     @Transactional

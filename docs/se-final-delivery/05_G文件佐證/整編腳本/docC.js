@@ -13,6 +13,7 @@ d.bullets([
   '**一致性**：繳費單建立、修改、收款確認與點名皆在同一交易內重算課程額度並寫入流水帳；繳費單每次異動保存版本快照。',
   '**權限與稽核**：API 以權限代碼與分部範圍切面集中檢查，缺漏時預設拒絕；所有 /api/ 請求寫入操作紀錄。',
   '**容器化部署**：前端 Nginx 與後端 JRE 各自建置映像，資料庫與快取以 Docker Compose 啟動。',
+  '**網路存取控制與備份**：預定部署於總部機房伺服器，以 Tailscale 作為第一層網路存取控制，只有受信任之裝置可以連線；系統資料備份至兩台 NAS。',
 ]);
 d.h2('使用者定位');
 d.p('系統只供總部管理者與分部行政人員（含助理）登入，帳號由總部建立；系統依「角色 → 權限」與「使用者 → 角色 → 分部」兩條關係決定可用頁面與資料範圍（角色定義見 {{xref:B:roles}}）。前端只負責畫面與操作流程，真正的權限判斷以後端為準。');
@@ -22,10 +23,22 @@ d.h2('系統架構圖');
 d.p('系統採前後端分離之三層式架構：前端層（瀏覽器中的 Angular 單頁應用程式）、後端應用層（Spring Boot）與資料層（PostgreSQL、Redis）。{{ref:arch}}呈現各元件與通訊方式。');
 d.fig('arch', '系統元件架構圖', 'C01_component_architecture.png', { maxHcm: 21 });
 d.p('前端以 HTTPS 呼叫 RESTful API，攔截器附加 JWT 並在 401 時刷新 Token；Nginx 將 /api/ 轉送後端；後端請求先經 Security Filter Chain，再由 Controller、AOP 切面、Service 與 Repository 處理；排程器直接呼叫 Service；Service 經 Repository 存取 PostgreSQL，並以 Redis 作為快取與 Token 儲存。');
+d.p('子系統依使用案例圖切割，如{{ref:subsys}}：B 文件第 3.1 節三張使用案例圖之 7 個套件，對應後端 7 個子系統，各子系統列出所屬之後端模組（app/ 下之資料夾；Report 僅有匯出服務且目前無呼叫端，未列入）。子系統之間只透過 Service 呼叫，依賴集中於「4.0 學生與繳費」（繳費單與課程額度）與「2.0 主檔維護」；每支 API 先經共用機制檢查權限與分部範圍。');
+d.p('圖中淡黃色為直接採用之現成軟體（off-the-shelf）：Nginx、Tailscale、PrimeNG、Spring Security 與 jjwt、Spring Data JPA／Hibernate、Apache POI、PostgreSQL 與 Liquibase、Redis 及 NAS；淡藍色為本專案自行開發之部分。現成軟體只透過其公開介面使用，例如資料存取一律經 Repository（JPA），繳費單與收據 Excel 由 BillService 以 Apache POI 產生。', { keepNext: true });
 d.landscape();
+d.fig('subsys', '子系統切割與現成軟體架構圖', 'C07_subsystem_ots.png');
+d.portrait();
 d.h2('部署架構');
+d.p('{{ref:deploy}}中之容器與服務依專案中之 Dockerfile、nginx.conf 與 docker-compose.yml 繪製；主機、網路與備份為預定之部署環境，不在程式碼中。');
+d.bullets([
+  '**主機與服務編排**：系統架設於補習班總部機房之伺服器（本機架設）。目前 docker-compose.yml 僅定義 PostgreSQL 與 Redis，前後端以各自的 Dockerfile 建置映像；部署時於 docker-compose.yml 補入前端與後端服務，以單一 compose 檔啟動四項服務。',
+  '**網路存取控制（第一層）**：伺服器不對網際網路公開服務埠；總部與各分部之使用端裝置須經管理者核准加入補習班之 Tailscale 網路才能連線，連線以 WireGuard 加密。Tailscale 存取規則只允許補習班裝置連線伺服器之 HTTPS（443）埠；人員離職或裝置遺失時，立即將該裝置自 Tailscale 網路移除。',
+  '**網址與憑證**：以 Tailscale 之 MagicDNS 名稱作為內部網址，由 Tailscale Serve 以自動取得之 HTTPS 憑證（*.ts.net 網域）提供 HTTPS，再轉送至前端容器之 80 埠；不申請公開網域。',
+  '**應用程式存取控制（第二層）**：連線後仍須登入，後端再依 JWT、權限代碼與分部範圍檢查每支 API（第 2.3.6 節）。',
+  '**資料備份**：每日以 pg_dump 將 PostgreSQL 資料庫備份至兩台 NAS，各保存最近 30 天，任一台故障時仍可由另一台之備份還原；每學期以備份檔執行一次還原演練。Redis 只存放快取、Refresh Token 與登入失敗次數，不納入備份，遺失時使用者重新登入即可。',
+]);
+d.landscape();
 d.fig('deploy', '系統部署圖', 'C02_deployment.png');
-d.p('{{ref:deploy}}依專案中之 Dockerfile、nginx.conf 與 docker-compose.yml 繪製。目前 docker-compose.yml 僅定義 PostgreSQL 與 Redis 兩項服務，前後端以各自的 Dockerfile 建置映像；正式部署之主機、網域與 HTTPS 憑證未於專案中定義，列為待確認事項。');
 d.portrait();
 d.h2('各層設計');
 d.h3('Nginx 入口層');
@@ -88,12 +101,14 @@ d.fig('pipeline', 'API 請求處理與橫切機制循序圖', 'C04_request_pipel
 d.fig('auth', '登入與 Access Token 刷新循序圖', 'C06_auth_login_refresh.png');
 d.portrait();
 d.table('sec', '安全機制設計表', [{ h: '面向', w: 1.6 }, { h: '設計', w: 6 }, { h: '實作與參數', w: 3 }], [
+  ['網路存取', '第一層：伺服器不對網際網路公開，只有經核准加入補習班 Tailscale 網路之受信任裝置可以連線，存取規則只開放 HTTPS（443）；以下各列為第二層之應用程式控制', '部署規劃（Tailscale，非程式碼）'],
   ['帳號', '不開放註冊；帳號由總部新增助理建立並指定角色與分部；忘記密碼由總部重設', 'UserService；POST /api/users'],
   ['驗證', 'Access Token 15 分鐘、Refresh Token 7 天；Refresh Token 存 Redis 並以 HttpOnly、SameSite=Strict Cookie 傳遞，刷新時輪替；密碼 BCrypt', 'JwtUtils、AuthService、SecurityConfig、ApiAuthenticationEntryPoint（未認證回 401）'],
   ['登入保護', '15 分鐘內失敗 5 次暫時鎖定；圖形驗證碼已實作但預設關閉', 'app.auth.login-fail-max、captcha-enabled: false'],
   ['授權', '權限代碼比對與分部範圍切面；無可管理分部即拒絕；頁面依 frontend_route_access_rule 開放', 'PermissionAspect、DeptScopeAspect、FrontendRouteAccessService'],
   ['稽核', '所有 /api/ 請求於回應後寫入 operation_log，遮蔽密碼與 Token，請求本文上限 64 KB', 'OperationLogFilter'],
   ['設定', '正式環境應以環境變數覆寫 JWT 密鑰與郵件帳號；Cookie 應於 HTTPS 下開啟 Secure', 'application.yaml（值不列入文件）'],
+  ['資料備份', '每日備份至兩台 NAS，各保存最近 30 天，任一台故障時仍可由另一台還原', '部署規劃（NAS 兩台，非程式碼）'],
 ], { fontSize: 18 });
 d.landscape();
 d.h3('前端應用層');
@@ -117,6 +132,8 @@ d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: 
   ['繳費單版本快照', '保留金額異動軌跡並支援匯入歷史繳費單', '版本資料量增加', 'bill_history'],
   ['軟刪除', '保留歷史資料供追溯', '查詢需排除已刪除資料', 'BaseRepositoryImpl'],
   ['系統內通知取代外部推播', '補習班以人工傳送家長訊息，降低外部依賴', '無自動送達確認', 'spec-course-billing-notification-wage-dashboard.md'],
+  ['以 Tailscale 作為第一層網路存取控制', '系統只供內部人員使用，無須對網際網路公開；未加入 Tailscale 之裝置無法連線，降低遭外部掃描與攻擊之風險', '使用端裝置須安裝 Tailscale 並經核准加入；未採「直接對外公開、只靠登入驗證」之方式', '部署規劃（第 2.2 節）'],
+  ['系統資料備份至兩台 NAS', '只有一份備份時，備份裝置故障即失去備份；兩台各保存一份，任一台故障仍可還原', '需維護兩台設備與備份排程', '部署規劃（第 2.2 節）'],
 ], { fontSize: 18 });
 d.h2('技術選型');
 d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5.4 }, { h: '用途', w: 3.4 }], [
@@ -131,24 +148,26 @@ d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5
   ['資料庫', 'PostgreSQL 16、Liquibase', '主資料庫與 Schema 版本控管'],
   ['快取', 'Redis 7', '主檔快取、Refresh Token、登入失敗次數'],
   ['部署', 'Docker 多階段建置、Docker Compose', '容器化部署'],
+  ['部署環境', '總部機房伺服器、Tailscale（WireGuard、MagicDNS、Serve）、NAS 兩台', '本機架設、第一層網路存取控制與 HTTPS、資料備份（部署規劃）'],
 ], { fontSize: 18 });
-d.h2('設計限制與待確認事項');
+d.h2('設計限制');
 d.num([
   'pom.xml 含 spring-boot-starter-amqp，但程式中沒有使用 RabbitMQ，屬未使用之依賴。',
-  'docker-compose.yml 未包含前後端服務，與後端 README 所述不一致，正式部署方式待確認。',
+  'docker-compose.yml 目前未包含前後端服務，與後端 README 所述不一致；部署時依第 2.2 節補入前端與後端服務。',
+  'Tailscale 與 NAS 備份屬部署環境，不在程式碼中；存取規則、HTTPS 憑證與備份排程依第 2.2 節於部署時設定，並以還原演練驗證備份可用。',
   'application.yaml 含 JWT 密鑰與郵件帳號之預設值，正式環境必須以環境變數覆寫（本文件不揭露其值）。',
-  'Refresh Token Cookie 之 Secure 旗標為 false，正式 HTTPS 環境建議開啟。',
+  'Refresh Token Cookie 之 Secure 旗標目前為 false；部署啟用 HTTPS（第 2.2 節）後須改為開啟。',
   '列印收據會同時將繳費單改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；原本只授予 BILL:READ 之權限群組，需於群組管理補上 BILL:UPDATE 才能列印收據。',
 ]);
 
 d.appendix('A', '範本章節對照表');
 d.table('mapC', 'C 文件範本章節與整編處理對照表', [{ h: '範本章節', w: 2.4 }, { h: '現有內容（初稿）', w: 2.4 }, { h: '缺漏項目', w: 2.4 }, { h: '補充依據', w: 2.4 }, { h: '處理方式', w: 2.2 }], [
   ['壹、專案動機、系統特色、使用者定位', '已有', '收款確認、額度防線', '程式核對', '保留並修正'],
-  ['貳、系統架構圖', 'Mermaid', '可讀性', 'PlantUML', '重繪元件架構圖'],
+  ['貳、系統架構圖', 'Mermaid', '可讀性、子系統切割、現成軟體', 'PlantUML、B 文件使用案例圖', '重繪元件架構圖；新增子系統切割與現成軟體架構圖'],
   ['貳、API Gateway', '改寫為 Nginx', '—', 'nginx.conf', '保留（本系統無 API Gateway）'],
   ['貳、Controller／Service／Repository', '已有', '權限代碼、例外表正確性', 'GlobalExceptionHandler', '補 IllegalStateException 等'],
   ['貳、Notification Service', '改寫為排程與系統內通知', '通知分部限總部', 'deliver', '修正'],
-  ['（範本無）部署圖', '文字', '部署拓樸', 'Dockerfile、compose', '新增部署圖'],
+  ['（範本無）部署圖', '文字', '部署拓樸', 'Dockerfile、compose、部署規劃', '新增部署圖（含 Tailscale 與 NAS 備份）'],
   ['（範本無）安全與前端', '文字', '登入與刷新流程', 'AuthService、auth.interceptor.ts', '新增兩張循序圖與安全設計表'],
   ['貳、軟體設計架構', 'Mermaid', '設計理由', '老師簡報第 15、19 頁', '新增設計決策表'],
 ], { fontSize: 18 });

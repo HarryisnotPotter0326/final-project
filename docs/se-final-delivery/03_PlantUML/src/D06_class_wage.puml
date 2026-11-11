@@ -43,7 +43,7 @@ RaiseRuleController --> RaiseRuleService
 RaiseRuleService --> RaiseRuleRepository
 RaiseRuleRepository ..> RaiseRule : 對應
 HourlyWageController --> HourlyWageService
-HourlyWageService --> TeacherRepository : 老師正職／兼職與等級
+HourlyWageService --> TeacherRepository : 老師之教師等級
 HourlyWageService --> TeachingMethodRepository
 HourlyWageService --> BasicGuidanceFeeRepository : 基本費
 HourlyWageService --> RaiseRuleRepository : 適用加薪

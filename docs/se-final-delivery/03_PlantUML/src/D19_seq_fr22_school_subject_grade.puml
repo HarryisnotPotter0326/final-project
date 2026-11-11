@@ -1,0 +1,50 @@
+@startuml D19_seq_fr22_school_subject_grade
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":SchoolFormPageComponent\n(school-form-page.component.ts)" as P
+participant ":StudentsApiService\n(students-api.service.ts)" as API
+participant ":SchoolController\n(SchoolController.java)" as C
+participant ":SchoolService\n(SchoolService.java)" as S
+participant ":SchoolMapper\n(SchoolMapper.java)" as M
+participant ":SchoolRepository\n(SchoolRepository.java)" as R
+participant ":GradeService\n(GradeService.java)" as GS
+participant ":GradeRepository\n(GradeRepository.java)" as GR
+== 學校（科目同此結構，另含快取） ==
+A -> P : <<學校名稱、地址>>\nsubmit()
+activate P
+P -> P : toUpsertBody()
+P -> API : createSchool(body)
+activate API
+API -> C : POST /api/schools（@RequirePermission：SCHOOL:CREATE）
+activate C
+C -> S : create(request)
+activate S
+S -> M : toEntity(request)
+M --> S : school
+S -> R : save(school)
+R --> S : saved
+S -> M : toViewModal(saved)
+S --> C : SchoolViewModal
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<回到學校列表>>
+deactivate P
+== 年級（含排序唯一性） ==
+A -> GS : 經 GradeFormPageComponent、GradesApiService\nPOST /api/grades → create(request)
+activate GS
+GS -> GR : saveAndFlush(grade)
+alt 排序值重複（唯一約束）
+  GS -> GS : isOrderUniqueConstraintViolation(ex)
+  GS -> GS : duplicateOrder(order)
+  GS --> A : IllegalArgumentException\n「升級排序已被其他年級使用」（400）
+else 成功
+  GR --> GS : saved
+  GS --> A : 200 GradeViewModal
+end
+deactivate GS
+note over GS : 科目與年級為常用主檔：create／update／delete 以 @CacheEvict 清除\n選單快取、@CachePut 更新單筆快取（Redis）
+@enduml

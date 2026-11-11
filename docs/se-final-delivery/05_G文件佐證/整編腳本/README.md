@@ -12,7 +12,7 @@
 | postprocess.py                       | 將多層次編號連結至標題樣式                                                                                                                         |
 | word_update.applescript、finalize.sh | 以 Microsoft Word 更新目錄與欄位並匯出 PDF                                                                                                         |
 | render.sh                            | PlantUML 渲染（PNG、SVG）                                                                                                                          |
-| check_consistency.py                 | 一致性檢核 C1～C8（機密資訊以實際值比對但不輸出其值）                                                                                              |
+| check_consistency.py                 | 一致性檢核 C1～C9（C9：循序圖方法屬於接收端類別；機密不輸出其值）                                                                                  |
 | c7_context.py                        | 產生 C7 用語上下文檢視紀錄（每個需判讀用語前後 25 字）                                                                                             |
 | contact.py                           | 將 PDF 轉為縮圖供逐頁檢視                                                                                                                          |
 

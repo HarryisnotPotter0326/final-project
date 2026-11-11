@@ -1,0 +1,35 @@
+@startuml D37_seq_fr64_branch_inbox
+!include _style.iuml
+!include _seq_style.iuml
+actor "分部行政人員" as A
+participant ":DepartmentNotificationInbox\nPageComponent\n(department-notification-inbox-page.component.ts)" as P
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillDepartmentNotification\nService\n(BillDepartmentNotificationService.java)" as S
+participant ":BillDepartmentNotification\nRepository\n(BillDepartmentNotificationRepository.java)" as NR
+A -> P : <<進入分部收件匣>>\nreload()
+activate P
+P -> API : getDepartmentInbox()
+activate API
+API -> C : GET /api/bills/message/department/inbox（BILL:READ）
+activate C
+C -> S : inbox()
+activate S
+alt 目前角色沒有可管理之分部
+  S --> C : SecurityException（403）
+end
+S -> NR : findByDeptIdInOrderBySentAtDesc(scope)
+NR --> S : 通知（依投遞時間新到舊）
+S --> C : List<BillDepartmentNotification>
+deactivate S
+C -> C : notificationViews(entries)
+C --> API : 200
+deactivate C
+API --> P : 通知清單
+deactivate API
+P --> A : <<顯示總部投遞之繳費通知>>
+A -> P : <<點選通知>>
+P -> P : openBill(notification)（導向該繳費單）
+deactivate P
+note over S : 通知寫入資料庫並由收件匣查詢，不使用外部推播
+@enduml

@@ -1,0 +1,1077 @@
+2026-11-11 17:18:40
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.xiangpin:xiangpin-academy >--------------------
+[INFO] Building Xiangpin-Academy-Backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ xiangpin-academy ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 86 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ xiangpin-academy ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 348 source files with javac [debug parameters release 17] to target/classes
+[INFO] MapStruct: Using accessor naming strategy: org.mapstruct.ap.spi.DefaultAccessorNamingStrategy
+[INFO] MapStruct: Using builder provider: org.mapstruct.ap.spi.DefaultBuilderProvider
+[INFO] MapStruct: Using enum naming strategy: org.mapstruct.ap.spi.DefaultEnumMappingStrategy
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.Mapper.BasicGuidanceFeeMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.BasicGuidanceFee toEntity(com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.Dto.BasicGuidanceFeeCreateModal request).
+[INFO] -- MapStruct: mapping property: request.formal() to: setFormal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.formal().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.grades() to: setGrades(java.util.List<java.util.UUID>).
+[INFO] -- MapStruct: selecting property mapping: request.grades().
+[INFO] -- MapStruct: mapping property: request.fee() to: setFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.fee().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.Dto.BasicGuidanceFeeUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.BasicGuidanceFee basicGuidanceFee).
+[INFO] -- MapStruct: mapping property: request.formal() to: setFormal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.formal().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.grades() to: setGrades(java.util.List<java.util.UUID>).
+[INFO] -- MapStruct: selecting property mapping: request.grades().
+[INFO] -- MapStruct: mapping property: request.fee() to: setFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.fee().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.Dto.BasicGuidanceFeeViewModal toViewModal(com.neo_morpheus.template_backend.app.BasicGuidanceFee.Domain.BasicGuidanceFee basicGuidanceFee).
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getId().
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getFormal() to: formal.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getFormal().
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getTeacherLevelId() to: teacherLevelId.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getTeacherLevelId().
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getTeachingMethodId() to: teachingMethodId.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getTeachingMethodId().
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getGrades() to: grades.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getGrades().
+[INFO] -- MapStruct: mapping property: basicGuidanceFee.getFee() to: fee.
+[INFO] -- MapStruct: selecting property mapping: basicGuidanceFee.getFee().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Group.Domain.Mapper.GroupMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Group.Domain.Group toEntity(com.neo_morpheus.template_backend.app.Group.Domain.Dto.GroupCreateModal createModal).
+[INFO] -- MapStruct: mapping property: createModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.name().
+[INFO] -- MapStruct: mapping property: createModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.comment().
+[INFO] -- MapStruct: mapping property: createModal.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: createModal.status().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Group.Domain.Dto.GroupUpdateModal updateModal, @MappingTarget com.neo_morpheus.template_backend.app.Group.Domain.Group group).
+[INFO] -- MapStruct: mapping property: updateModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.name().
+[INFO] -- MapStruct: mapping property: updateModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.comment().
+[INFO] -- MapStruct: mapping property: updateModal.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: updateModal.status().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Group.Domain.Dto.GroupViewModal toViewModal(com.neo_morpheus.template_backend.app.Group.Domain.Group group).
+[INFO] -- MapStruct: mapping property: group.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: group.getId().
+[INFO] -- MapStruct: mapping property: group.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: group.getName().
+[INFO] -- MapStruct: mapping property: group.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: group.getStatus().
+[INFO] -- MapStruct: mapping property: group.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: group.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Curriculum.Domain.Mapper.CurriculumMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Curriculum.Domain.Curriculum toEntity(com.neo_morpheus.template_backend.app.Curriculum.Domain.Dto.CurriculumCreateModal request).
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.week() to: setWeek(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.week().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Curriculum.Domain.Dto.CurriculumUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Curriculum.Domain.Curriculum curriculum).
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.week() to: setWeek(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.week().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TeachingMethod.Domain.Mapper.TeachingMethodMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TeachingMethod.Domain.TeachingMethod toEntity(com.neo_morpheus.template_backend.app.TeachingMethod.Domain.Dto.TeachingMethodCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TeachingMethod.Domain.Dto.TeachingMethodUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TeachingMethod.Domain.TeachingMethod teachingMethod).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TeachingMethod.Domain.Dto.TeachingMethodViewModal toViewModal(com.neo_morpheus.template_backend.app.TeachingMethod.Domain.TeachingMethod teachingMethod).
+[INFO] -- MapStruct: mapping property: teachingMethod.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: teachingMethod.getId().
+[INFO] -- MapStruct: mapping property: teachingMethod.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: teachingMethod.getName().
+[INFO] -- MapStruct: mapping property: teachingMethod.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: teachingMethod.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.Mapper.TutorCurriculumMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.TutorCurriculum toEntity(com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.Dto.TutorCurriculumCreateModal request).
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.week() to: setWeek(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.week().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.Dto.TutorCurriculumUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TutorCurriculum.Domain.TutorCurriculum tutorCurriculum).
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.week() to: setWeek(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.week().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TeacherLevel.Domain.Mapper.TeacherLevelMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TeacherLevel.Domain.TeacherLevelItem toEntity(com.neo_morpheus.template_backend.app.TeacherLevel.Domain.Dto.TeacherLevelCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TeacherLevel.Domain.Dto.TeacherLevelUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TeacherLevel.Domain.TeacherLevelItem teacherLevelItem).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TeacherLevel.Domain.Dto.TeacherLevelViewModal toViewModal(com.neo_morpheus.template_backend.app.TeacherLevel.Domain.TeacherLevelItem teacherLevelItem).
+[INFO] -- MapStruct: mapping property: teacherLevelItem.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: teacherLevelItem.getId().
+[INFO] -- MapStruct: mapping property: teacherLevelItem.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: teacherLevelItem.getName().
+[INFO] -- MapStruct: mapping property: teacherLevelItem.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: teacherLevelItem.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Role.Domain.Mapper.RoleMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Role.Domain.Role toEntity(com.neo_morpheus.template_backend.app.Role.Domain.Dto.RoleCreateModal request).
+[INFO] -- MapStruct: mapping property: request to: setGroup(com.neo_morpheus.template_backend.app.Group.Domain.Group).
+[INFO] -- MapStruct: mapping property: roleCreateModal.groupId() to: setId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: roleCreateModal.groupId().
+[INFO] -- MapStruct: creating property mapping: com.neo_morpheus.template_backend.app.Group.Domain.Group #roleCreateModalToGroup(request).
+[INFO] -- MapStruct: selecting property mapping: com.neo_morpheus.template_backend.app.Group.Domain.Group #roleCreateModalToGroup(request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Role.Domain.Dto.RoleUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Role.Domain.Role role).
+[INFO] -- MapStruct: mapping property: request to: setGroup(com.neo_morpheus.template_backend.app.Group.Domain.Group).
+[INFO] -- MapStruct: mapping property: roleUpdateModal.groupId() to: setId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: roleUpdateModal.groupId().
+[INFO] -- MapStruct: creating property mapping: void #roleUpdateModalToGroup(request).
+[INFO] -- MapStruct: selecting property mapping: void #roleUpdateModalToGroup(request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Role.Domain.Dto.RoleViewModal toViewModal(com.neo_morpheus.template_backend.app.Role.Domain.Role role).
+[INFO] -- MapStruct: mapping property: roleGroupId( role ) to: groupId.
+[INFO] -- MapStruct: selecting property mapping: roleGroupId( role ).
+[INFO] -- MapStruct: mapping property: roleGroupName( role ) to: groupName.
+[INFO] -- MapStruct: selecting property mapping: roleGroupName( role ).
+[INFO] -- MapStruct: mapping property: role.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: role.getId().
+[INFO] -- MapStruct: mapping property: role.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: role.getName().
+[INFO] -- MapStruct: mapping property: role.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: role.getStatus().
+[INFO] -- MapStruct: mapping property: role.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: role.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.RaiseRule.Domain.Mapper.RaiseRuleMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.RaiseRule.Domain.RaiseRule toEntity(com.neo_morpheus.template_backend.app.RaiseRule.Domain.Dto.RaiseRuleCreateModal request).
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.studentId() to: setStudentId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.studentId().
+[INFO] -- MapStruct: mapping property: request.formal() to: setFormal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.formal().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.amount() to: setAmount(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.amount().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.RaiseRule.Domain.Dto.RaiseRuleUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.RaiseRule.Domain.RaiseRule raiseRule).
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.studentId() to: setStudentId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.studentId().
+[INFO] -- MapStruct: mapping property: request.formal() to: setFormal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.formal().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.amount() to: setAmount(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.amount().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.RaiseRule.Domain.Dto.RaiseRuleViewModal toViewModal(com.neo_morpheus.template_backend.app.RaiseRule.Domain.RaiseRule raiseRule).
+[INFO] -- MapStruct: mapping property: raiseRule.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getId().
+[INFO] -- MapStruct: mapping property: raiseRule.getTeacherId() to: teacherId.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getTeacherId().
+[INFO] -- MapStruct: mapping property: raiseRule.getStudentId() to: studentId.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getStudentId().
+[INFO] -- MapStruct: mapping property: raiseRule.getFormal() to: formal.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getFormal().
+[INFO] -- MapStruct: mapping property: raiseRule.getTeacherLevelId() to: teacherLevelId.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getTeacherLevelId().
+[INFO] -- MapStruct: mapping property: raiseRule.getSubjectId() to: subjectId.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getSubjectId().
+[INFO] -- MapStruct: mapping property: raiseRule.getAmount() to: amount.
+[INFO] -- MapStruct: selecting property mapping: raiseRule.getAmount().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Subject.Domain.Mapper.SubjectMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Subject.Domain.Subject toEntity(com.neo_morpheus.template_backend.app.Subject.Domain.Dto.SubjectCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Subject.Domain.Dto.SubjectUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Subject.Domain.Subject subject).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Subject.Domain.Dto.SubjectViewModal toViewModal(com.neo_morpheus.template_backend.app.Subject.Domain.Subject subject).
+[INFO] -- MapStruct: mapping property: subject.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: subject.getId().
+[INFO] -- MapStruct: mapping property: subject.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: subject.getName().
+[INFO] -- MapStruct: mapping property: subject.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: subject.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.MasterData.Domain.Mapper.MasterDataMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.MasterData.Domain.MasterData toEntity(com.neo_morpheus.template_backend.app.MasterData.Domain.Dto.MasterDataCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.value() to: setValue(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.value().
+[INFO] -- MapStruct: mapping property: request.description() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.description().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.MasterData.Domain.Dto.MasterDataUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.MasterData.Domain.MasterData masterData).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.value() to: setValue(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.value().
+[INFO] -- MapStruct: mapping property: request.description() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.description().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.MasterData.Domain.Dto.MasterDataViewModal toViewModal(com.neo_morpheus.template_backend.app.MasterData.Domain.MasterData masterData).
+[INFO] -- MapStruct: mapping property: masterData.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: masterData.getId().
+[INFO] -- MapStruct: mapping property: masterData.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: masterData.getName().
+[INFO] -- MapStruct: mapping property: masterData.getValue() to: value.
+[INFO] -- MapStruct: selecting property mapping: masterData.getValue().
+[INFO] -- MapStruct: mapping property: masterData.getDescription() to: description.
+[INFO] -- MapStruct: selecting property mapping: masterData.getDescription().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.Mapper.TuitionFeeVersionMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.TuitionFeeVersion toEntity(com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.Dto.TuitionFeeVersionCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.effectiveDate() to: setEffectiveDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.effectiveDate().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.Dto.TuitionFeeVersionUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.TuitionFeeVersion version).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.effectiveDate() to: setEffectiveDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.effectiveDate().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.Dto.TuitionFeeVersionViewModal toViewModal(com.neo_morpheus.template_backend.app.TuitionFeeVersion.Domain.TuitionFeeVersion version).
+[INFO] -- MapStruct: mapping property: version.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: version.getId().
+[INFO] -- MapStruct: mapping property: version.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: version.getName().
+[INFO] -- MapStruct: mapping property: version.getEffectiveDate() to: effectiveDate.
+[INFO] -- MapStruct: selecting property mapping: version.getEffectiveDate().
+[INFO] -- MapStruct: mapping property: version.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: version.getComment().
+[INFO] -- MapStruct: mapping property: version.getCreatedAt() to: createdAt.
+[INFO] -- MapStruct: selecting property mapping: version.getCreatedAt().
+[INFO] -- MapStruct: mapping property: version.getUpdatedAt() to: updatedAt.
+[INFO] -- MapStruct: selecting property mapping: version.getUpdatedAt().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Dept.Domain.Mapper.DeptMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Dept.Domain.Dept toEntity(com.neo_morpheus.template_backend.app.Dept.Domain.Dto.DeptCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Dept.Domain.Dto.DeptUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Dept.Domain.Dept dept).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Dept.Domain.Dto.DeptViewModal toViewModal(com.neo_morpheus.template_backend.app.Dept.Domain.Dept dept).
+[INFO] -- MapStruct: mapping property: dept.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: dept.getId().
+[INFO] -- MapStruct: mapping property: dept.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: dept.getName().
+[INFO] -- MapStruct: mapping property: dept.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: dept.getStatus().
+[INFO] -- MapStruct: mapping property: dept.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: dept.getComment().
+[INFO] -- MapStruct: mapping property: dept.getCreatedAt() to: createdAt.
+[INFO] -- MapStruct: selecting property mapping: dept.getCreatedAt().
+[INFO] -- MapStruct: mapping property: dept.getCreatedBy() to: createdBy.
+[INFO] -- MapStruct: selecting property mapping: dept.getCreatedBy().toString().
+[INFO] -- MapStruct: mapping property: dept.getUpdatedAt() to: updatedAt.
+[INFO] -- MapStruct: selecting property mapping: dept.getUpdatedAt().
+[INFO] -- MapStruct: mapping property: dept.getUpdatedBy() to: updatedBy.
+[INFO] -- MapStruct: selecting property mapping: dept.getUpdatedBy().toString().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Bill.Domain.Mapper.BillMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.Bill toEntity(com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillCreateModal request).
+[INFO] -- MapStruct: mapping property: request.proxyPayment() to: setProxyPayment(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.proxyPayment().
+[INFO] -- MapStruct: mapping property: request.depositPaid() to: setDepositPaid(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.depositPaid().
+[INFO] -- MapStruct: mapping property: request.addtionalTakeOff() to: setAddtionalTakeOff(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.addtionalTakeOff().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Bill.Domain.Bill bill).
+[INFO] -- MapStruct: mapping property: request to: setStudent(com.neo_morpheus.template_backend.app.Student.Domain.Student).
+[INFO] -- MapStruct: mapping property: billUpdateModal.studentId() to: setId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billUpdateModal.studentId().
+[INFO] -- MapStruct: creating property mapping: void #billUpdateModalToStudent(request).
+[INFO] -- MapStruct: selecting property mapping: void #billUpdateModalToStudent(request).
+[INFO] -- MapStruct: mapping property: request.proxyPayment() to: setProxyPayment(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.proxyPayment().
+[INFO] -- MapStruct: mapping property: request.depositPaid() to: setDepositPaid(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.depositPaid().
+[INFO] -- MapStruct: mapping property: request.addtionalTakeOff() to: setAddtionalTakeOff(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.addtionalTakeOff().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.BillItem toBillItem(com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillItemModal request).
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubject(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethod(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.numbersOfWeekId() to: setNumbersOfWeek(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.numbersOfWeekId().
+[INFO] -- MapStruct: mapping property: request.numberOfClassesId() to: setNumberOfClasses(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.numberOfClassesId().
+[INFO] -- MapStruct: mapping property: request.teacherLevel() to: setTeacherLevel(java.util.Map<java.util.UUID,java.lang.Integer>).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevel().
+[INFO] -- MapStruct: mapping property: request.tuitionFee() to: setTuitionFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.tuitionFee().
+[INFO] -- MapStruct: mapping property: request.supplementFee() to: setSupplementFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.supplementFee().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillViewModal toViewModalRaw(com.neo_morpheus.template_backend.app.Bill.Domain.Bill bill, java.lang.String studentName, java.util.UUID studentGradeId, java.lang.String studentGradeName, java.lang.Integer totalNumberOfClasses, java.util.List<com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillViewModal.BillItemViewModal> billItems).
+[INFO] -- MapStruct: mapping property: billStudentId( bill ) to: studentId.
+[INFO] -- MapStruct: selecting property mapping: billStudentId( bill ).
+[INFO] -- MapStruct: mapping property: bill.getGrade() to: studentGradeId.
+[INFO] -- MapStruct: selecting property mapping: bill.getGrade().
+[INFO] -- MapStruct: mapping property: bill.getTuitionFeeVersionId() to: tuitionFeeVersionId.
+[INFO] -- MapStruct: selecting property mapping: bill.getTuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: bill.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: bill.getId().
+[INFO] -- MapStruct: mapping property: bill.getProxyPayment() to: proxyPayment.
+[INFO] -- MapStruct: selecting property mapping: bill.getProxyPayment().
+[INFO] -- MapStruct: mapping property: bill.getDepositPaid() to: depositPaid.
+[INFO] -- MapStruct: selecting property mapping: bill.getDepositPaid().
+[INFO] -- MapStruct: mapping property: bill.getAddtionalTakeOff() to: addtionalTakeOff.
+[INFO] -- MapStruct: selecting property mapping: bill.getAddtionalTakeOff().
+[INFO] -- MapStruct: mapping property: bill.getTotalFee() to: totalFee.
+[INFO] -- MapStruct: selecting property mapping: bill.getTotalFee().
+[INFO] -- MapStruct: mapping property: bill.getPaymentTime() to: paymentTime.
+[INFO] -- MapStruct: selecting property mapping: bill.getPaymentTime().
+[INFO] -- MapStruct: mapping property: bill.getPaymentDeadline() to: paymentDeadline.
+[INFO] -- MapStruct: selecting property mapping: bill.getPaymentDeadline().
+[INFO] -- MapStruct: mapping property: bill.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: bill.getStatus().
+[INFO] -- MapStruct: mapping property: bill.getBranchNotified() to: branchNotified.
+[INFO] -- MapStruct: selecting property mapping: bill.getBranchNotified().
+[INFO] -- MapStruct: mapping property: bill.getParentNotified() to: parentNotified.
+[INFO] -- MapStruct: selecting property mapping: bill.getParentNotified().
+[INFO] -- MapStruct: mapping property: bill.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: bill.getComment().
+[INFO] -- MapStruct: mapping property: studentName to: studentName.
+[INFO] -- MapStruct: selecting property mapping: studentName.
+[INFO] -- MapStruct: mapping property: studentGradeName to: studentGradeName.
+[INFO] -- MapStruct: selecting property mapping: studentGradeName.
+[INFO] -- MapStruct: mapping property: totalNumberOfClasses to: totalNumberOfClasses.
+[INFO] -- MapStruct: selecting property mapping: totalNumberOfClasses.
+[INFO] -- MapStruct: mapping property: billItems to: billItems.
+[INFO] -- MapStruct: selecting property mapping: billItems.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillListViewModal toListViewModalRaw(com.neo_morpheus.template_backend.app.Bill.Domain.Bill bill, java.lang.String studentName, java.lang.String studentGradeName, java.lang.Integer subjectCount, java.util.List<com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillListViewModal.BillListItemViewModal> billItems, java.lang.Integer totalNumberOfClasses).
+[INFO] -- MapStruct: mapping property: billStudentId( bill ) to: studentId.
+[INFO] -- MapStruct: selecting property mapping: billStudentId( bill ).
+[INFO] -- MapStruct: mapping property: bill.getTuitionFeeVersionId() to: tuitionFeeVersionId.
+[INFO] -- MapStruct: selecting property mapping: bill.getTuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: bill.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: bill.getId().
+[INFO] -- MapStruct: mapping property: bill.getPaymentTime() to: paymentTime.
+[INFO] -- MapStruct: selecting property mapping: bill.getPaymentTime().
+[INFO] -- MapStruct: mapping property: bill.getPaymentDeadline() to: paymentDeadline.
+[INFO] -- MapStruct: selecting property mapping: bill.getPaymentDeadline().
+[INFO] -- MapStruct: mapping property: bill.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: bill.getStatus().
+[INFO] -- MapStruct: mapping property: bill.getBranchNotified() to: branchNotified.
+[INFO] -- MapStruct: selecting property mapping: bill.getBranchNotified().
+[INFO] -- MapStruct: mapping property: bill.getParentNotified() to: parentNotified.
+[INFO] -- MapStruct: selecting property mapping: bill.getParentNotified().
+[INFO] -- MapStruct: mapping property: studentName to: studentName.
+[INFO] -- MapStruct: selecting property mapping: studentName.
+[INFO] -- MapStruct: mapping property: studentGradeName to: studentGradeName.
+[INFO] -- MapStruct: selecting property mapping: studentGradeName.
+[INFO] -- MapStruct: mapping property: subjectCount to: subjectCount.
+[INFO] -- MapStruct: selecting property mapping: subjectCount.
+[INFO] -- MapStruct: mapping property: billItems to: billItems.
+[INFO] -- MapStruct: selecting property mapping: billItems.
+[INFO] -- MapStruct: mapping property: totalNumberOfClasses to: totalNumberOfClasses.
+[INFO] -- MapStruct: selecting property mapping: totalNumberOfClasses.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillViewModal.BillItemViewModal toItemViewModal(com.neo_morpheus.template_backend.app.Bill.Domain.BillItem billItem, java.lang.String subjectName, java.lang.String teachingMethodName).
+[INFO] -- MapStruct: mapping property: billItem.getSubject() to: subjectId.
+[INFO] -- MapStruct: selecting property mapping: billItem.getSubject().
+[INFO] -- MapStruct: mapping property: billItem.getTeachingMethod() to: teachingMethodId.
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeachingMethod().
+[INFO] -- MapStruct: mapping property: billItem.getNumbersOfWeek() to: numbersOfWeekId.
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumbersOfWeek().
+[INFO] -- MapStruct: mapping property: billItem.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: billItem.getId().
+[INFO] -- MapStruct: mapping property: billItem.getTeacherLevel() to: teacherLevel.
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeacherLevel().
+[INFO] -- MapStruct: mapping property: billItem.getNumberOfClasses() to: numberOfClasses.
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumberOfClasses().
+[INFO] -- MapStruct: mapping property: billItem.getTuitionFee() to: tuitionFee.
+[INFO] -- MapStruct: selecting property mapping: billItem.getTuitionFee().
+[INFO] -- MapStruct: mapping property: billItem.getSupplementFee() to: supplementFee.
+[INFO] -- MapStruct: selecting property mapping: billItem.getSupplementFee().
+[INFO] -- MapStruct: mapping property: subjectName to: subjectName.
+[INFO] -- MapStruct: selecting property mapping: subjectName.
+[INFO] -- MapStruct: mapping property: teachingMethodName to: teachingMethodName.
+[INFO] -- MapStruct: selecting property mapping: teachingMethodName.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.Dto.BillListViewModal.BillListItemViewModal toListItemViewModal(java.lang.String subjectName, java.lang.String teachingMethodName, java.lang.Integer numberOfClasses).
+[INFO] -- MapStruct: mapping property: subjectName to: subjectName.
+[INFO] -- MapStruct: selecting property mapping: subjectName.
+[INFO] -- MapStruct: mapping property: teachingMethodName to: teachingMethodName.
+[INFO] -- MapStruct: selecting property mapping: teachingMethodName.
+[INFO] -- MapStruct: mapping property: numberOfClasses to: numberOfClasses.
+[INFO] -- MapStruct: selecting property mapping: numberOfClasses.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.BillHistory toHistory(com.neo_morpheus.template_backend.app.Bill.Domain.Bill bill, java.lang.Integer version, java.time.LocalDateTime snapshotCreatedAt, java.util.UUID snapshotCreatedBy).
+[INFO] -- MapStruct: mapping property: bill.getId() to: setBillId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: bill.getId().
+[INFO] -- MapStruct: mapping property: version to: setVersion(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: version.
+[INFO] -- MapStruct: mapping property: billStudentId( bill ) to: setStudent(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billStudentId( bill ).
+[INFO] -- MapStruct: mapping property: bill.getGrade() to: setGrade(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: bill.getGrade().
+[INFO] -- MapStruct: mapping property: bill.getTuitionFeeVersionId() to: setTuitionFeeVersionId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: bill.getTuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: bill.getProxyPayment() to: setProxyPayment(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: bill.getProxyPayment().
+[INFO] -- MapStruct: mapping property: bill.getDepositPaid() to: setDepositPaid(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: bill.getDepositPaid().
+[INFO] -- MapStruct: mapping property: bill.getAddtionalTakeOff() to: setAddtionalTakeOff(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: bill.getAddtionalTakeOff().
+[INFO] -- MapStruct: mapping property: bill.getTotalFee() to: setTotalFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: bill.getTotalFee().
+[INFO] -- MapStruct: mapping property: bill.getComment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: bill.getComment().
+[INFO] -- MapStruct: mapping property: snapshotCreatedAt to: setCreatedAt(java.time.LocalDateTime).
+[INFO] -- MapStruct: selecting property mapping: snapshotCreatedAt.
+[INFO] -- MapStruct: mapping property: snapshotCreatedBy to: setCreatedBy(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: snapshotCreatedBy.
+[INFO] -- MapStruct: mapping property: bill.getItems() to: setItems(java.util.List<com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem>).
+[INFO] -- MapStruct: mapping property: billItem.getId() to: setId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getId().
+[INFO] -- MapStruct: mapping property: billItem.getSubject() to: setSubject(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getSubject().
+[INFO] -- MapStruct: mapping property: billItem.getTeachingMethod() to: setTeachingMethod(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeachingMethod().
+[INFO] -- MapStruct: mapping property: billItem.getNumbersOfWeek() to: setNumbersOfWeek(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumbersOfWeek().
+[INFO] -- MapStruct: mapping property: billItem.getTeacherLevel() to: setTeacherLevel(java.util.Map<java.util.UUID,java.lang.Integer>).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeacherLevel().
+[INFO] -- MapStruct: mapping property: billItem.getNumberOfClasses() to: setNumberOfClasses(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumberOfClasses().
+[INFO] -- MapStruct: mapping property: billItem.getTuitionFee() to: setTuitionFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTuitionFee().
+[INFO] -- MapStruct: mapping property: billItem.getSupplementFee() to: setSupplementFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: billItem.getSupplementFee().
+[INFO] -- MapStruct: creating element mapping: com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem #billItemToBillHistoryItem(billItem).
+[INFO] -- MapStruct: selecting element mapping: com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem #billItemToBillHistoryItem(billItem).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem> #billItemListToBillHistoryItemList(bill.getItems()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem> #billItemListToBillHistoryItemList(bill.getItems()).
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Bill.Domain.BillHistoryItem toHistoryItem(com.neo_morpheus.template_backend.app.Bill.Domain.BillItem billItem, java.util.UUID historyItemId, java.util.UUID billHistoryId, java.lang.Integer version).
+[INFO] -- MapStruct: mapping property: historyItemId to: setId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: historyItemId.
+[INFO] -- MapStruct: mapping property: billHistoryId to: setBillHistoryId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billHistoryId.
+[INFO] -- MapStruct: mapping property: version to: setVersion(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: version.
+[INFO] -- MapStruct: mapping property: billItem.getSubject() to: setSubject(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getSubject().
+[INFO] -- MapStruct: mapping property: billItem.getTeachingMethod() to: setTeachingMethod(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeachingMethod().
+[INFO] -- MapStruct: mapping property: billItem.getNumbersOfWeek() to: setNumbersOfWeek(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumbersOfWeek().
+[INFO] -- MapStruct: mapping property: billItem.getTeacherLevel() to: setTeacherLevel(java.util.Map<java.util.UUID,java.lang.Integer>).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTeacherLevel().
+[INFO] -- MapStruct: mapping property: billItem.getNumberOfClasses() to: setNumberOfClasses(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: billItem.getNumberOfClasses().
+[INFO] -- MapStruct: mapping property: billItem.getTuitionFee() to: setTuitionFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: billItem.getTuitionFee().
+[INFO] -- MapStruct: mapping property: billItem.getSupplementFee() to: setSupplementFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: billItem.getSupplementFee().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Permission.Domain.Mapper.PermissionMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Permission.Domain.Permission toEntity(com.neo_morpheus.template_backend.app.Permission.Domain.Dto.PermissionCreateModal request).
+[INFO] -- MapStruct: mapping property: request.code() to: setCode(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.code().
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.description() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.description().
+[INFO] -- MapStruct: mapping property: request.module() to: setModule(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.module().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Permission.Domain.Dto.PermissionUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Permission.Domain.Permission permission).
+[INFO] -- MapStruct: mapping property: request.code() to: setCode(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.code().
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.description() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.description().
+[INFO] -- MapStruct: mapping property: request.module() to: setModule(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.module().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.Status).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Permission.Domain.Dto.PermissionViewModal toViewModal(com.neo_morpheus.template_backend.app.Permission.Domain.Permission permission).
+[INFO] -- MapStruct: mapping property: permission.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: permission.getId().
+[INFO] -- MapStruct: mapping property: permission.getCode() to: code.
+[INFO] -- MapStruct: selecting property mapping: permission.getCode().
+[INFO] -- MapStruct: mapping property: permission.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: permission.getName().
+[INFO] -- MapStruct: mapping property: permission.getDescription() to: description.
+[INFO] -- MapStruct: selecting property mapping: permission.getDescription().
+[INFO] -- MapStruct: mapping property: permission.getModule() to: module.
+[INFO] -- MapStruct: selecting property mapping: permission.getModule().
+[INFO] -- MapStruct: mapping property: permission.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: permission.getStatus().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TutorDuty.Domain.Mapper.TutorDutyMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TutorDuty.Domain.TutorDuty toEntity(com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyCreateModal request).
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.tutorCurriculumId() to: setTutorCurriculumId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.tutorCurriculumId().
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.date() to: setDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.date().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TutorDuty.Domain.Dto.TutorDutyUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TutorDuty.Domain.TutorDuty tutorDuty).
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.tutorCurriculumId() to: setTutorCurriculumId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.tutorCurriculumId().
+[INFO] -- MapStruct: mapping property: request.teacherId() to: setTeacherId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherId().
+[INFO] -- MapStruct: mapping property: request.date() to: setDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.date().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Student.Domain.Mapper.StudentMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Student.Domain.Student toEntity(com.neo_morpheus.template_backend.app.Student.Domain.Dto.StudentCreateModal createModal).
+[INFO] -- MapStruct: mapping property: createModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.name().
+[INFO] -- MapStruct: mapping property: createModal.birthDate() to: setBirthDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: createModal.birthDate().
+[INFO] -- MapStruct: mapping property: createModal.schoolId() to: setSchoolId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: createModal.schoolId().
+[INFO] -- MapStruct: mapping property: createModal.gradeId() to: setGradeId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: createModal.gradeId().
+[INFO] -- MapStruct: mapping property: createModal.deptId() to: setDeptId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: createModal.deptId().
+[INFO] -- MapStruct: mapping property: createModal.continuing() to: setContinuing(java.lang.Boolean).
+[INFO] -- MapStruct: selecting property mapping: createModal.continuing().
+[INFO] -- MapStruct: mapping property: createModal.tuitionFeeVersionId() to: setTuitionFeeVersionId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: createModal.tuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: createModal.phoneNumber() to: setPhoneNumber(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.phoneNumber().
+[INFO] -- MapStruct: mapping property: createModal.address() to: setAddress(com.neo_morpheus.template_backend.domain.ContactAddress).
+[INFO] -- MapStruct: selecting property mapping: createModal.address().
+[INFO] -- MapStruct: mapping property: createModal.contactPersonInfos() to: setContactPersonInfos(java.util.List<com.neo_morpheus.template_backend.app.Student.Domain.ContactPersonInfo>).
+[INFO] -- MapStruct: selecting property mapping: createModal.contactPersonInfos().
+[INFO] -- MapStruct: mapping property: createModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Student.Domain.Dto.StudentUpdateModal updateModal, @MappingTarget com.neo_morpheus.template_backend.app.Student.Domain.Student student).
+[INFO] -- MapStruct: mapping property: updateModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.name().
+[INFO] -- MapStruct: mapping property: updateModal.birthDate() to: setBirthDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: updateModal.birthDate().
+[INFO] -- MapStruct: mapping property: updateModal.schoolId() to: setSchoolId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: updateModal.schoolId().
+[INFO] -- MapStruct: mapping property: updateModal.gradeId() to: setGradeId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: updateModal.gradeId().
+[INFO] -- MapStruct: mapping property: updateModal.deptId() to: setDeptId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: updateModal.deptId().
+[INFO] -- MapStruct: mapping property: updateModal.continuing() to: setContinuing(java.lang.Boolean).
+[INFO] -- MapStruct: selecting property mapping: updateModal.continuing().
+[INFO] -- MapStruct: mapping property: updateModal.tuitionFeeVersionId() to: setTuitionFeeVersionId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: updateModal.tuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: updateModal.phoneNumber() to: setPhoneNumber(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.phoneNumber().
+[INFO] -- MapStruct: mapping property: updateModal.address() to: setAddress(com.neo_morpheus.template_backend.domain.ContactAddress).
+[INFO] -- MapStruct: selecting property mapping: updateModal.address().
+[INFO] -- MapStruct: mapping property: updateModal.contactPersonInfos() to: setContactPersonInfos(java.util.List<com.neo_morpheus.template_backend.app.Student.Domain.ContactPersonInfo>).
+[INFO] -- MapStruct: selecting property mapping: updateModal.contactPersonInfos().
+[INFO] -- MapStruct: mapping property: updateModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Student.Domain.Dto.StudentViewModal toViewModal(com.neo_morpheus.template_backend.app.Student.Domain.Student student).
+[INFO] -- MapStruct: mapping property: student.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: student.getId().
+[INFO] -- MapStruct: mapping property: student.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: student.getName().
+[INFO] -- MapStruct: mapping property: student.getBirthDate() to: birthDate.
+[INFO] -- MapStruct: selecting property mapping: student.getBirthDate().
+[INFO] -- MapStruct: mapping property: student.getSchoolId() to: schoolId.
+[INFO] -- MapStruct: selecting property mapping: student.getSchoolId().
+[INFO] -- MapStruct: mapping property: student.getGradeId() to: gradeId.
+[INFO] -- MapStruct: selecting property mapping: student.getGradeId().
+[INFO] -- MapStruct: mapping property: student.getDeptId() to: deptId.
+[INFO] -- MapStruct: selecting property mapping: student.getDeptId().
+[INFO] -- MapStruct: mapping property: student.getContinuing() to: continuing.
+[INFO] -- MapStruct: selecting property mapping: student.getContinuing().
+[INFO] -- MapStruct: mapping property: student.getTuitionFeeVersionId() to: tuitionFeeVersionId.
+[INFO] -- MapStruct: selecting property mapping: student.getTuitionFeeVersionId().
+[INFO] -- MapStruct: mapping property: student.getRegisterDate() to: registerDate.
+[INFO] -- MapStruct: selecting property mapping: student.getRegisterDate().
+[INFO] -- MapStruct: mapping property: student.getRemainingClasses() to: remainingClasses.
+[INFO] -- MapStruct: selecting property mapping: student.getRemainingClasses().
+[INFO] -- MapStruct: mapping property: student.getOtherFee() to: otherFee.
+[INFO] -- MapStruct: selecting property mapping: student.getOtherFee().
+[INFO] -- MapStruct: mapping property: student.getPhoneNumber() to: phoneNumber.
+[INFO] -- MapStruct: selecting property mapping: student.getPhoneNumber().
+[INFO] -- MapStruct: mapping property: student.getAddress() to: address.
+[INFO] -- MapStruct: selecting property mapping: student.getAddress().
+[INFO] -- MapStruct: mapping property: student.getContactPersonInfos() to: contactPersonInfos.
+[INFO] -- MapStruct: selecting property mapping: student.getContactPersonInfos().
+[INFO] -- MapStruct: mapping property: student.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: student.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Teacher.Domain.Mapper.TeacherMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Teacher.Domain.Teacher toEntity(com.neo_morpheus.template_backend.app.Teacher.Domain.Dto.TeacherCreateModel request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.nationalId() to: setNationalId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.nationalId().
+[INFO] -- MapStruct: mapping property: request.bankCode() to: setBankCode(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.bankCode().
+[INFO] -- MapStruct: mapping property: request.bankAccount() to: setBankAccount(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.bankAccount().
+[INFO] -- MapStruct: mapping property: request.phone() to: setPhone(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.phone().
+[INFO] -- MapStruct: mapping property: request.contactAddress() to: setContactAddress(com.neo_morpheus.template_backend.domain.ContactAddress).
+[INFO] -- MapStruct: selecting property mapping: request.contactAddress().
+[INFO] -- MapStruct: mapping property: request.hireDate() to: setHireDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.hireDate().
+[INFO] -- MapStruct: mapping property: request.trainingDate() to: setTrainingDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.trainingDate().
+[INFO] -- MapStruct: mapping property: request.email() to: setEmail(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.email().
+[INFO] -- MapStruct: mapping property: request.mealFee() to: setMealFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.mealFee().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Teacher.Domain.Dto.TeacherUpdateModel request, @MappingTarget com.neo_morpheus.template_backend.app.Teacher.Domain.Teacher teacher).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.nationalId() to: setNationalId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.nationalId().
+[INFO] -- MapStruct: mapping property: request.bankCode() to: setBankCode(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.bankCode().
+[INFO] -- MapStruct: mapping property: request.bankAccount() to: setBankAccount(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.bankAccount().
+[INFO] -- MapStruct: mapping property: request.phone() to: setPhone(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.phone().
+[INFO] -- MapStruct: mapping property: request.contactAddress() to: setContactAddress(com.neo_morpheus.template_backend.domain.ContactAddress).
+[INFO] -- MapStruct: selecting property mapping: request.contactAddress().
+[INFO] -- MapStruct: mapping property: request.hireDate() to: setHireDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.hireDate().
+[INFO] -- MapStruct: mapping property: request.trainingDate() to: setTrainingDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.trainingDate().
+[INFO] -- MapStruct: mapping property: request.email() to: setEmail(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.email().
+[INFO] -- MapStruct: mapping property: request.mealFee() to: setMealFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.mealFee().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Course.Domain.Mapper.CourseMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Course.Domain.Course toEntity(com.neo_morpheus.template_backend.app.Course.Domain.Dto.CourseCreateModal request).
+[INFO] -- MapStruct: mapping property: request.type() to: setType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.type().
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.curriculumId() to: setCurriculumId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.curriculumId().
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.date() to: setDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.date().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Course.Domain.Dto.CourseUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Course.Domain.Course course).
+[INFO] -- MapStruct: mapping property: request.type() to: setType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.type().
+[INFO] -- MapStruct: mapping property: request.templateId() to: setTemplateId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.templateId().
+[INFO] -- MapStruct: mapping property: request.curriculumId() to: setCurriculumId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.curriculumId().
+[INFO] -- MapStruct: mapping property: request.subjectId() to: setSubjectId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.subjectId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.date() to: setDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.date().
+[INFO] -- MapStruct: mapping property: request.startTime() to: setStartTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.startTime().
+[INFO] -- MapStruct: mapping property: request.endTime() to: setEndTime(java.time.LocalTime).
+[INFO] -- MapStruct: selecting property mapping: request.endTime().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.TuitionFee.Domain.Mapper.TuitionFeeMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TuitionFee.Domain.TuitionFee toEntity(com.neo_morpheus.template_backend.app.TuitionFee.Domain.Dto.TuitionFeeCreateModal request).
+[INFO] -- MapStruct: mapping property: request.versionId() to: setVersionId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.versionId().
+[INFO] -- MapStruct: mapping property: request.gradeId() to: setGradeId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.gradeId().
+[INFO] -- MapStruct: mapping property: request.teachingMethodId() to: setTeachingMethodId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teachingMethodId().
+[INFO] -- MapStruct: mapping property: request.teacherLevelId() to: setTeacherLevelId(java.util.UUID).
+[INFO] -- MapStruct: selecting property mapping: request.teacherLevelId().
+[INFO] -- MapStruct: mapping property: request.fee() to: setFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.fee().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.TuitionFee.Domain.Dto.TuitionFeeUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.TuitionFee.Domain.TuitionFee tuitionFee).
+[INFO] -- MapStruct: mapping property: request.fee() to: setFee(java.math.BigDecimal).
+[INFO] -- MapStruct: selecting property mapping: request.fee().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.TuitionFee.Domain.Dto.TuitionFeeViewModal toViewModal(com.neo_morpheus.template_backend.app.TuitionFee.Domain.TuitionFee tuitionFee).
+[INFO] -- MapStruct: mapping property: tuitionFee.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getId().
+[INFO] -- MapStruct: mapping property: tuitionFee.getVersionId() to: versionId.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getVersionId().
+[INFO] -- MapStruct: mapping property: tuitionFee.getGradeId() to: gradeId.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getGradeId().
+[INFO] -- MapStruct: mapping property: tuitionFee.getTeachingMethodId() to: teachingMethodId.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getTeachingMethodId().
+[INFO] -- MapStruct: mapping property: tuitionFee.getTeacherLevelId() to: teacherLevelId.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getTeacherLevelId().
+[INFO] -- MapStruct: mapping property: tuitionFee.getFee() to: fee.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getFee().
+[INFO] -- MapStruct: mapping property: tuitionFee.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getComment().
+[INFO] -- MapStruct: mapping property: tuitionFee.getCreatedAt() to: createdAt.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getCreatedAt().
+[INFO] -- MapStruct: mapping property: tuitionFee.getUpdatedAt() to: updatedAt.
+[INFO] -- MapStruct: selecting property mapping: tuitionFee.getUpdatedAt().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.School.Domain.Mapper.SchoolMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.School.Domain.School toEntity(com.neo_morpheus.template_backend.app.School.Domain.Dto.SchoolCreateModal createModal).
+[INFO] -- MapStruct: mapping property: createModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.name().
+[INFO] -- MapStruct: mapping property: createModal.address() to: setAddress(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.address().
+[INFO] -- MapStruct: mapping property: createModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: createModal.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.School.Domain.Dto.SchoolUpdateModal updateModal, @MappingTarget com.neo_morpheus.template_backend.app.School.Domain.School school).
+[INFO] -- MapStruct: mapping property: updateModal.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.name().
+[INFO] -- MapStruct: mapping property: updateModal.address() to: setAddress(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.address().
+[INFO] -- MapStruct: mapping property: updateModal.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: updateModal.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.School.Domain.Dto.SchoolViewModal toViewModal(com.neo_morpheus.template_backend.app.School.Domain.School school).
+[INFO] -- MapStruct: mapping property: school.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: school.getId().
+[INFO] -- MapStruct: mapping property: school.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: school.getName().
+[INFO] -- MapStruct: mapping property: school.getAddress() to: address.
+[INFO] -- MapStruct: selecting property mapping: school.getAddress().
+[INFO] -- MapStruct: mapping property: school.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: school.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Grade.Domain.Mapper.GradeMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Grade.Domain.Grade toEntity(com.neo_morpheus.template_backend.app.Grade.Domain.Dto.GradeCreateModal request).
+[INFO] -- MapStruct: mapping property: request.order() to: setSortOrder(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.order().
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Grade.Domain.Dto.GradeUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Grade.Domain.Grade grade).
+[INFO] -- MapStruct: mapping property: request.order() to: setSortOrder(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.order().
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Grade.Domain.Dto.GradeViewModal toViewModal(com.neo_morpheus.template_backend.app.Grade.Domain.Grade grade).
+[INFO] -- MapStruct: mapping property: grade.getSortOrder() to: order.
+[INFO] -- MapStruct: selecting property mapping: grade.getSortOrder().
+[INFO] -- MapStruct: mapping property: grade.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: grade.getId().
+[INFO] -- MapStruct: mapping property: grade.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: grade.getName().
+[INFO] -- MapStruct: mapping property: grade.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: grade.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.Mapper.NumbersOfWeekMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.NumbersOfWeek toEntity(com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.Dto.NumbersOfWeekCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.Dto.NumbersOfWeekUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.NumbersOfWeek numbersOfWeek).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.Dto.NumbersOfWeekViewModal toViewModal(com.neo_morpheus.template_backend.app.NumbersOfWeek.Domain.NumbersOfWeek numbersOfWeek).
+[INFO] -- MapStruct: mapping property: numbersOfWeek.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: numbersOfWeek.getId().
+[INFO] -- MapStruct: mapping property: numbersOfWeek.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: numbersOfWeek.getName().
+[INFO] -- MapStruct: mapping property: numbersOfWeek.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: numbersOfWeek.getComment().
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.User.Domain.Mapper.UserMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.User.Domain.User toEntity(com.neo_morpheus.template_backend.app.User.Domain.Dto.UserCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.account() to: setAccount(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.account().
+[INFO] -- MapStruct: mapping property: request.password() to: setPassword(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.password().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.User.Domain.Dto.UserUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.User.Domain.User user).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.password() to: setPassword(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.password().
+[INFO] -- MapStruct: mapping property: request.status() to: setStatus(com.neo_morpheus.template_backend.domain.UserStatus).
+[INFO] -- MapStruct: selecting property mapping: request.status().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.User.Domain.Dto.UserViewModal toViewModal(com.neo_morpheus.template_backend.app.User.Domain.User user).
+[INFO] -- MapStruct: mapping property: user.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: user.getId().
+[INFO] -- MapStruct: mapping property: user.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: user.getName().
+[INFO] -- MapStruct: mapping property: user.getAccount() to: account.
+[INFO] -- MapStruct: selecting property mapping: user.getAccount().
+[INFO] -- MapStruct: mapping property: user.getPassword() to: password.
+[INFO] -- MapStruct: selecting property mapping: user.getPassword().
+[INFO] -- MapStruct: mapping property: user.getCreatedAt() to: createdAt.
+[INFO] -- MapStruct: selecting property mapping: user.getCreatedAt().
+[INFO] -- MapStruct: mapping property: user.getLastLoginAt() to: lastLoginAt.
+[INFO] -- MapStruct: selecting property mapping: user.getLastLoginAt().
+[INFO] -- MapStruct: mapping property: user.getLastFailedLoginAt() to: lastFailedLoginAt.
+[INFO] -- MapStruct: selecting property mapping: user.getLastFailedLoginAt().
+[INFO] -- MapStruct: mapping property: user.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: user.getStatus().
+[INFO] -- MapStruct: mapping property: user.getCurrentRoleId() to: currentRoleId.
+[INFO] -- MapStruct: selecting property mapping: user.getCurrentRoleId().
+[INFO] -- MapStruct: mapping property: user.getRoleId() to: roleId.
+[INFO] -- MapStruct: selecting property mapping: user.getRoleId().
+[INFO] -- MapStruct: mapping property: user.getDeptIds() to: deptIds.
+[INFO] -- MapStruct: selecting property mapping: user.getDeptIds().
+[INFO] -- MapStruct: mapping property: user.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: user.getComment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.User.Domain.Dto.UserListViewModal toListViewModal(com.neo_morpheus.template_backend.app.User.Domain.User user, java.lang.String roleName, java.util.List<java.lang.String> deptNameList).
+[INFO] -- MapStruct: mapping property: user.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: user.getId().
+[INFO] -- MapStruct: mapping property: user.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: user.getName().
+[INFO] -- MapStruct: mapping property: user.getAccount() to: account.
+[INFO] -- MapStruct: selecting property mapping: user.getAccount().
+[INFO] -- MapStruct: mapping property: user.getEmail() to: email.
+[INFO] -- MapStruct: selecting property mapping: user.getEmail().
+[INFO] -- MapStruct: mapping property: user.getLastLoginAt() to: lastLoginAt.
+[INFO] -- MapStruct: selecting property mapping: user.getLastLoginAt().
+[INFO] -- MapStruct: mapping property: user.getLastFailedLoginAt() to: lastFailedLoginAt.
+[INFO] -- MapStruct: selecting property mapping: user.getLastFailedLoginAt().
+[INFO] -- MapStruct: mapping property: user.getStatus() to: status.
+[INFO] -- MapStruct: selecting property mapping: user.getStatus().
+[INFO] -- MapStruct: mapping property: user.getCurrentRoleId() to: currentRoleId.
+[INFO] -- MapStruct: selecting property mapping: user.getCurrentRoleId().
+[INFO] -- MapStruct: mapping property: user.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: user.getComment().
+[INFO] -- MapStruct: mapping property: roleName to: roleName.
+[INFO] -- MapStruct: selecting property mapping: roleName.
+[INFO] -- MapStruct: mapping property: deptNameList to: deptNameList.
+[INFO] -- MapStruct: selecting property mapping: deptNameList.
+[INFO]  MapStruct: processing: com.neo_morpheus.template_backend.app.Template.Domain.Mapper.TemplateMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Template.Domain.Template toEntity(com.neo_morpheus.template_backend.app.Template.Domain.Dto.TemplateCreateModal request).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.startDate() to: setStartDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.startDate().
+[INFO] -- MapStruct: mapping property: request.endDate() to: setEndDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.endDate().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for void updateEntity(com.neo_morpheus.template_backend.app.Template.Domain.Dto.TemplateUpdateModal request, @MappingTarget com.neo_morpheus.template_backend.app.Template.Domain.Template template).
+[INFO] -- MapStruct: mapping property: request.name() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.name().
+[INFO] -- MapStruct: mapping property: request.startDate() to: setStartDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.startDate().
+[INFO] -- MapStruct: mapping property: request.endDate() to: setEndDate(java.time.LocalDate).
+[INFO] -- MapStruct: selecting property mapping: request.endDate().
+[INFO] -- MapStruct: mapping property: request.comment() to: setComment(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.comment().
+[INFO] - MapStruct: creating bean mapping method implementation for com.neo_morpheus.template_backend.app.Template.Domain.Dto.TemplateViewModal toViewModal(com.neo_morpheus.template_backend.app.Template.Domain.Template template).
+[INFO] -- MapStruct: mapping property: template.getId() to: id.
+[INFO] -- MapStruct: selecting property mapping: template.getId().
+[INFO] -- MapStruct: mapping property: template.getName() to: name.
+[INFO] -- MapStruct: selecting property mapping: template.getName().
+[INFO] -- MapStruct: mapping property: template.getDeptId() to: deptId.
+[INFO] -- MapStruct: selecting property mapping: template.getDeptId().
+[INFO] -- MapStruct: mapping property: template.getStartDate() to: startDate.
+[INFO] -- MapStruct: selecting property mapping: template.getStartDate().
+[INFO] -- MapStruct: mapping property: template.getEndDate() to: endDate.
+[INFO] -- MapStruct: selecting property mapping: template.getEndDate().
+[INFO] -- MapStruct: mapping property: template.getComment() to: comment.
+[INFO] -- MapStruct: selecting property mapping: template.getComment().
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ xiangpin-academy ---
+[INFO] skip non existing resourceDirectory /Users/mai0326/Angular_Project/向品補習班/FinalProject/FinalProject_backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ xiangpin-academy ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 22 source files with javac [debug parameters release 17] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose]'
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ xiangpin-academy ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.neo_morpheus.template_backend.app.TutorDuty.TutorDutyServiceScopeTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.neo_morpheus.template_backend.app.TutorDuty.TutorDutyServiceScopeTest
+[INFO] Running com.neo_morpheus.template_backend.app.Course.CourseAttendanceDurationTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.362 s -- in com.neo_morpheus.template_backend.app.Course.CourseAttendanceDurationTest
+[INFO] Running com.neo_morpheus.template_backend.app.Course.CourseSchedulingQuotaTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in com.neo_morpheus.template_backend.app.Course.CourseSchedulingQuotaTest
+[INFO] Running com.neo_morpheus.template_backend.app.Course.CourseServiceQuotaEntryPointTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.neo_morpheus.template_backend.app.Course.CourseServiceQuotaEntryPointTest
+[INFO] Running com.neo_morpheus.template_backend.app.TuitionFeeVersion.TuitionFeeVersionServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.neo_morpheus.template_backend.app.TuitionFeeVersion.TuitionFeeVersionServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.Bill.BillServiceNotificationRuleTest
+17:18:46.368 [main] WARN com.neo_morpheus.template_backend.common.GlobalExceptionHandler -- [BusinessException] path=, code=400001, msg=繳費單尚未通知分部，無法通知家長。id=26c263d3-bfbb-4a25-bb94-bdc52800dbf9
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in com.neo_morpheus.template_backend.app.Bill.BillServiceNotificationRuleTest
+[INFO] Running com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationViewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationViewTest
+[INFO] Running com.neo_morpheus.template_backend.app.Auth.AuthServicePasswordTest
+登入失敗：帳號 staff01 密碼錯誤。
+登入失敗：帳號 staff01 密碼錯誤。
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.591 s -- in com.neo_morpheus.template_backend.app.Auth.AuthServicePasswordTest
+[INFO] Running com.neo_morpheus.template_backend.app.Student.StudentServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.neo_morpheus.template_backend.app.Student.StudentServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.Template.TemplateCourseGenerationServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.neo_morpheus.template_backend.app.Template.TemplateCourseGenerationServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.User.UserServicePasswordTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.684 s -- in com.neo_morpheus.template_backend.app.User.UserServicePasswordTest
+[INFO] Running com.neo_morpheus.template_backend.app.StudentClassBalanceLedger.StudentClassBalanceLedgerServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.neo_morpheus.template_backend.app.StudentClassBalanceLedger.StudentClassBalanceLedgerServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.Grade.GradeCacheTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in com.neo_morpheus.template_backend.app.Grade.GradeCacheTest
+[INFO] Running com.neo_morpheus.template_backend.app.Grade.GradeServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.neo_morpheus.template_backend.app.Grade.GradeServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.HourlyWage.HourlyWageDetailTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.neo_morpheus.template_backend.app.HourlyWage.HourlyWageDetailTest
+[INFO] Running com.neo_morpheus.template_backend.app.Dept.DeptServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.neo_morpheus.template_backend.app.Dept.DeptServiceTest
+[INFO] Running com.neo_morpheus.template_backend.app.SemesterTransfer.SemesterTransferServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.neo_morpheus.template_backend.app.SemesterTransfer.SemesterTransferServiceTest
+[INFO] Running com.neo_morpheus.template_backend.config.SecurityConfigAuthenticationTest
+17:18:48.313 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.0.1.Final
+17:18:48.493 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+17:18:48.493 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+17:18:48.494 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+17:18:48.515 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+17:18:48.515 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+17:18:48.515 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+17:18:48.517 [main] WARN com.neo_morpheus.template_backend.common.GlobalExceptionHandler -- [SecurityException] path=/api/probe/forbidden, msg=您沒有此功能的權限: BILL:UPDATE
+17:18:48.540 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+17:18:48.540 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+17:18:48.541 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+17:18:48.543 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+17:18:48.543 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+17:18:48.543 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+17:18:48.544 [main] WARN com.neo_morpheus.template_backend.config.ApiAuthenticationEntryPoint -- [Unauthenticated] path=/api/probe
+17:18:48.549 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+17:18:48.549 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+17:18:48.549 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+17:18:48.549 [main] WARN com.neo_morpheus.template_backend.config.ApiAuthenticationEntryPoint -- [Unauthenticated] path=/api/probe
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.454 s -- in com.neo_morpheus.template_backend.config.SecurityConfigAuthenticationTest
+[INFO] Running com.neo_morpheus.template_backend.utils.PasswordHasherTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in com.neo_morpheus.template_backend.utils.PasswordHasherTest
+[INFO] Running com.neo_morpheus.template_backend.common.Annotation.Permission.PermissionAspectTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.neo_morpheus.template_backend.common.Annotation.Permission.PermissionAspectTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.007 s
+[INFO] Finished at: 2026-11-11T17:18:48+08:00
+[INFO] ------------------------------------------------------------------------

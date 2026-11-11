@@ -1,0 +1,41 @@
+@startuml D29_seq_fr52_curriculum
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":CourseTemplateSchedule\nPageComponent\n(course-template-schedule-page.component.ts)" as P
+participant ":TemplatesApiService\n(templates-api.service.ts)" as API
+participant ":CurriculumController\n(CurriculumController.java)" as C
+participant ":CurriculumService\n(CurriculumService.java)" as S
+participant ":SubjectService\n(SubjectService.java)" as SS
+participant ":TeachingMethodService\n(TeachingMethodService.java)" as TM
+participant ":CurriculumRepository\n(CurriculumRepository.java)" as R
+note over C : @RequirePermission：TEMPLATE_CURRICULUM:CREATE\n@DeptRequire
+A -> P : <<在週課表空格新增課程>>\nopenCourseCreate(dayIndex, rowIndex)
+activate P
+A -> P : <<科目、授課方式、星期、時段、老師、學生>>\nsaveCurriculum(draft)
+P -> API : createTemplateCurriculum(payload)
+activate API
+API -> C : POST /api/template/curriculum
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : validateRequest(templateId, subjectId, teachingMethodId,\nweek, startTime, endTime, teacherId, studentIdList, deptIds)
+S -> S : findTemplateInScope(templateId, deptIds)
+S -> SS : get(subjectId)
+S -> TM : get(teachingMethodId)
+S -> S : validateWeekAndTime(week, startTime, endTime)
+S -> S : loadStudents(studentIdList, deptId)（學生須屬於課表之分部）
+S -> R : save(curriculum)
+R --> S : saved
+S -> S : replaceMembers(saved, teacherId, studentIdList)
+S --> C : CurriculumViewModal
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<更新週課表>>
+deactivate P
+note over P : 老師值班時段以 saveTutor(draft) → createTemplateTutor(payload)\n→ POST /api/template/tutor 維護，結構相同
+@enduml

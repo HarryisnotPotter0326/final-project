@@ -1,0 +1,56 @@
+@startuml D35_seq_fr62_parent_notice
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+participant ":BillsApiService\n(bills-api.service.ts)" as API
+participant ":BillController\n(BillController.java)" as C
+participant ":BillService\n(BillService.java)" as S
+participant ":MasterDataRepository\n(MasterDataRepository.java)" as MD
+participant ":BillRepository\n(BillRepository.java)" as R
+A -> P : <<點選「通知家長」>>\nonNotify(row)
+activate P
+P -> P : onOpenNotifyDialog(row)
+P -> API : getParentPaymentMessage(billId)
+activate API
+API -> C : GET /api/bills/{id}/message/parents（BILL:READ）
+activate C
+C -> S : getParentPaymentMessage(id)
+activate S
+S -> S : findOrThrowInScope(id, deptIds)
+S -> MD : findByName(家長繳費通知模板)
+MD --> S : 模板文字
+S -> S : sumNumberOfClasses(bill)
+note right of S : 代入繳費期限 {{date}}、堂數 {{countOfClasses}}、金額 {{fee}}
+S --> C : 家長通知文字
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : message
+deactivate API
+P --> A : <<顯示通知文字>>
+A -> P : <<按「複製並標記已通知」>>\nonCopyParentMessage()
+P -> P : copyText(message)（複製到剪貼簿）
+P -> API : markParentMessageSent([billId])
+activate API
+API -> C : POST /api/bills/message/parents（BILL:UPDATE）
+activate C
+C -> S : markParentMessageSent(idList)
+activate S
+S -> S : findOrThrowInScope(id, deptIds)
+S -> S : requireBranchNotified(bill)
+alt 尚未通知分部
+  S --> C : BusinessException（INVALID_PARAMETER，400）
+end
+S -> R : saveAll(bills)（parentNotified＝true）
+S --> C
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 結果
+deactivate API
+P -> P : fetchBills()
+P --> A : <<列表更新為已通知家長>>
+deactivate P
+note over A : 訊息由行政人員於系統外傳送（不串接簡訊、Email 或推播）
+@enduml

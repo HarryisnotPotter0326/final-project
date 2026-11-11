@@ -35,8 +35,8 @@ const FR = [
   { id: 'FR-2.2', m: 2, name: '學校、科目與年級管理', actor: '行政人員', desc: '維護學校、科目與年級；年級排序（order）不可重複，並決定學年轉換之下一年級。', fe: '/schools、/subjects、/grades', be: '/api/schools、/api/subjects、/api/grades', impl: 'SchoolService、SubjectService、GradeService', tests: 'GradeServiceTest、GradeCacheTest、grade-form-page.spec（已執行）', uc: '' },
   { id: 'FR-2.3', m: 2, name: '學費工作底稿', actor: '總部管理者（業務分工）', desc: '建立學費版本（名稱、生效日期），於內容頁依年級、授課方式、教師等級維護單價。', fe: '/tuition-drafts、/tuition-drafts/:id/content', be: '/api/tuition-fee-versions、/api/tuition-fees', impl: 'TuitionFeeVersionService、TuitionFeeService', tests: 'TuitionFeeVersionServiceTest（已執行）', uc: '' },
   // 3 老師管理
-  { id: 'FR-3.1', m: 3, name: '老師管理', actor: '行政人員', desc: '維護老師資料（正職／兼職、教師等級、身分證字號不可重複、銀行帳戶、到職日、餐費）。', fe: '/teachers', be: '/api/teachers', impl: 'TeacherController、TeacherService', tests: '無對應自動化測試', uc: '' },
-  { id: 'FR-3.2', m: 3, name: '加薪規則', actor: '總部管理者（業務分工）', desc: '依老師、學生、正職／兼職、教師等級、科目設定加薪金額。', fe: '/raise-rules', be: '/api/raise-rules', impl: 'RaiseRuleController、RaiseRuleService', tests: '無對應自動化測試', uc: '' },
+  { id: 'FR-3.1', m: 3, name: '老師管理', actor: '行政人員', desc: '維護老師資料（教師等級、身分證字號不可重複、銀行帳戶、到職日、餐費）。', fe: '/teachers', be: '/api/teachers', impl: 'TeacherController、TeacherService', tests: '無對應自動化測試', uc: '' },
+  { id: 'FR-3.2', m: 3, name: '加薪規則', actor: '總部管理者（業務分工）', desc: '依老師、學生、課程類別（正式／儲備）、教師等級、科目設定加薪金額；條件空值表示不限。', fe: '/raise-rules', be: '/api/raise-rules', impl: 'RaiseRuleController、RaiseRuleService', tests: '無對應自動化測試', uc: '' },
   { id: 'FR-3.3', m: 3, name: '單堂時薪試算', actor: '行政人員', desc: '選擇老師、科目、課程類別（一對二可選第二位學生）計算基本費、適用加薪與合計；僅試算，不寫入資料庫、不代表歷史結薪。', fe: '/teachers/:id/wage', be: 'POST /api/hourly-wages', impl: 'HourlyWageService.calculateDetail', tests: 'HourlyWageDetailTest、teacher-wage-page.spec（已執行）', uc: '' },
   // 4 學生與繳費
   { id: 'FR-4.1', m: 4, name: '學生管理', actor: '行政人員', desc: '學生查詢、新增、檢視、修改、刪除；新生自動帶入目前生效學費版本並設為續讀。', fe: '/students', be: '/api/students', impl: 'StudentService、TuitionFeeVersionService.resolveVersionForNewStudent', tests: 'StudentServiceTest、TuitionFeeVersionServiceTest（已執行）', uc: '' },
@@ -91,14 +91,16 @@ const NFR = [
   ['NFR-04', '一致性', '繳費單異動、收款確認與點名於同一交易內重算課程額度並寫入流水帳。', '已實作'],
   ['NFR-05', '一致性', '排課前以悲觀鎖（SELECT … FOR UPDATE）依學生 ID 排序鎖定學生資料列，避免並發超額與死結。', '已實作；真實資料庫並發驗證未執行'],
   ['NFR-06', '一致性', '前端表單送出期間鎖定，避免重複送出；Token 刷新以單一請求共用。', '已實作（前端測試涵蓋刷新）'],
-  ['NFR-07', '可用性', '以 Docker 映像部署前端（Nginx）與後端（JRE 17），Docker Compose 提供 PostgreSQL 16 與 Redis 7；Actuator 監控。', '設定檔存在；正式部署拓樸待確認'],
-  ['NFR-08', '安全', '密碼以 BCrypt 雜湊；登入失敗 5 次鎖定 15 分鐘；Refresh Token 以 HttpOnly、SameSite=Strict Cookie 傳遞並於刷新時輪替。', '已實作；Cookie Secure 旗標為 false，正式 HTTPS 環境建議開啟'],
+  ['NFR-07', '可用性', '以 Docker 映像部署前端（Nginx）與後端（JRE 17），Docker Compose 提供 PostgreSQL 16 與 Redis 7；Actuator 監控。', '設定檔存在（compose 目前僅含 PostgreSQL、Redis）；部署時補入前後端服務，部署於總部機房伺服器（NFR-15、NFR-16）'],
+  ['NFR-08', '安全', '密碼以 BCrypt 雜湊；登入失敗 5 次鎖定 15 分鐘；Refresh Token 以 HttpOnly、SameSite=Strict Cookie 傳遞並於刷新時輪替。', '已實作；Cookie Secure 旗標目前為 false，部署啟用 HTTPS 後改為開啟'],
   ['NFR-09', '安全', '所有 /api/ 請求寫入 operation_log（遮蔽密碼與 Token 欄位）；登入失敗另記錄。', '已實作'],
   ['NFR-10', '安全', 'API 權限與分部範圍以切面集中檢查，缺少角色或分部時預設拒絕（fail closed）。', '已實作（31 個 Controller 存取矩陣，見 docs/security）'],
   ['NFR-11', '使用性', '採 PrimeNG 與共用 UI 元件；功能皆以查詢頁＋表單頁呈現，表單頁以路由 mode 切換新增／檢視／修改。', '已實作'],
   ['NFR-12', '維護性', '後端 Controller-Service-Repository 分層，依業務領域分 32 個模組；前端依領域劃分並延遲載入。', '已實作'],
   ['NFR-13', '維護性', '以 Liquibase 管理 Schema 版本。', '已實作'],
   ['NFR-14', '維護性', '以 springdoc OpenAPI 提供 Swagger UI。', '已實作'],
+  ['NFR-15', '安全', '伺服器不對網際網路公開服務埠，以 Tailscale（WireGuard 加密）作為第一層網路存取控制，只有經核准加入補習班 Tailscale 網路之受信任裝置可以連線，且存取規則只開放 HTTPS（443）埠；應用程式之登入、權限與分部範圍檢查為第二層。', '部署規劃，尚未建置；不屬程式碼'],
+  ['NFR-16', '可用性', '系統資料（PostgreSQL 資料庫）每日備份至兩台 NAS，各保存最近 30 天，任一台故障時仍可由另一台之備份還原；每學期執行一次還原演練。', '部署規劃，尚未建置'],
 ];
 
 const UC = [
@@ -126,6 +128,8 @@ const GLOSSARY = [
   ['值班', '老師之非授課值班時段（tutor_curriculum、tutor_duty）。'],
   ['學年轉換', '依年級排序將學生升至下一連續年級之年度作業，每年度僅能成功一次。'],
   ['續讀', 'student.is_continuing；自動續費開單僅針對續讀學生。'],
+  ['Tailscale', '以 WireGuard 為基礎之 VPN 服務。本系統以其作為第一層網路存取控制：只有經核准加入補習班 Tailscale 網路之裝置可以連線至伺服器（部署規劃）。'],
+  ['NAS', '網路附加儲存設備（Network Attached Storage）。本系統以兩台 NAS 保存系統資料之備份，任一台故障時仍可由另一台還原（部署規劃）。'],
 ];
 
 // 版本更新：加修訂列並更新版本、編製日期與封面日期

@@ -1,27 +1,43 @@
 @startuml C02_deployment
 !include _style.iuml
-node "使用者電腦" {
-  artifact "瀏覽器\n（載入 Angular 靜態檔）" as browser
+node "未加入 Tailscale 之裝置\n（網際網路）" as untrusted
+frame "補習班 Tailscale 網路（WireGuard 加密；僅限經核准之受信任裝置）" as tailnet {
+  node "使用端電腦（總部、分部）\n已加入 Tailscale" as client {
+    artifact "瀏覽器\n（載入 Angular 靜態檔）" as browser
+  }
+  node "總部機房伺服器（本機架設）\n已加入 Tailscale；不對網際網路公開服務埠\nTailscale Serve 提供 HTTPS（*.ts.net 憑證）" as server {
+    node "前端容器\n映像：nginx:alpine\n（Dockerfile 多階段建置：node:20-alpine → nginx）" as fe {
+      artifact "dist/frontend/browser" as dist
+      artifact "nginx.conf" as nconf
+      artifact "40-runtime-config.sh\n→ assets/app-config.json（API_BASE_URL）" as rc
+    }
+    node "後端容器\n映像：eclipse-temurin:17-jre\n（FinalProject_backend/Dockerfile）" as be {
+      artifact "app.jar\n埠 8080（API）、8081（Actuator）" as jar
+    }
+    node "Docker Compose（FinalProject_backend/docker-compose.yml）" as dc {
+      database "postgres:16-alpine\n埠 5432" as pg
+      database "redis:7-alpine\n埠 6379" as redis
+    }
+  }
 }
-node "前端容器\n映像：nginx:alpine\n（Dockerfile 多階段建置：node:20-alpine → nginx）" as fe {
-  artifact "dist/frontend/browser" as dist
-  artifact "nginx.conf" as nconf
-  artifact "40-runtime-config.sh\n→ assets/app-config.json（API_BASE_URL）" as rc
-}
-node "後端容器\n映像：eclipse-temurin:17-jre\n（FinalProject_backend/Dockerfile）" as be {
-  artifact "app.jar\n埠 8080（API）、8081（Actuator）" as jar
-}
-node "Docker Compose（FinalProject_backend/docker-compose.yml）" as dc {
-  database "postgres:16-alpine\n埠 5432" as pg
-  database "redis:7-alpine\n埠 6379" as redis
-}
-browser --> fe : HTTP(S) 80
-fe --> be : /api/ → http://backend:8080
+node "NAS 1\n（備份）" as nas1
+node "NAS 2\n（備份）" as nas2
+dist -[hidden]right- nconf
+nconf -[hidden]right- rc
+nas1 -[hidden]right- nas2
+browser --> fe : HTTPS 443（WireGuard 加密）\n經 Tailscale Serve 轉送至 80
+fe -right-> be : /api/ → http://backend:8080
 be --> pg : JDBC
 be --> redis : Redis 協定
+pg ..> nas1 : 每日備份（pg_dump）
+pg ..> nas2 : 每日備份（pg_dump）
+untrusted ..> server : 無法連線
 note right of dc
-  目前 docker-compose.yml 僅定義 postgres 與 redis 兩個服務；
-  後端與前端以各自的 Dockerfile 建置映像，
-  實際部署拓樸（主機、網域、HTTPS 憑證）待確認。
+  目前 docker-compose.yml 僅定義 postgres 與 redis 兩個服務，
+  前後端以各自的 Dockerfile 建置映像；部署時補入前後端服務。
+end note
+note right of nas2
+  主機、Tailscale 與 NAS 為預定之部署環境（不在程式碼中）；
+  存取規則只開放伺服器 443 埠；備份各保存最近 30 天。
 end note
 @enduml

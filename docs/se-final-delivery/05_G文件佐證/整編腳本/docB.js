@@ -42,7 +42,7 @@ const TABLES = [
   T('dept 分部', [['id', 'UUID', 'PK', '主鍵（總部亦為一筆）'], ['name', 'VARCHAR', '', '名稱'], ['status', 'status_active_inactive', '', '狀態']]),
   T('dept_closure 分部階層', [['ancestor_id', 'UUID', 'PK, FK→dept', '上層分部'], ['descendant_id', 'UUID', 'PK, FK→dept', '下層分部'], ['depth', 'INTEGER', '', '層級距離']]),
   T('student 學生', [['id', 'UUID', 'PK', '主鍵'], ['name、birth_date', 'VARCHAR、DATE', '', '姓名、生日'], ['school_id', 'UUID', 'FK→school', '學校'], ['grade_id', 'UUID', 'FK→grade', '年級'], ['dept_id', 'UUID', 'FK→dept', '所屬分部'], ['tuition_fee_version_id', 'UUID', 'FK→tuition_fee_version', '適用學費版本'], ['is_continuing', 'BOOLEAN', '', '續讀（自動續費開單之條件）'], ['remaining_classes、other_fee', 'NUMERIC(10,2)', '', '總剩餘堂數、其他費用'], ['phone_number、address、contact_person_infos', 'VARCHAR、JSONB', '', '電話、地址、聯絡人']]),
-  T('teacher 老師', [['id', 'UUID', 'PK', '主鍵'], ['formal', 'VARCHAR(10)', '', '正職／兼職'], ['teacher_level_id', 'UUID', 'FK→teacher_level', '教師等級'], ['national_id', 'VARCHAR', 'UQ（未刪除者）', '身分證字號'], ['bank_code、bank_account', 'VARCHAR', '', '銀行資料'], ['hire_date、training_date', 'DATE', '', '到職、培訓日'], ['meal_fee', 'NUMERIC(10,2)', '', '餐費']]),
+  T('teacher 老師', [['id', 'UUID', 'PK', '主鍵'], ['formal', 'VARCHAR(10)', '', '類別欄位（目前程式未使用）'], ['teacher_level_id', 'UUID', 'FK→teacher_level', '教師等級'], ['national_id', 'VARCHAR', 'UQ（未刪除者）', '身分證字號'], ['bank_code、bank_account', 'VARCHAR', '', '銀行資料'], ['hire_date、training_date', 'DATE', '', '到職、培訓日'], ['meal_fee', 'NUMERIC(10,2)', '', '餐費']]),
   T('template 課表模板', [['id', 'UUID', 'PK', '主鍵'], ['name', 'VARCHAR', '', '名稱'], ['dept_id', 'UUID', 'FK→dept', '所屬分部'], ['start_date、end_date', 'DATE', '', '適用期間（同分部不可重疊）']]),
   T('curriculum 模板課程', [['id', 'UUID', 'PK', '主鍵'], ['template_id', 'UUID', 'FK→template', '模板'], ['subject_id、teaching_method_id', 'UUID', 'FK', '科目、授課方式'], ['week、start_time、end_time', 'INTEGER、TIME', '', '星期與時段']]),
   T('curriculum_member 模板課程成員', [['curriculum_id', 'UUID', 'FK→curriculum', '模板課程'], ['role', 'VARCHAR', '', '老師／學生'], ['person_id', 'UUID', '（邏輯參照）', '老師或學生 ID'], ['grade_id', 'UUID', 'FK→grade', '學生年級']]),
@@ -56,7 +56,7 @@ const TABLES = [
   T('bill_department_notification 分部繳費通知', [['bill_id、student_id、dept_id', 'UUID', '（邏輯參照，無外鍵）', '繳費單、學生、收件分部'], ['sent_at、sent_by', 'TIMESTAMP、UUID', '', '投遞時間與操作者'], ['status', 'VARCHAR', '', '已投遞／失敗'], ['content', 'VARCHAR', '', '通知內容']]),
   T('student_course_balance 學生課程額度', [['student_id', 'UUID', 'FK→student', '學生'], ['subject_id、teaching_method_id', 'UUID', 'FK', '科目、授課方式'], ['latest_numbers_of_week_id', 'UUID', 'FK→numbers_of_week', '最近一次繳費之週堂數'], ['purchased_hours', 'NUMERIC', '', '已購時數（已繳費者）'], ['consumed_hours', 'NUMERIC', '', '已消耗時數（已點名）'], ['remaining_hours', 'NUMERIC', '', '剩餘時數']]),
   T('student_class_balance_ledger 額度流水帳', [['student_id', 'UUID', 'FK→student', '學生'], ['source_type', 'VARCHAR(50)', '', 'BILL、COURSE_ATTEND、REFUND'], ['source_id、source_version', 'UUID、INTEGER', '（邏輯參照）', '來源資料與版本'], ['delta_hours', 'NUMERIC', '', '時數增減']]),
-  T('raise_rule 加薪規則', [['teacher_id、student_id', 'UUID', 'FK', '適用老師、學生'], ['formal', 'VARCHAR', '', '正職／兼職'], ['teacher_level_id、subject_id', 'UUID', 'FK', '教師等級、科目'], ['amount', 'NUMERIC', '', '加薪金額']]),
+  T('raise_rule 加薪規則', [['teacher_id、student_id', 'UUID', 'FK', '適用老師、學生'], ['formal', 'VARCHAR', '', '課程類別：正式／儲備（空值表示不限）'], ['teacher_level_id、subject_id', 'UUID', 'FK', '教師等級、科目'], ['amount', 'NUMERIC', '', '加薪金額']]),
   T('semester_transfer_history 學年轉換紀錄', [['transfer_year', 'INTEGER', '', '轉換年度（每年一筆）'], ['trigger_type', 'VARCHAR(20)', '', '手動／自動'], ['transferred_student_count', 'INTEGER', '', '轉換人數']]),
   T('operation_log 操作紀錄', [['occurred_at', 'TIMESTAMP', '', '發生時間'], ['actor_user_id 等', 'UUID、VARCHAR、JSONB', '（無外鍵）', '操作者、角色、分部快照'], ['http_method、path、query_string', 'VARCHAR', '', '請求'], ['action', 'VARCHAR', '', 'READ、CREATE、UPDATE、DELETE、LOGIN、LOGOUT'], ['status_code、success、error_code', 'INTEGER、BOOLEAN、VARCHAR', '', '結果'], ['client_ip、user_agent、latency_ms', 'VARCHAR、INTEGER', '', '來源與耗時']]),
 ];
@@ -92,7 +92,7 @@ const d = new Doc(bump(base('B', '軟體需求分析文件', 'Software Requireme
 d.h1('系統整體概述');
 d.p('本章界定「中央補習班內部管理系統」之定位、使用者構成、系統邊界與共用詞彙。專案目標、利害關係人與時程見 A 文件。');
 d.h2('系統定位');
-d.p('本系統為連鎖補習班總部與各分部的內部行政作業系統，支援學生與老師資料維護、課表模板排課、點名與拆課、學費試算與繳費單、收款確認、家長與分部繳費通知、教師時薪試算與學年轉換。系統以「學生 × 科目 × 授課方式」之課程額度為核心，串起收費與上課兩條資料流：**繳費單經收款確認後才計入已購時數，排課以可排時數為上限，點名後增加已消耗時數**。系統只供內部人員登入，帳號一律由總部建立。');
+d.p('本系統為連鎖補習班總部與各分部的內部行政作業系統，支援學生與老師資料維護、課表模板排課、點名與拆課、學費試算與繳費單、收款確認、家長與分部繳費通知、教師時薪試算與學年轉換。系統以「學生 × 科目 × 授課方式」之課程額度為核心，串起收費與上課兩條資料流：**繳費單經收款確認後才計入已購時數，排課以可排時數為上限，點名後增加已消耗時數**。系統只供內部人員登入，帳號一律由總部建立；連線端裝置須經核准加入補習班之 Tailscale 網路（部署設計見 C 文件第 2.2 節）。');
 d.h2('使用者類型');
 d.table('roles', '使用者角色與操作權限對照表', [{ h: '使用者', w: 1.6 }, { h: '系統識別', w: 2.6 }, { h: '可用功能', w: 3.6 }, { h: '系統強制限制', w: 3 }], [
   ['總部管理者', '所屬分部為總部（dept_closure 層級 1）；預設角色「系統管理員」', '全部頁面；可存取所有下層分部資料', '通知分部投遞（FR-6.3）、學年轉換（FR-7.2）、總部版首頁（FR-7.1）僅總部可用'],
@@ -103,7 +103,7 @@ d.h2('系統邊界');
 d.h3('系統內部邊界');
 d.num(['帳號與權限：總部建立帳號、登入與 Token、角色權限、分部範圍與操作紀錄。', '主檔維護：分部、學校、科目、年級、學生、老師、助理。', '課表與排課：課表模板、批次建立課程、行事曆、排課額度檢查、點名與拆課。', '學費與繳費：學費工作底稿、學費試算、繳費單與版本快照、收款確認、列印繳費單與收據。', '課程額度：已購、已消耗與剩餘時數及流水帳。', '系統內通知：家長通知文字、分部通知投遞與收件匣。', '時薪試算與學年轉換。']);
 d.h3('系統外部邊界');
-d.num(['實際收付款與金流：只記錄繳費狀態，不串接金流或銀行。', '對家長之訊息傳送：由行政人員於系統外傳送，不串接簡訊、Email 或推播。', '教師薪資發放：時薪僅試算。', '學生或家長自助服務與行動應用程式。', '外部教務或政府系統整合。']);
+d.num(['實際收付款與金流：只記錄繳費狀態，不串接金流或銀行。', '對家長之訊息傳送：由行政人員於系統外傳送，不串接簡訊、Email 或推播。', '教師薪資發放：時薪僅試算。', '學生或家長自助服務與行動應用程式。', '外部教務或政府系統整合。', '網路與主機環境：系統預定架設於總部機房伺服器，以 Tailscale 限制只有受信任之裝置可以連線，預計以兩台 NAS 備份系統資料；Tailscale 與 NAS 屬部署環境，不是本系統之功能（見 C 文件第 2.2 節）。']);
 d.h2('詞彙表');
 d.table('glossary', '專案共用詞彙表', [{ h: '詞彙', w: 2.2 }, { h: '定義', w: 8 }], GLOSSARY);
 d.h2('識別碼規則與新舊對照');
@@ -112,7 +112,7 @@ d.table('idrule', '跨文件識別碼規則表', [{ h: '識別碼', w: 1.6 }, { 
   ['US-m.n', '使用者故事，與 FR 一一對應', 'B', '初稿 User Story 1.1～7.4，加前綴 US-'],
   ['UC-nn', '核心使用案例 UC-01～UC-05', 'B、D', '初稿「（一）開立繳費單」→UC-01；「（二）新增課程」→UC-03；新增 UC-02、UC-04、UC-05'],
   ['BX-nn', '後端已實作而前端未提供畫面之功能', 'A、B', '初稿 A 功能清單第（十）項，編為 BX-01～BX-11'],
-  ['NFR-nn', '非功能需求', 'A', '初稿 A 非功能清單五類，編為 NFR-01～NFR-14'],
+  ['NFR-nn', '非功能需求', 'A', '初稿 A 非功能清單五類，編為 NFR-01～NFR-14；部署環境新增 NFR-15、NFR-16'],
   ['TC-nn', '測試設計案例（未執行）', 'G、追溯矩陣', '新增'],
   ['圖 c-n／表 c-n', '依章編號；附錄為圖 A-n／表 A-n；跨文件寫作「C 文件圖 2-1」', '全部', '初稿無編號'],
 ], { fontSize: 18 });
@@ -132,9 +132,7 @@ for (let m = 1; m <= 7; m++) {
   d.bullets(FR.filter((f) => f.m === m).map((f) => `**${f.id} ${f.name}**：${f.desc}`));
 }
 d.h2('非功能需求');
-d.p('非功能需求（NFR-01～NFR-14）之內容與現況見 {{xref:A:nfr}}，本文件不重複列出。與本章功能需求最相關者為 NFR-04（交易一致性）、NFR-05（排課悲觀鎖定）、NFR-08（登入與 Token 安全）與 NFR-10（權限 fail closed）。');
-d.h2('範疇外與後端限定功能');
-d.p('退費、角色與權限管理、身份切換、操作紀錄查詢、忘記密碼 Email 驗證碼等 11 項功能後端已有 API，但前端未提供操作畫面或入口已移除，不列入本版需求（清單見 {{xref:A:bx}}）。');
+d.p('非功能需求（NFR-01～NFR-16）之內容與現況見 {{xref:A:nfr}}，本文件不重複列出。與本章功能需求最相關者為 NFR-04（交易一致性）、NFR-05（排課悲觀鎖定）、NFR-08（登入與 Token 安全）與 NFR-10（權限 fail closed）；NFR-15（Tailscale 網路存取控制）與 NFR-16（兩台 NAS 備份）為部署環境之需求，不由程式碼實作。');
 
 d.h1('系統分析');
 d.h2('使用案例圖');
@@ -186,7 +184,7 @@ d.h2('概念類別圖');
 d.fig('domain', '補習班營運概念類別圖', 'B09_class_domain.png', { maxHcm: 20 });
 d.p('{{ref:domain}}以業務概念呈現主要類別與多重性，不含方法；各模組之設計類別與方法見 D 文件第 2 章。');
 d.h2('系統循序圖');
-d.p('系統循序圖以黑箱方式描述行政人員、前端畫面與後端 API 之互動，對應 UC-01 與 UC-03；其內部物件協作之細部循序圖見 D 文件第 3 章。');
+d.p('系統循序圖以黑箱方式描述行政人員、前端畫面與後端 API 之互動，對應 UC-01 與 UC-03；其內部物件協作之細部循序圖見 D 文件第 3 章。33 個使用案例皆有對應之細部循序圖，對照見 {{xref:D:ucmap}}。');
 d.fig('ssd1', 'UC-01 開立繳費單系統循序圖', 'B10_ssd_uc01_create_bill.png');
 d.fig('ssd3', 'UC-03 新增課程系統循序圖', 'B11_ssd_uc03_create_course.png');
 
@@ -202,7 +200,7 @@ d.table('mapB', 'B 文件範本章節與整編處理對照表', [{ h: '範本章
   ['（範本無）狀態圖', '無', '繳費單狀態', 'BillStatus、applyBillStatusUpdate', '新增第 3.4 節'],
   ['參、實體關聯圖與資料表', '22 表、FK 標示過寬', '真實外鍵', 'Liquibase addForeignKeyConstraint', '拆三張 ERD，FK 只標真實約束'],
   ['參、類別圖、循序圖', 'Mermaid', '與 D 文件分工', '老師簡報 p35–p41', '改為概念類別圖與系統循序圖'],
-  ['（範本無）追溯矩陣', '無', '需求至測試之追溯', '整編要求', '新增附錄 B'],
+  ['追溯矩陣', '無', '需求至測試之追溯', '整編要求', '新增附錄 B'],
 ], { fontSize: 18 });
 d.landscape();
 d.appendix('B', '跨文件追溯矩陣');

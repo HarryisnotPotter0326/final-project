@@ -1,0 +1,57 @@
+@startuml D25_seq_fr42_student_schedule
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":StudentScheduleQuery\nPageComponent\n(student-schedule-query-page.component.ts)" as P
+participant ":StudentScheduleExcel\nCalendarComponent\n(student-schedule-excel-calendar.component.ts)" as CAL
+participant ":CoursesApiService\n(courses-api.service.ts)" as API
+participant ":CourseController\n(CourseController.java)" as C
+participant ":CourseService\n(CourseService.java)" as S
+participant ":CourseRepository\n(CourseRepository.java)" as CR
+participant ":TutorDutyRepository\n(TutorDutyRepository.java)" as TR
+participant ":CourseAttendRepository\n(CourseAttendRepository.java)" as AR
+note over C : 類別層級 @DeptRequire；查詢 COURSE:READ、新增 COURSE:CREATE
+A -> P : <<選擇週次>>\nonCurrentWeek()／onNextWeek()
+activate P
+P -> P : loadSchedule()
+P -> API : getCourseSchedule(startDate, endDate, studentId)
+activate API
+API -> C : GET /api/course/schedule?start_date&end_date&student_id
+activate C
+C -> S : getSchedule(startDate, endDate, studentId)
+activate S
+S -> S : requireManageableDeptIds()
+S -> CR : findByDateBetweenAndDeptIdIn(startDate, endDate, deptIds)
+CR --> S : courses
+S -> TR : findByDateBetweenAndTemplateDeptIdIn(startDate, endDate, deptIds)
+TR --> S : 值班
+S -> AR : findByCourseIdIn(courseIds)
+AR --> S : 出席名單
+note right of S : 只保留該學生出席之課程與出席紀錄
+S --> C : CourseScheduleViewModal（依日期與時段分組）
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 學生週課表
+deactivate API
+P --> A : <<顯示學生課表>>
+deactivate P
+A -> CAL : <<於空白時段新增課程>>\nopenCourseCreate(dayIndex, rowIndex)
+activate CAL
+A -> CAL : <<科目、授課方式、時段、老師>>\nsaveCourse(value)
+CAL -> API : createCourse(payload)
+activate API
+API -> C : POST /api/course
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireSchedulingHours(…)\n（排課額度檢查，細節見 UC-03）
+S --> C : CourseViewModal
+deactivate S
+C --> API : 200
+deactivate C
+API --> CAL : 結果
+deactivate API
+CAL --> A : <<更新課表>>
+deactivate CAL
+@enduml

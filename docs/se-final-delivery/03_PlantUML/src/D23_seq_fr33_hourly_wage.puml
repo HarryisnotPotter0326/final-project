@@ -1,0 +1,50 @@
+@startuml D23_seq_fr33_hourly_wage
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":TeacherWagePageComponent\n(teacher-wage-page.component.ts)" as P
+participant ":HourlyWagesApiService\n(hourly-wages-api.service.ts)" as API
+participant ":HourlyWageController\n(HourlyWageController.java)" as C
+participant ":HourlyWageService\n(HourlyWageService.java)" as S
+participant ":TeacherRepository\n(TeacherRepository.java)" as TR
+participant ":StudentRepository\n(StudentRepository.java)" as SR
+participant ":BasicGuidanceFee\nRepository\n(BasicGuidanceFeeRepository.java)" as BR
+participant ":RaiseRuleRepository\n(RaiseRuleRepository.java)" as RR
+note over C : @RequirePermission：HOURLY_WAGE:READ\n@DeptRequire
+A -> P : <<老師、學生、課程類別（正式／儲備）、科目>>\ncalculate()
+activate P
+P -> API : calculateDetail(request)
+activate API
+API -> C : POST /api/hourly-wages/calculate/detail
+activate C
+C -> S : calculateDetail(request)
+activate S
+S -> TR : findById(teacherId)
+TR --> S : teacher（教師等級）
+S -> SR : findAllById(studentIds)
+SR --> S : students
+alt 學生重複、查無或不在可管理分部
+  S --> C : IllegalArgumentException（400）／EntityNotFoundException（404）／SecurityException（403）
+end
+S -> S : resolveTeachingMethodId(studentCount)\n（依學生人數決定授課方式）
+S -> S : lookupBaseFee(formal, teacherLevelId,\nteachingMethodId, gradeIds)
+S -> BR : findFeeForHourlyWage(formal, teacherLevelId,\nteachingMethodId, gradesJson)
+BR --> S : 基本輔導費（查無則為 0）
+S -> RR : findAll()
+RR --> S : 加薪規則
+loop 每條加薪規則
+  S -> S : matches(rule, teacherId, studentIds, formal,\nteacherLevelId, subjectId)
+  opt 條件相符
+    S -> S : describeRule(rule, teacher, students)
+  end
+end
+S --> C : WageDetail（基本費、適用加薪、合計）
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : detail
+deactivate API
+P --> A : <<顯示時薪明細>>
+deactivate P
+note over S : 僅為試算（Transactional readOnly），不寫入資料、不代表歷史結薪
+@enduml
