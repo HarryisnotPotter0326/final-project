@@ -1,0 +1,16 @@
+@startuml B41_ucd_fr71
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "7.0 首頁與系統設定模組" {
+    usecase "FR-7.1 首頁營運統計" as U71 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U71
+note bottom of U71
+  總部版顯示本月學生數、本月收益與近 12 個月折線圖；
+  分部版顯示分部待辦統計與常用功能。
+end note
+@enduml

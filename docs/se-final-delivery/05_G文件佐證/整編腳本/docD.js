@@ -205,7 +205,7 @@ d.table('obs', '設計觀察與建議設計表', [{ h: '#', w: 0.5 }, { h: '觀�
 ], { fontSize: 18, split: true });
 
 d.h1('各使用案例之細部循序圖');
-d.p('依課程要求，每個使用案例皆須有對應之循序圖。B 文件三張使用案例圖共 33 個使用案例（FR-1.1～FR-7.4）：UC-01～UC-05 涵蓋其中 7 個，其細部循序圖連同情境表與責任指派見第 3 章；其餘 26 個使用案例與「列印繳費單」（FR-4.5 之另一路徑）共 27 張細部循序圖見本章。');
+d.p('依課程要求，每個使用案例皆須有對應之循序圖。B 文件共 33 個使用案例（FR-1.1～FR-7.4），各有一張使用案例圖（B 文件第 3.1.2 節）與一張細部循序圖，對應如{{ref:ucmap}}：UC-01～UC-05 涵蓋其中 7 個，其細部循序圖連同情境表與責任指派見第 3 章；其餘 26 個使用案例與「列印繳費單」（FR-4.5 之另一路徑）共 27 張細部循序圖見本章。');
 d.p('繪製規則與第 3 章相同：生命線標示為「類別（檔名）」，每個訊息皆對應程式中之方法，HTTP 請求以「方法 路徑」表示前端 API 服務與 Controller 之間的呼叫，物件內部之判斷以註記說明；各訊息之方法皆已與原始碼比對，確認定義於接收訊息之類別。');
 d.h2('使用案例與循序圖對照');
 const UC_DIAG = { 1: 'uc1', 2: 'uc1', 3: 'uc1', 4: 'uc2', 5: 'uc2', 6: 'uc3', 7: 'uc3' };
@@ -219,7 +219,7 @@ const SEQ_OF = {
   'FR-7.1': ['fr71'], 'FR-7.2': ['seq5a'], 'FR-7.3': ['fr73'], 'FR-7.4': ['fr74'],
 };
 d.table('ucmap', '使用案例與細部循序圖對照表', [{ h: '使用案例', w: 1.1 }, { h: '名稱', w: 3 }, { h: '使用案例圖', w: 2.2 }, { h: '細部循序圖', w: 2.6 }, { h: '核心使用案例', w: 1.3 }],
-  FR.map((f) => [f.id, f.name, `{{xref:B:${UC_DIAG[f.m]}}}`, SEQ_OF[f.id].map((r) => `{{ref:${r}}}`).join('、'), f.uc || '—']), { fontSize: 18, split: true });
+  FR.map((f) => [f.id, f.name, `{{xref:B:ucd${f.id.slice(3).replace('.', '')}}}`, SEQ_OF[f.id].map((r) => `{{ref:${r}}}`).join('、'), f.uc || '—']), { fontSize: 18, split: true });
 d.h2('各模組設計要點');
 d.bullets([
   `**${MODULES[1]}**：登入由 AuthService 協調失敗鎖定（Redis）、密碼比對（PasswordHasher，BCrypt）與 Token 簽發（JwtUtils）；帳號一律由總部經 UserService 建立。頁面存取由前端守衛與 FrontendRouteAccessService 回傳之選單設定控制，真正之授權則由 PermissionAspect 與 DeptScopeAspect 於每支 API 檢查，缺漏時預設拒絕。`,

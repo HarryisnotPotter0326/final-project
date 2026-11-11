@@ -14,6 +14,7 @@
 | render.sh                            | PlantUML 渲染（PNG、SVG）                                                                                                                          |
 | check_consistency.py                 | 一致性檢核 C1～C9（C9：循序圖方法屬於接收端類別；機密不輸出其值）                                                                                  |
 | c7_context.py                        | 產生 C7 用語上下文檢視紀錄（每個需判讀用語前後 25 字）                                                                                             |
+| gen_ucd.py                           | 依 B 文件總覽使用案例圖之角色與關係，產生 33 張各使用案例圖（B12～B44）                                                                            |
 | contact.py                           | 將 PDF 轉為縮圖供逐頁檢視                                                                                                                          |
 
 執行方式（於腳本所在之 build 目錄）：`NODE_PATH=<docx 套件所在 node_modules> node build_all.js <輸出目錄> A,B,C,D,G`，再以 `finalize.sh <文件名稱>` 更新欄位並匯出 PDF。

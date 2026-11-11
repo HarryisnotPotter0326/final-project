@@ -1,0 +1,16 @@
+@startuml B19_ucd_fr31
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "3.0 老師管理模組" {
+    usecase "FR-3.1 老師管理" as U31 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U31
+note bottom of U31
+  維護老師資料（教師等級、身分證字號不可重複、
+  銀行帳戶、到職日、餐費）。
+end note
+@enduml

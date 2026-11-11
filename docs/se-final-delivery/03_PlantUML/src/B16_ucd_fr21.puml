@@ -1,0 +1,16 @@
+@startuml B16_ucd_fr21
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（業務分工）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "2.0 主檔維護模組" {
+    usecase "FR-2.1 分部管理" as U21 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U21
+note bottom of U21
+  分部查詢、新增、檢視、修改、刪除；新增時須選擇上層分部並寫入
+  分部階層。
+end note
+@enduml

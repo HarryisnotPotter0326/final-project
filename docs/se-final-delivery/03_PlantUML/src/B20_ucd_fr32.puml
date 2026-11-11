@@ -1,0 +1,16 @@
+@startuml B20_ucd_fr32
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（業務分工）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "3.0 老師管理模組" {
+    usecase "FR-3.2 加薪規則" as U32 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U32
+note bottom of U32
+  依老師、學生、課程類別（正式／儲備）、教師等級、
+  科目設定加薪金額；條件空值表示不限。
+end note
+@enduml

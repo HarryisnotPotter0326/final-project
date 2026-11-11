@@ -1,0 +1,17 @@
+@startuml B43_ucd_fr73
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "系統排程" as A0
+rectangle "中央補習班內部管理系統" {
+  package "7.0 首頁與系統設定模組" {
+    usecase "FR-7.3 自動開立續費繳費單" as U73 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U73
+note bottom of U73
+  每日 22:00，續讀學生之剩餘時數大於 0 且不超過已購時數 25% 者
+  ，若無同組合未繳費單且有前一筆已繳費明細，即自動開立未繳費之
+  續費繳費單；由主檔參數 AUTO_ADD_BILL 控制。
+end note
+@enduml

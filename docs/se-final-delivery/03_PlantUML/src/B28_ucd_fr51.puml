@@ -1,0 +1,23 @@
+@startuml B28_ucd_fr51
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "5.0 課程管理模組" {
+    usecase "FR-5.1 課表模板" as U51 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-5.2 模板內容設定" as U52
+    usecase "FR-5.3 複製模板" as U53
+    usecase "FR-5.4 由模板建立課程" as U54
+    usecase "FR-5.5 課表提醒" as U55
+  }
+}
+A0 --> U51
+U52 .> U51 : <<extend>>
+U53 .> U51 : <<extend>>
+U54 .> U51 : <<extend>>
+U55 .> U51 : <<extend>>
+note bottom of U51
+  建立課表模板並設定所屬分部與期間；同一分部模板期間不可重疊。
+end note
+@enduml

@@ -1,0 +1,16 @@
+@startuml B17_ucd_fr22
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "2.0 主檔維護模組" {
+    usecase "FR-2.2 學校、科目與年級管理" as U22 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U22
+note bottom of U22
+  維護學校、科目與年級；年級排序（order）不可重複，
+  並決定學年轉換之下一年級。
+end note
+@enduml

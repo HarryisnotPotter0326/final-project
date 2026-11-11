@@ -1,0 +1,16 @@
+@startuml B35_ucd_fr58
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "5.0 課程管理模組" {
+    usecase "FR-5.8 課程點名" as U58 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U58
+note bottom of U58
+  記錄學生與老師的出席狀況與時數；時數不可為負或超過課程長度、
+  同一人不可重複；全部驗證後才套用並同步已消耗時數與流水帳。
+end note
+@enduml
