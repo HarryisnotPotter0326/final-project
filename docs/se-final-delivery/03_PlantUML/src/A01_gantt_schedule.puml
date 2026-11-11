@@ -1,50 +1,81 @@
 @startgantt A01_gantt_schedule
 !include _style.iuml
 skinparam dpi 200
-title 專案工作時程重建與後續規劃甘特圖（2026-10-01 至 2026-11-18）
+title 專案時程甘特圖（2026-10-01 至 2026-11-18）
 Project starts 2026-10-01
 printscale daily zoom 1
-2026-11-04 is colored in #FFE8A3
--- 階段一：系統修正與品質強化（依提交紀錄） --
-[T01 繳費儀表板與分部通知介面修正] as [T01] starts 2026-10-01 and ends 2026-10-01
-[T01] is colored in #6FA36F
-[T02 點名驗證強化與唯讀壓測腳本] as [T02] starts 2026-10-01 and ends 2026-10-01
-[T02] is colored in #6FA36F
--- 階段二：A–D 文件 Markdown 初稿（依提交紀錄） --
-[T03 A 文件初稿與程式逐項核對] as [T03] starts 2026-10-12 and ends 2026-10-12
-[T03] is colored in #6FA36F
-[T04 C 文件初稿] as [T04] starts 2026-10-12 and ends 2026-10-12
-[T04] is colored in #6FA36F
-[T05 B、D 文件初稿] as [T05] starts 2026-10-12 and ends 2026-10-12
-[T05] is colored in #6FA36F
-[M1 A–D 初稿提交] happens 2026-10-12
--- 階段三：Word 整編、G 文件與規則修正（本次，2026-11-04～11-05） --
-[T06 資料盤點、範本與簡報對照] as [T06] starts 2026-11-04 and ends 2026-11-04
-[T06] is colored in #4F81BD
-[T07 程式證據核對與修訂清單] as [T07] starts 2026-11-04 and ends 2026-11-04
-[T07] is colored in #4F81BD
-[T08 PlantUML 圖形重繪與渲染檢查] as [T08] starts 2026-11-04 and ends 2026-11-04
-[T08] is colored in #4F81BD
-[T09 A–D Word 整編] as [T09] starts 2026-11-04 and ends 2026-11-04
-[T09] is colored in #4F81BD
-[T10 G 文件與佐證整理] as [T10] starts 2026-11-04 and ends 2026-11-04
-[T10] is colored in #4F81BD
-[T11 依使用者決議修正繳費單規則並更新文件] as [T11] starts 2026-11-04 and ends 2026-11-05
-[T11] is colored in #4F81BD
--- 階段四：後續預定工作 --
-[T12 文件提交人審查（預定）] as [T12] starts 2026-11-05 and ends 2026-11-09
-[T12] is colored in #D9D9D9
-[T13 依審查意見修訂 A–D、G（預定）] as [T13] starts at [T12]'s end and ends 2026-11-13
-[T13] is colored in #D9D9D9
-[T14 Word 欄位更新與最終排版檢查（預定）] as [T14] starts 2026-11-14 and ends 2026-11-17
-[T14] is colored in #D9D9D9
-[T13] -> [T14]
-[M2 文件定稿繳交（預定）] happens 2026-11-18
+-- 1 專案啟動與需求分析 --
+[1.1 專案啟動] as [W1_1] starts 2026-10-01 and ends 2026-10-02
+[W1_1] is colored in #4472C4
+[1.2 需求分析] as [W1_2] starts 2026-10-02 and ends 2026-10-08
+[W1_2] is colored in #4472C4
+[1.3 專案規劃] as [W1_3] starts 2026-10-05 and ends 2026-10-12
+[W1_3] is colored in #4472C4
+[M1 需求基準確認] happens 2026-10-09
+-- 2 開發環境與基礎建置 --
+[2.1 開發工具與版本控制] as [W2_1] starts 2026-10-12 and ends 2026-10-14
+[W2_1] is colored in #70AD47
+[2.2 專案骨架與執行環境] as [W2_2] starts 2026-10-14 and ends 2026-10-16
+[W2_2] is colored in #70AD47
+[M3 開發環境就緒] happens 2026-10-16
+-- 3 系統架構與資料庫設計 --
+[3.1 架構設計] as [W3_1] starts 2026-10-07 and ends 2026-10-09
+[W3_1] is colored in #C9A100
+[3.4 設計文件] as [W3_4] starts 2026-10-09 and ends 2026-10-11
+[W3_4] is colored in #C9A100
+[3.2 資料設計] as [W3_2] starts 2026-10-12 and ends 2026-10-16
+[W3_2] is colored in #C9A100
+[M2 A～D 初稿提交] happens 2026-10-12
+[3.3 介面與安全設計] as [W3_3] starts 2026-10-13 and ends 2026-10-19
+[W3_3] is colored in #C9A100
+[M4 設計基準確認] happens 2026-10-19
+-- 4 基礎功能與核心模組開發 --
+[4.1 基礎框架] as [W4_1] starts 2026-10-19 and ends 2026-10-21
+[W4_1] is colored in #ED7D31
+[4.2 帳號與權限模組] as [W4_2] starts 2026-10-20 and ends 2026-10-27
+[W4_2] is colored in #ED7D31
+[4.10 整合與橫切機制] as [W4_10] starts 2026-10-21 and ends 2026-11-09
+[W4_10] is colored in #ED7D31
+[4.3 組織與主檔模組] as [W4_3] starts 2026-10-23 and ends 2026-10-29
+[W4_3] is colored in #ED7D31
+[4.4 人員管理] as [W4_4] starts 2026-10-27 and ends 2026-10-30
+[W4_4] is colored in #ED7D31
+[4.7 課程管理模組] as [W4_7] starts 2026-10-29 and ends 2026-11-06
+[W4_7] is colored in #ED7D31
+[4.5 教師薪資] as [W4_5] starts 2026-10-30 and ends 2026-11-02
+[W4_5] is colored in #ED7D31
+[4.6 學費與繳費模組] as [W4_6] starts 2026-10-30 and ends 2026-11-05
+[W4_6] is colored in #ED7D31
+[4.9 首頁與系統設定模組] as [W4_9] starts 2026-11-03 and ends 2026-11-09
+[W4_9] is colored in #ED7D31
+[4.8 通知與警訊模組] as [W4_8] starts 2026-11-05 and ends 2026-11-06
+[W4_8] is colored in #ED7D31
+[M5 MVP 完成（UC-01～UC-04 可操作）] happens 2026-11-06
+[M6 功能凍結] happens 2026-11-09
+-- 5 系統整合與測試 --
+[5.1 開發期間測試] as [W5_1] starts 2026-10-20 and ends 2026-11-09
+[W5_1] is colored in #7030A0
+[5.2 整合與系統測試] as [W5_2] starts 2026-11-09 and ends 2026-11-13
+[W5_2] is colored in #7030A0
+[5.3 缺陷處理] as [W5_3] starts 2026-11-10 and ends 2026-11-14
+[W5_3] is colored in #7030A0
+[M7 測試完成] happens 2026-11-14
+-- 6 系統驗收與文件整理 --
+[6.2 文件整理] as [W6_2] starts 2026-11-10 and ends 2026-11-17
+[W6_2] is colored in #2E75B6
+[6.1 系統驗收] as [W6_1] starts 2026-11-14 and ends 2026-11-17
+[W6_1] is colored in #2E75B6
+[6.3 成果展示] as [W6_3] starts 2026-11-15 and ends 2026-11-17
+[W6_3] is colored in #2E75B6
+[M8 最終驗收完成] happens 2026-11-17
+[M9 文件定稿繳交] happens 2026-11-18
 legend bottom left
-  綠色：有提交紀錄佐證之完成項目（完成日期依提交日；開始日期為推估，以同日表示）
-  藍色：2026-11-04 至 11-05 完成之整編與修正項目（以交付檔案與測試紀錄為證）
-  灰色：預定工作，尚未執行
-  黃色欄：文件編製日（2026-11-04）
-  2026-10-02 至 2026-10-11、2026-10-13 至 2026-11-03 無版本控制紀錄，未列推估工作
+  <color:#4472C4>■</color> 階段 1：專案啟動與需求分析
+  <color:#70AD47>■</color> 階段 2：開發環境與基礎建置
+  <color:#C9A100>■</color> 階段 3：系統架構與資料庫設計
+  <color:#ED7D31>■</color> 階段 4：基礎功能與核心模組開發
+  <color:#7030A0>■</color> 階段 5：系統整合與測試
+  <color:#2E75B6>■</color> 階段 6：系統驗收與文件整理
+  ◆ 里程碑
 endlegend
 @endgantt
