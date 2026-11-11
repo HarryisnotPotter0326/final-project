@@ -152,15 +152,5 @@ d.table('mapC', 'C 文件範本章節與整編處理對照表', [{ h: '範本章
   ['（範本無）安全與前端', '文字', '登入與刷新流程', 'AuthService、auth.interceptor.ts', '新增兩張循序圖與安全設計表'],
   ['貳、軟體設計架構', 'Mermaid', '設計理由', '老師簡報第 15、19 頁', '新增設計決策表'],
 ], { fontSize: 18 });
-d.appendix('B', '文件修訂清單');
-d.table('revC', 'C 文件初稿修訂與驗證清單', [{ h: '#', w: 0.5 }, { h: '初稿敘述', w: 3.3 }, { h: '程式證據', w: 3.5 }, { h: '修訂結果', w: 3.2 }], [
-  ['1', '開立繳費單即重算並增加已購時數', 'calculateSnapshot 只計已繳費', '改為收款確認後計入'],
-  ['2', '通知分部由行政人員投遞', 'deliver 要求總部層級', '改為限總部'],
-  ['3', '例外表未列 IllegalStateException', 'GlobalExceptionHandler 無對應處理', '補列並標示為 500'],
-  ['4', '資料表含 role_permission、permission_seed', 'Liquibase dropTable', '改為 41 張表'],
-  ['5', '未述及 Refresh Token Cookie 與輪替', 'AuthController.buildRefreshCookie、AuthService.refresh', '補列 HttpOnly、SameSite=Strict、輪替與 Secure 建議'],
-  ['6', '未述及登入失敗鎖定', 'AuthService.isLoginLocked', '補列'],
-  ['7', '未述及 AMQP 依賴與 compose 範圍', 'pom.xml、docker-compose.yml', '列入設計限制'],
-], { fontSize: 18 });
 return d;
 };

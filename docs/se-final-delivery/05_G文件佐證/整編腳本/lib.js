@@ -266,12 +266,7 @@ function cover(doc) {
 
 function frontMatter(doc) {
   const out = [];
-  const plain = (rows) => ({ type: 'table', cols: [{ h: '項目', w: 2 }, { h: '內容', w: 6 }], rows, o: {} });
-  out.push(new Paragraph({ style: 'FrontTitle', children: [new TextRun({ text: '文件資訊', font: FONT })] }));
-  out.push(...table3(doc, plain(doc.meta.info), 'portrait', false));
-  out.push(new Paragraph({ style: 'FrontTitle', spacing: { before: 360 }, children: [new TextRun({ text: '修訂紀錄', font: FONT })] }));
-  out.push(...table3(doc, { type: 'table', cols: [{ h: '版本', w: 1 }, { h: '日期', w: 1.6 }, { h: '說明', w: 5 }, { h: '依據', w: 2.4 }], rows: doc.meta.revisions, o: {} }, 'portrait', false));
-  out.push(new Paragraph({ style: 'FrontTitle', pageBreakBefore: true, children: [new TextRun({ text: '目　錄', font: FONT })] }));
+  out.push(new Paragraph({ style: 'FrontTitle', children: [new TextRun({ text: '目　錄', font: FONT })] }));
   out.push(new TableOfContents('目錄', { hyperlink: true, headingStyleRange: '1-3', useAppliedParagraphOutlineLevel: true }));
   out.push(new Paragraph({ style: 'FrontTitle', pageBreakBefore: true, children: [new TextRun({ text: '圖目錄', font: FONT })] }));
   out.push(new TableOfContents('圖目錄', { hyperlink: true, captionLabelIncludingNumbers: '圖' }));

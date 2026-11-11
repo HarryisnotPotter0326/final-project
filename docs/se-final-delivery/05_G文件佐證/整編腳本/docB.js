@@ -209,16 +209,6 @@ d.appendix('B', '跨文件追溯矩陣');
 d.p('「已執行」為 2026-11-04 執行並通過之自動化測試；TC-nn 為 G 文件附錄 D 之測試設計（未執行）。');
 d.table('rtm', '功能需求至設計、實作與測試之追溯矩陣', [{ h: '需求', w: 1 }, { h: '功能', w: 2 }, { h: 'UC', w: 0.8 }, { h: '設計（C／D 文件）', w: 2.6 }, { h: '實作位置', w: 4.2 }, { h: '測試', w: 4 }], FR.map((f) => [f.id, f.name, f.uc || '—', designRef(f), f.impl, f.tests]), { fontSize: 16 });
 d.portrait();
-d.appendix('C', '文件修訂清單');
-d.table('revB', 'B 文件初稿修訂與驗證清單', [{ h: '#', w: 0.5 }, { h: '初稿敘述', w: 3.3 }, { h: '程式證據', w: 3.5 }, { h: '修訂結果', w: 3.2 }], [
-  ['1', 'UC 後置條件：開單後已購時數與流水帳同步增加', 'calculateSnapshot、calculateBillHours 只計已繳費', '改為未繳費不計入；新增 UC-02 收款確認'],
-  ['2', 'US 6.3 由分部行政人員通知分部', 'BillDepartmentNotificationService.deliver', '改由總部投遞（系統強制）'],
-  ['3', '資料表標示多數 UUID 欄位為 FK', 'Liquibase 外鍵清單', '僅標真實外鍵；course_attend.person_id 等改為邏輯參照'],
-  ['4', 'bill.status 四種狀態皆有使用', 'BillService 只設定未繳費、已繳費', '註明已通知、已退費未使用'],
-  ['5', 'student.is_continuing 說明為推測用語', 'findAutoBillCandidates 使用 continuing=true', '改為「續讀（自動續費開單之條件）」'],
-  ['6', '另有 role_permission、permission_seed', 'Liquibase dropTable', '改列已移除'],
-  ['7', '登入與首頁敘述不完整', 'AuthService、HomePageComponent', '補列失敗鎖定、總部版與分部版'],
-], { fontSize: 18 });
 return d;
 };
 function designRef(f) {

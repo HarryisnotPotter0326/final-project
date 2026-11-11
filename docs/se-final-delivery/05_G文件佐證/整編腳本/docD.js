@@ -218,14 +218,6 @@ d.appendix('B', '循序圖方法與原始碼對照表');
 const rows = METHODS.map(([uc, rel, m]) => { const ln = lineOf(rel, m); return [uc, m, rel.replace('FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/', 'backend/…/'), ln ? String(ln) : '未找到']; });
 d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-09 工作目錄（提交 c21fd93）之原始碼於建置時自動擷取。' });
 d.portrait();
-d.appendix('C', '文件修訂清單');
-d.table('revD', 'D 文件初稿修訂與驗證清單', [{ h: '#', w: 0.5 }, { h: '初稿敘述', w: 3.3 }, { h: '程式證據', w: 3.5 }, { h: '修訂結果', w: 3.2 }], [
-  ['1', 'BillService.create 後同步增加課程額度', 'calculateSnapshot 只計已繳費', '註明未繳費時時數差為 0'],
-  ['2', '學費與繳費模組未列收據改狀態', 'markBillsPaidAfterReceiptExport', '補列並新增 UC-02 循序圖'],
-  ['3', 'deliver 未標示限總部', 'deliver 檢查層級 1', '類別圖標示「限總部」'],
-  ['4', 'BillStatus 四值皆為有效狀態', '程式僅設定未繳費、已繳費', '標示已通知、已退費未使用'],
-  ['5', '無情境表與細部循序圖', '老師簡報第 36–41 頁', '新增第 3 章'],
-], { fontSize: 18 });
 d.lineOf = lineOf; d.METHODS = METHODS;
 return d;
 };
