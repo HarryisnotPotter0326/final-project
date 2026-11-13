@@ -41,6 +41,10 @@ class Doc {
   num(items, o = {}) { this.blocks.push({ type: 'list', ordered: true, items, o }); return this; }
   table(id, caption, cols, rows, o = {}) { this.blocks.push({ type: 'table', id, caption, cols, rows, o }); return this; }
   fig(id, caption, file, o = {}) { this.blocks.push({ type: 'fig', id, caption, file, o }); return this; }
+  // 程式碼節錄：題注「程式 章-序」置於上方，內容以等寬字型、淺灰底框呈現
+  code(id, caption, lines, o = {}) { this.blocks.push({ type: 'code', id, caption, lines, o }); return this; }
+  // 引用框：Prompt 原文等需與內文區隔之文字
+  quote(t) { this.blocks.push({ type: 'quote', text: t }); return this; }
   note(t) { this.blocks.push({ type: 'note', text: t }); return this; }
   landscape() { this.blocks.push({ type: 'orient', value: 'landscape' }); return this; }
   portrait() { this.blocks.push({ type: 'orient', value: 'portrait' }); return this; }
@@ -48,14 +52,14 @@ class Doc {
 
   // 第一階段：計算章號與圖表編號，登錄至 REGISTRY
   number() {
-    let ch = 0, appx = null; const fc = {}, tc = {};
+    let ch = 0, appx = null; const fc = {}, tc = {}, cc = {};
     for (const b of this.blocks) {
       if (b.type === 'h' && b.level === 1) { ch++; appx = null; }
       if (b.type === 'appx') { appx = b.letter; }
-      if (b.type === 'table' || b.type === 'fig') {
-        const kind = b.type === 'table' ? '表' : '圖';
+      if (b.type === 'table' || b.type === 'fig' || b.type === 'code') {
+        const kind = { table: '表', fig: '圖', code: '程式' }[b.type];
         const key = appx || String(ch);
-        const counter = b.type === 'table' ? tc : fc;
+        const counter = { table: tc, fig: fc, code: cc }[b.type];
         counter[key] = (counter[key] || 0) + 1;
         b.chapter = key; b.n = counter[key]; b.kind = kind; b.inAppx = !!appx;
         b.label = `${kind} ${key}-${b.n}`;
@@ -119,6 +123,12 @@ function styles() {
         run: { font: FONT, size: 20 }, paragraph: { spacing: { before: 20, after: 20, line: 260 } } },
       { id: 'TableNote', name: 'Table Note', basedOn: 'Normal', quickFormat: true,
         run: { font: FONT, size: 18 }, paragraph: { spacing: { before: 40, after: 160, line: 260 } } },
+      { id: 'Label', name: 'Run-in Label', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+        run: { font: FONT, size: 24, bold: true }, paragraph: { spacing: { before: 160, after: 60, line: 360 }, keepNext: true, keepLines: true } },
+      { id: 'PromptQuote', name: 'Prompt Quote', basedOn: 'Normal', quickFormat: true,
+        run: { font: FONT, size: 22 },
+        paragraph: { indent: { left: 360, right: 240 }, alignment: AlignmentType.JUSTIFIED, spacing: { before: 60, after: 160, line: 320 },
+          border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'A6A6A6', space: 10 } } } },
       { id: 'AppendixHeading', name: 'Appendix Heading', basedOn: 'Normal', next: 'Normal', quickFormat: true,
         run: { font: FONT, size: 32, bold: true }, paragraph: { spacing: { before: 240, after: 240, line: 360 }, keepNext: true, pageBreakBefore: true, outlineLevel: 0 } },
       { id: 'FrontTitle', name: 'Front Matter Title', basedOn: 'Normal', next: 'Normal', quickFormat: true,
@@ -201,6 +211,24 @@ function table3(doc, b, orient, withCaption = true) {
   return out;
 }
 
+function codeBlock(doc, b, orient) {
+  const totalW = TEXT_W[orient];
+  const GREY = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
+  const paras = b.lines.map((line, i) => new Paragraph({
+    keepNext: i < b.lines.length - 1, keepLines: true, spacing: { before: 0, after: 0, line: 250 },
+    children: [new TextRun({ text: line.length ? line : ' ', font: MONO, size: 16 })],
+  }));
+  const t = new Table({
+    width: { size: totalW, type: WidthType.DXA }, columnWidths: [totalW], layout: TableLayoutType.FIXED, alignment: AlignmentType.CENTER,
+    borders: { top: GREY, bottom: GREY, left: NONE, right: NONE, insideHorizontal: NONE, insideVertical: NONE },
+    margins: { top: 80, bottom: 80, left: 140, right: 140 },
+    rows: [new TableRow({ cantSplit: b.lines.length <= 30, children: [new TableCell({
+      width: { size: totalW, type: WidthType.DXA }, shading: { type: d.ShadingType.CLEAR, color: 'auto', fill: 'F2F2F2' }, children: paras,
+    })] })],
+  });
+  return [captionPara({ ...b, type: 'table' }), t, new Paragraph({ spacing: { after: 120, line: 240 }, children: [] })];
+}
+
 function figure(doc, b, orient) {
   const file = path.join(PNG_DIR, b.file);
   const { w, h } = pngSize(file);
@@ -268,10 +296,14 @@ function frontMatter(doc) {
   const out = [];
   out.push(new Paragraph({ style: 'FrontTitle', children: [new TextRun({ text: '目　錄', font: FONT })] }));
   out.push(new TableOfContents('目錄', { hyperlink: true, headingStyleRange: '1-3', useAppliedParagraphOutlineLevel: true }));
-  out.push(new Paragraph({ style: 'FrontTitle', pageBreakBefore: true, children: [new TextRun({ text: '圖目錄', font: FONT })] }));
-  out.push(new TableOfContents('圖目錄', { hyperlink: true, captionLabelIncludingNumbers: '圖' }));
-  out.push(new Paragraph({ style: 'FrontTitle', pageBreakBefore: !doc.meta.compactLists, spacing: doc.meta.compactLists ? { before: 600 } : undefined, children: [new TextRun({ text: '表目錄', font: FONT })] }));
-  out.push(new TableOfContents('表目錄', { hyperlink: true, captionLabelIncludingNumbers: '表' }));
+  // 只列出文件中實際有的題注種類（沒有圖就不放圖目錄）；第一份清單另起新頁
+  const has = (t) => doc.blocks.some((b) => b.type === t);
+  const lists = [['fig', '圖目錄', '圖'], ['table', '表目錄', '表']].filter(([t]) => has(t));
+  lists.forEach(([, title, label], i) => {
+    const pb = i === 0 || !doc.meta.compactLists;
+    out.push(new Paragraph({ style: 'FrontTitle', pageBreakBefore: pb, spacing: pb ? undefined : { before: 600 }, children: [new TextRun({ text: title, font: FONT })] }));
+    out.push(new TableOfContents(title, { hyperlink: true, captionLabelIncludingNumbers: label }));
+  });
   return out;
 }
 
@@ -298,6 +330,8 @@ async function build(doc, outFile) {
     else if (b.type === 'appx') children.push(new Paragraph({ style: 'AppendixHeading', children: [new TextRun({ text: `附錄 ${b.letter}  ${b.text}`, font: FONT, bold: true })] }));
     else if (b.type === 'p') children.push(new Paragraph({ style: b.o.style || 'BodyText', keepNext: !!b.o.keepNext, children: inline(doc, b.text) }));
     else if (b.type === 'note') children.push(new Paragraph({ style: 'TableNote', children: inline(doc, b.text, { size: 18 }) }));
+    else if (b.type === 'quote') children.push(new Paragraph({ style: 'PromptQuote', children: inline(doc, b.text, { size: 22 }) }));
+    else if (b.type === 'code') children.push(...codeBlock(doc, b, orient));
     else if (b.type === 'list') children.push(...listParas(doc, b));
     else if (b.type === 'table') children.push(...table3(doc, b, orient));
     else if (b.type === 'fig') children.push(...figure(doc, b, orient));

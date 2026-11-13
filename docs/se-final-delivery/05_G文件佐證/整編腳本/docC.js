@@ -23,24 +23,11 @@ d.h2('系統架構圖');
 d.p('系統採前後端分離之三層式架構：前端層（瀏覽器中的 Angular 單頁應用程式）、後端應用層（Spring Boot）與資料層（PostgreSQL、Redis）。{{ref:arch}}呈現各元件與通訊方式。');
 d.fig('arch', '系統元件架構圖', 'C01_component_architecture.png', { maxHcm: 21 });
 d.p('前端以 HTTPS 呼叫 RESTful API，攔截器附加 JWT 並在 401 時刷新 Token；Nginx 將 /api/ 轉送後端；後端請求先經 Security Filter Chain，再由 Controller、AOP 切面、Service 與 Repository 處理；排程器直接呼叫 Service；Service 經 Repository 存取 PostgreSQL，並以 Redis 作為快取與 Token 儲存。');
-d.p('子系統依使用案例圖切割，如{{ref:subsys}}：B 文件第 3.1.1 節三張使用案例圖總覽之 7 個套件，對應後端 7 個子系統，各子系統列出所屬之後端模組（app/ 下之資料夾；Report 僅有匯出服務且目前無呼叫端，未列入）。子系統之間只透過 Service 呼叫，依賴集中於「4.0 學生與繳費」（繳費單與課程額度）與「2.0 主檔維護」；每支 API 先經共用機制檢查權限與分部範圍。');
+d.p('子系統依使用案例圖切割，如{{ref:subsys}}：B 文件第 3.1.1 節使用案例圖總覽之 7 個套件，對應後端 7 個子系統，各子系統列出所屬之後端模組（app/ 下之資料夾；Report 僅有匯出服務且目前無呼叫端，未列入）。子系統之間只透過 Service 呼叫，依賴集中於「4.0 學生與繳費」（繳費單與課程額度）與「2.0 主檔維護」；每支 API 先經共用機制檢查權限與分部範圍。');
 d.p('圖中淡黃色為直接採用之現成軟體（off-the-shelf）：Nginx、Tailscale、PrimeNG、Spring Security 與 jjwt、Spring Data JPA／Hibernate、Apache POI、PostgreSQL 與 Liquibase、Redis 及 NAS；淡藍色為本專案自行開發之部分。現成軟體只透過其公開介面使用，例如資料存取一律經 Repository（JPA），繳費單與收據 Excel 由 BillService 以 Apache POI 產生。', { keepNext: true });
 d.landscape();
 d.fig('subsys', '子系統切割與現成軟體架構圖', 'C07_subsystem_ots.png');
 d.portrait();
-d.h2('部署架構');
-d.p('{{ref:deploy}}中之容器與服務依專案中之 Dockerfile、nginx.conf 與 docker-compose.yml 繪製；主機、網路與備份為預定之部署環境，不在程式碼中。');
-d.bullets([
-  '**主機與服務編排**：系統架設於補習班總部機房之伺服器（本機架設）。目前 docker-compose.yml 僅定義 PostgreSQL 與 Redis，前後端以各自的 Dockerfile 建置映像；部署時於 docker-compose.yml 補入前端與後端服務，以單一 compose 檔啟動四項服務。',
-  '**網路存取控制（第一層）**：伺服器不對網際網路公開服務埠；總部與各分部之使用端裝置須經管理者核准加入補習班之 Tailscale 網路才能連線，連線以 WireGuard 加密。Tailscale 存取規則只允許補習班裝置連線伺服器之 HTTPS（443）埠；人員離職或裝置遺失時，立即將該裝置自 Tailscale 網路移除。',
-  '**網址與憑證**：以 Tailscale 之 MagicDNS 名稱作為內部網址，由 Tailscale Serve 以自動取得之 HTTPS 憑證（*.ts.net 網域）提供 HTTPS，再轉送至前端容器之 80 埠；不申請公開網域。',
-  '**應用程式存取控制（第二層）**：連線後仍須登入，後端再依 JWT、權限代碼與分部範圍檢查每支 API（第 2.3.6 節）。',
-  '**資料備份**：每日以 pg_dump 將 PostgreSQL 資料庫備份至兩台 NAS，各保存最近 30 天，任一台故障時仍可由另一台之備份還原；每學期以備份檔執行一次還原演練。Redis 只存放快取、Refresh Token 與登入失敗次數，不納入備份，遺失時使用者重新登入即可。',
-]);
-d.landscape();
-d.fig('deploy', '系統部署圖', 'C02_deployment.png');
-d.portrait();
-d.h2('各層設計');
 d.h3('Nginx 入口層');
 d.bullets([
   '提供 Angular 建置後之靜態檔案，並以 try_files … /index.html 支援前端路由。',
@@ -83,7 +70,7 @@ d.bullets([
   '提供高層查詢方法，例如 StudentRepository.lockById（悲觀鎖）、DeptClosureRepository.findDescendantIdsByAncestorIds、StudentCourseBalanceRepository.findAutoBillCandidates。',
   '共用 BaseRepositoryImpl 將刪除改為軟刪除；實體繼承 BaseEntity，以 JPA Auditing 填入建立與修改之時間與人員。',
   '實體與 DTO 以 MapStruct 轉換；下拉選單以 JPQL 投影回傳 SelectionView。',
-  '以 Liquibase 管理 41 張資料表之版本（資料表規格見 B 文件第 3.6 節）。',
+  '以 Liquibase 管理 41 張資料表之版本（資料表規格見 B 文件第 3.5 節）。',
 ]);
 d.h3('背景排程與系統內通知');
 d.table('sched', '背景排程設計表', [{ h: '排程', w: 2.6 }, { h: '觸發', w: 2.4 }, { h: '處理內容', w: 6 }], [
@@ -115,13 +102,23 @@ d.h3('前端應用層');
 d.fig('fe', '前端模組架構圖', 'C05_frontend_architecture.png');
 d.portrait();
 d.p('{{ref:fe}}中，頁面元件只做流程協調（路由參數、API 呼叫、狀態、導頁），可重用畫面放在 src/shared/ui；每個領域分為 *-query-page 與 *-form-page，表單頁以路由 data.mode（create、view、edit）切換。HTTP 攔截器依序為 loadingInterceptor、authInterceptor。專案另有開發用 Mock API 攔截器（src/shared/mock-api），僅供後端 API 未完成時測試前端，不屬於系統功能，不列入架構。');
-
+d.h2('軟體設計架構');
 d.landscape();
-d.h1('軟體設計架構');
-d.h2('後端分層與套件結構');
 d.fig('layers', '後端分層與套件結構圖', 'C03_backend_layers.png');
 d.portrait();
 d.p('{{ref:layers}}中，32 個業務模組依 D 文件歸納為 7 組，皆依循 Controller → Service → Repository → Domain 結構；common 提供回應格式、例外處理、基底類別與權限切面；config 為框架設定；utils 為工具類別。對照老師簡報（第 15 頁）之「層次 3：分層＋Repository」，本系統屬於此層次：API → Service → Repository → DB，交易由 Service 管理。');
+d.h2('部署架構');
+d.p('{{ref:deploy}}中之容器與服務依專案中之 Dockerfile、nginx.conf 與 docker-compose.yml 繪製；主機、網路與備份為預定之部署環境，不在程式碼中。');
+d.bullets([
+  '**主機與服務編排**：系統架設於補習班總部機房之伺服器（本機架設）。目前 docker-compose.yml 僅定義 PostgreSQL 與 Redis，前後端以各自的 Dockerfile 建置映像；部署時於 docker-compose.yml 補入前端與後端服務，以單一 compose 檔啟動四項服務。',
+  '**網路存取控制（第一層）**：伺服器不對網際網路公開服務埠；總部與各分部之使用端裝置須經管理者核准加入補習班之 Tailscale 網路才能連線，連線以 WireGuard 加密。Tailscale 存取規則只允許補習班裝置連線伺服器之 HTTPS（443）埠；人員離職或裝置遺失時，立即將該裝置自 Tailscale 網路移除。',
+  '**網址與憑證**：以 Tailscale 之 MagicDNS 名稱作為內部網址，由 Tailscale Serve 以自動取得之 HTTPS 憑證（*.ts.net 網域）提供 HTTPS，再轉送至前端容器之 80 埠；不申請公開網域。',
+  '**應用程式存取控制（第二層）**：連線後仍須登入，後端再依 JWT、權限代碼與分部範圍檢查每支 API（第 2.1.6 節）。',
+  '**資料備份**：每日以 pg_dump 將 PostgreSQL 資料庫備份至兩台 NAS，各保存最近 30 天，任一台故障時仍可由另一台之備份還原；每學期以備份檔執行一次還原演練。Redis 只存放快取、Refresh Token 與登入失敗次數，不納入備份，遺失時使用者重新登入即可。',
+]);
+d.landscape();
+d.fig('deploy', '系統部署圖', 'C02_deployment.png');
+d.portrait();
 d.h2('設計決策與理由');
 d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: '理由', w: 3.8 }, { h: '取捨與替代方案', w: 2.6 }, { h: '證據', w: 2 }], [
   ['Controller-Service-Repository 分層', '業務邏輯與資料存取分離，Service 可在模擬 Repository 下單元測試', '未採 Hexagonal（簡報第 19 頁），因規模與變化頻率不需完整 port／adapter', 'D 文件第 2 章；後端單元測試'],
@@ -132,8 +129,8 @@ d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: 
   ['繳費單版本快照', '保留金額異動軌跡並支援匯入歷史繳費單', '版本資料量增加', 'bill_history'],
   ['軟刪除', '保留歷史資料供追溯', '查詢需排除已刪除資料', 'BaseRepositoryImpl'],
   ['系統內通知取代外部推播', '補習班以人工傳送家長訊息，降低外部依賴', '無自動送達確認', 'spec-course-billing-notification-wage-dashboard.md'],
-  ['以 Tailscale 作為第一層網路存取控制', '系統只供內部人員使用，無須對網際網路公開；未加入 Tailscale 之裝置無法連線，降低遭外部掃描與攻擊之風險', '使用端裝置須安裝 Tailscale 並經核准加入；未採「直接對外公開、只靠登入驗證」之方式', '部署規劃（第 2.2 節）'],
-  ['系統資料備份至兩台 NAS', '只有一份備份時，備份裝置故障即失去備份；兩台各保存一份，任一台故障仍可還原', '需維護兩台設備與備份排程', '部署規劃（第 2.2 節）'],
+  ['以 Tailscale 作為第一層網路存取控制', '系統只供內部人員使用，無須對網際網路公開；未加入 Tailscale 之裝置無法連線，降低遭外部掃描與攻擊之風險', '使用端裝置須安裝 Tailscale 並經核准加入；未採「直接對外公開、只靠登入驗證」之方式', '部署規劃（第 2.3 節）'],
+  ['系統資料備份至兩台 NAS', '只有一份備份時，備份裝置故障即失去備份；兩台各保存一份，任一台故障仍可還原', '需維護兩台設備與備份排程', '部署規劃（第 2.3 節）'],
 ], { fontSize: 18 });
 d.h2('技術選型');
 d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5.4 }, { h: '用途', w: 3.4 }], [
@@ -153,10 +150,10 @@ d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5
 d.h2('設計限制');
 d.num([
   'pom.xml 含 spring-boot-starter-amqp，但程式中沒有使用 RabbitMQ，屬未使用之依賴。',
-  'docker-compose.yml 目前未包含前後端服務，與後端 README 所述不一致；部署時依第 2.2 節補入前端與後端服務。',
-  'Tailscale 與 NAS 備份屬部署環境，不在程式碼中；存取規則、HTTPS 憑證與備份排程依第 2.2 節於部署時設定，並以還原演練驗證備份可用。',
+  'docker-compose.yml 目前未包含前後端服務，與後端 README 所述不一致；部署時依第 2.3 節補入前端與後端服務。',
+  'Tailscale 與 NAS 備份屬部署環境，不在程式碼中；存取規則、HTTPS 憑證與備份排程依第 2.3 節於部署時設定，並以還原演練驗證備份可用。',
   'application.yaml 含 JWT 密鑰與郵件帳號之預設值，正式環境必須以環境變數覆寫（本文件不揭露其值）。',
-  'Refresh Token Cookie 之 Secure 旗標目前為 false；部署啟用 HTTPS（第 2.2 節）後須改為開啟。',
+  'Refresh Token Cookie 之 Secure 旗標目前為 false；部署啟用 HTTPS（第 2.3 節）後須改為開啟。',
   '列印收據會同時將繳費單改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；原本只授予 BILL:READ 之權限群組，需於群組管理補上 BILL:UPDATE 才能列印收據。',
 ]);
 

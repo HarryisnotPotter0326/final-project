@@ -56,8 +56,10 @@ for n in names:
     refs = re.findall(r'REF (_Ref\w+)', instr)
     bad = [r for r in refs if r not in bms]
     seq = len(re.findall(r'SEQ\s*(圖|表)', instr)); toc = len(re.findall(r'TOC \\', instr))
-    log(f'  {n}：SEQ 題注 {seq}、REF 交互參照 {len(refs)}（失效 {len(bad)}）、TOC 欄位 {toc}')
-    fails += bool(bad) or toc < 3
+    # 應有目錄欄位數：目錄 1 個，加上文件中實際有的圖、表題注各 1 個清單
+    toc_need = 1 + bool(re.search(r'SEQ\s*圖', instr)) + bool(re.search(r'SEQ\s*表', instr))
+    log(f'  {n}：SEQ 題注 {seq}、REF 交互參照 {len(refs)}（失效 {len(bad)}）、TOC 欄位 {toc}（應有 {toc_need}）')
+    fails += bool(bad) or toc < toc_need
 # C5 三線表
 log('\n[C5] 表格框線（三線表：不得有垂直框線）')
 for n in names:

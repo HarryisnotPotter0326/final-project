@@ -1,0 +1,904 @@
+H1|系統設計
+H2|需求分析：系統開發之前置作業
+H3|說明
+P|本專案開發「中央補習班內部管理系統」，服務對象為總部及分部行政人員，目的是整合學生、教師、課程、繳費與權限管理。開發初期，團隊須將補習班的行政工作轉換成具體系統功能，並判斷功能間的資料關聯。由於不同成員可能從不同業務角度理解需求，團隊使用 Claude Code 與 Codex 等生成式 AI（Generative Artificial Intelligence）工具討論初步功能與模組範圍。
+P|團隊要求 AI 先整理功能與角色，再進一步檢視不同業務流程需要哪些資料與限制；此階段的重點是形成可供團隊討論的設計草案，而非直接將 AI 輸出的內容視為最終需求。最後以實際專案及課程要求為依據，選定系統開發範圍。本文部分 Prompt 與 AI 回覆係依系統需求及現有程式整理的討論示例，並非原始對話逐字紀錄；實際保存的互動則另於對應案例說明。
+H3|Prompt
+Q|我們要開發一套中央補習班內部管理系統，主要由總部與各分部行政人員使用。請協助我們從學生資料、教師資料、課程安排、繳費管理、行政通知及權限分工等角度，列出主要功能模組、各模組的核心操作、使用者角色，以及可能需要共用的資料。系統並非開放學生或家長直接自行登入的公開平台。請先提出討論用的功能架構，再指出哪些需求必須由團隊確認。
+H3|AI 回覆
+P|AI 建議先以業務領域切分功能，使各模組能有清楚的資料主體與操作範圍；同時將帳號、角色與分部列為橫跨各業務模組的共同設計。
+TBL|功能模組相關項目對照
+R|功能模組¦主要管理內容¦涉及的其他模組
+R|學生管理¦學生主檔、學校、年級、聯絡人、所屬分部¦繳費、課程、權限
+R|教師管理¦教師主檔、教師等級、授課資訊¦課程、教師時薪
+R|課表與課程¦固定模板、實際課程、師生出席¦學生額度、教師
+R|學費與繳費¦收費版本、學費單、歷史與退費¦學生、課程額度
+R|課程額度¦有效購買、已消耗、已預約時數¦繳費、排課、點名
+R|行政通知¦繳費通知、分部收件匣¦分部、繳費單
+R|帳號與權限¦使用者、角色、功能權限、分部階層¦全部業務模組
+END
+P|上述模組是依實際專案特性整理的需求分類，不代表 AI 當時提供的逐字回覆。團隊後續將其對照補習班流程與可實作範圍，並將系統定位為總部／分部使用的內部管理平台。
+LBL|團隊討論後的需求範圍
+P|最終系統以內部行政工作為核心。總部可以管理帳號、分部與重要主檔，分部行政人員依授權處理學生、課程及繳費資料。學生及家長在系統中主要是被管理的資料對象，並非主要登入角色；總部建立帳號的管理流程也與一般使用者自助註冊不同。
+P|在功能設計上，學生資料需能被排課及繳費模組引用；已付款的購課內容需要影響課程額度；課程實際點名則會反映已消耗的時數。AI 初稿提供討論方向，團隊則負責決定具體權限邊界及資料狀態如何處理。
+LBL|與實際專案之對應
+P|Angular 前端以不同頁面與 API Service 管理學生、教師、課程及繳費功能；Spring Boot 後端則以 `Student`、`Teacher`、`Course`、`Bill`、`User` 等業務目錄區分模組。這些目錄與前述功能分類可相互對照，顯示需求分析已轉換為具體程式組織。
+LBL|階段成果
+P|AI 協助團隊從補習班營運流程整理功能模組、角色及資料依賴；團隊再依實際需求確定總部與分部的操作範圍。此階段成果成為後續核心業務流程、權限架構、前後端程式分層及資料模型設計的共同基礎。
+H2|需求分析：核心業務流程與功能需求討論
+H3|說明
+P|學生購課、繳費、排課與點名並非彼此獨立的操作。若系統只提供各資料表的新增、查詢、修改與刪除功能，仍可能發生未付款卻可排課、已預約時數被重複使用，或繳費單異動後未更新額度等問題。團隊因此透過 AI 討論這些跨模組流程，以便在程式開發前確認資料狀態與業務規則。
+H3|Prompt
+Q|補習班學生可以購買不同科目與授課方式的課程。請協助設計「建立繳費單 →付款→取得課程額度 →預約課程 → 點名登錄時數→查詢剩餘額度」的業務流程。請區分未繳費、已繳費、已消耗及已預約時數；考慮課程修改、繳費單修改或退費的影響，並說明這些規則適合由哪些後端 Service 負責。
+H3|AI 回覆
+P|AI 建議將「付款狀態」「已購買額度」「課程預約」和「實際消耗」分為不同概念。繳費單建立只是產生帳務紀錄；應在有效付款後，才將對應課程堂數計入購買時數。排課前需檢查可安排時數；點名後再依實際登錄時數計入消耗。
+TBL|業務事件相關項目對照
+R|業務事件¦主要資料異動¦必須考慮的限制
+R|建立繳費單¦Bill、BillItem¦不直接視為完成付款
+R|標記已繳費¦付款狀態、付款時間¦才能納入有效購買額度
+R|新增課程¦Course、CourseAttend¦檢查已購買扣除消耗與預約後的餘額
+R|修改課程¦課程與參與者資料¦排除原課程占用，避免重複扣額
+R|登錄出席¦出席時數、額度異動¦區分預約占用與實際消耗
+R|修改繳費單或退費¦帳務版本、有效額度¦同時更新舊科目及新科目等受影響組合
+END
+LBL|團隊確立的核心業務規則
+P|本專案的課程額度以學生、科目與授課方式為主要計算單位。例如，購買數學一對一課程，不應自動視為可使用英文或其他授課方式的時數。課程預約會占用可安排額度，尚未正式登錄的預約亦須列入排課檢查。
+P|額度的概念可以表示為：可排課時數＝有效已購買時數－已消耗時數－其他尚未登錄的預約占用時數。實際程式以分鐘比較課程所需時間，並在修改既有課程時排除自身占用。繳費單變更則應重新計算修改前、後受影響的額度組合。
+LBL|與實際業務服務之對應
+P|`BillService` 負責建立、修改、付款狀態及退費等帳務操作；`StudentCourseBalanceService` 計算學生課程額度；`StudentClassBalanceLedgerService` 保存來源明確的時數異動；`CourseService` 在建立及修改課程時檢查可排課額度；`TemplateCourseGenerationService` 則將固定課表轉換成實際課程。
+P|這些服務共同處理流程，但保留各自的責任。繳費單修改使用 `syncForBill()`，課程新增與修改使用 `requireSchedulingHours()`；跨模組資料一致性不依賴前端自行計算。
+LBL|階段成果
+P|透過 AI 對業務事件及資料狀態的討論，團隊確立「購買、付款、預約、消耗、退費」的基本區分，並將跨模組規則交由後端服務統一處理。這些規則直接影響後續繳費單、課程額度與排課的程式設計。
+H2|需求分析：使用者角色、權限及分部管理
+H3|說明
+P|本系統由總部及多個分部的行政人員共同操作，不同人員可能同時具有多種職務或負責不同分部。單純以登入成功與否決定功能使用權限，無法滿足跨分部管理需求。團隊因此與 AI 討論角色權限控制（Role-Based Access Control，RBAC）、分部階層及資料存取範圍，避免將功能授權與資料授權混為一談。
+H3|Prompt
+Q|我們的中央補習班內部管理系統具有總部及多個分部。請設計一個使用者可以被指派多個「角色＋分部」組合的權限架構，並讓不同角色具有不同功能權限。總部可能需要查詢下層分部資料，但分部人員不能取得其他未授權分部的學生及繳費紀錄。請說明 User、Role、Group、Permission、Dept、UserRoleDept 和分部階層資料表應如何建立，並討論前端顯示權限與後端實際資料限制的分工。
+H3|AI 回覆
+P|AI 建議將系統存取拆成三項：登入身分、功能授權與資料範圍。登入確認使用者是誰；功能權限決定可執行哪些 API；分部資料範圍決定某個有權限的功能能讀寫哪些分部資料。對同一使用者可用多種角色及不同分部的情境，可透過關聯實體記錄指派。
+TBL|設計實體相關項目對照
+R|設計實體¦主要責任¦對應程式
+R|User¦帳號及目前角色狀態¦`User.java`
+R|Role¦角色與權限群組的對應¦`Role.java`
+R|Group¦管理多項功能權限¦`Group.java`
+R|Permission¦功能代碼，例如 STUDENT:CREATE¦`Permission.java`
+R|UserRoleDept¦使用者、角色、分部三方指派¦`UserRoleDept.java`
+R|Dept、DeptClosure¦分部資料與祖先／後代階層¦`Dept.java`、`DeptClosure.java`
+END
+LBL|使用者與分部資料模型
+P|`UserRoleDept` 以 `userId`、`roleId`、`deptId` 組成複合識別碼，讓一個使用者能在不同分部具有不同角色。角色透過群組取得權限，`Group` 與 `Permission` 再透過關聯資料表組合多項功能操作代碼。
+P|分部階層使用 `DeptClosure` 保存祖先、後代與階層距離；`DeptScopeService` 可以根據目前角色被指派的分部，查詢其下層分部集合。這比在各功能中固定寫死「總部可看哪些分部」更容易隨組織調整。
+LBL|功能權限與資料範圍的程式分工
+P|後端透過 `@RequirePermission` 自訂註記及 `PermissionAspect` 集中檢查操作權限；透過 `@DeptRequire`、`DeptScopeAspect` 與 `DeptScopeContext` 取得本次操作可管理的分部集合。各個業務 Service 則須把集合實際加入資料查詢及修改條件，不能只依靠前端路由守衛。
+P|前端使用 `FrontendAccessService` 取得介面存取設定，配合 `authGuard` 與 `headquartersGuard` 控制頁面入口及功能顯示。前端隱藏選單不等於已完成資料授權，最終仍由 Spring Security 及後端業務服務檢查。
+LBL|階段成果
+P|團隊將 AI 協助討論的角色與分部概念，落實為「功能權限代碼＋角色權限群組＋可管理分部集合」的架構，使跨分部管理與個別業務 API 可以使用一致的安全元件。
+H2|邏輯設計：系統整體架構與前後端分層
+H3|說明
+P|完成需求與權限規劃後，團隊需要決定前端介面、後端業務規則與資料庫之間的責任分工。專案功能涉及多個相互引用的業務模組，若將資料庫操作、HTTP 通訊及業務計算全部放在單一層級，會增加修改與整合的負擔。團隊使用 AI 協助檢視前後端分離、程式分層與資料流程。
+H3|Prompt
+Q|我們使用 Angular、TypeScript、Spring Boot、Java、PostgreSQL 開發補習班管理系統，並希望模組化管理學生、教師、課程、繳費與權限。請協助規劃前端元件、API Service、Route Guard、HTTP Interceptor，以及後端 Controller、Service、Repository、Entity、DTO、Mapper 的職責。也請說明 Redis、Liquibase、Nginx 和 Docker 在此架構中的用途及前後端 API 資料流，避免把所有業務邏輯集中在 Controller。
+H3|AI 回覆
+P|AI 建議採用前後端分離（Frontend–Backend Separation），使 Angular 負責畫面與 API 請求，Spring Boot 處理驗證、權限、業務規則與資料存取，PostgreSQL 保存主要關聯式資料。Redis 適合作為部分短期資料及快取的輔助儲存；Liquibase 透過版本化檔案管理資料表結構的演進。
+TBL|程式層級相關項目對照
+R|程式層級¦實際技術／類別¦主要責任
+R|前端頁面¦Angular 21、PrimeNG¦表單、查詢、元件與畫面狀態
+R|前端 API¦HttpClient、API Service¦封裝 HTTP 請求與回應
+R|後端安全¦Spring Security、JWT¦登入身分與受保護 API
+R|控制器¦Controller¦定義 REST API、接收請求
+R|業務服務¦Service¦權限範圍與跨模組業務規則
+R|資料存取¦Spring Data JPA、Repository¦資料表查詢與保存
+R|主要儲存¦PostgreSQL¦學生、課程、繳費等資料
+R|輔助儲存¦Redis¦部分快取與登入短期狀態
+R|資料表版控¦Liquibase¦版本化資料庫異動
+R|執行入口¦Docker、Nginx¦映像建置及 HTTP 反向代理配置
+END
+LBL|Angular 前端的實際實作
+P|前端主要程式位於 `src/`。`src/app/app.routes.ts` 定義不同業務頁面的路由並透過 `loadComponent()` 延遲載入；`src/app/app.config.ts` 設定 HTTP 用戶端與共用攔截器。不同業務 API 位於 `src/app/apis/`，共用安全程式則位於 `src/shared/security/`。
+P|以學生管理為例，學生查詢頁面只需呼叫 `StudentsApiService.list()`，不必直接在元件中組合所有 HTTP 請求細節。API Service 負責將 `ApiResponse` 轉成前端可直接使用的資料狀態。部分路由使用登入或總部存取守衛，避免未登入的使用者直接進入管理介面。
+LBL|Spring Boot 後端的實際實作
+P|後端採 Java 17 與 Spring Boot 4.0.7，主要程式位於 `FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/`。`app/` 依學生、教師、課程、繳費、權限等領域分組，各模組包含 Controller、Service、Repository、Entity、DTO 及 Mapper 等元件。
+P|以 `StudentController` 為例，Controller 接收請求並呼叫 `StudentService`；Service 執行建立學生及分部資料限制；Repository 存取資料庫；Mapper 負責請求、實體與檢視 DTO 的轉換。共用的 `ApiResponse` 封裝 `code`、`status`、`message`、`data`、`timestamp` 等回應欄位。
+LBL|資料庫、快取與環境設定
+P|`application.yaml` 定義 PostgreSQL、Redis、JPA 及 Liquibase 相關設定，並使用 `spring.jpa.hibernate.ddl-auto: none` 避免直接由 Hibernate 自動修改資料表。Liquibase 自 `src/main/resources/db/master.xml` 載入 `db/changelogs/` 中的遷移檔。
+P|前端開發時由 `proxy.dev.conf.json` 協助轉送 `/api` 請求；容器化設定中，`nginx.conf` 將 `/api/` 反向代理至後端服務。這些檔案說明系統具備相關開發與容器化配置，但不等於宣稱正式部署已驗收。
+LBL|階段成果
+P|透過 AI 協助討論與既有程式比對，團隊明確區分畫面呈現、API 通訊、業務服務、資料存取及跨模組安全機制。各功能可依共同分層模式開發，並維持前端、後端及資料庫之間清楚的資料流程。
+H2|細部設計：資料模型與系統類別關係
+H3|說明
+P|學生、課程與繳費存在多種資料關係：一位學生可有多張繳費單，每張繳費單可有多筆課程項目；課程具有師生出席紀錄；已購買與已消耗時數需要分開計算。團隊使用 AI 協助討論這些實體關係與程式職責，避免將所有資訊集中在單一類別，並讓資料庫與 API 格式保持一致。
+H3|Prompt
+Q|我們已採用 Spring Boot、JPA 與 PostgreSQL，請協助根據實際補習班業務規劃 Student、Teacher、Course、CourseAttend、Bill、BillItem、StudentCourseBalance 等資料模型及相互關係。請區分直接的 JPA 物件關聯與單純保存 UUID 的跨模組關聯；另外說明 Entity、DTO、Mapper、Service、Repository 的分工，並考慮繳費單歷史版本、課程額度快照與異動流水帳。
+H3|AI 回覆
+P|AI 建議按領域建立人員主檔、課程與出席、繳費與歷史、課程額度，以及使用者／權限資料。具有清楚父子關係的資料可使用 JPA 一對多或多對一關聯；跨模組關係則不一定都需要持有另一個 Entity 物件，也可保存識別碼，再由 Service 組合所需資料。
+TBL|領域相關項目對照
+R|領域¦主要實體¦實作重點
+R|人員¦Student、Teacher¦保存獨立的人員主檔
+R|課程¦Template、Curriculum、Course、CourseAttend¦分開固定課表、實際課程與出席
+R|繳費¦Bill、BillItem¦繳費單主檔與明細
+R|歷史¦BillHistory、BillHistoryItem¦保存繳費單不同版本的快照
+R|額度¦StudentCourseBalance、StudentClassBalanceLedger¦分別保存當前額度與異動來源
+R|權限¦UserRoleDept、Role、Group、Permission、DeptClosure¦多角色、多分部及階層關係
+END
+LBL|實體類別及資料關聯實作
+P|`Student` 保存學生姓名、生日、學校、年級、分部與學費版本等資料；部分地址及聯絡人資訊使用 PostgreSQL `jsonb` 格式。`Teacher` 則保存教師主檔及相關聘用資訊。
+P|`Course` 保存課程日期、時間、科目、授課方式、模板及固定課程識別碼；`CourseAttend` 保存 `courseId`、`personId`、`role`、`attendStatus` 與登錄時數。這些跨模組連結主要以 UUID 欄位表示，不能全部視為 Java Entity 已建立直接物件關聯。
+P|`Bill` 與 `BillItem` 使用 JPA 的一對多／多對一關係保存繳費單與明細。`BillHistory` 以 `billId` 和 `version` 組成複合主鍵，並搭配 `BillHistoryItem` 保存歷史項目。`StudentCourseBalance` 保存學生、科目、授課方式的有效購買、消耗與剩餘時數；`StudentClassBalanceLedger` 則以來源類型、來源識別碼、版本及 `deltaHours` 保存異動。
+LBL|Entity、DTO、Mapper 與 Service 分工
+P|Entity（資料實體）是對應資料庫結構的 Java 類別；DTO（Data Transfer Object，資料傳輸物件）定義 API 輸入與輸出的資料格式；Mapper（資料轉換器）則負責在 Entity 與 DTO 之間轉換。本專案使用 MapStruct 執行部分對應。
+CODE|StudentMapper.java 原始碼節錄
+C|Student toEntity(StudentCreateModal createModal);
+C|void updateEntity(StudentUpdateModal updateModal, @MappingTarget Student student);
+C|StudentViewModal toViewModal(Student student);
+END
+P|以上為 `StudentMapper` 的代表性方法。`StudentService.create()` 仍需在 Mapper 轉換後決定分部權限與學費版本，說明資料形式的轉換與業務判斷分屬不同職責。`BillMapper` 亦不直接將付款狀態與總額等欄位全部由前端資料映射，而讓 Service 處理相關計算與狀態。
+LBL|階段成果
+P|團隊將 AI 協助討論的資料關係轉換為 JPA Entity、DTO、Mapper、Repository 與相應業務服務，並確立課程與出席、繳費與歷史、額度與流水帳之間的分工。實體關係可由現有原始碼核對；概念上的關聯不直接等同於程式中的 JPA 物件欄位。
+H1|程式設計
+H2|撰寫程式
+P|本組在程式撰寫階段使用 Claude Code 與 Codex，先將已確認的功能需求與架構提供給 AI，使用其建議建立前後端初版，再依現有 Angular、Spring Boot、PostgreSQL 及分部權限程式進行整合。以下按照實際功能模組說明 Prompt、AI 回覆與程式成果。
+H3|依照需求產生學生管理前後端程式
+LBL|說明
+P|完成需求分析、架構與資料模型後，團隊需要逐步實作學生、教師、課程及繳費等管理功能。這些模組具有相似的 CRUD（Create、Read、Update、Delete，新增、查詢、修改與刪除）基本結構，但各自有不同的業務規則，例如學生所屬分部、學費版本及聯絡人資料。團隊使用 Claude Code 與 Codex，協助將既有功能需求與程式架構轉換為前後端程式，再由成員整合並調整。
+P|本節以學生資料管理為代表案例，呈現 Angular 頁面、API Service、Spring Boot Controller、Service、Repository、DTO 與 Mapper 的完整分工。這種方式可讓其他管理模組依據一致的開發方式實作，而不必把所有程式集中於單一 Controller 或前端畫面元件。
+LBL|Prompt
+Q|我們使用 Angular、Spring Boot、PostgreSQL 開發補習班管理系統，後端已依 Controller、Service、Repository、Entity、DTO、Mapper 分層。請協助實作學生資料新增、查詢、修改及刪除：前端要有列表、分頁、排序及共用新增／修改表單；後端必須檢查學生分部範圍及學費版本。請先說明檔案結構，再依既有 API 回應格式提供前後端程式，避免將 HTTP 請求寫在所有畫面元件中。
+LBL|AI 回覆
+P|AI 建議將學生列表、學生表單、前端 API Service 分開；後端由 `StudentController` 提供端點、`StudentService` 檢查業務條件、`StudentRepository` 存取學生資料，再使用 `StudentMapper` 在請求 DTO、實體及回應 DTO 之間轉換。
+TBL|元件相關項目對照
+R|元件¦主要工作¦現有程式位置
+R|學生列表¦查詢、分頁、排序及畫面狀態¦`student-query-page.component.ts`
+R|學生表單¦新增／檢視／編輯及欄位驗證¦`student-form-page.component.ts`
+R|前端 API¦統一 HTTP 呼叫與錯誤處理¦`students-api.service.ts`
+R|後端 Controller¦接收請求及功能權限標示¦`StudentController.java`
+R|後端 Service¦分部、學費版本與業務規則¦`StudentService.java`
+R|Repository¦學生資料查詢與保存¦`StudentRepository.java`
+R|Mapper／DTO¦請求與實體資料轉換¦`StudentMapper.java`、各種 Modal
+END
+LBL|Angular 前端程式實作
+P|`student-query-page.component.ts` 使用 Angular Signal 管理列表、載入狀態及總筆數。`fetchStudents()` 根據目前頁碼、每頁筆數與排序設定呼叫 `StudentsApiService.list()`，再依 API 結果更新畫面。
+P|新增與修改由 `student-form-page.component.ts` 共用表單：`create` 表示新增、`view` 表示檢視、`edit` 表示修改。表單使用 Reactive Forms，並以 `FormArray` 管理可以增減的聯絡人資料。送出時依模式呼叫相應 API。
+CODE|student-form-page.component.ts 原始碼節錄
+C|const req$ =
+C|  m === 'create'
+C|    ? this.api.createStudent(body)
+C|    : id
+C|      ? this.api.updateStudent(id, body)
+C|      : of({ ok: false, message: 'MISSING_ID', data: null });
+END
+P|`StudentsApiService` 使用 `HttpClient`，集中提供 `list()`、`getStudent()`、`createStudent()`、`updateStudent()` 與 `deleteStudent()`。回應中的 `status` 會轉成前端使用的 `ok`，錯誤情況則保留使用者可讀的訊息，讓元件不必重複處理完整 HTTP 細節。
+LBL|Spring Boot 後端程式實作
+P|`StudentController` 定義 `/api/students` 路徑；新增 API 使用 `@RequirePermission("STUDENT:CREATE")` 與 `@DeptRequire`，表示除登入外還須具備功能及分部資料範圍。Controller 收到資料後，呼叫 `studentService.create()`，而不是直接操作 Repository。
+CODE|StudentController.java 原始碼節錄
+C|@RequirePermission("STUDENT:CREATE")
+C|@DeptRequire
+C|@Operation(summary = "Create student", description = "Create a new student")
+C|@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+C|public ResponseEntity<ApiResponse<StudentViewModal>> create(@Valid @RequestBody StudentCreateModal request) {
+C|    return ResponseEntity.ok(ApiResponse.success(studentService.create(request)));
+C|}
+END
+P|`StudentService.create()` 使用 `StudentMapper` 建立學生實體，並確認指定分部位於可管理範圍、處理學生學費版本，最後保存至 Repository。學生列表亦會把可管理的分部集合套用於查詢條件。`StudentRepository` 繼承 `JpaRepository` 與 `JpaSpecificationExecutor`，提供基本存取及條件查詢能力。
+LBL|AI 協助生成後的團隊整合
+P|AI 提供的程式結構需配合實際資料欄位、權限代碼與共用回應格式才能整合。團隊對照既有 `Student` Entity、DTO 與分部權限機制，保留 Controller／Service／Repository 的責任分層，並讓學生新增時的分部與學費版本由後端判斷。前端則保留表單驗證、錯誤訊息及載入狀態控制。
+LBL|階段成果
+P|學生管理功能已形成從 Angular 表單、API Service、Controller、Service 到 Repository 的完整資料流程，並整合 DTO、Mapper、分部限制及學費版本規則。此案例呈現 AI 可輔助產生程式架構與實作初稿，但最終功能仍需依實際系統限制整合調整；無法僅由最終程式碼辨別每一行的 AI 與人工貢獻。
+H3|依照權限架構產生登入與授權程式
+LBL|說明
+P|補習班內部管理系統涉及學生個資、教師資料及繳費資訊，不同角色也具有不同的業務操作範圍。團隊已在系統設計階段確認角色、群組、權限及分部資料模型，程式設計時則需要將這些概念落實為登入機制、JWT（JSON Web Token，JSON 網頁權杖）、後端權限檢查、資料範圍過濾及 Angular 前端登入狀態管理。
+P|登入驗證、功能權限及分部範圍應分開處理。例如，使用者已登入且具有 `STUDENT:READ`，仍不代表可以查詢所有分部學生；前端隱藏頁面也不能取代後端的 API 授權。
+LBL|Prompt
+Q|我們已建立 User、Role、Group、Permission、Dept、UserRoleDept 及 DeptClosure。請協助在 Spring Boot 和 Angular 中實作登入、JWT Access Token、Refresh Token、權限代碼檢查，以及角色＋分部的資料範圍。希望用自訂 Annotation 集中檢查 API 權限，前端使用 HTTP Interceptor 附加權杖、Route Guard 控制頁面；Access Token 過期時可嘗試更新。請避免將權限判斷散落在每個 Controller，也不要把前端選單限制當成後端資料授權。
+LBL|AI 回覆
+P|AI 建議將安全機制拆成登入、權杖、功能授權與分部資料四個子系統。登入產生 Access Token；Refresh Token 供權杖更新；功能權限由自訂註記與 AOP 統一比對；分部資料範圍則由共用服務計算，再由業務 Service 套用至資料查詢。
+TBL|安全元件相關項目對照
+R|安全元件¦實際類別／檔案¦作用
+R|登入 API¦`AuthController`、`AuthService`¦帳號查詢及權杖簽發
+R|密碼雜湊¦`PasswordHasher`¦密碼以 BCrypt 雜湊保存與比對
+R|JWT¦`JwtUtils`、`JwtAuthenticationFilter`¦權杖解析與身分建立
+R|Spring Security¦`SecurityConfig`¦設定匿名與受保護 API
+R|功能授權¦`RequirePermission`、`PermissionAspect`¦比對操作權限代碼
+R|分部授權¦`DeptScopeService`、`DeptScopeAspect`¦取得可管理分部及上下文
+R|前端登入¦`AuthSessionService`、`authInterceptor`¦管理權杖與 HTTP 標頭
+R|介面權限¦`FrontendAccessService`¦選單及頁面存取設定
+END
+LBL|後端登入及 JWT 的實際程式
+P|`POST /api/auth/login` 接收帳號密碼，`AuthService.login()` 檢查帳號、狀態、登入限制與密碼，再呼叫 `JwtUtils` 簽發 Access Token 及 Refresh Token。Access Token 由 API 回應提供，Refresh Token 則以 HttpOnly Cookie 傳送並在 Redis 中保存對應狀態。Access Token 內含目前角色識別碼，供後續權限判斷使用。
+CODE|AuthService.java 原始碼節錄
+C|String accessToken = jwtUtils.generateAccessToken(user.getId());
+C|String refreshToken = jwtUtils.generateRefreshToken(user.getId());
+C|
+C|return new AuthTokenPair(user.getId(), user.getName(), accessToken, refreshToken);
+END
+P|`SecurityConfig` 將登入及 API 文件路徑列為可匿名存取，其他 API 需要身分驗證。`JwtAuthenticationFilter` 從 HTTP `Authorization: Bearer ...` 取得權杖並建立安全上下文。Refresh Token 更新會驗證 Redis 中的紀錄並輪替原本的更新權杖。
+P|密碼以 BCrypt 雜湊保存：`UserService` 建立或修改帳號時以 `PasswordHasher.hash()` 雜湊密碼，`AuthService.login()` 以 `PasswordHasher.matches()` 比對輸入的密碼與保存的雜湊值。系統早期以明碼保存的舊資料，`matches()` 會以固定時間比較，該帳號下次登入成功時，`login()` 會改存為雜湊值。
+CODE|AuthService.java 原始碼節錄
+C|if (!passwordHasher.isHashed(user.getPassword())) {
+C|    // 舊資料仍為明碼：登入成功時改存雜湊
+C|    user.setPassword(passwordHasher.hash(password));
+C|}
+END
+LBL|功能權限及分部範圍實作
+P|`@RequirePermission` 允許 Controller 宣告所需操作權限。`PermissionAspect` 在執行目標方法前，透過 `PermissionService` 取得目前使用者及角色的權限集合，再與所需代碼比對。
+CODE|PermissionAspect.java 原始碼節錄
+C|String requiredPermission = requirePermission.value();
+C|Set<Permission> userPermissions = permissionService
+C|        .fetchPermissionsByUserIdAndRoleId(userId, roleId)
+C|        .blockOptional()
+C|        .orElseGet(Set::of);
+C|boolean hasPermission = userPermissions.stream()
+C|        .anyMatch(permission -> requiredPermission.equals(permission.getCode()));
+C|
+C|if (!hasPermission) {
+C|    throw new SecurityException("您沒有此功能的權限: " + requiredPermission);
+C|}
+END
+P|分部資料範圍由 `DeptScopeService.resolveDeptIdsForCurrentUserRole()` 取得直接指派分部及後代分部；`DeptScopeAspect` 使用 `DeptScopeContext` 暫存結果，並在 `finally` 清除執行緒區域資料。業務 Service 必須將此集合加入具體查詢條件。
+CODE|DeptScopeAspect.java 原始碼節錄
+C|Set<UUID> manageableDeptIds = deptScopeService.resolveDeptIdsForCurrentUserRole();
+C|if (manageableDeptIds.isEmpty()) {
+C|    throw new SecurityException("User has no manageable departments in current role.");
+C|}
+C|
+C|DeptScopeContext.setDeptIds(manageableDeptIds);
+C|try {
+C|    return joinPoint.proceed();
+C|} finally {
+C|    DeptScopeContext.clear();
+C|}
+END
+LBL|Angular 前端登入與權限控制
+P|`auth-api.service.ts` 負責登入與更新 API；`auth-session.service.ts` 保存 Access Token、判斷到期時間並管理權杖更新。`auth.interceptor.ts` 在受保護 API 請求中附加 `Authorization` 標頭；若收到 401，則嘗試取得新 Access Token 並重新發送請求。
+CODE|auth.interceptor.ts 原始碼節錄
+C|const reqWithAuth = accessToken
+C|  ? request.clone({ setHeaders: { Authorization: `Bearer ${accessToken}` } })
+C|  : request;
+END
+P|`authGuard` 用來檢查受保護頁面的登入狀態，`FrontendAccessService` 則依後端的介面存取設定控制選單顯示。這些前端保護是操作體驗的一部分，不能取代 Controller 權限註記與 Service 分部過濾。
+LBL|階段成果
+P|團隊將 AI 討論的登入、功能授權、分部範圍與前端顯示控制分開實作，使業務 API 能以共用註記與服務套用授權規則；同時透過 JWT、Redis 及 Angular 攔截器管理登入狀態。此成果也保留前後端安全邊界，避免僅靠畫面隱藏限制敏感資料。
+H3|依照課表規則產生排課及額度程式
+LBL|說明
+P|補習班具有固定每週上課的課程，同時也需要新增、修改特定日期的實際課程。若行政人員逐堂手動建立，不僅重複輸入日期與時間，也可能產生重複課程。另一方面，學生可排課時數與有效繳費、已登錄消耗及尚未完成的預約有關，需要在建立或修改課程時即時檢查。團隊因此讓 AI 協助討論模板轉課程、部分補建及額度限制的程式設計。
+LBL|Prompt
+Q|補習班每週有固定的教師、科目、授課方式及學生課程。請設計 Template、Curriculum 與實際 Course 分開的架構，讓行政人員選擇日期範圍批次建立課程，並避免重複產生。若某一週只建立部分課程，應允許補建缺少的項目。排課時須檢查學生在該科目、授課方式的有效已付款時數，扣除已消耗與預約占用；修改課程時需排除原課程，並考慮多人同時排課的資料競爭。
+LBL|AI 回覆
+P|AI 建議以模板保存每週固定配置，實際課程保存日期、起訖時間與參與人員；批次建立時逐項比較預期課程與資料庫現有課程。學習時數的有效購買、消耗及預約占用集中於獨立額度服務，避免在模板產生與手動新增課程中實作不同的規則。
+TBL|模組相關項目對照
+R|模組¦實際類別¦主要任務
+R|課表模板¦`TemplateService`¦模板日期範圍、複製與編輯
+R|固定課程¦`CurriculumService`¦週次、時間、科目與師生設定
+R|批次建立¦`TemplateCourseGenerationService`¦逐週產生實際課程與老師值班
+R|實際課程¦`CourseService`¦新增、修改、出席與課程關係
+R|學生額度¦`StudentCourseBalanceService`¦可排課時數檢查與額度更新
+END
+LBL|模板批次建立實際課程
+P|`TemplateService` 會確認模板開始與結束日期有效，並檢查同一分部的模板期間是否重疊。`Curriculum` 保存每週固定上課配置，`TemplateCourseGenerationService.generate()` 再依日期區間建立實際課程與老師值班。課程是否落在模板期間及對應星期，會先經過程式判斷。
+CODE|TemplateCourseGenerationService.java 原始碼節錄
+C|@Transactional
+C|public void generate(UUID templateId, LocalDate startDate, LocalDate endDate) {
+C|    if (startDate.isAfter(endDate)) {
+C|        throw new IllegalArgumentException("開始日期不可晚於結束日期。");
+C|    }
+C|    Template template = templateService.findForGeneration(templateId);
+C|    generateCoursesForTemplate(template, startDate, endDate);
+C|    generateTutorDutiesForTemplate(template, startDate, endDate);
+C|}
+END
+P|建立每筆實際課程前，程式以固定課程識別碼、日期與時間查詢相同課程是否已存在；若存在則略過。此方式使重複執行批次產生時，不會直接把已辨識的相同課程再次建立。
+CODE|CourseService.java 原始碼節錄
+C|if (courseRepository.existsByCurriculumIdAndDateAndStartTimeAndEndTime(
+C|    curriculum.getId(),
+C|    date,
+C|    curriculum.getStartTime(),
+C|    curriculum.getEndTime()
+C|)) {
+C|    return null;
+C|}
+END
+LBL|排課時數與資料列鎖定
+P|`CourseService.create()` 在建立課程前，依學生、科目、授課方式及時間呼叫 `requireSchedulingHours()`。`StudentCourseBalanceService` 將有效已購買時數扣除已消耗及其他預約占用，並以分鐘比較本次課程需求。修改既有課程時，傳入 `excludedCourseId` 排除原課程的占用，避免同一課程重複計算。
+CODE|CourseService.java 原始碼節錄
+C|private void requireSchedulingHours(List<Student> students, UUID subjectId, UUID teachingMethodId,
+C|                                    LocalTime startTime, LocalTime endTime, UUID excludedCourseId) {
+C|    for (Student student : students.stream().sorted(Comparator.comparing(Student::getId)).toList()) {
+C|        studentRepository.lockById(student.getId())
+C|            .orElseThrow(() -> new EntityNotFoundException("找不到學生，id=" + student.getId()));
+C|        studentCourseBalanceService.requireSchedulingHours(student.getId(), subjectId, teachingMethodId,
+C|            startTime, endTime, excludedCourseId);
+C|    }
+C|}
+END
+P|上述方法依學生 ID 固定順序取得資料列鎖定，降低不同行政人員同時為多位學生排課時的競爭與死結風險。是否完成並行安全保障仍取決於交易範圍及實際資料庫執行條件；本階段僅說明程式設計。
+LBL|前端週次狀態與操作
+P|`course-template-query-page.component.ts` 透過 `TemplatesApiService.getGenerationPreview()` 取得各週的建立情形，並區分 `NOT_GENERATED`（未建立）、`PARTIAL`（部分建立）及 `COMPLETED`（已建立）。部分建立週次仍可補建，完整建立週次則不提供再次勾選。
+CODE|TemplateCourseGenerationService.java 原始碼節錄
+C|long expectedCount = expectedCourses.size();
+C|long generatedCount = expectedCourses.stream().filter(generatedCourses::contains).count();
+C|String status = generatedCount == 0
+C|    ? "NOT_GENERATED"
+C|    : generatedCount >= expectedCount ? "COMPLETED" : "PARTIAL";
+END
+P|`course-schedule-course-form-page.component.ts` 提供新增／修改課程的表單；當使用者選定科目與授課方式後，可呼叫學生選項 API 查詢可排課額度充足的學生。不過正式建立課程時，後端仍會再次檢查額度與資料範圍，避免單靠前端選單判斷。
+LBL|階段成果
+P|系統已將固定課表、實際課程及學生額度分成相互配合的服務，並支援批次建立、重複課程識別、部分補建、課程修改時的原額度排除，以及相關資料列鎖定。AI 在此階段主要協助將重複排課與額度競爭問題轉換為具體程式設計方向，再由團隊整合到既有專案。
+H3|依照收費規則產生學費與繳費程式
+LBL|說明
+P|本專案的繳費管理功能連接學生資料、學費設定與課程額度。學費會依學生年級、授課方式、教師等級、每週上課次數與購買堂數有所不同；收費標準更新時，原有學生與新進學生也可能適用不同版本。團隊因此需要設計學費版本、繳費單主檔與明細、歷史版本、付款狀態及額度同步機制。
+P|AI 在此階段協助討論費率條件、繳費單資料關係與跨模組計算方式，再由團隊整合於既有 Controller、Service、Repository 及 Angular 表單之中。本節另使用 2026 年 11 月 4 日實際保存的 Claude Code 協作紀錄，說明繳費單業務規則的人工回饋與程式調整。
+LBL|Prompt
+Q|我們正在開發補習班內部管理系統，需要根據學生年級、授課方式、教師等級及購買堂數管理學費。請協助設計 TuitionFeeVersion、TuitionFee、Bill、BillItem、BillHistory 與學生課程額度的關係。需求包含複製新學費版本、計算學費及補充費、繳費單修改保留歷史、只有已繳費資料能增加有效課程時數，並在修改與退費後重新計算額度。也請說明 Excel 學費單、收據匯出與操作權限應如何配置。
+LBL|AI 回覆
+P|AI 建議把「收費標準」「目前繳費資料」「繳費單歷史」「課程額度」分開儲存。新學費版本可複製舊版本作為基礎，學生則保留其適用版本，避免每次開單自動改用最新費率。繳費單建立與完成付款是兩件不同的業務事件，只有符合已繳費狀態的有效項目才應納入購課時數。
+TBL|模組相關項目對照
+R|模組¦主要程式¦作用
+R|學費版本¦`TuitionFeeVersionService`¦生效日、版本建立與複製
+R|學費設定¦`TuitionFeeService`¦年級、授課方式與教師等級費率
+R|繳費單¦`BillService`、`BillController`¦建立、修改、付款、退費與匯出
+R|歷史版本¦`BillHistory`、`BillHistoryItem`¦保存不同版本的帳務快照
+R|額度同步¦`StudentCourseBalanceService`¦重新計算受影響的時數
+R|額度流水帳¦`StudentClassBalanceLedgerService`¦記錄來源與時數差額
+END
+LBL|學費版本與金額計算實作
+P|`TuitionFeeVersionService.create()` 先檢查生效日是否重複，再建立新版本，並使用 `copyLatestTuitionFeesTo()` 複製既有版本的收費項目。`resolveVersionForNewStudent()` 找出不晚於目前日期且最接近目前日期的學費版本；建立繳費單則優先採用學生綁定的學費版本。
+P|`BillService.calculateTuitionFee()` 依年級、授課方式、教師等級、購買堂數與每週上課次數取得費率並計算課程月份。金額以 `BigDecimal` 運算。本專案的目前程式包含教師等級配置折抵及課程月份折扣：滿三個月的計費倍率為 0.95、滿六個月為 0.9；補充費用依每月 200 元計算。這些值是本專案程式的現有設定，不是一般補習班的統一標準。
+P|`calculateTotalFee()` 則以繳費項目的學費與補充費用為基礎，再加上代收代付，扣除已付訂金與額外折抵。
+CODE|BillService.java 原始碼節錄
+C|private BigDecimal calculateTotalFee(Bill bill) {
+C|    BigDecimal billItemsFee = bill.getItems().stream()
+C|        .map(item -> safe(item.getTuitionFee()).add(safe(item.getSupplementFee())))
+C|        .reduce(BigDecimal.ZERO, BigDecimal::add);
+C|
+C|    return billItemsFee
+C|        .add(safe(bill.getProxyPayment()))
+C|        .subtract(safe(bill.getDepositPaid()))
+C|        .subtract(safe(bill.getAddtionalTakeOff()));
+C|}
+END
+LBL|建立、修改繳費單及歷史版本
+P|`BillService.create()` 先取得可管理分部集合，確認學生位於授權範圍，再將請求 DTO 轉換成 `Bill` 與 `BillItem`，設定學生年級和適用學費版本，計算總額後保存。隨後呼叫 `snapshotHistory()` 建立歷史版本，再使用課程額度服務同步受影響資料。
+CODE|BillService.java 原始碼節錄
+C|Bill savedBill = billRepository.save(bill);
+C|int version = snapshotHistory(savedBill);
+C|studentCourseBalanceService.syncForBill(null, savedBill);
+C|studentClassBalanceLedgerService.syncBillBalance(savedBill, version);
+END
+P|修改繳費單時，`copyBillSnapshot()` 先保留部分原始狀態，待更新後重新計算總額並建立新歷史版本。`BillHistory` 以 `billId` 與 `version` 組成複合主鍵；`BillHistoryItem` 保存當時的明細項目，使系統可以查詢不同時點的帳務內容。
+LBL|付款狀態與課程額度同步
+P|`Bill` 的付款狀態包含未繳費、已繳費、已通知及已退費。學生的有效購買時數只計入符合已繳費狀態的繳費單明細，避免未付款即取得可排課額度。
+P|當繳費單建立、修改或狀態改變時，`StudentCourseBalanceService.syncForBill()` 同時收集修改前後受到影響的學生、科目及授課方式組合，再重新計算相應額度。
+CODE|StudentCourseBalanceService.java 原始碼節錄
+C|@Transactional
+C|public void syncForBill(Bill previousBill, Bill currentBill) {
+C|    Set<BalanceKey> impactedKeys = new LinkedHashSet<>();
+C|    collectBillImpactKeys(previousBill, impactedKeys);
+C|    collectBillImpactKeys(currentBill, impactedKeys);
+C|    recalculateBalances(impactedKeys);
+C|}
+END
+P|例如，繳費單項目從數學改為英文時，系統必須重新計算原科目及新科目的時數。額度流水帳則以 `sourceType`、`sourceId`、`sourceVersion` 與 `deltaHours` 保存繳費、出席及退費造成的異動來源。
+LBL|退費、自動開單與前端整合
+P|`BillService.refund()` 先確認繳費單符合退費條件，再透過 `BillRefund`、`BillRefundItem` 保存退費資訊，並同步課程額度與異動流水帳。系統另提供 `BillAutoAddScheduler`，依已啟用的設定及學生剩餘額度門檻，自動檢查是否需要建立續班繳費單。程式使用 25% 作為現有剩餘額度判斷門檻，並檢查是否已有相同學生、科目、授課方式的未繳費紀錄。
+P|前端 `student-bill-form-page.component.ts` 透過 Reactive Forms 及 `FormArray` 管理多筆課程項目；`BillsApiService` 封裝繳費單建立、修改、歷史版本查詢、學費計算及 Excel 學費單／收據匯出 API。實際學費計算由後端提供，不另由前端維持不同計費公式。
+LBL|階段成果
+P|本階段完成學費版本、繳費單主檔與明細、歷史版本、付款狀態及課程額度的程式連結，也提供退費、續班自動開單與 Excel 匯出等能力。AI 除了協助規劃與生成程式，也用於既有繳費規則的分析；團隊在採納方法後依現有架構小幅修改，將修正整合至原本業務流程。
+H3|依照行政需求產生通知、時薪與排程程式
+LBL|說明
+P|核心學生、課程及繳費功能完成後，系統仍需要支援總部與分部之間的通知、教師授課時薪試算，以及不需行政人員持續操作的例行作業。本專案的分部通知是系統內收件匣，並非簡訊或 Email 發送；教師時薪是單堂條件試算，不涉及薪資發放。背景排程則包含續班繳費單自動建立及學年轉換。
+P|團隊在此階段使用 AI 討論如何讓新功能重用現有學生、教師、分部、課程與繳費資料，並以獨立 Service 管理各自業務規則。為避免跨功能混淆，三項功能在程式中保留不同模組責任。
+LBL|Prompt
+Q|我們的補習班系統由總部與分部共同使用，請協助設計三類功能：第一，總部把繳費單投遞到對應分部的系統內收件匣，並保存投遞時間與操作者；第二，依教師等級、課程類型、學生年級與加薪規則試算單堂教師時薪；第三，使用 Spring 排程建立剩餘額度過低學生的續班繳費單及執行學年轉換。請將排程觸發與業務 Service 分開，並考慮權限、重複建立與每年度不得重複執行等條件。
+LBL|AI 回覆
+P|AI 建議將分部通知保存為資料庫紀錄，前端使用收件匣顯示；教師時薪由基本費與可設定條件的加薪規則組合計算；排程器（Scheduler）只負責固定時間觸發服務，不能把全部金額計算及資料更新規則複製到排程器中。
+TBL|功能相關項目對照
+R|功能¦核心程式¦主要資料來源
+R|分部通知¦`BillDepartmentNotificationService`¦繳費單、學生、分部
+R|通知失敗紀錄¦`BillDepartmentNotificationAuditService`¦通知資料與失敗原因
+R|教師時薪試算¦`HourlyWageService`¦教師等級、基本費、加薪規則
+R|加薪規則¦`RaiseRuleService`¦指定教師、學生、科目與課程類型
+R|自動續班開單¦`BillAutoAddScheduler`、`BillService`¦已購買與剩餘課程額度
+R|學年轉換¦`SemesterTransferScheduler`、`SemesterTransferService`¦年級及每年度執行紀錄
+END
+LBL|分部通知服務與收件匣
+P|`BillDepartmentNotificationService.deliver()` 接收繳費單 ID 清單，先取得可管理分部並確認操作範圍包含總部，再依繳費單的學生與分部建立 `BillDepartmentNotification` 紀錄。通知欄位包含 `billId`、`studentId`、`deptId`、`sentAt`、`sentBy`、`status` 與 `content`，並將 `Bill.branchNotified` 設為已通知。
+CODE|BillDepartmentNotificationService.java 原始碼節錄
+C|BillDepartmentNotification notification = new BillDepartmentNotification();
+C|notification.setId(UUID.randomUUID());
+C|notification.setBillId(id);
+C|notification.setStudentId(bill.getStudent().getId());
+C|notification.setDeptId(bill.getStudent().getDeptId());
+C|notification.setSentAt(LocalDateTime.now());
+C|notification.setSentBy(SecurityContextUtil.getUserId());
+C|notification.setStatus("已投遞");
+C|notification.setContent("繳費單：學生 " + bill.getStudent().getName()
+C|    + "，金額 " + bill.getTotalFee() + "，繳費期限 " + bill.getPaymentDeadline());
+C|notifications.saveAndFlush(notification);
+C|bill.setBranchNotified(true);
+C|bills.saveAndFlush(bill);
+END
+P|`inbox()` 依 `DeptScopeContext` 的可管理分部查詢通知，前端 `department-notification-inbox-page.component.ts` 再顯示通知文字、投遞時間、狀態及連結繳費單的入口。通知中的「已投遞」表示系統內紀錄建立，不等於外部訊息服務已傳送。
+P|投遞失敗時，`BillDepartmentNotificationAuditService.recordFailure()` 使用新的交易記錄失敗原因，供後續追查；是否成功保存仍依賴當次資料庫狀態。
+LBL|教師時薪試算及加薪規則
+P|`HourlyWageService.calculateDetail()` 接收教師、學生、課程類型與科目條件，依教師等級、學生年級及授課方式取得基本輔導費，並使用 `RaiseRule` 比對可套用的加薪條件。部分加薪條件允許空值，表示不限制此項條件。多筆適用規則的加薪金額會加總。
+P|單堂試算時薪＝基本輔導費＋符合條件的加薪總額。
+CODE|HourlyWageService.java 原始碼節錄
+C|BigDecimal raiseTotal = appliedRaises.stream().map(AppliedRaise::amount)
+C|    .reduce(BigDecimal.ZERO, BigDecimal::add);
+C|return new WageDetail(baseFee, appliedRaises, baseFee.add(raiseTotal),
+C|    baseFee.signum() == 0 ? "無適用基本費率" : null);
+END
+P|前端 `teacher-wage-page.component.ts` 透過 `HourlyWagesApiService.calculateDetail()` 呼叫後端，顯示基本費、各筆加薪與總額。相關 API 使用 `@RequirePermission("HOURLY_WAGE:READ")` 及分部範圍機制；目前功能為單堂時薪試算，不包含正式薪資結算或發放。
+LBL|續班自動開單背景排程
+P|`BillAutoAddScheduler` 使用 Spring 的 `@Scheduled` 於預設每天 22:00 觸發，實際規則可由設定值覆蓋。排程器透過 `AuditorContext` 指定系統執行身分，並呼叫 `BillService.triggerAutoAddBills()`，不在排程器內重新計算學費。
+CODE|BillAutoAddScheduler.java 原始碼節錄
+C|@Scheduled(cron = "${app.bill-auto-add.schedule-cron:0 0 22 * * *}")
+C|public void runDaily() {
+C|    auditorContext.runAs(SYSTEM_USER_ID, () -> {
+C|        BillService.AutoBillRunResult result = billService.triggerAutoAddBills();
+C|        log.info(
+C|            "Auto bill creation finished. enabled={}, created={}, skipped={}",
+C|            result.enabled(),
+C|            result.createdCount(),
+C|            result.skippedCount()
+C|        );
+C|    });
+C|}
+END
+P|`BillService` 先檢查 `AUTO_ADD_BILL` 設定是否啟用，再查詢學生剩餘課程額度。現有門檻為剩餘比例 25%；符合候選條件後，還須檢查相同學生、科目及授課方式是否已有未繳費繳費單，避免重複建立。正式建立時重用既有開單及學費計算服務。
+LBL|學年轉換背景排程
+P|`SemesterTransferScheduler` 預設每分鐘呼叫 `SemesterTransferService.triggerAutomaticallyIfDue()` 檢查設定時間，不代表每分鐘都修改學生年級。預設的年度轉換時間設定為 `08-01T00:00`；Service 檢查是否到期、當年度是否已有紀錄，才執行轉換。
+CODE|SemesterTransferService.java 原始碼節錄
+C|private int transferStudentsToNextGrade() {
+C|    List<GradeViewModal> grades = gradeService.listOrdered();
+C|    Map<UUID, UUID> nextGradeByCurrentGradeId = buildNextGradeMap(grades);
+C|    if (nextGradeByCurrentGradeId.isEmpty()) {
+C|        return 0;
+C|    }
+C|
+C|    List<Student> students = studentRepository.findByGradeIdIn(nextGradeByCurrentGradeId.keySet());
+C|    students.forEach(student -> student.setGradeId(nextGradeByCurrentGradeId.get(student.getGradeId())));
+C|    studentRepository.saveAll(students);
+C|    return students.size();
+C|}
+END
+P|`SemesterTransferHistory` 保存年度、手動／自動類型、更新人數及執行時間。前端 `semester-transfer-page.component.ts` 提供查看設定、預估受影響人數、手動執行及歷史紀錄的介面，後端另要求總部權限及 `SEMESTER_TRANSFER:TRIGGER`。
+LBL|階段成果
+P|團隊將 AI 輔助討論的行政需求，整合為通知、教師時薪與排程等獨立模組。系統可以建立分部內部通知、試算單堂教師時薪，並依設定觸發自動續班開單與年度轉換。各排程器重用既有 Service，讓自動化功能不必維護另一套業務規則。
+H3|依照主檔需求實作分部、學校、科目、年級、老師與帳號管理
+LBL|說明
+P|學生、課程與繳費功能都會引用分部、學校、科目、年級、教師等級與老師等主檔資料；帳號則決定誰可以登入系統，以及在哪些分部執行哪些功能。這些管理功能沿用第 2.1.1 節的前後端分層：Angular 以查詢頁與表單頁提供列表、新增、檢視與修改，後端由 Controller、Service、Repository 處理，並以 `@RequirePermission` 標示各操作所需的權限。
+TBL|主檔與帳號管理相關項目對照
+R|功能¦前端路由¦後端服務¦主要規則
+R|分部管理¦`/departments`¦`DeptService`¦新增時必須指定上層分部，且須在可管理範圍內；同時寫入分部階層
+R|學校管理¦`/schools`¦`SchoolService`¦提供學生表單的學校選項
+R|科目管理¦`/subjects`¦`SubjectService`¦提供排課、課表模板、繳費單、加薪規則與時薪試算的科目選項
+R|年級管理¦`/grades`¦`GradeService`¦升級排序不可重複，學年轉換依排序決定下一年級
+R|老師管理¦`/teachers`¦`TeacherService`¦身分證／居留證字號不可重複，教師等級必須存在
+R|帳號管理¦`/assistants`¦`UserService`¦由總部新增帳號並指定角色與所屬分部
+END
+LBL|分部與分部階層
+P|`DeptService.create()` 先以 `validateManageableParent()` 確認請求有指定上層分部，且該上層分部位於目前角色可管理的分部集合內；不符合時分別回傳「建立分部時必須指定上層分部。」與「無權在指定的上層分部下建立分部。」。分部建立後，`createClosure()` 寫入新分部對自己（距離 0）以及上層分部各祖先對新分部（距離加 1）的關係，使第 1.3 節所述的 `DeptClosure` 階層查詢可以立即涵蓋新分部。
+CODE|DeptService.java 原始碼節錄
+C|private void validateManageableParent(UUID parentId) {
+C|    if (parentId == null) {
+C|        throw new IllegalArgumentException("建立分部時必須指定上層分部。");
+C|    }
+C|    findOrThrow(parentId);
+C|    if (!deptScopeService.resolveDeptIdsForCurrentUserRole().contains(parentId)) {
+C|        throw new SecurityException("無權在指定的上層分部下建立分部。");
+C|    }
+C|}
+END
+LBL|學校、科目與年級
+P|學校、科目與年級是其他功能共用的選項資料，各 Service 除新增、查詢、修改與刪除外，另提供 `listSelections()` 給前端下拉選單使用。年級另有「升級排序」：`GradeService` 儲存時若違反排序不可重複的資料庫限制，會轉換為「升級排序 N 已被其他年級使用，請輸入其他數字。」的提示。學年轉換時，`SemesterTransferService` 只對排序相鄰（下一年級的排序等於本年級加 1）的年級建立升級對應。
+P|後端另以 `MasterData` 用名稱與值保存系統參數，例如自動開單設定 `AUTO_ADD_BILL`、課程時數 `CLASS_HOURS` 與學年轉換時間 `SEMESTER_TRANSFER_DATE`，由相關 Service 以名稱讀取，名稱不可重複。
+LBL|老師管理
+P|老師資料包含姓名、教師等級、身分證／居留證字號、銀行代碼與帳號、電話、聯絡地址、到職日、培訓日、電子郵件與餐費等欄位。`TeacherService.create()` 先檢查身分證／居留證字號是否已存在，並確認指定的教師等級存在，才建立老師資料；查詢可依到職日區間篩選。排課時的老師選單由 `listCourseSelections()` 提供，已在該日期、時段有課的老師不會出現在選單中。前端另提供老師授課紀錄（`/teachers/:id/teaching-records`）與時薪試算（`/teachers/:id/wage`）頁面。
+CODE|TeacherService.java 原始碼節錄
+C|public List<SelectionView> listCourseSelections(LocalDate date, LocalTime startTime, LocalTime endTime) {
+C|    if (date == null) {
+C|        throw new IllegalArgumentException("date 不可為空");
+C|    }
+C|    if (startTime == null || endTime == null || !startTime.isBefore(endTime)) {
+C|        throw new IllegalArgumentException("開始時間必須早於結束時間");
+C|    }
+C|    Set<UUID> occupiedTeacherIds = courseAttendRepository.findOccupiedTeacherIdsByCourseTime(date, startTime, endTime);
+C|    return teacherRepository.findSelections().stream()
+C|        .filter(selection -> !occupiedTeacherIds.contains(selection.key()))
+C|        .toList();
+C|}
+END
+LBL|帳號建立（由總部新增）
+P|系統不開放使用者自行註冊，帳號由總部在助理管理頁（`/assistants/new`）新增，填寫姓名、帳號、密碼、角色與所屬分部，後端 API 需具備 `USER:CREATE` 權限。`UserService.create()` 確認角色與分部存在後，以 `PasswordHasher.hash()` 將密碼雜湊後保存，並為每個所屬分部建立一筆 `UserRoleDept`（使用者、角色、分部）指派；使用者登入後即依這些指派取得功能權限與資料範圍。
+CODE|UserService.java 原始碼節錄
+C|ensureRoleExists(request.roleId());
+C|ensureDeptsExist(request.deptIds());
+C|
+C|return uuidRetryExecutor.executeWithUuid(id -> {
+C|    User user = userMapper.toEntity(request);
+C|    user.setId(id);
+C|    user.setPassword(passwordHasher.hash(request.password()));
+C|    user.setCurrentRoleId(request.roleId());
+C|
+C|    // 綁定角色與部門
+C|    User saved = userRepository.save(user);
+C|    userRoleDeptRepository.saveAll(request.deptIds().stream()
+C|        .map(deptId -> new UserRoleDept(new UserRoleDeptId(id, request.roleId(), deptId)))
+C|        .toList()
+C|    );
+C|
+C|    return userMapper.toViewModal(saved);
+C|});
+END
+LBL|階段成果
+P|主檔與帳號管理提供其他業務功能共用的基礎資料。分部階層、年級排序與老師身分證字號唯一等規則由後端 Service 檢查，前端負責輸入與選單顯示；帳號與角色、分部的指派集中由總部處理，使第 2.1.2 節的功能權限與分部範圍有一致的資料來源。
+H3|依照課務需求實作學生課表、課程行事曆、課表提醒與拆課
+LBL|說明
+P|除了第 2.1.3 節的模板批次建立與排課額度檢查，行政人員日常還需要以行事曆檢視全部課程與單一學生的課表、在課表模板期間出現空缺時收到提醒，並在臨時調整時將一堂課拆成多堂。這些功能共用 `CourseService` 與課表模板服務，並維持分部範圍與額度檢查。
+LBL|課程查詢與行事曆
+P|課程頁（`/courses`）以 `CourseScheduleExcelCalendarComponent` 呈現類似 Excel 的行事曆，資料來自 `GET /api/course/schedule`。`CourseService.getSchedule()` 依開始與結束日期查詢可管理分部內的課程、出席者與老師值班，並補上老師、學生、年級、科目與授課方式名稱。新增或修改課程時，老師選單由 `TeacherService.listCourseSelections()` 提供，排除該時段已有課的老師。
+LBL|學生課表
+P|學生課表頁（`/students/:id/schedules`）以 `StudentScheduleExcelCalendarComponent` 顯示單一學生的課程。後端沿用同一個 `getSchedule()`，傳入 `student_id` 時只保留該學生參與的課程，並只回傳其本人的學生出席資料。學生課表可以新增、修改課程，排課時同樣經過第 2.1.3 節的額度檢查。
+CODE|CourseService.java 原始碼節錄
+C|if (studentId != null) {
+C|    Set<UUID> courseIdsForStudent = attends.stream()
+C|        .filter(attend -> AttendanceType.Student == attend.getRole())
+C|        .filter(attend -> studentId.equals(attend.getPersonId()))
+C|        .map(CourseAttend::getCourseId)
+C|        .collect(Collectors.toCollection(LinkedHashSet::new));
+C|
+C|    courses = courses.stream()
+C|        .filter(course -> courseIdsForStudent.contains(course.getId()))
+C|        .toList();
+C|
+C|    Set<UUID> filteredCourseIds = courses.stream()
+C|        .map(Course::getId)
+C|        .collect(Collectors.toCollection(LinkedHashSet::new));
+C|
+C|    attends = attends.stream()
+C|        .filter(attend -> filteredCourseIds.contains(attend.getCourseId()))
+C|        .filter(attend -> AttendanceType.Student != attend.getRole() || studentId.equals(attend.getPersonId()))
+C|        .toList();
+C|}
+END
+LBL|課表提醒
+P|課表模板頁（`/course-templates`）載入時呼叫 `GET /api/template/alert`。`TemplateService.getAlert()` 逐日檢查今年 1 月 1 日至 12 月 31 日是否落在可管理分部任一課表模板的期間內，將沒有模板涵蓋的連續日期整理成區間並回傳提醒文字；全年都有模板涵蓋時回傳空字串，頁面不顯示提醒。
+CODE|TemplateService.java 原始碼節錄
+C|if (uncoveredRanges.isEmpty()) {
+C|    return new TemplateAlertViewModal("");
+C|}
+C|return new TemplateAlertViewModal(
+C|    "目前 " + String.join(", ", uncoveredRanges) + " 並無課表，請記得去新增或更新時間。"
+C|);
+END
+LBL|拆課
+P|課程視窗提供拆課功能，呼叫 `POST /api/course/{id}/split`。`CourseService.split()` 先由 `validateSplitRequest()` 檢查：已登錄點名時數的課程不可拆課；每個子課程的開始時間必須早於結束時間；子課程的總分鐘數必須等於原課程。通過後，程式先沖回原課程對學生額度的占用，刪除原課程與出席資料，再以原課程的科目、授課方式、老師與學生逐一建立子課程，因此每個子課程仍經過一般新增課程的額度檢查。
+CODE|CourseService.java 原始碼節錄
+C|private void validateSplitRequest(Course course, List<CourseAttend> originalAttends, CourseSplitModal request) {
+C|    boolean hasRegisteredHours = originalAttends.stream()
+C|        .filter(attend -> AttendanceType.Student == attend.getRole())
+C|        .map(CourseAttend::getRegisteredHours)
+C|        .anyMatch(registeredHours -> registeredHours != null && registeredHours.compareTo(BigDecimal.ZERO) > 0);
+C|    if (hasRegisteredHours) {
+C|        throw new IllegalArgumentException("此課程已登入時數，無法拆課。");
+C|    }
+C|
+C|    long originalMinutes = Duration.between(course.getStartTime(), course.getEndTime()).toMinutes();
+C|    if (originalMinutes <= 0) {
+C|        throw new IllegalStateException("原課程時間設定錯誤，無法拆課。id=" + course.getId());
+C|    }
+C|
+C|    long splitMinutes = 0L;
+C|    for (CourseSplitModal.SubCourseModal subCourse : request.subCourses()) {
+C|        if (subCourse.startTime() == null || subCourse.endTime() == null || !subCourse.startTime().isBefore(subCourse.endTime())) {
+C|            throw new IllegalArgumentException("拆課失敗：子課程開始時間必須早於結束時間。");
+C|        }
+C|        splitMinutes += Duration.between(subCourse.startTime(), subCourse.endTime()).toMinutes();
+C|    }
+C|
+C|    if (splitMinutes != originalMinutes) {
+C|        throw new IllegalArgumentException("拆課失敗：拆分後總時數需與原課程一致。");
+C|    }
+C|}
+END
+LBL|階段成果
+P|行事曆、學生課表、課表提醒與拆課都建立在同一組課程資料與服務上：查詢一律限制在可管理分部內，課程異動仍經過額度檢查，拆課以總時數不變為前提，避免臨時調整造成學生額度計算錯誤。
+H3|依照帳務需求實作學費工作底稿、歷史繳費單匯入與列印
+LBL|說明
+P|第 2.1.4 節說明學費版本與繳費單的計算方式。行政作業上，總部還需要以表格維護各版本的單價；開單時能沿用學生過去的繳費內容；並將繳費單與收據輸出為 Excel 列印。
+LBL|學費工作底稿
+P|學費工作底稿頁（`/tuition-drafts`）列出學費版本，可新增版本並設定名稱與生效日；`TuitionFeeVersionService.create()` 會拒絕重複的生效日，並以 `copyLatestTuitionFeesTo()` 複製既有版本的收費項目作為新版本的起點。內容頁（`/tuition-drafts/:id/content`）由 `TuitionFeeService.getContent()` 提供「年級 × 授課方式 × 教師等級」的單價表；修改時 `TuitionFeeService.update()` 可一次更新同一年級、授課方式下各教師等級的單價，並檢查教師等級存在且不重複。
+CODE|TuitionFeeService.java 原始碼節錄
+C|List<TuitionFee> targets = new ArrayList<>();
+C|Set<UUID> requestedTeacherLevelIds = teacherLevelFees.stream()
+C|    .map(TuitionFeeUpdateModal.TeacherLevelFeeUpdateModal::teacherLevelId)
+C|    .collect(Collectors.toSet());
+C|if (requestedTeacherLevelIds.size() != teacherLevelFees.size()) {
+C|    throw new IllegalArgumentException("teacherLevelFees 不可包含重複 teacherLevelId。");
+C|}
+END
+LBL|匯入歷史繳費單
+P|學生繳費單頁可選擇以歷史繳費單建立新繳費單（`/students/:studentId/bills/new/history`）。`BillService.listStudentBillHistory()` 先確認學生位於可管理分部，再依建立時間由新到舊列出該學生繳費單的歷史版本，包含繳費單 ID、版本、建立時間、總額與備註；選定版本後，`getHistory()` 取得該版本的明細，前端以此預填新繳費單表單（`/students/:studentId/bills/new/from-history/:historyId/:version`）。儲存時仍經由 `BillService.create()` 重新計算金額並建立新的繳費單。
+CODE|BillService.java 原始碼節錄
+C|public List<BillHistoryViewModal> listStudentBillHistory(UUID studentId) {
+C|    Set<UUID> manageableDeptIds = requireManageableDeptIds();
+C|    findStudentOrThrowInScope(studentId, manageableDeptIds);
+C|    return billHistoryRepository.findByStudentOrderByCreatedAtDesc(studentId).stream()
+C|        .map(history -> new BillHistoryViewModal(
+C|            history.getBillId(),
+C|            history.getVersion(),
+C|            history.getCreatedAt(),
+C|            history.getTotalFee(),
+C|            history.getComment()
+C|        ))
+C|        .toList();
+C|}
+END
+LBL|列印繳費單與收據
+P|繳費儀表板可勾選多筆繳費單批次輸出 Excel。列印繳費單呼叫 `POST /api/bills/file/tuition-fee`（`BILL:READ`），`BillService.exportTuitionFeeFile()` 讀取 `templates/file/tuition_fee.xlsm` 的「續班用」工作表，每個工作表放 3 張繳費單，超過時複製工作表，最後一頁未用到的區塊會清空。列印收據呼叫 `POST /api/bills/file/reciepts`，`exportReceiptFile()` 以 `templates/file/receipt_file.xlsx` 的「收據」工作表為範本，每張繳費單一個工作表；產生後呼叫 `markBillsPaidAfterReceiptExport()` 將尚未繳費者標記為已繳費並寫入繳費時間，因此需要 `BILL:UPDATE`（見第 2.2.2 節）。兩種匯出都只能選取可管理分部內的繳費單。
+CODE|BillService.java 原始碼節錄
+C|int sheetCount = (bills.size() + TUITION_FEE_BLOCK_COUNT - 1) / TUITION_FEE_BLOCK_COUNT;
+C|for (int sheetGroupIndex = 0; sheetGroupIndex < sheetCount; sheetGroupIndex++) {
+C|    Sheet sheet = sheetGroupIndex == 0
+C|        ? templateSheet
+C|        : workbook.cloneSheet(templateSheetIndex);
+C|
+C|    int startIndex = sheetGroupIndex * TUITION_FEE_BLOCK_COUNT;
+C|    int endIndex = Math.min(startIndex + TUITION_FEE_BLOCK_COUNT, bills.size());
+C|    List<Bill> billsOnSheet = bills.subList(startIndex, endIndex);
+C|
+C|    for (int blockIndex = 0; blockIndex < TUITION_FEE_BLOCK_COUNT; blockIndex++) {
+C|        int billIndex = startIndex + blockIndex;
+C|        int blockOffset = blockIndex * TUITION_FEE_BLOCK_ROW_OFFSET;
+C|        if (billIndex < endIndex) {
+C|            fillTuitionFeeBlock(sheet, buildTuitionFeeData(bills.get(billIndex)), blockOffset);
+C|        } else {
+C|            clearTuitionFeeBlock(sheet, blockOffset);
+C|        }
+C|    }
+C|
+C|    workbook.setSheetName(
+C|        workbook.getSheetIndex(sheet),
+C|        buildTuitionFeeSheetName(sheetGroupIndex + 1, billsOnSheet)
+C|    );
+C|}
+END
+LBL|階段成果
+P|學費單價、歷史開單與列印都重用既有的學費版本、繳費單歷史與分部範圍檢查，金額一律由後端計算；列印收據會改變付款狀態，因此與一般列印分開授權。
+H3|依照營運需求實作繳費儀表板、首頁統計、報表與操作紀錄
+LBL|說明
+P|總部與分部需要快速掌握繳費狀況與營運數字，系統也需要保存誰在何時做了哪些操作，以供事後追查。
+LBL|繳費儀表板
+P|繳費儀表板（`/payment-dashboard`）由 `PaymentDashboardPageComponent` 提供「全部、未繳費、即將到期、已到期、已繳費」快速篩選，並可依學生姓名、繳費狀態、通知狀態與繳費時間區間查詢。即將到期與已到期由後端 `BillService` 的查詢條件判斷：兩者都只計入未繳費的繳費單，即將到期為繳費期限在現在起 3 天內，已到期為繳費期限早於現在。總部以「是否已通知分部」篩選，分部則以「是否已通知家長」篩選；查詢結果限於可管理分部，並可勾選後批次列印繳費單或收據。
+CODE|BillService.java 原始碼節錄
+C|private Specification<Bill> buildExpirationSpec(Boolean isExpired, Boolean isExpiredSoon) {
+C|    boolean includeExpired = Boolean.TRUE.equals(isExpired);
+C|    boolean includeExpiredSoon = Boolean.TRUE.equals(isExpiredSoon);
+C|    if (!includeExpired && !includeExpiredSoon) {
+C|        return (root, query, cb) -> null;
+C|    }
+C|
+C|    LocalDateTime now = LocalDateTime.now();
+C|    LocalDateTime expiredSoonDeadline = now.plusDays(3);
+C|
+C|    return (root, query, cb) -> {
+C|        List<Predicate> predicates = new ArrayList<>();
+C|        if (includeExpired) {
+C|            predicates.add(cb.lessThan(root.get("paymentDeadline"), now));
+C|        }
+C|        if (includeExpiredSoon) {
+C|            predicates.add(cb.between(root.get("paymentDeadline"), now, expiredSoonDeadline));
+C|        }
+C|
+C|        Predicate deadlinePredicate = predicates.size() == 1
+C|            ? predicates.get(0)
+C|            : cb.or(predicates.toArray(new Predicate[0]));
+C|        return cb.and(
+C|            cb.equal(root.get("status"), Bill.BillStatus.未繳費),
+C|            deadlinePredicate
+C|        );
+C|    };
+END
+LBL|首頁營運統計
+P|首頁資料由 `GET /api/statistic`（`STATISTIC:READ`）提供。`StatisticService.get()` 計算本月摘要（本月已繳費收入、新進學生數、已繳費繳費單數，以及本月建立但尚未繳費的繳費單數），並產生近 12 個月每月月底前已登記的學生數與每月已繳費收入，供折線圖使用；所有數字都限於可管理分部。前端 `HomePageComponent` 依介面存取設定顯示總部版或分部版：總部版呈現統計卡片與折線圖，分部版呈現分部待辦統計與常用功能捷徑。
+CODE|StatisticService.java 原始碼節錄
+C|public StatisticViewModal get() {
+C|    Set<UUID> manageableDeptIds = requireManageableDeptIds();
+C|    YearMonth currentMonth = YearMonth.now();
+C|    YearMonth rangeStart = currentMonth.minusMonths(11);
+C|
+C|    StatisticSummaryViewModal summary = buildSummary(currentMonth, manageableDeptIds);
+C|
+C|    return new StatisticViewModal(
+C|        formatYearMonth(rangeStart),
+C|        formatYearMonth(currentMonth),
+C|        summary,
+C|        buildMonthlyStudentCounts(rangeStart, currentMonth, manageableDeptIds),
+C|        buildMonthlyRevenues(rangeStart, currentMonth, manageableDeptIds)
+C|    );
+C|}
+END
+LBL|報表匯出服務
+P|後端 `ReportService.export()` 提供通用的 Excel 範本填值方法：依指定的每頁筆數，將資料逐筆填入範本工作表的對應儲存格，超過一頁時複製工作表，最後重新計算公式並輸出檔案；資料、欄位對應或每頁筆數不合法時拋出參數錯誤。目前程式中尚無其他類別呼叫此方法，繳費單與收據的 Excel 由 `BillService` 直接讀取各自的範本產生。
+CODE|ReportService.java 原始碼節錄
+C|for (int i = 0; i < datas.size(); i++) {
+C|    int pageIndex = i / pageSize;
+C|    int slotIndex = i % pageSize;
+C|
+C|    Sheet currentSheet = getOrCreateSheet(workbook, templateSheet, pageIndex, sheetName);
+C|    Map<String, String> data = datas.get(i);
+C|    Map<String, String> mapping = mappings.get(slotIndex);
+C|
+C|    fillReceipt(currentSheet, mapping, data);
+C|}
+END
+LBL|操作紀錄
+P|`OperationLogFilter` 繼承 `OncePerRequestFilter`，對每個 `/api/` 請求（排除 actuator、Swagger 文件與 favicon）在處理完成後寫入一筆 `OperationLog`，內容包含操作者帳號、姓名、目前角色與可管理分部的快照、HTTP 方法、路徑與查詢字串、推斷的模組與目標 ID、請求標頭與內容、回應狀態碼、是否成功、錯誤碼、用戶端 IP、User-Agent 與處理毫秒數。密碼、權杖、Cookie、Authorization 與驗證碼等欄位以 `***MASKED***` 取代；請求內容超過設定上限（預設 65,536 位元組）或為檔案上傳時不保存內容，只記錄原因。`OperationLogService.save()` 使用 `REQUIRES_NEW` 交易，寫入失敗只記錄警告，不影響原本的 API 回應。
+CODE|OperationLogFilter.java 原始碼節錄
+C|private static final Set<String> SENSITIVE_FIELD_NAMES = Set.of(
+C|    "authorization",
+C|    "cookie",
+C|    "password",
+C|    "passwordhash",
+C|    "password_hash",
+C|    "token",
+C|    "accesstoken",
+C|    "access_token",
+C|    "refreshtoken",
+C|    "refresh_token",
+C|    "captcha"
+C|);
+END
+P|查詢由 `GET /api/operation-logs` 提供，需 `OPERATION_LOG:READ` 權限，可依操作者、角色、分部、HTTP 方法、路徑、動作、目標、成功與否及時間區間篩選並分頁；目前前端尚未提供操作紀錄頁面。
+LBL|階段成果
+P|繳費儀表板與首頁統計讓總部與分部依各自範圍掌握繳費與營運狀況；操作紀錄在不保存敏感欄位的前提下保留每個 API 操作的來龍去脈，報表服務則提供未來新增 Excel 報表時可共用的範本填值方法。
+H2|程式修改
+P|在程式修改階段，本組整理前後端錯誤現象與既有業務限制，請 AI 協助分析可能原因及提出處理方法，再由團隊根據原有程式分層稍作調整；並非將 AI 產生的修改直接視為已驗證結果。
+H3|彙整錯誤資訊並請 AI 分析問題
+LBL|問題背景與目的
+P|在學生、課程、繳費、教師與權限模組逐步完成後，團隊仍需處理程式整合期間出現的操作提示、狀態判斷與資料存取問題。部分問題可以透過局部程式修改改善，而不必重寫完整模組，例如學生選單沒有符合資格的資料時應顯示何種訊息、課表模板部分建立時能否補建，以及後端已知錯誤是否被不適當地包裝成 HTTP 500。
+P|團隊使用 Claude Code 與 Codex 輔助理解問題、提出修改方法，再以既有業務規則為界進行調整。本節特別保留課程額度與權限限制，不將解決畫面問題等同於放寬後端檢查。與前面程式設計章節相同，回溯推導的 Prompt 和 AI 回覆明確標示為情境重建，實際成果以原始碼及專案保存的修正紀錄對照。
+LBL|Prompt
+Q|系統使用 Angular、Spring Boot、PostgreSQL，現有學生、課程、繳費、教師與權限功能。請協助分析下列程式問題：課程學生選單沒有資料時只顯示英文 No results found；課表模板已有部分課程時不能補建；部分 Service 使用 catch(Exception) 導致 400、403、404 被包裝成 500；表單可能重複提交；切換角色後舊的前端權限回應可能覆蓋目前資料；教師值班出席應限制學生所屬分部。請指出可局部調整的程式位置及方法，不要放寬額度、權限或改動不相關的業務計算公式。
+LBL|AI 回覆與修改方向
+P|AI 建議將問題按性質分開：畫面提示屬前端元件處理；課表部分建立屬預期與現有資料比對；HTTP 狀態碼屬後端例外傳遞；重複提交屬畫面狀態；角色切換屬非同步回應；跨分部資料屬後端 Repository 查詢條件。修正前先確認原本不能改變的業務規則。
+TBL|問題類型相關項目對照
+R|問題類型¦採用的處理方向¦必須保留的限制
+R|學生選單提示¦區分未選課程條件、沒有可排學生及載入失敗¦額度資格仍由後端決定
+R|模板部分建立¦逐項比較預期課程與現有課程¦既有課程不得重複建立
+R|例外處理¦已知業務例外直接傳遞至共用處理器¦不隱藏權限與資料錯誤
+R|重複提交¦儲存開始前檢查載入狀態¦不變更 API 業務語意
+R|角色切換¦清除舊權限快取，確認回應對應目前 Token¦後端授權規則不變
+R|教師值班出席¦在查詢學生時加上可管理分部集合¦不接受未授權學生 ID
+END
+H3|依 AI 提供的方法調整繳費單業務規則
+NOTE|【實際 AI 協作紀錄，2026 年 11 月 4 日；來源：專案 `05_G文件佐證/本次提示詞/2026-11-04_待確認事項回覆.md`】
+P|專案保存的 Claude Code 協作紀錄提出三項需要確認的問題：一、繳費單未通知分部即可直接標記「已通知家長」；二、只有 `BILL:READ` 讀取權限卻能透過收據匯出改變繳費單付款狀態；三、尚未通知分部而通知家長時，系統回傳 HTTP 500。團隊對三項規則的實際回覆為：「三條系統規則要不要改：要改」。
+P|採納 AI 提供的處理方向後，團隊配合既有 `BillService`、`BillController`、權限註記及例外處理架構稍作調整，沒有重新建立整套繳費功能。實際整合如下。
+TBL|問題相關項目對照
+R|問題¦採用的處理方法¦現有程式成果
+R|家長通知前置條件¦修改通知狀態前檢查分部是否已通知¦`BillService.update()` 呼叫 `requireBranchNotified()`
+R|收據匯出會更新付款狀態¦依實際資料修改行為調整所需權限¦`@RequirePermission("BILL:UPDATE")`
+R|業務操作條件不符卻回 500¦使用專案既有業務例外與錯誤碼¦`BusinessException(ErrorCode.INVALID_PARAMETER)` 對應 400
+END
+CODE|BillService.java 原始碼節錄
+C|boolean markingParentNotified =
+C|    Boolean.TRUE.equals(request.parentNotified())
+C|    && !Boolean.TRUE.equals(bill.getParentNotified());
+C|if (markingParentNotified) {
+C|    requireBranchNotified(bill);
+C|}
+END
+P|收據匯出在產生 Excel 收據後會呼叫 `markBillsPaidAfterReceiptExport()`，因此此 API 不只是讀取操作，需使用符合更新資料行為的權限。`requireBranchNotified()` 則在前置條件不符時，回傳明確的業務錯誤訊息。
+P|上述方法摘要是依保存的問題清單與最終程式整理，並非逐字的 Claude Code 原始回答；但三項人工確認事項與現有程式相互對應，可以呈現「AI 提出方向、團隊確認並整合調整」的協作方式。
+H3|修正課程學生選單的無資料提示
+P|專案 2026 年 9 月 24 日的課程建立修正紀錄指出，當學生下拉選單沒有可選資料時，原本顯示 `No results found`，未說明原因。由於本系統必須依科目、授課方式及剩餘可排課額度篩選學生，無資料並不一定是 API 錯誤，也可能是目前沒有符合資格的學生。
+P|團隊採用「保留原有資格篩選、改善前端提示」的修改方向，目前 `course-schedule-course-form-page.component.ts` 及 `student-schedule-course-form-page.component.ts` 使用下列訊息判斷：
+CODE|course-schedule-course-form-page.component.ts 原始碼節錄
+C|protected studentSelectionEmptyMessage(): string {
+C|  return this.form.controls.subjectId.value
+C|      && this.form.controls.teachingMethodId.value
+C|    ? '目前沒有該科目與教學方式尚有剩餘堂數的學生'
+C|    : '請先選擇教學科目與教學方式';
+C|}
+END
+P|學生選項仍由 `StudentService.listCourseSelections()` 與 `StudentCourseBalanceService.listAvailableStudentSelections()` 查詢，後端保留科目、授課方式、可排時數及分部範圍的限制。因此，這是操作訊息與流程修正，而不是增加未付款或未授權學生的排課資格。
+H3|修正課表模板部分建立的補建流程
+P|當某週預計產生多堂課程，實際只建立其中部分課程時，若只用「是否已有任何課程」判斷該週完成，就可能使缺少的課程無法補建。團隊依 AI 提出的逐項比對方向，讓 `TemplateCourseGenerationService.preview()` 比較預期課程集合與已產生的課程集合。
+CODE|TemplateCourseGenerationService.java 原始碼節錄
+C|long expectedCount = expectedCourses.size();
+C|long generatedCount = expectedCourses.stream().filter(generatedCourses::contains).count();
+C|String status = generatedCount == 0
+C|    ? "NOT_GENERATED"
+C|    : generatedCount >= expectedCount ? "COMPLETED" : "PARTIAL";
+END
+P|前端 `course-template-query-page.component.ts` 與對應 HTML 允許 `PARTIAL` 週次再次選取，但對 `COMPLETED` 狀態停用重新建立操作。後端 `CourseService.createGeneratedCourseFromCurriculum()` 仍以固定課程、日期與時段檢查重複，保留已存在的實際課程。補建流程因此不需要先刪除整週資料。
+H3|調整後端例外處理及 HTTP 回應
+P|後端部分 Service 原有廣泛的 `catch(Exception)`，容易將資料不存在、權限不足或不合法參數等已知錯誤包裝成一般 500。團隊依 AI 建議保留已知例外型別，由 `GlobalExceptionHandler` 統一轉換為正確 HTTP 狀態碼。
+P|以 `GradeService.update()` 為例，現有程式將資料不存在、權限不足與參數錯誤分開向上傳遞。
+CODE|GradeService.java 原始碼節錄
+C|} catch (jakarta.persistence.EntityNotFoundException | SecurityException | IllegalArgumentException ex) {
+C|    throw ex;
+C|} catch (Exception ex) {
+C|    throw new RuntimeException("年級更新失敗：發生未預期錯誤。id=" + id, ex);
+C|}
+END
+P|`GlobalExceptionHandler` 對一般 `IllegalArgumentException` 回 400、`SecurityException` 回 403、`EntityNotFoundException` 回 404，未預期錯誤才使用 500。修改的重點在於錯誤語意與傳遞方式，不影響原本的資料欄位與業務計算。
+H3|防止前端表單重複提交
+P|資料新增與修改需要等待 HTTP 回應；若儲存函式在前一筆請求尚未完成時再次執行，可能重複送出。`student-form-page.component.ts` 的 `submit()` 在處理輸入前先檢查 `isLoading()`，提交後再使用 `finalize()` 恢復狀態。
+CODE|student-form-page.component.ts 原始碼節錄
+C|protected submit(): void {
+C|  if (!this.canEdit() || this.isLoading()) return;
+C|
+C|  this.errorMessage.set('');
+C|  this.form.markAllAsTouched();
+C|  this.contactArray.controls.forEach((group) => group.markAllAsTouched());
+C|
+C|  const missingFields = this.collectMissingFieldLabels();
+C|
+C|  if (missingFields.length > 0) {
+C|    this.errorMessage.set(`請先完成以下必填欄位：${missingFields.join('、')}`);
+C|    return;
+C|  }
+C|
+C|  const body = this.toUpsertBody();
+C|  const m = this.mode();
+C|  const id = this.studentId();
+C|
+C|  this.isLoading.set(true);
+C|
+C|  const req$ =
+C|    m === 'create'
+C|      ? this.api.createStudent(body)
+C|      : id
+C|        ? this.api.updateStudent(id, body)
+C|        : of({ ok: false, message: 'MISSING_ID', data: null });
+C|
+C|  req$.pipe(finalize(() => this.isLoading.set(false))).subscribe((res) => {
+C|    if (!res.ok) {
+C|      this.errorMessage.set(this.toUserMessage(res.message) || '儲存失敗，請稍後再試。');
+C|      return;
+C|    }
+C|
+C|    void this.router.navigate(['/students'], {
+C|      queryParams: { result: m === 'create' ? 'created' : 'updated' },
+C|    });
+C|  });
+C|}
+END
+P|教師表單採相近做法，繳費單表單則使用 `isSubmitting()`。團隊只增加必要的前端狀態防護，不必修改後端 API 或資料模型。
+H3|修正登入狀態與角色權限更新
+P|Refresh Token API 即使回傳 HTTP 200，若回應資料表示失敗或缺少有效 Access Token，也不能視為成功更新。`auth-session.service.ts` 會檢查回應中的 `status` 與 `accessToken`，更新失敗時呼叫 `redirectToLogin()`。
+P|角色或權杖切換也可能造成非同步競爭：較早發出的前端權限請求，可能在新角色資料載入後才回傳。`frontend-access.service.ts` 在更新權限集合前確認回應所屬的 Access Token 與目前 Token 相同。
+CODE|frontend-access.service.ts 原始碼節錄
+C|tap((access) => {
+C|  if (this.authSession.getAccessToken() === accessToken) {
+C|    this.accessState.set(access);
+C|  }
+C|}),
+END
+P|此外，前端權限服務會在登入狀態變動時清除舊快取。這種做法降低角色切換後顯示舊選單的可能性，後端仍須執行實際 API 授權。
+H3|補強教師值班出席的分部資料限制
+P|在教師值班出席紀錄中，即使使用者可以更新指定值班，也不代表可以加入任意分部的學生。團隊依後端分部資料範圍設計，於 `TutorDutyService.updateAttendance()` 處理學生時呼叫 `findStudentInScope()`，並把可管理分部一併加入 Repository 查詢條件。
+CODE|TutorDutyService.java 原始碼節錄
+C|private Student findStudentInScope(UUID studentId, Set<UUID> manageableDeptIds) {
+C|    return studentRepository.findByIdAndDeptIdIn(studentId, manageableDeptIds)
+C|        .orElseThrow(() -> new SecurityException("無權限存取此學生資料。id=" + studentId));
+C|}
+END
+P|這項調整不只確認學生 ID 存在，也檢查該學生是否位於可管理的分部集合。共用分部服務提供授權範圍，具體業務 Service 則負責落實至資料存取條件。
+H3|AI 修改建議與團隊整合成果
+LBL|AI 建議、團隊整合與成果
+P|上述案例以程式開發修正為主，並非重新設計整個系統。團隊採納 AI 提出的可行方法後，依現有 Angular 元件、Service、Repository、權限註記及例外處理方式稍作調整，使修正集中在必要位置，不改變已確認的課程額度、分部授權與核心帳務規則。
+TBL|修改案例相關項目對照
+R|修改案例¦核心程式¦最終處理結果
+R|學生選單無資料¦`studentSelectionEmptyMessage()`¦明確中文提示，保留後端資格限制
+R|模板部分建立¦`TemplateCourseGenerationService.preview()`¦分為未建立、部分建立、已建立
+R|錯誤狀態¦`GradeService`、`GlobalExceptionHandler`¦已知例外保留 400／403／404 語意
+R|表單重送¦`StudentFormPage.submit()`¦儲存前檢查處理中狀態
+R|舊權限回應¦`FrontendAccessService.load()`¦只採用符合目前 Token 的回應
+R|跨分部學生¦`TutorDutyService.findStudentInScope()`¦以學生 ID 與分部範圍共同查詢
+END
+P|可對照的專案修正來源包括 2026 年 9 月 24 日課程建立流程修正紀錄、`docs/quality/logic-audit.md`，以及 `docs/superpowers/specs/2026-09-23-security-and-logic-audit-design.md`。這些資料說明程式修改問題及對應方向；個別 AI 原始對話未完整保存的部分，已於本文開篇標明其非逐字紀錄。
+LBL|階段成果
+P|AI 在本階段協助釐清課程選單、模板狀態、例外處理、重複提交、登入權限及分部資料限制等問題。團隊採納可行的局部修正方法，再依專案現有模組做必要調整，使程式錯誤處理與操作流程更符合原本業務需求。此階段呈現 AI 的另一項價值：除初稿生成外，也能輔助理解既有程式並提出具體的修改路徑。
