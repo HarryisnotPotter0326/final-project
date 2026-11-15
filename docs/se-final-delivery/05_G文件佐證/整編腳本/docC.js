@@ -89,7 +89,7 @@ d.fig('auth', '登入與 Access Token 刷新循序圖', 'C06_auth_login_refresh.
 d.portrait();
 d.table('sec', '安全機制設計表', [{ h: '面向', w: 1.6 }, { h: '設計', w: 6 }, { h: '實作與參數', w: 3 }], [
   ['網路存取', '第一層：伺服器不對網際網路公開，只有經核准加入補習班 Tailscale 網路之受信任裝置可以連線，存取規則只開放 HTTPS（443）；以下各列為第二層之應用程式控制', '部署規劃（Tailscale，非程式碼）'],
-  ['帳號', '不開放註冊；帳號由總部新增助理建立並指定角色與分部；忘記密碼由總部重設', 'UserService；POST /api/users'],
+  ['帳號', '不開放註冊；帳號由總部新增助理建立並指定角色與分部', 'UserService；POST /api/users'],
   ['驗證', 'Access Token 15 分鐘、Refresh Token 7 天；Refresh Token 存 Redis 並以 HttpOnly、SameSite=Strict Cookie 傳遞，刷新時輪替；密碼 BCrypt', 'JwtUtils、AuthService、SecurityConfig、ApiAuthenticationEntryPoint（未認證回 401）'],
   ['登入保護', '15 分鐘內失敗 5 次暫時鎖定；圖形驗證碼已實作但預設關閉', 'app.auth.login-fail-max、captcha-enabled: false'],
   ['授權', '權限代碼比對與分部範圍切面；無可管理分部即拒絕；頁面依 frontend_route_access_rule 開放', 'PermissionAspect、DeptScopeAspect、FrontendRouteAccessService'],

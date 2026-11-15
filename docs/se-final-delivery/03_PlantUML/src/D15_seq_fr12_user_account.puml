@@ -32,7 +32,7 @@ alt 新增助理
   S -> M : toViewModal(saved)
   S --> C : UserViewModal
   deactivate S
-else 修改助理（含重設密碼）
+else 修改助理
   P -> P : update()
   P -> API : update(id, body)
   API -> C : PUT /api/users/{id}

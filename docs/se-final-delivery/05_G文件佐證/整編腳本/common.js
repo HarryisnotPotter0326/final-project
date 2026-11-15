@@ -27,7 +27,7 @@ const base = (code, title, titleEn, extraInfo = [], rev = '') => ({
 const FR = [
   // 1 帳號與權限
   { id: 'FR-1.1', m: 1, name: '登入與登出', actor: '行政人員', desc: '帳號密碼登入取得 Access Token（15 分鐘）與 Refresh Token（7 天，HttpOnly Cookie）；Access Token 過期時前端自動刷新並重送；15 分鐘內失敗 5 次即暫時鎖定。', fe: '/login', be: 'POST /api/auth/login、/refresh、/logout', impl: 'AuthController、AuthService、JwtUtils；auth.interceptor.ts、AuthSessionService', tests: 'auth-api.service.spec、auth-session.service.spec、auth.interceptor.spec（已執行）', uc: '' },
-  { id: 'FR-1.2', m: 1, name: '帳號建立與密碼重設', actor: '總部管理者（業務分工）', desc: '系統不開放自行註冊；帳號由「助理管理」新增，設定姓名、帳號、密碼、角色、所屬分部與狀態；忘記密碼時於修改助理頁重設，停用帳號改狀態。', fe: '/assistants/new、/assistants/:id/edit', be: 'POST /api/users、PUT /api/users/{id}', impl: 'UserController、UserService', tests: '無對應自動化測試', uc: '' },
+  { id: 'FR-1.2', m: 1, name: '帳號建立與管理', actor: '總部管理者（業務分工）', desc: '系統不開放自行註冊；帳號由「助理管理」新增，設定姓名、帳號、密碼、角色、所屬分部與狀態；可修改助理資料，停用帳號時修改狀態。', fe: '/assistants/new、/assistants/:id/edit', be: 'POST /api/users、PUT /api/users/{id}', impl: 'UserController、UserService', tests: '無對應自動化測試', uc: '' },
   { id: 'FR-1.3', m: 1, name: '頁面存取控管', actor: '系統', desc: '「系統管理員」角色開放全部頁面；其他角色依 frontend_route_access_rule 之分部與角色設定開放，未設定者僅見首頁；學年轉換頁以 headquartersGuard 限總部。', fe: 'authGuard、headquartersGuard', be: 'GET /api/frontend-route-access', impl: 'FrontendRouteAccessService；FrontendAccessService', tests: 'frontend-access.service.spec（已執行）', uc: '' },
   { id: 'FR-1.4', m: 1, name: 'API 權限與分部範圍', actor: '系統', desc: '每支業務 API 以 @RequirePermission 檢查權限代碼；持有分部資料者以 @DeptRequire 解析可管理分部（含 dept_closure 下層），權限缺失時預設拒絕。', fe: '—', be: '全部業務 Controller', impl: 'PermissionAspect、DeptScopeAspect、DeptScopeService', tests: 'PermissionAspectTest、TutorDutyServiceScopeTest（已執行）', uc: '' },
   // 2 主檔維護
@@ -79,7 +79,7 @@ const BX = [
   ['BX-07', '課程提醒訊息', 'GET /api/template/curriculum/alert-message', '前端未使用'],
   ['BX-08', '繳費統計', 'GET /api/bills/stat', 'api.config.ts 已定義但未使用'],
   ['BX-09', '登入圖形驗證碼', 'GET /api/auth/captcha', '後端預設關閉（captcha-enabled: false），前端未顯示'],
-  ['BX-10', '忘記密碼（Email 驗證碼）', 'GET /api/auth/password/change/code、POST /api/auth/password/change', '/forgot-password 頁面保留，但登入頁入口已註解移除；改由總部重設密碼'],
+  ['BX-10', '忘記密碼（Email 驗證碼）與變更密碼', 'GET /api/auth/password/change/code、POST /api/auth/password/change、PATCH /api/users/password', '/forgot-password 頁面保留，但登入頁入口已註解移除，前端無使用入口'],
   ['BX-11', '老師授課紀錄', '—', '/teachers/:id/teaching-records 為空白頁'],
 ];
 

@@ -31,7 +31,6 @@ class UserService {
   +create(request)
   +update(id, request)
   +delete(id)
-  +resetPassword(...)
   +addUserRole(...)
   +addUserDept(...)
 }
@@ -112,6 +111,6 @@ note bottom of AuthService
   驗證碼預設關閉、忘記密碼入口已移除，前端目前未使用。
 end note
 note bottom of UserService
-  另有 switchCurrentRole()（身份切換），前端目前無使用入口。
+  另有 switchCurrentRole()（身份切換）與 resetPassword()（變更密碼），前端目前無使用入口。
 end note
 @enduml
