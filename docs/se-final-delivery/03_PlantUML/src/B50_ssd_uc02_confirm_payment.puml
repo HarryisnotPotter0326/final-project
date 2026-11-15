@@ -14,7 +14,9 @@ participant "服務層\n«BillService.java»" as SVC
 participant "資料存取\n«BillRepository、\nBillHistoryRepository»" as REPO
 database "資料庫\n«bill、\nbill_history、\nstudent_course_balance、\nstudent_class_balance_ledger»" as DB
 == 列印收據（主要流程） ==
-A -> UI : 1. 於繳費儀表板勾選繳費單，按「列印收據」
+A -> UI : 4. 勾選已收款之繳費單，點選「批次列印」
+UI --> A : 開啟「列印檔案」視窗
+A -> UI : 5. 點選「列印收據」
 activate UI
 UI -> HC : POST /api/bills/file/reciepts {idList}
 activate HC
@@ -34,13 +36,13 @@ else 通過
     UI --> A : 顯示錯誤訊息
   else 有選取繳費單
     loop 每張繳費單
-      SVC -> REPO : 2. findByIdAndStudentDeptIdIn(id, deptIds)
+      SVC -> REPO : 6. findByIdAndStudentDeptIdIn(id, deptIds)
       REPO -> DB : SELECT bill（限可管理分部）
       DB --> REPO : 繳費單
       REPO --> SVC : bill（不在範圍內則拒絕存取）
     end
     SVC -> SVC : 依收據範本產生 Excel（Apache POI）
-    SVC -> SVC : 3. markBillsPaidAfterReceiptExport(bills)
+    SVC -> SVC : 6. markBillsPaidAfterReceiptExport(bills)
     loop 每張狀態非「已繳費」之繳費單
       SVC -> REPO : save(bill)
       REPO -> DB : UPDATE bill SET status＝已繳費、payment_time＝現在
@@ -53,14 +55,14 @@ else 通過
     deactivate SVC
     API --> HC : 200 OK（Excel 附件）
     HC --> UI : Blob
-    UI --> A : 4. 下載收據；儀表板顯示「已繳費」
+    UI --> A : 7. 下載收據，關閉「列印檔案」視窗並清除選取
   end
 end
 deactivate API
 deactivate HC
 deactivate UI
-== 修改繳費狀態（替代流程 1a） ==
-A -> UI2 : 1a. 於修改繳費單頁將狀態改為「已繳費」並儲存
+== 修改繳費狀態（替代流程 3） ==
+A -> UI2 : 替代 3. 於修改繳費單頁將「繳費狀態」改為「已繳費」並點選「儲存」
 activate UI2
 UI2 -> HC : PUT /api/bills/{id}
 activate HC

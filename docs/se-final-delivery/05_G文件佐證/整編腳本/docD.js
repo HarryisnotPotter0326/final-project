@@ -174,7 +174,7 @@ const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '�
 ];
 UCS.forEach(([id, name, f1, f2, impl], i) => {
   d.h2(`${id} ${name}`);
-  d.p(`使用案例圖與使用案例規格見 {{xref:B:ucc${id.slice(3)}}} 與 {{xref:B:${UC[i].b}}}，系統循序圖見 {{xref:B:ssd${i + 1}}}。`);
+  d.p(`使用案例圖見 {{xref:B:ucc${id.slice(3)}}}；使用案例描述、系統畫面（{{xref:B:scr${id.slice(3)}}}）與資料元素（{{xref:B:de${id.slice(3)}}}）見 B 文件第 3.2.${i + 1} 節；系統循序圖見 {{xref:B:ssd${i + 1}}}。`);
   d.h3('情境表');
   d.table(`sc${i + 1}`, `${id} ${name}情境表`, [{ h: '#', w: 0.5 }, { h: '主詞', w: 3 }, { h: '動作', w: 3 }, { h: '其他資料／物件', w: 2.6 }, { h: '受詞', w: 3 }], SCEN[id], { fontSize: 17 });
   d.landscape();

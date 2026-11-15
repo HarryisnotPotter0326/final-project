@@ -46,6 +46,8 @@ class Doc {
   // 引用框：Prompt 原文等需與內文區隔之文字
   quote(t) { this.blocks.push({ type: 'quote', text: t }); return this; }
   note(t) { this.blocks.push({ type: 'note', text: t }); return this; }
+  // 敘述式項目（老師範例「■ 項目：內容」）：content 為字串或字串陣列，第二行起以懸掛縮排對齊內容
+  field(label, content, o = {}) { this.blocks.push({ type: 'field', label, content, o }); return this; }
   landscape() { this.blocks.push({ type: 'orient', value: 'landscape' }); return this; }
   portrait() { this.blocks.push({ type: 'orient', value: 'portrait' }); return this; }
   pageBreak() { this.blocks.push({ type: 'pb' }); return this; }
@@ -230,7 +232,7 @@ function codeBlock(doc, b, orient) {
 }
 
 function figure(doc, b, orient) {
-  const file = path.join(PNG_DIR, b.file);
+  const file = path.join(b.o.dir || PNG_DIR, b.file);
   const { w, h } = pngSize(file);
   const maxWcm = b.o.maxWcm || (orient === 'landscape' ? 25.0 : 15.9);
   const maxHcm = b.o.maxHcm || (orient === 'landscape' ? 14.2 : 20.5);
@@ -239,11 +241,37 @@ function figure(doc, b, orient) {
   const img = new Paragraph({
     alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 0, line: 240 },
     children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: wpx, height: hpx },
-      altText: { title: b.caption, description: `${b.label} ${b.caption}（PlantUML 原始檔：${b.file.replace('.png', '.puml')}）`, name: b.file } })],
+      altText: { title: b.caption, description: b.o.dir ? `${b.label} ${b.caption}（系統畫面截圖：${b.file}）` : `${b.label} ${b.caption}（PlantUML 原始檔：${b.file.replace('.png', '.puml')}）`, name: b.file } })],
   });
   const out = [img, captionPara(b)];
   if (b.o.note) out.push(new Paragraph({ style: 'TableNote', alignment: AlignmentType.CENTER, children: inline(doc, b.o.note, { size: 18 }) }));
   return out;
+}
+
+// 「■　項目：」後以定位點對齊內容；編號行（1. 2. 或 3a、*a）之續行再縮排一個編號寬
+function fieldParas(doc, b) {
+  const lines = (Array.isArray(b.content) ? b.content : [b.content]).filter((t) => t !== undefined && t !== null);
+  if (!lines.length) lines.push('');
+  const hang = (b.label.length + 3) * 240; // ■、全形空白、冒號與項目名稱各占一個全形字寬（12 pt = 240 twips）
+  const NUMW = 400;
+  const itemRe = /^(\d+\.|\d+[a-z]\s|\*[a-z]\s)/;
+  return lines.map((t, i) => {
+    const m = itemRe.exec(t);
+    const body = m ? t.slice(m[0].length).replace(/^\s+/, '') : t;
+    const left = hang + (m ? NUMW : 0);
+    const runs = [];
+    if (i === 0) runs.push(new TextRun({ text: `■　${b.label}：`, font: FONT }), new TextRun({ children: [new d.Tab()], font: FONT }));
+    if (m) runs.push(new TextRun({ text: m[0].trim(), font: FONT }), new TextRun({ children: [new d.Tab()], font: FONT }));
+    runs.push(...inline(doc, body));
+    const tabStops = [{ type: d.TabStopType.LEFT, position: hang }];
+    if (m) tabStops.push({ type: d.TabStopType.LEFT, position: hang + NUMW });
+    return new Paragraph({
+      indent: i === 0 ? { left, hanging: left } : { left, hanging: m ? NUMW : 0 },
+      tabStops, keepNext: i < lines.length - 1 || !!b.o.keepNext, keepLines: true, alignment: AlignmentType.LEFT,
+      spacing: { before: i === 0 ? 120 : 0, after: i === lines.length - 1 ? 40 : 0, line: 360 },
+      children: runs,
+    });
+  });
 }
 
 function listParas(doc, b) {
@@ -333,6 +361,7 @@ async function build(doc, outFile) {
     else if (b.type === 'quote') children.push(new Paragraph({ style: 'PromptQuote', children: inline(doc, b.text, { size: 22 }) }));
     else if (b.type === 'code') children.push(...codeBlock(doc, b, orient));
     else if (b.type === 'list') children.push(...listParas(doc, b));
+    else if (b.type === 'field') children.push(...fieldParas(doc, b));
     else if (b.type === 'table') children.push(...table3(doc, b, orient));
     else if (b.type === 'fig') children.push(...figure(doc, b, orient));
     else if (b.type === 'pb') children.push(new Paragraph({ children: [new d.PageBreak()] }));

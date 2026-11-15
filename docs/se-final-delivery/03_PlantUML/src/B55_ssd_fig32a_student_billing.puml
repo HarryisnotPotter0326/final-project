@@ -1,0 +1,88 @@
+@startuml B55_ssd_fig32a_student_billing
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as BR
+participant "前端頁面\n«student-form-page、\nstudent-bill-form-page、\npayment-dashboard-page»" as UI
+participant "HTTP 客戶端\n«students-api.service.ts、\nbills-api.service.ts»" as HC
+participant "API 路由\n«StudentController、\nBillController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«StudentService、\nTuitionFeeVersionService、\nBillService、\nStudentCourseBalanceService、\nStudentClassBalanceLedgerService»" as SVC
+database "資料庫\n«student、tuition_fee、\nbill、bill_item、\nbill_history、\nstudent_course_balance、\nstudent_class_balance_ledger»" as DB
+== 學生建檔（FR-4.1） ==
+BR -> UI : 1. 新增學生（年級、學校、分部、聯絡人）
+activate UI
+UI -> HC : POST /api/students
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 STUDENT:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : StudentService.create(request)
+activate SVC
+SVC -> SVC : 確認指定分部位於可管理範圍
+SVC -> SVC : TuitionFeeVersionService.resolveVersionForNewStudent()\n帶入目前適用之學費版本
+SVC -> DB : INSERT student
+SVC --> API : StudentViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 學生
+deactivate HC
+UI --> BR : 回到學生列表
+== 開立繳費單（FR-4.3，細節見 UC-01） ==
+BR -> UI : 2. 新增繳費單，逐列選擇科目、授課方式、週堂數、教師等級與堂數
+UI -> HC : POST /api/bills/fee/tuition（每列試算）
+activate HC
+HC -> API : 試算請求
+activate API
+API -> SVC : calculateTuitionFee(request)
+activate SVC
+SVC -> DB : SELECT tuition_fee（學生之學費版本、年級、授課方式、教師等級）
+SVC --> API : 學費與補充費
+deactivate SVC
+API --> HC : 200 OK
+HC --> UI : 帶入金額
+BR -> UI : 3. 填寫代收款、訂金、額外折扣後送出
+UI -> HC : POST /api/bills
+HC -> API : 建立請求
+API -> AUTH : 檢查 BILL:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : BillService.create(request)
+activate SVC
+SVC -> SVC : calculateTotalFee(bill)
+SVC -> DB : INSERT bill（未繳費，期限為建立後 7 天）、bill_item
+SVC -> DB : snapshotHistory：INSERT bill_history（第 1 版）
+SVC -> SVC : syncForBill(null, bill)：未繳費不計入已購時數
+SVC --> API : BillViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 繳費單
+deactivate HC
+UI --> BR : 顯示建立成功
+== 收款確認（FR-4.5、FR-4.6，細節見 UC-02） ==
+BR -> UI : 4. 收款後於繳費儀表板勾選繳費單，列印收據
+UI -> HC : POST /api/bills/file/reciepts {idList}
+activate HC
+HC -> API : 匯出請求
+activate API
+API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : exportReceiptFile(idList)
+activate SVC
+SVC -> SVC : 依收據範本產生 Excel
+SVC -> SVC : markBillsPaidAfterReceiptExport(bills)
+SVC -> DB : UPDATE bill（已繳費、繳費時間）；INSERT bill_history
+SVC -> DB : 重算 student_course_balance（已購時數增加）；\nINSERT student_class_balance_ledger（BILL）
+SVC --> API : 收據檔案
+deactivate SVC
+API --> HC : 200（Excel）
+deactivate API
+HC --> UI : 下載收據
+deactivate HC
+UI --> BR : 儀表板顯示已繳費，學生可供排課
+deactivate UI
+@enduml

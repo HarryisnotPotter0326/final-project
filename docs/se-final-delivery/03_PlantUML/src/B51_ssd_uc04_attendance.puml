@@ -12,9 +12,9 @@ participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as
 participant "服務層\n«CourseService、\nStudentClassBalanceLedgerService、\nStudentCourseBalanceService»" as SVC
 database "資料庫\n«course、\ncourse_attend、\nstudent_class_balance_ledger、\nstudent_course_balance»" as DB
 == 開啟課程 ==
-A -> UI : 於行事曆點選課程
+A -> UI : 2. 於行事曆點選課程
 activate UI
-UI -> HC : 1. GET /api/course/{id}
+UI -> HC : 2. GET /api/course/{id}
 activate HC
 HC -> API : 查詢課程（COURSE:READ）
 activate API
@@ -28,9 +28,11 @@ API --> HC : 200 OK
 deactivate API
 HC --> UI : 課程
 deactivate HC
-UI --> A : 顯示課程視窗與點名表
+UI --> A : 顯示「查看課程」視窗
+A -> UI : 3. 點選「點名」
+UI --> A : 開啟「課程點名」視窗
 == 點名 ==
-A -> UI : 填寫各人出席狀況與時數，按「儲存」
+A -> UI : 4. 選擇各人出席狀況並填寫時數，點選「儲存」
 UI -> HC : PUT /api/course/attendance\n{courseId, items[type, personId, status, hours]}
 activate HC
 HC -> API : 點名請求（Authorization: Bearer）
@@ -41,7 +43,7 @@ API -> SVC : updateAttendance(request)
 activate SVC
 SVC -> DB : SELECT course、course_attend WHERE course_id
 DB --> SVC : 課程與出席紀錄
-loop 2. 逐筆驗證（全部通過才套用）
+loop 5. 逐筆驗證（全部通過才套用）
   alt 時數為負或超過課程長度
     SVC --> API : 400「點名時數不可超過課程長度」
     API --> UI : 錯誤回應（經 HTTP 客戶端）
@@ -56,7 +58,7 @@ loop 2. 逐筆驗證（全部通過才套用）
     UI --> A : 顯示錯誤訊息
   end
 end
-loop 3. 套用每筆點名
+loop 5. 套用每筆點名
   alt 學生
     SVC -> SVC : 已登錄時數＝點名時數；時數 > 0 視為已點名
     SVC -> DB : INSERT student_class_balance_ledger（COURSE_ATTEND）
@@ -64,7 +66,7 @@ loop 3. 套用每筆點名
     SVC -> SVC : 已登錄時數＝0
   end
 end
-SVC -> DB : 4. UPDATE course_attend
+SVC -> DB : 6. UPDATE course_attend
 SVC -> DB : 重算 student_course_balance（每位學生一次，已消耗時數）
 SVC -> SVC : 交易提交（任一驗證失敗則不寫入任何資料）
 SVC --> API : List<CourseAttendViewModal>
@@ -73,6 +75,6 @@ API --> HC : 200 OK
 deactivate API
 HC --> UI : 點名結果
 deactivate HC
-UI --> A : 更新課程視窗
+UI --> A : 6. 回到「查看課程」視窗
 deactivate UI
 @enduml

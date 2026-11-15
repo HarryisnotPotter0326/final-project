@@ -13,7 +13,7 @@ participant "服務層\n«BillService.java»" as SVC
 participant "資料存取\n«BillRepository、\nBillHistoryRepository»" as REPO
 database "資料庫\n«student、\ntuition_fee、\nbill、\nbill_item、\nbill_history、\nstudent_course_balance»" as DB
 == 載入開單表單 ==
-A -> UI : 1. 於學生繳費單列表點選「新增繳費單」
+A -> UI : 2. 於學生繳費單頁點選「新增繳費單」
 activate UI
 UI -> HC : GET /api/students/{id}、/api/subjects/selections、\n/api/teaching-methods/selections、/api/numbers-of-week/selections、\n/api/teacher-levels/selections
 activate HC
@@ -22,8 +22,8 @@ deactivate HC
 UI --> A : 顯示學生、年級與明細欄位
 == 逐列試算學費 ==
 loop 每一列明細
-  A -> UI : 2. 選定科目、授課方式、週堂數、教師等級與堂數
-  UI -> HC : 3. POST /api/bills/fee/tuition
+  A -> UI : 3. 選擇科目、教學方式、周回數、師資別並輸入購買堂數
+  UI -> HC : 4. POST /api/bills/fee/tuition
   activate HC
   HC -> API : 試算請求（Authorization: Bearer）
   activate API
@@ -51,7 +51,7 @@ loop 每一列明細
   end
 end
 == 送出繳費單 ==
-A -> UI : 4. 填寫代收款、訂金、額外折扣與備註後按「儲存」
+A -> UI : 6. 輸入代繳費、已付訂金、折扣與備註後點選「儲存」
 UI -> HC : POST /api/bills\n{studentId, billItems, proxyPayment, depositPaid, addtionalTakeOff, comment}
 activate HC
 HC -> API : 建立請求
@@ -67,7 +67,7 @@ else 欄位正確
     API --> UI : 錯誤回應（經 HTTP 客戶端）
     UI --> A : 顯示錯誤訊息
   else 通過
-    API -> SVC : 5. create(request)
+    API -> SVC : 7. create(request)
     activate SVC
     SVC -> SVC : calculateTotalFee(bill)\n總額＝Σ(學費＋補充費)＋代收款−訂金−額外折扣
     SVC -> REPO : save(bill)
@@ -75,7 +75,7 @@ else 欄位正確
     REPO -> DB : INSERT bill（未繳費；繳費期限＝建立時間＋7 天）、bill_item
     DB --> REPO : 寫入成功
     deactivate REPO
-    SVC -> REPO : 6. save(history)
+    SVC -> REPO : 7. save(history)
     activate REPO
     REPO -> DB : INSERT bill_history（第 1 版快照）
     deactivate REPO
@@ -85,7 +85,7 @@ else 欄位正確
     deactivate SVC
     API --> HC : 200 OK
     HC --> UI : 繳費單
-    UI --> A : 7. 顯示建立成功並回到繳費單列表
+    UI --> A : 7. 回到學生繳費單頁
   end
 end
 deactivate API

@@ -11,7 +11,7 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
   },
   {
     key: 'party-maintenance',
-    label: '主黨維護',
+    label: '主檔維護',
     icon: 'pi pi-building-columns',
     defaultExpanded: true,
     children: [

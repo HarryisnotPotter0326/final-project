@@ -1,0 +1,127 @@
+@startuml B57_ssd_fig33a_notification
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as HQ
+actor "分部行政人員" as BR
+participant "前端頁面\n«home-page、\npayment-dashboard-page、\ndepartment-notification-\ninbox-page»" as UI
+participant "HTTP 客戶端\n«statistics-api.service.ts、\nbills-api.service.ts»" as HC
+participant "API 路由\n«StatisticController、\nBillController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«StatisticService、\nBillService、\nBillDepartmentNotificationService»" as SVC
+database "資料庫\n«student、bill、\nbill_department_notification、\nmaster_data»" as DB
+== 首頁營運統計（FR-7.1） ==
+HQ -> UI : 1. 登入後開啟首頁
+activate UI
+UI -> HC : GET /api/statistic
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 STATISTIC:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : StatisticService.get()
+activate SVC
+SVC -> DB : SELECT bill（本月已繳費收入、已繳費與未繳費筆數）
+SVC -> DB : SELECT student（本月新進、近 12 個月學生數）
+SVC --> API : 本月摘要與 12 個月資料序列
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 統計資料
+deactivate HC
+UI --> HQ : 總部版：統計卡片與折線圖（分部版：待辦統計與常用功能）
+== 繳費儀表板（FR-6.1） ==
+HQ -> UI : 2. 篩選未繳費、即將到期或已到期之繳費單
+UI -> HC : GET /api/bills?status&isExpired&isExpiredSoon&branchNotified…
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 BILL:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : BillService.list(…)
+activate SVC
+SVC -> DB : SELECT bill（可管理分部；即將到期＝未繳費且期限在 3 天內）
+SVC --> API : 分頁結果
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 繳費單列表
+deactivate HC
+UI --> HQ : 顯示篩選結果
+== 通知分部（FR-6.3） ==
+HQ -> UI : 3. 勾選繳費單，投遞給所屬分部
+UI -> HC : POST /api/bills/message/department {idList}
+activate HC
+HC -> API : 投遞請求
+activate API
+API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : BillDepartmentNotificationService.deliver(idList)
+activate SVC
+alt 目前角色之分部不含總部
+  SVC --> API : 403「只有總部可以投遞分部通知。」
+else 總部
+  SVC -> DB : INSERT bill_department_notification（已投遞、投遞時間、投遞者）
+  SVC -> DB : UPDATE bill SET branch_notified = true
+  SVC --> API : 完成
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> HQ : 顯示已通知分部
+== 分部收件匣（FR-6.4） ==
+BR -> UI : 4. 開啟分部繳費通知收件匣
+UI -> HC : GET /api/bills/message/department/inbox
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 BILL:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : BillDepartmentNotificationService.inbox()
+activate SVC
+SVC -> DB : SELECT bill_department_notification（可管理分部）
+SVC --> API : 通知列表
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 通知
+deactivate HC
+UI --> BR : 顯示通知文字、投遞時間與繳費單入口
+== 家長通知（FR-6.2） ==
+BR -> UI : 5. 於儀表板產生家長繳費訊息並通知家長
+UI -> HC : GET /api/bills/{id}/message/parents
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> SVC : BillService.getParentPaymentMessage(id)
+activate SVC
+SVC -> DB : SELECT master_data（PARENT_PAYMENT_MESSAGE 範本）、bill
+SVC --> API : 訊息文字
+deactivate SVC
+API --> HC : 200 OK
+HC --> UI : 訊息（由行政人員自行傳送給家長，系統不串接訊息服務）
+UI -> HC : POST /api/bills/message/parents {idList}
+HC -> API : 標記請求
+API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : BillService.markParentMessageSent(idList)
+activate SVC
+SVC -> SVC : requireBranchNotified(bill)
+alt 尚未通知分部
+  SVC --> API : 400「繳費單尚未通知分部，無法通知家長。」
+else 已通知分部
+  SVC -> DB : UPDATE bill SET parent_notified = true
+  SVC --> API : 完成
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 顯示已通知家長或錯誤訊息
+deactivate UI
+@enduml

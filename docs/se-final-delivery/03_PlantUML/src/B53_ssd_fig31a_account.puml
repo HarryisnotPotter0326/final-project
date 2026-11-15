@@ -1,0 +1,95 @@
+@startuml B53_ssd_fig31a_account
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as HQ
+participant "前端頁面\n«login.component.ts、\ndepartment-form-page.component.ts、\nassistant-form-page.component.ts»" as UI
+participant "HTTP 客戶端\n«auth-api.service.ts、\nusers-api.service.ts»" as HC
+participant "API 路由\n«AuthController、\nFrontendRouteAccessController、\nDeptController、UserController»" as API
+participant "權限與分部範圍\n«JwtAuthenticationFilter、\nPermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«AuthService、\nDeptService、UserService»" as SVC
+database "Redis\n«登入失敗次數、\nRefresh Token»" as RD
+database "資料庫\n«user、\nuser_role_dept、\ndept、\ndept_closure»" as DB
+== 登入與載入可用頁面（FR-1.1、FR-1.3） ==
+HQ -> UI : 1. 輸入帳號密碼登入
+activate UI
+UI -> HC : POST /api/auth/login {account, password}
+activate HC
+HC -> API : 登入請求
+activate API
+API -> SVC : login(request)
+activate SVC
+SVC -> RD : isLoginLocked(account)
+SVC -> DB : SELECT user WHERE account
+SVC -> SVC : PasswordHasher.matches(密碼, BCrypt 雜湊)
+alt 失敗次數過多、帳號停用或密碼錯誤
+  SVC -> RD : 失敗次數加 1（15 分鐘內 5 次即暫時鎖定）
+  SVC --> API : 401「帳號或密碼錯誤。」
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> HQ : 顯示錯誤訊息
+else 驗證通過
+  SVC -> RD : 保存 Refresh Token
+  SVC --> API : Access Token、Refresh Token
+  API --> HC : 200（Refresh Token 以 HttpOnly Cookie 傳回）
+  HC --> UI : 保存 Access Token
+  UI -> HC : GET /api/frontend-route-access
+  HC -> API : 帶 Authorization: Bearer
+  API --> HC : 目前角色可用之頁面
+  HC --> UI : 介面存取設定
+  UI --> HQ : 依角色顯示選單與首頁
+end
+deactivate SVC
+deactivate API
+deactivate HC
+== 建立分部（FR-2.1） ==
+HQ -> UI : 2. 新增分部，選擇上層分部
+UI -> HC : POST /api/depts {name, parentId, …}
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : JWT 驗證；檢查 DEPT:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> SVC : validateManageableParent(parentId)
+alt 未指定上層分部
+  SVC --> API : 400「建立分部時必須指定上層分部。」
+else 上層分部不在可管理範圍
+  SVC --> API : 403「無權在指定的上層分部下建立分部。」
+else 通過
+  SVC -> DB : INSERT dept
+  SVC -> SVC : createClosure(deptId, parentId)
+  SVC -> DB : INSERT dept_closure（自身距離 0，各祖先距離加 1）
+  SVC --> API : DeptViewModal
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> HQ : 分部列表更新或顯示錯誤
+== 建立助理帳號（FR-1.2） ==
+HQ -> UI : 3. 於助理管理新增帳號，指定角色與所屬分部
+UI -> HC : POST /api/users {name, account, password, roleId, deptIds}
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 USER:CREATE
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> SVC : ensureRoleExists(roleId)、ensureDeptsExist(deptIds)
+SVC -> SVC : PasswordHasher.hash(password)
+SVC -> DB : INSERT user（密碼為 BCrypt 雜湊）
+SVC -> DB : INSERT user_role_dept（使用者 × 角色 × 分部）
+SVC --> API : UserViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 帳號
+deactivate HC
+UI --> HQ : 回到助理列表
+deactivate UI
+@enduml

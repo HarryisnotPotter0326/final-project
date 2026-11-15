@@ -12,7 +12,7 @@ participant "權限檢查\n«PermissionAspect»" as AUTH
 participant "服務層\n«SemesterTransferService.java»" as SVC
 database "資料庫\n«grade、\nstudent、\nsemester_transfer_history»" as DB
 == 載入學年轉換頁 ==
-A -> UI : 進入學年轉換設定頁（headquartersGuard 限總部）
+A -> UI : 1. 點選「系統設定」→「學年轉換設定」（headquartersGuard 限總部）
 activate UI
 UI -> HC : GET /api/semester-transfer
 activate HC
@@ -27,9 +27,11 @@ API --> HC : 200 OK
 deactivate API
 HC --> UI : 狀態
 deactivate HC
-UI --> A : 顯示升級規則、影響人數與執行紀錄
+UI --> A : 2. 顯示升級規則、影響人數與執行紀錄
 == 手動執行轉換 ==
-A -> UI : 確認後按「立即執行轉換」
+A -> UI : 3. 確認後點選「立即執行轉換」
+UI --> A : 開啟「確認執行學年轉換」視窗
+A -> UI : 4. 點選「確認執行」
 UI -> HC : POST /api/semester-transfer/trigger
 activate HC
 HC -> API : 執行請求（Authorization: Bearer）
@@ -38,28 +40,28 @@ API -> AUTH : 檢查 SEMESTER_TRANSFER:TRIGGER
 AUTH --> API : 通過
 API -> SVC : triggerManually()
 activate SVC
-SVC -> SVC : 1. requireHeadquarters()
+SVC -> SVC : 5. requireHeadquarters()
 alt 目前分部範圍不含總部
   SVC --> API : 403「學年轉換僅限總部操作。」
   API --> UI : 錯誤回應（經 HTTP 客戶端）
   UI --> A : 顯示錯誤訊息
 else 總部
-  SVC -> DB : 2. SELECT semester_transfer_history WHERE transfer_year＝今年
+  SVC -> DB : 5. SELECT semester_transfer_history WHERE transfer_year＝今年
   DB --> SVC : 是否已執行
   alt 本年度已執行
     SVC --> API : 400「本年度已執行過學生升級轉換」
     API --> UI : 錯誤回應（經 HTTP 客戶端）
     UI --> A : 顯示錯誤訊息
   else 尚未執行
-    SVC -> DB : 3. SELECT grade（依 order 排序，經 GradeService 快取）
+    SVC -> DB : 5. SELECT grade（依 order 排序，經 GradeService 快取）
     SVC -> SVC : buildNextGradeMap(grades)\n（只對排序連續之年級建立對照）
-    SVC -> DB : 4. SELECT student WHERE grade_id IN（有下一年級者）\nUPDATE student SET grade_id＝下一年級
-    SVC -> DB : 5. INSERT semester_transfer_history（年度、手動、轉換人數）
+    SVC -> DB : 5. SELECT student WHERE grade_id IN（有下一年級者）\nUPDATE student SET grade_id＝下一年級
+    SVC -> DB : 6. INSERT semester_transfer_history（年度、手動、轉換人數）
     SVC --> API : SemesterTransferTriggerViewModal
     deactivate SVC
     API --> HC : 200 OK
     HC --> UI : 執行結果
-    UI --> A : 顯示轉換人數與執行紀錄
+    UI --> A : 6. 顯示轉換完成訊息並重新載入執行紀錄
   end
 end
 deactivate API

@@ -1,0 +1,88 @@
+@startuml B56_ssd_fig32b_course
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as BR
+participant "前端頁面\n«course-template-query-page、\ncourse-schedule-excel-calendar、\nstudent-schedule-excel-calendar»" as UI
+participant "HTTP 客戶端\n«templates-api.service.ts、\ncourse-query-api.service.ts»" as HC
+participant "API 路由\n«TemplateController、\nCourseController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«TemplateCourseGenerationService、\nCourseService、\nStudentCourseBalanceService、\nStudentClassBalanceLedgerService»" as SVC
+database "資料庫\n«template、curriculum、\ncourse、course_attend、\nstudent、\nstudent_course_balance、\nstudent_class_balance_ledger»" as DB
+== 由課表模板批次建立課程（FR-5.1、FR-5.4） ==
+BR -> UI : 5. 選擇模板與日期區間，建立實際課程
+activate UI
+UI -> HC : POST /api/template/{id}/generate {startDate, endDate}
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 TEMPLATE:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : TemplateCourseGenerationService.generate(templateId, startDate, endDate)
+activate SVC
+loop 日期區間內每一週、每一堂模板課程
+  SVC -> DB : existsByCurriculumIdAndDateAndStartTimeAndEndTime(…)
+  alt 該堂課已存在
+    SVC -> SVC : 略過，不重複建立
+  else 尚未建立
+    SVC -> SVC : 依學生 ID 排序鎖定資料列，requireSchedulingHours(…)
+    SVC -> DB : INSERT course；INSERT course_attend（未點名）
+  end
+end
+SVC --> API : 完成
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 各週顯示未建立／部分建立／已建立
+== 新增課程（FR-5.6、FR-5.7，細節見 UC-03） ==
+BR -> UI : 6. 於行事曆或學生課表新增課程，選擇老師與學生
+UI -> HC : POST /api/course
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 COURSE:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : CourseService.create(request)
+activate SVC
+loop 依學生 ID 排序
+  SVC -> DB : SELECT student … FOR UPDATE（鎖定學生資料列）
+  SVC -> SVC : requireSchedulingHours(…)\n可排時數＝已購−已消耗−已預約未點名
+end
+alt 任一學生可排時數不足
+  SVC --> API : 400「已付款課程額度不足：可排 X 小時，需 Y 小時。」
+else 足夠
+  SVC -> DB : INSERT course；INSERT course_attend（老師與學生，未點名）
+  SVC --> API : CourseViewModal
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 行事曆顯示新課程或錯誤訊息
+== 課程點名（FR-5.8，細節見 UC-04） ==
+BR -> UI : 7. 開啟課程，登錄出席狀態與時數
+UI -> HC : PUT /api/course/attendance {courseId, items}
+activate HC
+HC -> API : 點名請求
+activate API
+API -> AUTH : 檢查 COURSE_ATTENDANCE:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : CourseService.updateAttendance(request)
+activate SVC
+SVC -> DB : UPDATE course_attend（出席狀態與時數）
+SVC -> DB : INSERT student_class_balance_ledger（COURSE_ATTEND）
+SVC -> DB : 重算 student_course_balance（已消耗時數）
+SVC --> API : 結果
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 顯示已點名
+deactivate UI
+@enduml
