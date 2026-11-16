@@ -167,7 +167,7 @@ for (const u of UC) {
   d.fig(`ucc${u.id.slice(3)}`, `${u.id} ${u.name}使用案例圖`, ucFile, { maxWcm: Math.min(15.9, ucW * 0.0075), maxHcm: ucH * 0.0075 });
   // 依課程範例：■ 項目：內容；例外流程與關聯需求為本文件另行保留之項目
   const seq = (arr) => arr.map((x, i) => `${i + 1}.${x}`);
-  d.field('填表人', FILLER);
+  // 填表人：使用者於 2026-11-16 在 Word 中刪除，故不再輸出
   d.field('商業流程編號', n.biz);
   d.field('行為者', n.actor);
   d.field('關聯需求', n.fr);

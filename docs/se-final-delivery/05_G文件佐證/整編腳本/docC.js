@@ -121,7 +121,7 @@ d.fig('deploy', '系統部署圖', 'C02_deployment.png');
 d.portrait();
 d.h2('設計決策與理由');
 d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: '理由', w: 3.8 }, { h: '取捨與替代方案', w: 2.6 }, { h: '證據', w: 2 }], [
-  ['Controller-Service-Repository 分層', '業務邏輯與資料存取分離，Service 可在模擬 Repository 下單元測試', '未採 Hexagonal（簡報第 19 頁），因規模與變化頻率不需完整 port／adapter', 'D 文件第 2 章；後端單元測試'],
+  ['Controller-Service-Repository 分層', '業務邏輯與資料存取分離，Service 可在模擬 Repository 下單元測試', '未採 Hexagonal（簡報第 19 頁），因規模與變化頻率不需完整 port／adapter', 'D 文件第 2、5 章；後端單元測試'],
   ['權限與分部範圍以註記＋切面集中處理', '避免每支 API 重複檢查，缺漏時預設拒絕', '切面依賴註記標示正確，需存取矩陣稽核', 'docs/security/endpoint-access-matrix.md'],
   ['排課以學生資料列悲觀鎖', '避免兩位行政人員同時排入最後時數', '鎖定期間同一學生排課需等待', 'StudentRepository.lockById'],
   ['已購時數只計已繳費繳費單', '未收款不得上課，收款確認即生效', '列印收據即標記已繳費，需確保操作者已收款', 'calculateSnapshot'],
