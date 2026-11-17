@@ -1,26 +1,21 @@
 @startuml B47_ucc_uc03
 !include _style.iuml
-left to right direction
 skinparam packageStyle rectangle
-actor "行政人員\n（含助理，依角色權限）" as A0
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #2F3B4C
+skinparam UsecaseFontSize 13
+skinparam ActorFontSize 13
+skinparam RectangleFontSize 15
+skinparam RectangleFontStyle bold
+skinparam ArrowFontSize 11
+left to right direction
+actor "行政人員" as A
 rectangle "中央補習班內部管理系統" {
-  package "4.0 學生與繳費模組" {
-    usecase "FR-4.2 學生課表" as U42
-  }
-  package "5.0 課程管理模組" {
-    usecase "UC-03 新增課程\n（FR-5.6 課程查詢與行事曆）" as UC #FFE7B0;line:B07A1E;line.bold
-    usecase "FR-5.7 排課額度檢查" as U57
-    usecase "FR-5.4 由模板建立課程" as U54
-  }
+  usecase "安排課程" as C #F8A398
+  usecase "檢查排課額度" as I1
+  usecase "拆課" as E1
 }
-A0 --> UC
-A0 --> U42
-UC ..> U57 : <<include>>
-U42 ..> U57 : <<include>>
-U54 ..> U57 : <<include>>
-note bottom of UC
-  前置條件：具 COURSE:CREATE 權限；
-  學生已有該科目與授課方式之已繳費額度。
-  任一學生可排時數不足即不建立課程。
-end note
+A -- C
+C ..> I1 : <<include>>
+C <.. E1 : <<extend>>
 @enduml

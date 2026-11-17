@@ -1,21 +1,21 @@
 @startuml B46_ucc_uc02
 !include _style.iuml
-left to right direction
 skinparam packageStyle rectangle
-actor "行政人員\n（含助理，依角色權限）" as A0
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #2F3B4C
+skinparam UsecaseFontSize 13
+skinparam ActorFontSize 13
+skinparam RectangleFontSize 15
+skinparam RectangleFontStyle bold
+skinparam ArrowFontSize 11
+left to right direction
+actor "行政人員" as A
 rectangle "中央補習班內部管理系統" {
-  package "4.0 學生與繳費模組" {
-    usecase "UC-02 確認收款\n（FR-4.6 收款確認與繳費狀態維護）" as UC #FFE7B0;line:B07A1E;line.bold
-    usecase "FR-4.5 列印繳費單與收據" as U45
-  }
+  usecase "確認收款" as C #F8A398
+  usecase "列印收據並標記已繳費" as G1
+  usecase "修改繳費狀態" as G2
 }
-A0 --> U45
-A0 --> UC
-U45 ..> UC : <<include>>\n列印收據即標記已繳費
-note bottom of UC
-  前置條件：具 BILL:UPDATE 權限；繳費單屬可管理分部。
-  替代流程：於修改繳費單頁將狀態改為已繳費。
-  後置條件：已繳費並寫入繳費時間，
-  已購時數增加，可供排課（UC-03）。
-end note
+A -- C
+C <|-- G1
+C <|-- G2
 @enduml

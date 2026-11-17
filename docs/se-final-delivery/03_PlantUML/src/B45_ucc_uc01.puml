@@ -1,20 +1,21 @@
 @startuml B45_ucc_uc01
 !include _style.iuml
-left to right direction
 skinparam packageStyle rectangle
-actor "行政人員\n（含助理，依角色權限）" as A0
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #2F3B4C
+skinparam UsecaseFontSize 13
+skinparam ActorFontSize 13
+skinparam RectangleFontSize 15
+skinparam RectangleFontStyle bold
+skinparam ArrowFontSize 11
+left to right direction
+actor "行政人員" as A
 rectangle "中央補習班內部管理系統" {
-  package "4.0 學生與繳費模組" {
-    usecase "UC-01 開立繳費單\n（FR-4.3 開立繳費單與學費試算）" as UC #FFE7B0;line:B07A1E;line.bold
-    usecase "FR-4.4 匯入歷史繳費單" as U44
-  }
+  usecase "開立繳費單" as C #F8A398
+  usecase "試算學費" as I1
+  usecase "匯入歷史繳費單" as E1
 }
-A0 --> UC
-U44 .> UC : <<extend>>
-note bottom of UC
-  前置條件：具 BILL:READ 與 BILL:CREATE 權限；
-  學生屬可管理分部且已綁定年級。
-  後置條件：新增「未繳費」繳費單與版本快照，
-  已購時數不變，須待收款確認（UC-02）。
-end note
+A -- C
+C ..> I1 : <<include>>
+C <.. E1 : <<extend>>
 @enduml
