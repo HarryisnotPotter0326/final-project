@@ -88,7 +88,7 @@ d.fig('pipeline', 'API 請求處理與橫切機制循序圖', 'C04_request_pipel
 d.fig('auth', '登入與 Access Token 刷新循序圖', 'C06_auth_login_refresh.png');
 d.portrait();
 d.table('sec', '安全機制設計表', [{ h: '面向', w: 1.6 }, { h: '設計', w: 6 }, { h: '實作與參數', w: 3 }], [
-  ['網路存取', '第一層：伺服器不對網際網路公開，只有經核准加入補習班 Tailscale 網路之受信任裝置可以連線，存取規則只開放 HTTPS（443）；以下各列為第二層之應用程式控制', '部署規劃（Tailscale，非程式碼）'],
+  ['網路存取', '第一層：伺服器不對網際網路公開，只有經核准加入補習班 Tailscale 網路之受信任裝置可以連線，存取規則只開放 HTTPS（443）；以下各列為第二層之應用程式控制', '已建置（Tailscale，非程式碼）'],
   ['帳號', '不開放註冊；帳號由總部新增助理建立並指定角色與分部', 'UserService；POST /api/users'],
   ['驗證', 'Access Token 15 分鐘、Refresh Token 7 天；Refresh Token 存 Redis 並以 HttpOnly、SameSite=Strict Cookie 傳遞，刷新時輪替；密碼 BCrypt', 'JwtUtils、AuthService、SecurityConfig、ApiAuthenticationEntryPoint（未認證回 401）'],
   ['登入保護', '15 分鐘內失敗 5 次暫時鎖定；圖形驗證碼已實作但預設關閉', 'app.auth.login-fail-max、captcha-enabled: false'],
@@ -129,7 +129,7 @@ d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: 
   ['繳費單版本快照', '保留金額異動軌跡並支援匯入歷史繳費單', '版本資料量增加', 'bill_history'],
   ['軟刪除', '保留歷史資料供追溯', '查詢需排除已刪除資料', 'BaseRepositoryImpl'],
   ['系統內通知取代外部推播', '補習班以人工傳送家長訊息，降低外部依賴', '無自動送達確認', 'spec-course-billing-notification-wage-dashboard.md'],
-  ['以 Tailscale 作為第一層網路存取控制', '系統只供內部人員使用，無須對網際網路公開；未加入 Tailscale 之裝置無法連線，降低遭外部掃描與攻擊之風險', '使用端裝置須安裝 Tailscale 並經核准加入；未採「直接對外公開、只靠登入驗證」之方式', '部署規劃（第 2.3 節）'],
+  ['以 Tailscale 作為第一層網路存取控制', '系統只供內部人員使用，無須對網際網路公開；未加入 Tailscale 之裝置無法連線，降低遭外部掃描與攻擊之風險', '使用端裝置須安裝 Tailscale 並經核准加入；未採「直接對外公開、只靠登入驗證」之方式', '已建置（第 2.3 節）'],
   ['系統資料備份至兩台 NAS', '只有一份備份時，備份裝置故障即失去備份；兩台各保存一份，任一台故障仍可還原', '需維護兩台設備與備份排程', '部署規劃（第 2.3 節）'],
 ], { fontSize: 18 });
 d.h2('技術選型');
@@ -145,7 +145,7 @@ d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5
   ['資料庫', 'PostgreSQL 16、Liquibase', '主資料庫與 Schema 版本控管'],
   ['快取', 'Redis 7', '主檔快取、Refresh Token、登入失敗次數'],
   ['部署', 'Docker 多階段建置、Docker Compose', '容器化部署'],
-  ['部署環境', '總部機房伺服器、Tailscale（WireGuard、MagicDNS、Serve）、NAS 兩台', '本機架設、第一層網路存取控制與 HTTPS、資料備份（部署規劃）'],
+  ['部署環境', '總部機房伺服器、Tailscale（WireGuard、MagicDNS、Serve）、NAS 兩台', '本機架設、第一層網路存取控制與 HTTPS、資料備份（Tailscale 已建置；伺服器架設與 NAS 備份為部署規劃）'],
 ], { fontSize: 18 });
 d.h2('設計限制');
 d.num([

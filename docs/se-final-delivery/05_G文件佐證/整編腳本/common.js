@@ -28,8 +28,8 @@ const FR = [
   // 1 帳號與權限
   { id: 'FR-1.1', m: 1, name: '登入與登出', actor: '行政人員', desc: '帳號密碼登入取得 Access Token（15 分鐘）與 Refresh Token（7 天，HttpOnly Cookie）；Access Token 過期時前端自動刷新並重送；15 分鐘內失敗 5 次即暫時鎖定。', fe: '/login', be: 'POST /api/auth/login、/refresh、/logout', impl: 'AuthController、AuthService、JwtUtils；auth.interceptor.ts、AuthSessionService', tests: 'auth-api.service.spec、auth-session.service.spec、auth.interceptor.spec（已執行）', uc: '' },
   { id: 'FR-1.2', m: 1, name: '帳號建立與管理', actor: '總部管理者（業務分工）', desc: '系統不開放自行註冊；帳號由「助理管理」新增，設定姓名、帳號、密碼、角色、所屬分部與狀態；可修改助理資料，停用帳號時修改狀態。', fe: '/assistants/new、/assistants/:id/edit', be: 'POST /api/users、PUT /api/users/{id}', impl: 'UserController、UserService', tests: '無對應自動化測試', uc: '' },
-  { id: 'FR-1.3', m: 1, name: '頁面存取控管', actor: '系統', desc: '「系統管理員」角色開放全部頁面；其他角色依 frontend_route_access_rule 之分部與角色設定開放，未設定者僅見首頁；學年轉換頁以 headquartersGuard 限總部。', fe: 'authGuard、headquartersGuard', be: 'GET /api/frontend-route-access', impl: 'FrontendRouteAccessService；FrontendAccessService', tests: 'frontend-access.service.spec（已執行）', uc: '' },
-  { id: 'FR-1.4', m: 1, name: 'API 權限與分部範圍', actor: '系統', desc: '每支業務 API 以 @RequirePermission 檢查權限代碼；持有分部資料者以 @DeptRequire 解析可管理分部（含 dept_closure 下層），權限缺失時預設拒絕。', fe: '—', be: '全部業務 Controller', impl: 'PermissionAspect、DeptScopeAspect、DeptScopeService', tests: 'PermissionAspectTest、TutorDutyServiceScopeTest（已執行）', uc: '' },
+  { id: 'FR-1.3', m: 1, name: '頁面存取控管', actor: '行政人員', desc: '「系統管理員」角色開放全部頁面；其他角色依 frontend_route_access_rule 之分部與角色設定開放，未設定者僅見首頁；學年轉換頁以 headquartersGuard 限總部。', fe: 'authGuard、headquartersGuard', be: 'GET /api/frontend-route-access', impl: 'FrontendRouteAccessService；FrontendAccessService', tests: 'frontend-access.service.spec（已執行）', uc: '' },
+  { id: 'FR-1.4', m: 1, name: 'API 權限與分部範圍', actor: '總部管理者', desc: '每支業務 API 以 @RequirePermission 檢查權限代碼；持有分部資料者以 @DeptRequire 解析可管理分部（含 dept_closure 下層），權限缺失時預設拒絕。', fe: '—', be: '全部業務 Controller', impl: 'PermissionAspect、DeptScopeAspect、DeptScopeService', tests: 'PermissionAspectTest、TutorDutyServiceScopeTest（已執行）', uc: '' },
   // 2 主檔維護
   { id: 'FR-2.1', m: 2, name: '分部管理', actor: '總部管理者（業務分工）', desc: '分部查詢、新增、檢視、修改、刪除；新增時須選擇上層分部並寫入分部階層。', fe: '/departments', be: '/api/depts', impl: 'DeptController、DeptService', tests: 'DeptServiceTest、department-form-page.spec（已執行）', uc: '' },
   { id: 'FR-2.2', m: 2, name: '學校、科目與年級管理', actor: '行政人員', desc: '維護學校、科目與年級；年級排序（order）不可重複，並決定學年轉換之下一年級。', fe: '/schools、/subjects、/grades', be: '/api/schools、/api/subjects、/api/grades', impl: 'SchoolService、SubjectService、GradeService', tests: 'GradeServiceTest、GradeCacheTest、grade-form-page.spec（已執行）', uc: '' },
@@ -52,7 +52,7 @@ const FR = [
   { id: 'FR-5.4', m: 5, name: '由模板建立課程', actor: '行政人員', desc: '預覽各週建立狀態（已建立、部分建立、未建立），勾選週次後批次產生課程與值班，已建立者不重複產生；產生課程同樣經排課額度檢查。', fe: '/course-templates', be: 'GET /api/template/{id}/generation-preview、POST /{id}/generate', impl: 'TemplateCourseGenerationService', tests: 'TemplateCourseGenerationServiceTest、course-template-query-page.spec（已執行）', uc: '' },
   { id: 'FR-5.5', m: 5, name: '課表提醒', actor: '行政人員', desc: '於課表模板頁顯示模板相關提醒訊息。', fe: '/course-templates', be: 'GET /api/template/alert', impl: 'TemplateService.getAlert', tests: '無對應自動化測試', uc: '' },
   { id: 'FR-5.6', m: 5, name: '課程查詢與行事曆', actor: '行政人員', desc: '以 Excel 樣式行事曆檢視課程與老師值班，新增、修改、刪除課程；老師選單排除該時段已有課者。', fe: '/courses', be: '/api/course、/api/course/schedule、/api/course/tutor', impl: 'CourseScheduleExcelCalendarComponent、CourseService', tests: 'course-schedule-course-form-page.spec（已執行）', uc: 'UC-03' },
-  { id: 'FR-5.7', m: 5, name: '排課額度檢查', actor: '系統', desc: '新增或修改課程時依學生 ID 排序鎖定學生資料列，以「已購時數 − 已消耗時數 − 已預約未點名時數」判斷，不足即拒絕並回報可排與所需時數。', fe: '—', be: 'POST/PUT /api/course、POST /api/template/{id}/generate', impl: 'CourseService.requireSchedulingHours、StudentRepository.lockById、StudentCourseBalanceService.requireSchedulingHours', tests: 'CourseSchedulingQuotaTest、CourseServiceQuotaEntryPointTest（已執行）', uc: 'UC-03' },
+  { id: 'FR-5.7', m: 5, name: '排課額度檢查', actor: '行政人員', desc: '新增或修改課程時依學生 ID 排序鎖定學生資料列，以「已購時數 − 已消耗時數 − 已預約未點名時數」判斷，不足即拒絕並回報可排與所需時數。', fe: '—', be: 'POST/PUT /api/course、POST /api/template/{id}/generate', impl: 'CourseService.requireSchedulingHours、StudentRepository.lockById、StudentCourseBalanceService.requireSchedulingHours', tests: 'CourseSchedulingQuotaTest、CourseServiceQuotaEntryPointTest（已執行）', uc: 'UC-03' },
   { id: 'FR-5.8', m: 5, name: '課程點名', actor: '行政人員', desc: '記錄學生與老師的出席狀況與時數；時數不可為負或超過課程長度、同一人不可重複；全部驗證後才套用並同步已消耗時數與流水帳。', fe: '課程視窗', be: 'PUT /api/course/attendance', impl: 'CourseService.updateAttendance', tests: 'CourseAttendanceDurationTest、course-schedule-course-dialog.spec（已執行）', uc: 'UC-04' },
   { id: 'FR-5.9', m: 5, name: '拆課', actor: '行政人員', desc: '將一堂課拆成多堂並保留原占用總時數；已登錄點名時數的課程不可拆課。', fe: '課程視窗', be: 'POST /api/course/{id}/split', impl: 'CourseService.split', tests: 'CourseServiceQuotaEntryPointTest.splitRecreatesExactlyTheOriginalDuration（已執行）', uc: '' },
   // 6 通知與警訊
@@ -63,8 +63,8 @@ const FR = [
   // 7 首頁與系統設定
   { id: 'FR-7.1', m: 7, name: '首頁營運統計', actor: '行政人員', desc: '總部版顯示本月學生數、本月收益與近 12 個月折線圖；分部版顯示分部待辦統計與常用功能。', fe: '/', be: 'GET /api/statistic', impl: 'StatisticService、HomePageComponent', tests: '無對應自動化測試', uc: '' },
   { id: 'FR-7.2', m: 7, name: '學年轉換設定與手動執行', actor: '總部管理者（系統強制）', desc: '預覽升級規則與影響人數、設定每年自動執行時間或手動執行；依年級排序將學生升至下一連續年級，每年度僅能成功一次並保留紀錄。', fe: '/semester-transfer', be: 'GET /api/semester-transfer、PUT /settings、POST /trigger', impl: 'SemesterTransferService', tests: 'SemesterTransferServiceTest（已執行）', uc: 'UC-05' },
-  { id: 'FR-7.3', m: 7, name: '自動開立續費繳費單', actor: '系統排程', desc: '每日 22:00，續讀學生之剩餘時數大於 0 且不超過已購時數 25% 者，若無同組合未繳費單且有前一筆已繳費明細，即自動開立未繳費之續費繳費單；由主檔參數 AUTO_ADD_BILL 控制。', fe: '—', be: '（排程）', impl: 'BillAutoAddScheduler、BillService.triggerAutoAddBills', tests: '無對應自動化測試', uc: '' },
-  { id: 'FR-7.4', m: 7, name: '學年轉換自動執行', actor: '系統排程', desc: '每分鐘檢查是否到達總部設定之轉換時間，到期且本年度未轉換時自動執行。', fe: '—', be: '（排程）', impl: 'SemesterTransferScheduler、SemesterTransferService.triggerAutomaticallyIfDue', tests: '無對應自動化測試', uc: '' },
+  { id: 'FR-7.3', m: 7, name: '自動開立續費繳費單', actor: '行政人員（由系統排程執行）', desc: '每日 22:00，續讀學生之剩餘時數大於 0 且不超過已購時數 25% 者，若無同組合未繳費單且有前一筆已繳費明細，即自動開立未繳費之續費繳費單；由主檔參數 AUTO_ADD_BILL 控制。', fe: '—', be: '（排程）', impl: 'BillAutoAddScheduler、BillService.triggerAutoAddBills', tests: '無對應自動化測試', uc: '' },
+  { id: 'FR-7.4', m: 7, name: '學年轉換自動執行', actor: '總部管理者（由系統排程執行）', desc: '每分鐘檢查是否到達總部設定之轉換時間，到期且本年度未轉換時自動執行。', fe: '—', be: '（排程）', impl: 'SemesterTransferScheduler、SemesterTransferService.triggerAutomaticallyIfDue', tests: '無對應自動化測試', uc: '' },
 ];
 const MODULES = { 1: '帳號與權限模組', 2: '主檔維護模組', 3: '老師管理模組', 4: '學生與繳費模組', 5: '課程管理模組', 6: '通知與警訊模組', 7: '首頁與系統設定模組' };
 
@@ -106,7 +106,7 @@ const NFR = [
 const UC = [
   { id: 'UC-01', name: '開立繳費單', fr: 'FR-4.3', actor: '行政人員', b: 'uc01', d: 'seq_uc01' },
   { id: 'UC-02', name: '確認收款（列印收據或修改狀態）', fr: 'FR-4.5、FR-4.6', actor: '行政人員', b: 'uc02', d: 'seq_uc02' },
-  { id: 'UC-03', name: '新增課程（排課額度檢查）', fr: 'FR-5.6、FR-5.7', actor: '行政人員', b: 'uc03', d: 'seq_uc03' },
+  { id: 'UC-03', name: '新增課程', fr: 'FR-5.6、FR-5.7', actor: '行政人員', b: 'uc03', d: 'seq_uc03' },
   { id: 'UC-04', name: '課程點名', fr: 'FR-5.8', actor: '行政人員', b: 'uc04', d: 'seq_uc04' },
   { id: 'UC-05', name: '學年轉換（手動執行）', fr: 'FR-7.2', actor: '總部管理者', b: 'uc05', d: 'seq_uc05' },
 ];
@@ -128,7 +128,7 @@ const GLOSSARY = [
   ['值班', '老師之非授課值班時段（tutor_curriculum、tutor_duty）。'],
   ['學年轉換', '依年級排序將學生升至下一連續年級之年度作業，每年度僅能成功一次。'],
   ['續讀', 'student.is_continuing；自動續費開單僅針對續讀學生。'],
-  ['Tailscale', '以 WireGuard 為基礎之 VPN 服務。本系統以其作為第一層網路存取控制：只有經核准加入補習班 Tailscale 網路之裝置可以連線至伺服器（部署規劃）。'],
+  ['Tailscale', '以 WireGuard 為基礎之 VPN 服務。本系統以其作為第一層網路存取控制：只有經核准加入補習班 Tailscale 網路之裝置可以連線至伺服器（已建置）。'],
   ['NAS', '網路附加儲存設備（Network Attached Storage）。本系統以兩台 NAS 保存系統資料之備份，任一台故障時仍可由另一台還原（部署規劃）。'],
 ];
 

@@ -60,7 +60,7 @@
 <ellipse cx="388.4" cy="645.0" rx="118.4" ry="24" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1.3"/>
 <text x="388.4" y="645.0" font-family="Microsoft JhengHei UI" font-size="15" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C">管理課表模板並產生課程</text>
 <ellipse cx="332" cy="715.0" rx="62" ry="24" fill="#F8A398" stroke="#2F3B4C" stroke-width="1.3"/>
-<text x="332.0" y="715.0" font-family="Microsoft JhengHei UI" font-size="15" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C">安排課程</text>
+<text x="332.0" y="715.0" font-family="Microsoft JhengHei UI" font-size="15" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C">新增課程</text>
 <ellipse cx="332" cy="785.0" rx="62" ry="24" fill="#F8A398" stroke="#2F3B4C" stroke-width="1.3"/>
 <text x="332.0" y="785.0" font-family="Microsoft JhengHei UI" font-size="15" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C">課程點名</text>
 <ellipse cx="346.4" cy="855.0" rx="76.4" ry="24" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1.3"/>
