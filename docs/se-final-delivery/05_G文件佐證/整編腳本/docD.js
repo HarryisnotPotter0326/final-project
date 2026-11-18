@@ -267,7 +267,7 @@ d.p('本系統之物件設計採用兩種設計方法：以 Controller、Service
 d.h2('Controller、Service、Repository 三層架構');
 d.p('後端每個模組皆分為 Controller、Service、Repository 三層，請求依 API → Service → Repository → 資料庫之方向處理，每層只呼叫下一層，各層之職責如{{ref:layer}}。');
 d.table('layer', '三層架構職責表', [{ h: '層', w: 1.4 }, { h: '職責', w: 2.8 }, { h: '本系統之做法', w: 4.2 }, { h: '例子', w: 2.4 }], [
-  ['Controller', '接收 HTTP 請求、驗證參數並委派 Service，不含業務邏輯', '31 個 Controller；以 @RequirePermission 註記所需權限，27 個 Controller 以 @Valid 驗證請求內容', 'BillController.create 只呼叫 BillService.create'],
+  ['Controller', '接收 HTTP 請求、驗證參數並委派 Service，不含業務邏輯', '31 個 Controller；其中 29 個以 @RequirePermission 註記所需權限（登入之 AuthController 與載入選單設定之 FrontendRouteAccessController 除外），27 個以 @Valid 驗證請求內容', 'BillController.create 只呼叫 BillService.create'],
   ['Service', '業務規則與交易邊界', '36 個類別以 @Transactional 標示交易邊界；排程器與 Controller 呼叫同一個 Service，不重寫流程', 'BillService.create 於同一交易內儲存繳費單、建立版本快照並同步課程額度'],
   ['Repository', '資料存取', '38 個 Spring Data JPA Repository 介面，資料庫查詢集中於此層，Service 只操作 JPA 實體', 'BillRepository.save、StudentRepository.lockById'],
 ], { fontSize: 18 });
