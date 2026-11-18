@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Doc } = require('./lib');
-const { bump, base, ROOT, FR, MODULES, UC } = require('./common');
+const { bump, base, ROOT, FR, MODULES, UC, NFR } = require('./common');
 const MORE = require('./ucmore');
 const BE = 'FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/';
 // 方法宣告行號：用於附錄方法對照表與一致性檢核
@@ -172,8 +172,8 @@ d.p('{{ref:pkg}}呈現七大模組之相依方向：身分與權限模組提供�
 
 d.h1('使用案例之細部設計');
 d.h2('設計方法');
-d.p('本章依老師〈AI 時代的細部設計〉簡報第 2 部分之流程（第 35 頁）：先以 B 文件之使用案例圖與規格確認角色與相關之使用案例（對應流程之「擴充的 use case」），再以情境表列出需要後端處理之步驟並完成責任指派（第 36 頁），再繪製每個訊息皆對應一個方法之循序圖（第 37 頁），最後依程式反畫並以審查清單比對差異（第 40、41 頁）。循序圖之生命線標示為「類別（檔名）」，訊息名稱取自實際方法（宣告位置見{{ref:methods}}）；HTTP 請求以「POST /api/…」表示前端 API 服務與 Controller 之間的呼叫；計算細節以自呼叫加註說明。');
-d.p('生命線依 BCE 分類以 UML 圖示區分物件角色：«boundary»（邊界物件）為使用者或排程進入系統之處，包括前端畫面元件、後端 Controller 與排程器，以及接收請求與回應錯誤之 JwtAuthenticationFilter、GlobalExceptionHandler；«control»（控制物件）為協調流程之 Service、權限切面與前端路由守衛；«entity»（領域物件，淡黃色）為 Bill、Course 等 JPA 實體，以「«create»」或建構子表示建立，以實體之方法表示讀寫（getter／setter 由 Lombok 依欄位產生）；未標類別之方框為技術元件（前端 API 服務、Repository、Mapper、JwtUtils 等）。此為物件角色之分類，系統之設計層次判定見第 5.2 節。');
+d.p('本章依老師〈AI 時代的細部設計〉簡報第 2 部分之流程（第 35 頁）：先以 B 文件之使用案例圖與規格確認角色與相關之使用案例（對應流程之「擴充的 use case」），再以情境表列出需要後端處理之步驟並完成責任指派（第 36 頁），再繪製每個訊息皆對應一個方法之循序圖（第 37 頁），最後依程式反畫並以審查清單比對差異（第 40、41 頁）。循序圖之生命線標示為「類別（檔名）」，訊息名稱取自實際方法；HTTP 請求以「POST /api/…」表示前端 API 服務與 Controller 之間的呼叫；計算細節以自呼叫加註說明。');
+d.p('生命線依 BCE 分類以 UML 圖示區分物件角色：«boundary»（邊界物件）為使用者或排程進入系統之處，包括前端畫面元件、後端 Controller 與排程器，以及接收請求與回應錯誤之 JwtAuthenticationFilter、GlobalExceptionHandler；«control»（控制物件）為協調流程之 Service、權限切面與前端路由守衛；«entity»（領域物件，淡黃色）為 Bill、Course 等 JPA 實體，以「«create»」或建構子表示建立，以實體之方法表示讀寫（getter／setter 由 Lombok 依欄位產生）；未標類別之方框為技術元件（前端 API 服務、Repository、Mapper、JwtUtils 等）。此為物件角色之分類，與三層架構之關係見第 5 章。');
 d.p('本專案之文件分工：B 文件之系統循序圖為「邏輯層級」（使用者、畫面、系統三者之黑箱互動），本章為「細部設計層級」（類別、方法與交易邊界）。此分工為本專案文件之用法，簡報並未對兩者提出明確定義。');
 const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '學費試算細部循序圖'], ['D09b_seq_uc01_create_bill.png', '建立繳費單細部循序圖'], '總額由 BillService.calculateTotalFee 計算（非 Bill 實體）；繳費單建立、版本快照與額度同步在同一交易內；新繳費單為未繳費，syncForBill 與 syncBillBalance 執行後時數差為 0。'],
   ['UC-02', '確認收款（列印收據）', ['D10_seq_uc02_receipt_paid.png', '列印收據與收款確認細部循序圖'], null, '列印收據會同時將未繳費者改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；替代路徑為修改繳費單狀態（同為 BILL:UPDATE）。兩路徑均重算已購時數並寫入流水帳。'],
@@ -262,105 +262,56 @@ d.bullets([
   `**${MODULES[7]}**：首頁統計限可管理分部，營收只計已繳費之繳費單；自動續費開單與學年轉換由排程觸發，以系統身分執行並保留稽核欄位，重複觸發也不會重複建立。`,
 ]);
 
-d.h1('設計層次與設計模式');
-d.h2('設計方法');
-d.p('本章依老師〈AI 時代的細部設計〉簡報第 1、3、6 部分評估本系統之物件設計，並只用簡報之兩把尺：解耦以「一個需求改變時，要修改幾個檔案」衡量，內聚以「一個類別有幾個改變的理由」衡量，另檢查依賴之方向（第 8、9 頁）。先以固定之變更情境判定本系統所在之設計層次（第 10～24 頁），再以耦合度實驗統計實際需求變更所修改之檔案（第 65 頁），最後依「壞味道 → 重構手法 → pattern」對照表（第 47 頁）說明採用與未採用之設計模式，並列出重構候選。');
-d.p('所列 pattern 以簡報所列課上教過者為限（第 5 頁：Controller、Expert、Creator、Strategy、Factory、Adapter、Bridge、Proxy、Command、Template Method、Composite、Iterator），另依第 101 頁之對照表使用舊 J2EE pattern 之現代名稱（Repository、DTO、依賴注入等）。簡報強調先有痛點再用 pattern（第 46、104 頁），因此每個採用之 pattern 皆說明其解決之重複或變化；找不到對應痛點者列為未採用並說明理由。本章之數量與行為皆依原始碼統計與核對。');
-d.p('本章同時回答簡報之自我檢核題：本系統適合停在哪一層（第 30 頁第 4 題，第 5.2 節）、以耦合度實驗評估需求變更之影響範圍（第 70 頁第 5 題，第 5.3 節），以及舊 J2EE pattern 之現代對應（第 107 頁第 4 題，第 5.5 節）。');
-
-d.h2('設計層次判定');
-d.p('簡報以同一個下單使用案例比較五種設計層次（第 11～22 頁）。依各層次之特徵逐項對照本系統，結果如{{ref:lv}}。');
-d.table('lv', '設計層次判定表', [{ h: '層次', w: 1.7 }, { h: '簡報之特徵', w: 2.6 }, { h: '本系統之情況', w: 5.2 }, { h: '判定', w: 1.3 }], [
-  ['1 單一 Controller', 'Controller 直接讀寫資料庫、呼叫外部服務', '32 個 Controller 接收請求後委派 Service，資料存取不在 Controller 中；唯一例外為 BillController 為組出分部通知之寄件者姓名而直接查詢 UserRepository（{{ref:refac}}第 5 項）', '不屬於'],
-  ['2 BCE', 'Entity 自己讀寫資料庫', '41 個 JPA 實體不存取資料庫，由 Repository 載入與儲存', '不屬於'],
-  ['3 分層＋Repository', 'API → Service → Repository → DB，每層只呼叫下一層；Service 管交易', '38 個 Repository 集中資料存取；36 個類別以 @Transactional 標示交易邊界，例如 BillService.create 之儲存、版本快照與額度同步在同一交易內', '屬於'],
-  ['4 Strategy／Factory／Adapter', '為常變之業務規則與外部服務開擴充點', '學費單價以 tuition_fee 依版本 × 年級 × 授課方式 × 教師等級查表，加薪規則以 raise_rule 之條件欄位比對，差異以資料表達；系統未串接付款或訊息等外部服務', '未採用（第 5.6 節）'],
-  ['5 Hexagonal', '核心定義 port，不依賴框架與資料庫', 'Service 直接依賴 Spring Data JPA 之 Repository 介面與 JPA 實體', '未採用（{{xref:C:adr}}）'],
+d.h1('設計方法');
+d.p('本系統之物件設計採用兩種設計方法：以 Controller、Service、Repository 三層架構分配程式之責任（第 5.1 節），以 BCE（Boundary、Control、Entity）劃分細部循序圖中物件之角色（第 5.2 節）；並在其上使用數個設計模式（第 5.3 節）。非功能需求於細部設計之落實方式見第 5.4 節。');
+d.h2('Controller、Service、Repository 三層架構');
+d.p('後端每個模組皆分為 Controller、Service、Repository 三層，請求依 API → Service → Repository → 資料庫之方向處理，每層只呼叫下一層，各層之職責如{{ref:layer}}。');
+d.table('layer', '三層架構職責表', [{ h: '層', w: 1.4 }, { h: '職責', w: 2.8 }, { h: '本系統之做法', w: 4.2 }, { h: '例子', w: 2.4 }], [
+  ['Controller', '接收 HTTP 請求、驗證參數並委派 Service，不含業務邏輯', '31 個 Controller；以 @RequirePermission 註記所需權限，27 個 Controller 以 @Valid 驗證請求內容', 'BillController.create 只呼叫 BillService.create'],
+  ['Service', '業務規則與交易邊界', '36 個類別以 @Transactional 標示交易邊界；排程器與 Controller 呼叫同一個 Service，不重寫流程', 'BillService.create 於同一交易內儲存繳費單、建立版本快照並同步課程額度'],
+  ['Repository', '資料存取', '38 個 Spring Data JPA Repository 介面，資料庫查詢集中於此層，Service 只操作 JPA 實體', 'BillRepository.save、StudentRepository.lockById'],
 ], { fontSize: 18 });
-d.p('仿簡報第 10 頁之五個固定變更情境，依本系統之業務訂定 C1～C5，另加本系統特有之 C6（新增 API 之權限控管）；並依第 16 頁之格式列出每個情境要改的地方，結果如{{ref:chg}}，✓ 表示只要新增，△ 表示要小改，✗ 表示牽一髮動全身。');
-d.table('chg', '變更情境與變更檢驗表', [{ h: '#', w: 0.6 }, { h: '變更情境', w: 2.2 }, { h: '它在測什麼', w: 1.6 }, { h: '要改的地方', w: 5.6 }, { h: '影響', w: 0.8 }], [
-  ['C1a', '調整學費單價或新增學費版本', '業務規則的擴充點', '於「學費工作底稿」新增版本並維護單價（tuition_fee_version、tuition_fee），不改程式', '✓'],
-  ['C1b', '調整多師折扣、月數折扣率或教材補充費', '業務規則的擴充點', '改 BillService 之常數：TEACHER_COUNT_DISCOUNT_UNIT（師資人數每多一位折 100 元）、MONTH_DISCOUNT_RATES（滿 3 個月 95 折、滿 6 個月 9 折）、SUPPLEMENT_FEE_PER_MONTH（教材補充費每月 200 元），並重新部署', '△'],
-  ['C2', '更換快取服務（Redis）', '外部服務的隔離', '主檔快取經 Spring Cache 之 CacheManager，只需改 RedisCacheConfig；但 Refresh Token 與登入失敗次數由 AuthService、JwtUtils 直接使用 Redis 客戶端，PermissionService 之權限快取（ReactiveJsonCache）亦同，須一併改寫', '△'],
-  ['C3', '更換資料庫（PostgreSQL → 其他）', '資料存取的隔離', '查詢多為 Spring Data 方法與 JPQL，可隨方言切換；但 4 個 Repository 共 6 段原生 SQL（BasicGuidanceFeeRepository 使用 PostgreSQL 之 jsonb）、19 個 Liquibase 變更檔含原生 SQL，實體亦以 uuid 欄位型別定義', '△'],
-  ['C4', '加一個入口（系統排程）', '流程能不能重用', '學年轉換：SemesterTransferScheduler 與手動執行共用 executeTransfer。自動開單：BillAutoAddScheduler 呼叫 BillService.triggerAutoAddBills，沿用 calculateTotalFee、snapshotHistory、syncForBill、syncBillBalance，但其 createSystemBill 與手動開單之 create 各寫一次相同之步驟順序（{{ref:refac}}第 2 項）', '△'],
-  ['C5', '不連資料庫測試業務規則', '可測試性', 'Service 以建構子注入 Repository，22 個測試檔中 17 個以 Mockito 假物件測試，不需資料庫；權限與分部範圍取自 SecurityContextUtil 與 DeptScopeContext 之靜態方法，相關測試須先設定安全內容', '✓'],
-  ['C6', '新增一支須權限與分部範圍控管之 API', '橫切規則的集中', '於 Controller 方法加 @RequirePermission（類別已標示 @DeptRequire 者自動套用分部範圍），並以 Liquibase 新增權限代碼；PermissionAspect、DeptScopeAspect 不需修改', '✓'],
-], { fontSize: 17, split: true });
-d.p('本系統屬於層次 3，與 C 文件第 2.2 節之判定相同。依簡報第 24 頁，以 CRUD 為主、規則少之系統停在層次 3 即足夠。本系統除主檔維護外，業務規則集中於開單、收款、排課額度與點名，但這些規則之變化多為數值與條件（單價、加薪條件），可以資料表維護，而非計算方式種類之增加，因此不需要層次 4 之擴充點。以 C1a 與 C3 說明：調整學費單價只需新增資料（✓）；更換資料庫須改寫部分原生 SQL（△），但本系統並無更換資料庫之規劃，依簡報第 23 頁「把隔離花在真正會變的地方」，不值得為此付出層次 5 之結構。C1b 則顯示折扣與補充費寫在程式中，列為重構候選（{{ref:refac}}第 4 項）。');
-
-d.h2('耦合度實驗');
-d.p('依簡報第 65 頁之耦合度實驗，以本專案實際完成之三次需求變更，統計修改之程式檔（不含新增之單元測試），結果如{{ref:cpl}}。');
-d.table('cpl', '需求變更之耦合度實驗表', [{ h: '需求變更', w: 2.8 }, { h: '修改之程式檔', w: 3.3 }, { h: '未受影響', w: 2 }, { h: '影響範圍小的原因', w: 2.9 }], [
-  ['未登入或 Token 失效時改回應 401（原為 403），使前端能刷新 Token 後重送（2026-11-09）', '新增 ApiAuthenticationEntryPoint；SecurityConfig 加入設定（2 檔）', '前端（authInterceptor 原已處理 401）、全部 Controller 與 Service', 'Strategy：Spring Security 只依賴 AuthenticationEntryPoint 介面，換上新實作即可'],
-  ['密碼改以 BCrypt 雜湊，登入時將舊有明碼升級（2026-11-11）', '新增 PasswordHasher；AuthService、UserService 改用（3 檔）', 'Controller、Repository、資料表結構與前端', '雜湊集中於一個類別，兩個使用端只改呼叫'],
-  ['繳費單三條規則：列印收據改需 BILL:UPDATE、未通知分部即通知家長改回 400、修改時檢查已通知分部（2026-11-04）', 'BillController 改一個權限註記；BillService 加入檢查（2 檔）', 'PermissionAspect、前端與其他模組', 'Proxy：權限由切面集中檢查，變更權限只改註記之代碼'],
+d.p('唯一之例外為 BillController 為組出分部通知之投遞者姓名而直接查詢 UserRepository（UC-17）。');
+d.h2('BCE 物件分類');
+d.p('第 3、4 章之細部循序圖依 BCE 分類標示每個物件之角色，各類別在本系統中之對應如{{ref:bce}}。');
+d.table('bce', 'BCE 物件分類對照表', [{ h: '類別', w: 2 }, { h: '本系統之類別', w: 5 }, { h: '職責', w: 3.8 }], [
+  ['Boundary 邊界物件', '前端畫面元件（*Component）、後端 Controller、排程器（*Scheduler）、JwtAuthenticationFilter、GlobalExceptionHandler', '使用者或時間進入系統之入口：接收輸入、回傳結果'],
+  ['Control 控制物件', '後端 Service、權限切面（PermissionAspect、DeptScopeAspect）、前端路由守衛與 FrontendAccessService', '協調一個使用案例之流程'],
+  ['Entity 領域物件', 'Bill、Course、CourseAttend、Student 等 JPA 實體', '保存業務資料與少量自身規則，例如 Bill.prePersistBillDefaults 帶入繳費期限'],
 ], { fontSize: 18 });
-d.p('三次變更皆只修改 2～3 個程式檔，且未波及前端與其他模組，為簡報所稱解耦之操作型證據。反之，若開單流程要增加一個步驟（例如開單後寫入通知），手動開單之 create 與自動開單之 createSystemBill 兩處都要修改（{{ref:refac}}第 2 項）。');
-
+d.p('本系統之 Entity 不自行讀寫資料庫，資料存取一律經 Repository；因此 BCE 用於劃分物件之角色，三層架構用於分配程式之責任，兩者並用。前端 API 服務、Repository、Mapper 等技術元件於循序圖中不標類別。');
 d.h2('採用之設計模式');
-d.p('依簡報第 47 頁之「壞味道 → 重構手法 → pattern」對照表，本系統採用之 GRASP 與 GoF pattern 如{{ref:pat}}，其中三個 GoF pattern 之角色如{{ref:patcls}}。');
-d.table('pat', '採用之設計模式表', [{ h: 'Pattern', w: 1.7 }, { h: '痛點（不用時會怎樣）', w: 2.6 }, { h: '本系統之類別與做法', w: 5.4 }, { h: '對應', w: 1.1 }], [
-  ['Controller（GRASP）', '系統操作沒有固定入口，流程散在頁面或各處', '32 個 @RestController 接收系統操作並委派 Service；排程器直接呼叫 Service，不經 Controller', 'C4'],
-  ['Expert（GRASP，部分）', '資訊在甲身上卻由乙處理，規則分散', 'Bill.prePersistBillDefaults 由繳費單自己帶入繳費期限（建立後 7 天）；總額則仍由 BillService.calculateTotalFee 計算（{{ref:obs}}第 1 項）', '—'],
-  ['Proxy（Guard）', '29 個 Controller 共 186 處權限檢查、12 個 Controller 之分部範圍若寫在各方法，重複且容易遺漏', 'Spring AOP 為 Controller 產生代理：PermissionAspect（@Before）先比對權限代碼，DeptScopeAspect（@Around）設定 DeptScopeContext 後才 proceed 至原方法；不符時拋出例外，由全域例外處理回應 403', 'C6'],
-  ['Proxy（Cache）', '主檔選單每次查詢都讀資料庫', 'NumbersOfWeekService、SubjectService、GradeService、TeachingMethodService、TeacherLevelService 以 @Cacheable 等註記經代理將查詢結果快取於 Redis；Service 之 @Transactional 亦由代理開啟與提交交易', 'C2'],
-  ['Template Method', '每個 Filter 都要重寫「每個請求只執行一次」之相同骨架', 'OncePerRequestFilter.doFilter（final）固定流程並呼叫 doFilterInternal；JwtAuthenticationFilter、OperationLogFilter、RequestLoggingFilter 只覆寫 doFilterInternal', '—'],
-  ['Strategy', '框架之預設行為不符需求，卻不能修改框架', 'Spring Security 只依賴 AuthenticationEntryPoint 介面，ApiAuthenticationEntryPoint 改為回應 401；Spring Data 只依賴 AuditorAware 介面，AuditorProvider 提供排程之系統身分或目前登入者，供 BaseEntity 自動填入 created_by、updated_by', '{{ref:cpl}}第 1 項'],
+d.p('本系統採用之 GRASP 與 GoF 設計模式如{{ref:pat}}，其中三個 GoF pattern 之角色如{{ref:patcls}}。');
+d.table('pat', '採用之設計模式表', [{ h: 'Pattern', w: 1.7 }, { h: '痛點（不用時會怎樣）', w: 2.6 }, { h: '本系統之類別與做法', w: 6.5 }], [
+  ['Controller（GRASP）', '系統操作沒有固定入口，流程散在頁面或各處', '31 個 Controller 接收系統操作並委派 Service；排程器直接呼叫 Service，不經 Controller'],
+  ['Expert（GRASP，部分）', '資訊在甲身上卻由乙處理，規則分散', 'Bill.prePersistBillDefaults 由繳費單自己帶入繳費期限（建立後 7 天）；總額則仍由 BillService.calculateTotalFee 計算（{{ref:obs}}第 1 項）'],
+  ['Proxy（Guard）', '29 個 Controller 共 186 處權限檢查、12 個 Controller 之分部範圍若寫在各方法，重複且容易遺漏', 'Spring AOP 為 Controller 產生代理：PermissionAspect（@Before）先比對權限代碼，DeptScopeAspect（@Around）設定 DeptScopeContext 後才 proceed 至原方法；不符時拋出例外，由全域例外處理回應 403'],
+  ['Proxy（Cache）', '主檔選單每次查詢都讀資料庫', 'NumbersOfWeekService、SubjectService、GradeService、TeachingMethodService、TeacherLevelService 以 @Cacheable 等註記經代理將查詢結果快取於 Redis；Service 之 @Transactional 亦由代理開啟與提交交易'],
+  ['Template Method', '每個 Filter 都要重寫「每個請求只執行一次」之相同骨架', 'OncePerRequestFilter.doFilter（final）固定流程並呼叫 doFilterInternal；JwtAuthenticationFilter、OperationLogFilter、RequestLoggingFilter 只覆寫 doFilterInternal'],
+  ['Strategy', '框架之預設行為不符需求，卻不能修改框架', 'Spring Security 只依賴 AuthenticationEntryPoint 介面，ApiAuthenticationEntryPoint 改為回應 401；Spring Data 只依賴 AuditorAware 介面，AuditorProvider 提供排程之系統身分或目前登入者，供 BaseEntity 自動填入 created_by、updated_by'],
 ], { fontSize: 17, split: true });
 d.fig('patcls', '設計模式角色類別圖', 'D41_class_design_patterns.png', { maxHcm: 18.5 });
 d.p('{{ref:patcls}}以 GoF 之角色名稱（«…»）標示三個 pattern 之參與類別，灰底者為框架提供或產生，其餘為本系統撰寫。Proxy 之檢查即 B 文件系統循序圖中「權限與分部範圍」生命線所示之步驟（例如{{xref:B:ssd1}}）；Spring Boot 預設以 CGLIB 產生 Controller 之子類別作為代理，因此圖中代理以繼承表示。三者皆由框架提供骨架，本系統撰寫之部分為切面、Filter 之 doFilterInternal 與兩個策略實作。');
 
-d.h2('舊 J2EE pattern 之現代對應');
-d.p('簡報第 101 頁將舊投影片之 J2EE pattern 對應到今天常見之做法，本系統之對應如{{ref:j2ee}}。');
-d.table('j2ee', '舊 J2EE pattern 與本系統對照表', [{ h: '舊名稱', w: 2.1 }, { h: '今天常見的對應（簡報）', w: 2.5 }, { h: '本系統', w: 6.2 }], [
-  ['Front Controller', 'API Gateway／Web 框架路由', 'Nginx 將 /api/ 轉送後端，由 Spring MVC 之 DispatcherServlet 依路徑分派至 Controller'],
-  ['Application Controller', 'Use case 的 Controller／Service', '32 個 RestController 與其委派之 Service'],
-  ['Data Access Object', 'Repository', '38 個 Spring Data JPA Repository 介面；其中 19 個繼承 JpaSpecificationExecutor，以 Specification 組合動態查詢條件（例如繳費儀表板）'],
-  ['Transfer Object', 'DTO', '117 個資料傳輸類別（如 BillCreateModal、BillViewModal），由 24 個 MapStruct Mapper 與實體互轉，Controller 不直接回傳實體'],
-  ['Service Locator', '依賴注入（DI）', '後端以建構子注入，前端以 inject() 取得服務；測試以 Mockito 假物件替換（C5）'],
-  ['Business Delegate', 'Adapter／API client', '前端 src/app/apis 之 14 個 API 服務，頁面不直接組 HTTP 請求'],
-  ['Session Facade', 'Application Service', 'Service 方法作為一個操作之進入點，例如 BillService.create 一次完成儲存、版本快照與額度同步，Controller 只呼叫一個方法'],
-], { fontSize: 18 });
-
-d.h2('未採用之設計模式與理由');
-d.p('簡報第 104 頁提醒「沒有痛點的抽象，就是負債」。下列 pattern 經檢查，本系統未出現其對應之痛點，因此未採用；若日後需求改變，再依第 24 頁「痛了再往上重構」之原則引入。');
-d.table('nopat', '未採用之設計模式與理由表', [{ h: 'Pattern', w: 1.6 }, { h: '適用之痛點（簡報）', w: 2.2 }, { h: '本系統之情況', w: 5 }, { h: '何時再考慮', w: 2 }], [
-  ['Strategy（業務規則）', '型別分支之 if 鏈', '學費只有一種計算方式：依 tuition_fee 單價與師資人數加總，扣除多師折扣後乘以月數與月數折扣率；差異在單價等資料，而非計算方式', '出現第二種計費方式（例如包月）時'],
-  ['Factory、Adapter', '多家外部服務、介面形狀不一', '收款於櫃台完成，系統只列印收據並標記已繳費；家長通知由行政人員於系統外傳送；使用中之功能未串接付款或訊息服務', '串接線上付款或簡訊時'],
-  ['Command', '操作要排隊、核准或撤銷', '繳費單狀態由 Service 直接更新；退費僅有後端 API、前端無畫面，目前無核准佇列或撤銷之需求', '加入主管核准或退費撤銷時'],
-  ['Composite', '巢狀結構之特例', '課表模板只包含一層模板課程與值班，無遞迴之巢狀結構', '模板需包含子模板時'],
-  ['Bridge', '兩個獨立變化之維度', '未發現兩個需各自擴充之維度', '—'],
-  ['Iterator', '走訪集合', '由 Java 集合、Stream 與 Spring Data 之分頁（Page）提供，不另設計', '—'],
-  ['Hexagonal（層次 5）', '多入口、多外部服務、長期維護', '入口只有前端與排程，外部服務只有 PostgreSQL 與 Redis', '見{{xref:C:adr}}'],
-], { fontSize: 18, split: true });
-
-d.h2('重構候選與建議設計');
-d.p('依簡報第 3 部分之「壞味道 → 手法」，本系統之重構候選如{{ref:refac}}，皆尚未實作。第 1～4 項涉及金額與開單流程，依簡報第 48 頁應先以特徵測試固定現有行為，再一次一個手法重構。');
-d.table('refac', '重構候選表', [{ h: '#', w: 0.5 }, { h: '壞味道', w: 1.4 }, { h: '位置與徵兆', w: 4.2 }, { h: '建議手法（未實作）', w: 3.6 }, { h: '改善', w: 1 }], [
-  ['1', '臃腫的類別', 'BillService 約 2,300 行，同時負責學費試算、開單、列印繳費單與收據、家長通知與自動開單，有多個改變的理由', 'Extract Class：將收據匯出、自動開單分出各自之 Service', '內聚'],
-  ['2', '重複的步驟骨架', 'BillService.create 與 createSystemBill 皆依序執行 calculateTotalFee、儲存、snapshotHistory、syncForBill、syncBillBalance', 'Extract Method：抽出共用之「儲存繳費單」步驟', 'C4'],
-  ['3', '發送者換人', '總額由 BillService.calculateTotalFee 計算，而非擁有明細之 Bill', 'Move Method：移至 Bill（Expert；同{{ref:obs}}第 1 項）', '內聚'],
-  ['4', '規則寫死在程式', '多師折扣、月數折扣率與教材補充費為 BillService 之常數', '改為主檔設定由行政人員維護；變化在數值而非計算方式，不需 Strategy', 'C1b'],
-  ['5', '跨層存取', 'BillController 直接查詢 UserRepository 以組出分部通知之寄件者姓名', 'Move Method：移至 BillDepartmentNotificationService', '分層'],
-], { fontSize: 18, split: true });
-
-d.appendix('A', '範本章節對照表');
-d.table('mapD', 'D 文件範本章節與整編處理對照表', [{ h: '範本章節', w: 2.4 }, { h: '現有內容（初稿）', w: 2.4 }, { h: '缺漏項目', w: 2.4 }, { h: '補充依據', w: 2.4 }, { h: '處理方式', w: 2.2 }], [
-  ['壹、系統簡介與特色', '已有', '收款確認', '程式核對', '保留並修正'],
-  ['壹、軟體架構圖與五層說明', 'Mermaid', '—', 'C 文件', '改用 C 文件之元件架構圖'],
-  ['貳、六大模組物件設計', '七模組 Mermaid 類別圖', '私有方法、列舉、修正後職責', '原始碼', '重繪 PlantUML 並修正'],
-  ['貳、六大模組設計（整合）', '整合類別圖', '模組相依方向', '服務相依', '改為模組相依圖'],
-  ['（範本無）情境表、細部循序圖', '無', '老師簡報要求之方法', '簡報第 35–42 頁', '新增第 3 章（UC-01～UC-18）'],
-  ['（範本無）反畫審查、方法對照', '無', '設計與程式之一致性證據', '簡報第 41 頁、原始碼行號', '新增第 3.7、3.8 節與附錄 B'],
-  ['（範本無）共用機制與系統排程循序圖', '無', '未對應使用案例之功能需求亦須有細部設計', '老師要求、簡報第 35–41 頁', '新增第 4 章（4 張）與功能需求對照表'],
-  ['（範本無）設計層次與設計模式', '無', '設計層次、變更影響與採用 pattern 之依據', '老師要求、簡報第 1、3、6 部分', '新增第 5 章'],
-], { fontSize: 18 });
-d.landscape();
-d.appendix('B', '循序圖方法與原始碼對照表');
-const rows = METHODS.map(([uc, rel, m]) => { const ln = lineOf(rel, m); return [uc, m, rel.replace('FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/', 'backend/…/'), ln ? String(ln) : '未找到']; });
-d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-09 工作目錄（提交 c21fd93）之原始碼於建置時自動擷取；領域物件之 getter／setter 由 Lombok @Getter／@Setter 依欄位產生，無方法宣告行，不另列。' });
-d.portrait();
+d.h2('非功能需求之細部設計');
+d.p('A 文件表 2-8 之非功能需求中，與細部設計相關者之落實方式如{{ref:nfrd}}；NFR-02（壓力測試）、NFR-07（部署環境）、NFR-15（網路存取控制）與 NFR-16（資料備份）屬於測試與部署，見 C 文件第 2 章。');
+const NFR_DESIGN = {
+  'NFR-01': '查詢方法接收 Pageable 並回傳 Page，例如 BillService.list、StudentService.list；前端以分頁元件顯示。',
+  'NFR-03': 'GradeService、SubjectService、TeachingMethodService、TeacherLevelService、NumbersOfWeekService 以 @Cacheable、@CacheEvict 經 RedisCacheConfig 快取於 Redis。',
+  'NFR-04': 'BillService.create、update 與 CourseService.updateAttendance 標示 @Transactional，於同一交易內呼叫 StudentCourseBalanceService 與 StudentClassBalanceLedgerService。',
+  'NFR-05': 'CourseService.requireSchedulingHours 依學生 ID 排序後，逐一以 StudentRepository.lockById（PESSIMISTIC_WRITE）鎖定再檢查額度。',
+  'NFR-06': '表單頁於送出期間停用按鈕（isLoading、isSaving）；authInterceptor 於 401 時以同一個刷新請求更新 Token 後重送。',
+  'NFR-08': 'PasswordHasher 以 BCrypt 雜湊與比對密碼；AuthService.isLoginLocked 與 incrementLoginFailAndRecordFailedTime 於 Redis 記錄失敗次數；AuthController.buildRefreshCookie 以 HttpOnly Cookie 傳遞 Refresh Token。',
+  'NFR-09': 'OperationLogFilter（OncePerRequestFilter）於每個 /api/ 請求寫入 operation_log，並遮蔽密碼與 Token 欄位。',
+  'NFR-10': 'PermissionAspect.checkPermission（@Before）比對權限代碼，DeptScopeAspect.applyDeptScope（@Around）設定可管理分部；缺少角色或分部時拋出 SecurityException。',
+  'NFR-11': '每個功能以查詢頁與表單頁呈現，表單頁依路由 data.mode 切換新增、檢視與修改。',
+  'NFR-12': '第 5.1 節之三層架構；後端依業務領域分模組，前端頁面以 loadComponent 延遲載入。',
+  'NFR-13': 'Schema 之變更皆以 Liquibase 變更檔（db/changelogs）管理。',
+  'NFR-14': 'Controller 方法以 @Operation 註記說明，由 springdoc 產生 Swagger UI。',
+};
+d.table('nfrd', '非功能需求之細部設計表', [{ h: '編號', w: 1.1 }, { h: '類別', w: 1 }, { h: '需求', w: 3.8 }, { h: '細部設計', w: 4.9 }],
+  NFR.filter((r) => NFR_DESIGN[r[0]]).map((r) => [r[0], r[1], r[2], NFR_DESIGN[r[0]]]), { fontSize: 17, split: true });
+// 附錄 A（範本章節對照表）與附錄 B（循序圖方法與原始碼對照表）已於 2026-11-18 依使用者要求刪除
 d.lineOf = lineOf; d.METHODS = METHODS;
 return d;
 };

@@ -157,16 +157,6 @@ d.num([
   '列印收據會同時將繳費單改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；原本只授予 BILL:READ 之權限群組，需於群組管理補上 BILL:UPDATE 才能列印收據。',
 ]);
 
-d.appendix('A', '範本章節對照表');
-d.table('mapC', 'C 文件範本章節與整編處理對照表', [{ h: '範本章節', w: 2.4 }, { h: '現有內容（初稿）', w: 2.4 }, { h: '缺漏項目', w: 2.4 }, { h: '補充依據', w: 2.4 }, { h: '處理方式', w: 2.2 }], [
-  ['壹、專案動機、系統特色、使用者定位', '已有', '收款確認、額度防線', '程式核對', '保留並修正'],
-  ['貳、系統架構圖', 'Mermaid', '可讀性、子系統切割、現成軟體', 'PlantUML、B 文件使用案例圖', '重繪元件架構圖；新增子系統切割與現成軟體架構圖'],
-  ['貳、API Gateway', '改寫為 Nginx', '—', 'nginx.conf', '保留（本系統無 API Gateway）'],
-  ['貳、Controller／Service／Repository', '已有', '權限代碼、例外表正確性', 'GlobalExceptionHandler', '補 IllegalStateException 等'],
-  ['貳、Notification Service', '改寫為排程與系統內通知', '通知分部限總部', 'deliver', '修正'],
-  ['（範本無）部署圖', '文字', '部署拓樸', 'Dockerfile、compose、部署規劃', '新增部署圖（含 Tailscale 與 NAS 備份）'],
-  ['（範本無）安全與前端', '文字', '登入與刷新流程', 'AuthService、auth.interceptor.ts', '新增兩張循序圖與安全設計表'],
-  ['貳、軟體設計架構', 'Mermaid', '設計理由', '老師簡報第 15、19 頁', '新增設計決策表'],
-], { fontSize: 18 });
+// 附錄 A（範本章節對照表）已於 2026-11-18 依使用者要求刪除
 return d;
 };

@@ -116,12 +116,12 @@ for k, v in cores.items():
 
 # ---------- 泳道圖（SVG，含橫向階段） ----------
 LANES = ['行政人員', '系統', '系統排程', '總部管理者']
-PHASES = [('階段1　建檔', 0, 2), ('階段2　開單與收款', 3, 6), ('階段3　排課與點名', 7, 11),
-          ('階段4　繳費追蹤與通知', 12, 16), ('階段5　學年轉換', 17, 19)]
-TITLE_H, HEAD_H, PH_W, LANE_W, RH = 44, 38, 40, 220, 74
+PHASES = [('階段0　系統設定', 0, 5), ('階段1　建檔', 6, 7), ('階段2　開單與收款', 8, 11), ('階段3　排課與點名', 12, 17),
+          ('階段4　繳費追蹤與通知', 18, 23), ('階段5　學年轉換', 24, 26)]
+TITLE_H, HEAD_H, PH_W, LANE_W, RH = 44, 38, 40, 220, 66
 BW, BH, DW, DH = 172, 44, 160, 58
 W = PH_W + LANE_W * len(LANES)
-NROWS = 20
+NROWS = 27
 H = TITLE_H + HEAD_H + RH * NROWS
 FONT = "Microsoft JhengHei UI"
 FILL, STROKE, TERM, NOTE = '#EAF1F8', '#2F3B4C', '#FFF2B3', '#FFFFFF'
@@ -131,27 +131,34 @@ def cy(row): return TITLE_H + HEAD_H + RH * row + RH / 2
 
 N = {}
 def node(i, kind, col, row, text): N[i] = (kind, col, row, text)
-node('s', 'term', 0, 0, '開始')
-node('n1', 'box', 0, 1, '建立學生與老師資料')
-node('n2', 'box', 0, 2, '建立課表模板並安排課程')
-node('n3', 'box', 0, 3, '開立繳費單')
-node('n4', 'box', 1, 4, '試算學費\n存成「未繳費」')
-node('n5', 'box', 0, 5, '收款後列印收據\n或改為已繳費')
-node('n6', 'box', 1, 6, '標記已繳費\n增加已購時數')
-node('n7', 'box', 0, 7, '新增課程')
-node('d1', 'dia', 1, 8, '可排時數足夠？')
-node('n8', 'box', 0, 8, '先開立繳費單\n並完成收款')
-node('n9', 'box', 1, 9, '建立課程\n與出席紀錄')
-node('n10', 'box', 0, 10, '上課後點名')
-node('n11', 'box', 1, 11, '扣除已上課時數')
-node('n12', 'box', 2, 12, '找出剩餘時數\n≤ 已購 25% 的學生')
-node('n13', 'box', 2, 13, '自動開立\n續費繳費單')
-node('q1', 'box', 3, 14, '查詢未繳費或\n即將到期之繳費單')
-node('n14', 'box', 3, 15, '通知分部繳費')
-node('n15', 'box', 0, 16, '通知家長\n並標記已通知')
-node('n16', 'box', 3, 17, '設定或手動執行\n學年轉換')
-node('n17', 'box', 1, 18, '學生升級\n至下一年級')
-node('e', 'term', 1, 19, '結束')
+node('s', 'term', 3, 0, '開始')
+node('h1', 'box', 3, 1, '登入後維護\n分部與學費設定')
+node('h2', 'box', 3, 2, '建立助理帳號')
+node('h3', 'box', 3, 3, '設定加薪規則')
+node('a1', 'box', 0, 4, '登入並查看\n首頁統計')
+node('a2', 'box', 0, 5, '維護學校、\n科目與年級')
+node('n1', 'box', 0, 6, '建立學生與老師資料')
+node('n2', 'box', 0, 7, '建立課表模板並安排課程')
+node('n3', 'box', 0, 8, '開立繳費單')
+node('n4', 'box', 1, 9, '試算學費\n存成「未繳費」')
+node('n5', 'box', 0, 10, '收款後列印收據\n或改為已繳費')
+node('n6', 'box', 1, 11, '標記已繳費\n增加已購時數')
+node('n7', 'box', 0, 12, '新增課程')
+node('d1', 'dia', 1, 13, '可排時數足夠？')
+node('n8', 'box', 0, 13, '先開立繳費單\n並完成收款')
+node('n9', 'box', 1, 14, '建立課程\n與出席紀錄')
+node('u13', 'box', 0, 15, '於學生課表\n確認課程')
+node('n10', 'box', 0, 16, '上課後點名')
+node('n11', 'box', 1, 17, '扣除已上課時數')
+node('n12', 'box', 2, 18, '找出剩餘時數\n≤ 已購 25% 的學生')
+node('n13', 'box', 2, 19, '自動開立\n續費繳費單')
+node('q1', 'box', 3, 20, '查詢未繳費或\n即將到期之繳費單')
+node('n14', 'box', 3, 21, '通知分部繳費')
+node('u17', 'box', 0, 22, '查看分部\n繳費通知')
+node('n15', 'box', 0, 23, '通知家長\n並標記已通知')
+node('n16', 'box', 3, 24, '設定或手動執行\n學年轉換')
+node('n17', 'box', 1, 25, '學生升級\n至下一年級')
+node('e', 'term', 1, 26, '結束')
 
 def top(i):
     k, c, r, _ = N[i]; return cx(c), cy(r) - (DH / 2 if k == 'dia' else BH / 2)
@@ -200,15 +207,16 @@ def flow(a, b, label=None):
         ym = y1 + 9 if crosses else (y1 + y2) / 2   # 跨階段時，水平段留在原階段內，不與階段線重疊
         line([(x1, y1), (x1, ym), (x2, ym), (x2, y2)], label, (x1 + 12, ym - 9))
 
-for a, b in [('s', 'n1'), ('n1', 'n2'), ('n2', 'n3'), ('n3', 'n4'), ('n4', 'n5'), ('n5', 'n6'), ('n6', 'n7'), ('n7', 'd1'),
-             ('n9', 'n10'), ('n10', 'n11'), ('n11', 'n12'), ('n12', 'n13'), ('n13', 'q1'), ('q1', 'n14'), ('n14', 'n15'),
-             ('n15', 'n16'), ('n16', 'n17'), ('n17', 'e')]:
+for a, b in [('s', 'h1'), ('h1', 'h2'), ('h2', 'h3'), ('h3', 'a1'), ('a1', 'a2'), ('a2', 'n1'),
+             ('n1', 'n2'), ('n2', 'n3'), ('n3', 'n4'), ('n4', 'n5'), ('n5', 'n6'), ('n6', 'n7'), ('n7', 'd1'),
+             ('n9', 'u13'), ('u13', 'n10'), ('n10', 'n11'), ('n11', 'n12'), ('n12', 'n13'), ('n13', 'q1'), ('q1', 'n14'),
+             ('n14', 'u17'), ('u17', 'n15'), ('n15', 'n16'), ('n16', 'n17'), ('n17', 'e')]:
     flow(a, b)
 flow('d1', 'n9', '是')
-y8 = cy(8)
+y8 = cy(N['d1'][2])
 line([(cx(1) - DW / 2, y8), (cx(0) + BW / 2, y8)], '否', ((cx(1) - DW / 2 + cx(0) + BW / 2) / 2, y8 - 10))
 xl = PH_W + 12
-line([(cx(0) - BW / 2, y8), (xl, y8), (xl, cy(3)), (cx(0) - BW / 2, cy(3))])
+line([(cx(0) - BW / 2, y8), (xl, y8), (xl, cy(N['n3'][2])), (cx(0) - BW / 2, cy(N['n3'][2]))])
 
 for i, (k, c, r, t) in N.items():
     x, y = cx(c), cy(r)
@@ -220,10 +228,29 @@ for i, (k, c, r, t) in N.items():
         add(f'<polygon points="{x},{y - DH / 2} {x + DW / 2},{y} {x},{y + DH / 2} {x - DW / 2},{y}" fill="#FFFFFF" stroke="{STROKE}" stroke-width="1.3"/>')
     text(x, y, t, 13)
 
-def note(col, row, t, target):
+# 對應之使用案例編號（B 文件第 3.2 節）：標於活動框右上角；系統排程之自動開單沒有使用者，不屬於任何使用案例
+UCTAG = {'h1': 'UC-06、UC-09', 'h2': 'UC-07', 'h3': 'UC-11', 'a1': 'UC-06、UC-18', 'a2': 'UC-08', 'u13': 'UC-13', 'u17': 'UC-17',
+         'n1': 'UC-12、UC-10', 'n2': 'UC-14', 'n3': 'UC-01', 'n4': 'UC-01', 'n5': 'UC-02', 'n6': 'UC-02', 'n7': 'UC-03',
+         'n8': 'UC-01、UC-02', 'n9': 'UC-03', 'n10': 'UC-04', 'n11': 'UC-04', 'q1': 'UC-15', 'n14': 'UC-16', 'n15': 'UC-15',
+         'n16': 'UC-05', 'n17': 'UC-05'}
+for i, tag in UCTAG.items():
+    k, c, r, _ = N[i]
+    bw = len(tag) * 6.6 + 12
+    bx, by = cx(c) + BW / 2 + 6 - bw, cy(r) - BH / 2 - 13
+    add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="17" rx="8" fill="#FFFFFF" stroke="{STROKE}" stroke-width="1"/>')
+    text(bx + bw / 2, by + 8.5, tag, 10.5, 'bold')
+text(W - 14, TITLE_H / 2, '活動右上角為使用案例編號；實線橢圓為業務規則，虛線橢圓為註記', 12, 'normal', 'end')
+
+def note(col, row, t, target, kind='note'):
+    # kind='rule'：業務規則（實線、淡黃底）；kind='note'：註記（虛線、白底）
     x, y = cx(col), cy(row)
-    add(f'<ellipse cx="{x}" cy="{y}" rx="98" ry="27" fill="{NOTE}" stroke="#6B7785" stroke-width="1.2" stroke-dasharray="5,4"/>')
-    text(x, y, t, 11.5)
+    if kind == 'rule':
+        add(f'<ellipse cx="{x}" cy="{y}" rx="98" ry="27" fill="#FFF8E1" stroke="#8A6D1F" stroke-width="1.3"/>')
+    else:
+        add(f'<ellipse cx="{x}" cy="{y}" rx="98" ry="27" fill="{NOTE}" stroke="#6B7785" stroke-width="1.2" stroke-dasharray="5,4"/>')
+    lines = t.split('\n')
+    text(x, y - 7.5 * len(lines) - 1, '業務規則' if kind == 'rule' else '註記', 10.5, 'bold')
+    text(x, y + 7.5, t, 11.5)
     k, c, r, _ = N[target]
     half = DW / 2 if k == 'dia' else BW / 2
     if col > c:   # 註記在右：由註記左緣連到節點右緣
@@ -231,11 +258,14 @@ def note(col, row, t, target):
     else:         # 註記在左：由註記右緣連到節點左緣
         x1, x2 = x + 98, cx(c) - half
     add(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{cy(r)}" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>')
-note(2, 4, '未繳費的繳費單\n不計入已購時數', 'n4')
-note(2, 8, '可排時數＝已購 − 已消耗\n− 已預約未點名', 'd1')
-note(3, 12, '每日 22:00\n自動檢查', 'n12')
-note(2, 14, '含手動開立與\n自動開立之繳費單', 'q1')
-note(2, 17, '也可由系統排程\n在設定時間自動執行', 'n16')
+note(2, 9, '未繳費的繳費單\n不計入已購時數', 'n4', 'rule')
+note(2, 13, '可排時數＝已購 − 已消耗\n− 已預約未點名', 'd1', 'rule')
+note(3, 18, '每日 22:00\n自動檢查', 'n12', 'note')
+note(2, 20, '含手動開立與\n自動開立之繳費單', 'q1', 'note')
+note(2, 21, '即將到期＝繳費期限\n3 天內之未繳費單', 'q1', 'rule')
+note(1, 23, '須先通知分部\n才可標記已通知家長', 'n15', 'rule')
+note(2, 24, '也可由系統排程\n在設定時間自動執行', 'n16', 'note')
+note(2, 25, '每年度只能\n成功執行一次', 'n17', 'rule')
 add('</svg>')
 (OUT / 'N07_swimlane_business_flow.svg').write_text('\n'.join(svg), encoding='utf-8')
 print('written', sorted(p.name for p in OUT.iterdir()))

@@ -25,7 +25,7 @@ S --> C : List<BillDepartmentNotification>
 deactivate S
 C -> C : notificationViews(entries)
 C -> BN : getSentBy()（逐筆取得投遞者，再查詢姓名）
-note over C : Controller 直接讀取實體並查詢使用者姓名，\n列為重構候選第 5 項
+note over C : Controller 直接讀取實體並查詢使用者姓名，\n為三層架構之例外
 C --> API : 200
 deactivate C
 API --> P : 通知清單
