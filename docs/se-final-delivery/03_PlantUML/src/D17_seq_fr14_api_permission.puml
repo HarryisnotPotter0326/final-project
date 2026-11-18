@@ -2,15 +2,16 @@
 !include _style.iuml
 !include _seq_style.iuml
 participant ":StudentsApiService\n(students-api.service.ts)" as API
-participant ":JwtAuthenticationFilter\n(JwtAuthenticationFilter.java)" as J
-participant ":StudentController\n(StudentController.java)" as C
-participant ":PermissionAspect\n(PermissionAspect.java)" as PA
-participant ":PermissionService\n(PermissionService.java)" as PS
-participant ":DeptScopeAspect\n(DeptScopeAspect.java)" as DA
-participant ":DeptScopeService\n(DeptScopeService.java)" as DS
+boundary ":JwtAuthenticationFilter\n(JwtAuthenticationFilter.java)" as J
+boundary ":StudentController\n(StudentController.java)" as C
+control ":PermissionAspect\n(PermissionAspect.java)" as PA
+control ":PermissionService\n(PermissionService.java)" as PS
+entity ":Permission\n(Permission.java)" as PM
+control ":DeptScopeAspect\n(DeptScopeAspect.java)" as DA
+control ":DeptScopeService\n(DeptScopeService.java)" as DS
 participant ":DeptClosureRepository\n(DeptClosureRepository.java)" as DC
-participant ":StudentService\n(StudentService.java)" as S
-participant ":GlobalExceptionHandler\n(GlobalExceptionHandler.java)" as G
+control ":StudentService\n(StudentService.java)" as S
+boundary ":GlobalExceptionHandler\n(GlobalExceptionHandler.java)" as G
 API -> J : GET /api/students\nAuthorization: Bearer <access token>
 activate J
 J -> J : doFilterInternal(request, response, filterChain)\n驗證 Token，設定 SecurityContext（userId、roleId）
@@ -21,8 +22,12 @@ C -> PA : checkPermission(requirePermission)\n（@RequirePermission：STUDENT:RE
 activate PA
 PA -> PS : fetchPermissionsByUserIdAndRoleId(userId, roleId)
 activate PS
-PS --> PA : 權限代碼集合（Redis 快取 1 小時）
+PS --> PA : Set<Permission>（Redis 快取 1 小時）
 deactivate PS
+loop 逐一比對權限代碼
+  PA -> PM : getCode()
+  PM --> PA : 權限代碼
+end
 alt 缺少所需權限
   PA --> G : SecurityException
   G -> G : handleSecurityException(ex, req)

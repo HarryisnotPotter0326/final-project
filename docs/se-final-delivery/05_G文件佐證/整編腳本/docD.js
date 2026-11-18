@@ -1,6 +1,7 @@
 const fs = require('fs');
 const { Doc } = require('./lib');
 const { bump, base, ROOT, FR, MODULES, UC } = require('./common');
+const MORE = require('./ucmore');
 const BE = 'FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/';
 // 方法宣告行號：用於附錄方法對照表與一致性檢核
 function lineOf(rel, method) {
@@ -31,6 +32,8 @@ const METHODS = [
   ['UC-01', BE + 'app/TuitionFeeVersion/TuitionFeeVersionService.java', 'resolveBillVersion'],
   ['UC-01', BE + 'app/StudentCourseBalance/StudentCourseBalanceService.java', 'syncForBill'],
   ['UC-01', BE + 'app/StudentClassBalanceLedger/StudentClassBalanceLedgerService.java', 'syncBillBalance'],
+  ['UC-01', BE + 'app/Bill/Domain/Bill.java', 'replaceItems'],
+  ['UC-01', BE + 'app/Bill/Domain/Bill.java', 'prePersistBillDefaults'],
   ['UC-02', 'src/app/pages/dashboard/payment-dashboard/payment-dashboard-page.component.ts', 'onPrintReceipt'],
   ['UC-02', 'src/app/apis/bills-api.service.ts', 'exportReceiptFile'],
   ['UC-02', BE + 'app/Bill/BillController.java', 'exportReceiptFile'],
@@ -167,9 +170,10 @@ d.h2('七大模組整合與相依');
 d.fig('pkg', '七大模組相依圖', 'D08_package_dependency.png');
 d.p('{{ref:pkg}}呈現七大模組之相依方向：身分與權限模組提供分部範圍給其他模組；課程額度模組同時被學費與繳費、課表模板與排課兩模組呼叫，並讀取其已繳費繳費單與出席紀錄，是收費與上課兩條資料流的交會點。');
 
-d.h1('核心使用案例之細部設計');
+d.h1('使用案例之細部設計');
 d.h2('設計方法');
 d.p('本章依老師〈AI 時代的細部設計〉簡報第 2 部分之流程（第 35 頁）：先以 B 文件之使用案例圖與規格確認角色與相關之使用案例（對應流程之「擴充的 use case」），再以情境表列出需要後端處理之步驟並完成責任指派（第 36 頁），再繪製每個訊息皆對應一個方法之循序圖（第 37 頁），最後依程式反畫並以審查清單比對差異（第 40、41 頁）。循序圖之生命線標示為「類別（檔名）」，訊息名稱取自實際方法（宣告位置見{{ref:methods}}）；HTTP 請求以「POST /api/…」表示前端 API 服務與 Controller 之間的呼叫；計算細節以自呼叫加註說明。');
+d.p('生命線依 BCE 分類以 UML 圖示區分物件角色：«boundary»（邊界物件）為使用者或排程進入系統之處，包括前端畫面元件、後端 Controller 與排程器，以及接收請求與回應錯誤之 JwtAuthenticationFilter、GlobalExceptionHandler；«control»（控制物件）為協調流程之 Service、權限切面與前端路由守衛；«entity»（領域物件，淡黃色）為 Bill、Course 等 JPA 實體，以「«create»」或建構子表示建立，以實體之方法表示讀寫（getter／setter 由 Lombok 依欄位產生）；未標類別之方框為技術元件（前端 API 服務、Repository、Mapper、JwtUtils 等）。此為物件角色之分類，系統之設計層次判定見第 5.2 節。');
 d.p('本專案之文件分工：B 文件之系統循序圖為「邏輯層級」（使用者、畫面、系統三者之黑箱互動），本章為「細部設計層級」（類別、方法與交易邊界）。此分工為本專案文件之用法，簡報並未對兩者提出明確定義。');
 const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '學費試算細部循序圖'], ['D09b_seq_uc01_create_bill.png', '建立繳費單細部循序圖'], '總額由 BillService.calculateTotalFee 計算（非 Bill 實體）；繳費單建立、版本快照與額度同步在同一交易內；新繳費單為未繳費，syncForBill 與 syncBillBalance 執行後時數差為 0。'],
   ['UC-02', '確認收款（列印收據）', ['D10_seq_uc02_receipt_paid.png', '列印收據與收款確認細部循序圖'], null, '列印收據會同時將未繳費者改為已繳費，因此需 BILL:UPDATE 權限（2026-11-04 由 BILL:READ 調整）；替代路徑為修改繳費單狀態（同為 BILL:UPDATE）。兩路徑均重算已購時數並寫入流水帳。'],
@@ -177,18 +181,26 @@ const UCS = [['UC-01', '開立繳費單', ['D09a_seq_uc01_tuition_calc.png', '�
   ['UC-04', '課程點名', ['D12_seq_uc04_attendance.png', '課程點名細部循序圖'], null, '先完成全部驗證再套用，避免部分寫入（CourseAttendanceDurationTest.validThenInvalidBatchHasNoAttendanceOrBalanceWrites 驗證）；學生點名寫入流水帳並同步已消耗時數，同一學生只同步一次。'],
   ['UC-05', '學年轉換（手動執行）', ['D13_seq_uc05_semester_transfer.png', '學年轉換細部循序圖'], null, '前端以 headquartersGuard 限制頁面，後端再以 requireHeadquarters 檢查；以 synchronized 與 existsByTransferYear 確保每年度只執行一次；buildNextGradeMap 僅對 order 連續之年級建立對照。'],
 ];
-UCS.forEach(([id, name, f1, f2, impl], i) => {
-  d.h2(`${id} ${name}`);
-  d.p(`使用案例圖見 {{xref:B:ucc${id.slice(3)}}}；使用案例描述、系統畫面（{{xref:B:scr${id.slice(3)}}}）與資料元素（{{xref:B:de${id.slice(3)}}}）見 B 文件第 3.2.${i + 1} 節；系統循序圖見 {{xref:B:ssd${i + 1}}}。`);
+const IMPL = { ...Object.fromEntries(UCS.map((r) => [r[0], r[4]])), ...MORE.IMPL };
+const SCEN_ALL = { ...SCEN, ...MORE.SCEN };
+// 第 4 章之圖先登記編號，供對照表引用
+const FIGID = { 'D16_seq_fr13_route_access.png': 'fr13', 'D17_seq_fr14_api_permission.png': 'fr14', 'D39_seq_fr73_auto_bill.png': 'fr73', 'D40_seq_fr74_semester_auto.png': 'fr74' };
+UC.forEach((u, i) => {
+  const n = Number(u.id.slice(3));
+  d.h2(`${u.id} ${u.name}`);
+  d.p(`使用案例圖見 {{xref:B:ucc${u.id.slice(3)}}}；使用案例描述、系統畫面（{{xref:B:scr${u.id.slice(3)}}}）與資料元素（{{xref:B:de${u.id.slice(3)}}}）見 B 文件第 3.2.${i + 1} 節；系統循序圖見 {{xref:B:ssd${n}}}。`);
   d.h3('情境表');
-  d.table(`sc${i + 1}`, `${id} ${name}情境表`, [{ h: '#', w: 0.5 }, { h: '主詞', w: 3 }, { h: '動作', w: 3 }, { h: '其他資料／物件', w: 2.6 }, { h: '受詞', w: 3 }], SCEN[id], { fontSize: 17 });
+  d.table(`sc${n}`, `${u.id} ${u.name}情境表`, [{ h: '#', w: 0.5 }, { h: '主詞', w: 3 }, { h: '動作', w: 3 }, { h: '其他資料／物件', w: 2.6 }, { h: '受詞', w: 3 }], SCEN_ALL[u.id], { fontSize: 17 });
   d.landscape();
   d.h3('細部循序圖');
-  d.fig(`seq${i + 1}a`, `${id} ${f1[1]}`, f1[0]);
-  if (f2) d.fig(`seq${i + 1}b`, `${id} ${f2[1]}`, f2[0]);
+  MORE.SEQ[u.id].forEach(([file, cap], k) => {
+    const id = `seq${n}${'abcde'[k]}`;
+    FIGID[file] = id;
+    d.fig(id, `${u.id} ${cap}`, file);
+  });
   d.portrait();
   d.h3('責任指派與實作對照');
-  d.p(impl);
+  d.p(IMPL[u.id]);
 });
 d.h2('反畫審查結果');
 d.p('依簡報第 41 頁之反畫審查清單，將上述循序圖與 2026-10-12 初稿（B、C 文件之敘述與 Mermaid 圖）及實作比對，結果如{{ref:review}}。');
@@ -210,21 +222,35 @@ d.table('obs', '設計觀察與建議設計表', [{ h: '#', w: 0.5 }, { h: '觀�
   ['5', '退費後既有未來排課可能超過剩餘額度（deferred-work.md）', '可能出現已排課但額度不足', '需產品規則；退費前端尚無畫面'],
 ], { fontSize: 18, split: true });
 
-d.h1('各功能需求之細部循序圖');
-d.p('為使每項功能皆可追溯至細部設計，B 文件之 33 項功能需求（FR-1.1～FR-7.4）皆有對應之細部循序圖，對應如{{ref:ucmap}}：其中 7 項屬於核心使用案例 UC-01～UC-05，其細部循序圖連同情境表與責任指派見第 3 章；其餘 26 項功能需求與「列印繳費單」（FR-4.5 之另一路徑）共 27 張細部循序圖見本章。');
-d.p('繪製規則與第 3 章相同：生命線標示為「類別（檔名）」，每個訊息皆對應程式中之方法，HTTP 請求以「方法 路徑」表示前端 API 服務與 Controller 之間的呼叫，物件內部之判斷以註記說明；各訊息之方法皆已與原始碼比對，確認定義於接收訊息之類別。');
-d.h2('功能需求與循序圖對照');
-const SEQ_OF = {
-  'FR-1.1': ['fr11'], 'FR-1.2': ['fr12'], 'FR-1.3': ['fr13'], 'FR-1.4': ['fr14'],
-  'FR-2.1': ['fr21'], 'FR-2.2': ['fr22'], 'FR-2.3': ['fr23'],
-  'FR-3.1': ['fr31'], 'FR-3.2': ['fr32'], 'FR-3.3': ['fr33'],
-  'FR-4.1': ['fr41'], 'FR-4.2': ['fr42'], 'FR-4.3': ['seq1a', 'seq1b'], 'FR-4.4': ['fr44'], 'FR-4.5': ['fr45', 'seq2a'], 'FR-4.6': ['seq2a'],
-  'FR-5.1': ['fr51'], 'FR-5.2': ['fr52'], 'FR-5.3': ['fr53'], 'FR-5.4': ['fr54'], 'FR-5.5': ['fr55'], 'FR-5.6': ['seq3a'], 'FR-5.7': ['seq3a'], 'FR-5.8': ['seq4a'], 'FR-5.9': ['fr59'],
-  'FR-6.1': ['fr61'], 'FR-6.2': ['fr62'], 'FR-6.3': ['fr63'], 'FR-6.4': ['fr64'],
-  'FR-7.1': ['fr71'], 'FR-7.2': ['seq5a'], 'FR-7.3': ['fr73'], 'FR-7.4': ['fr74'],
+d.h1('共用機制與系統排程之細部設計');
+d.p('B 文件之 33 項功能需求中，29 項屬於 UC-01～UC-18 之使用案例，其情境表、細部循序圖與責任指派見第 3 章；其餘 4 項沒有使用者直接操作之使用案例：頁面存取控管（FR-1.3）與 API 權限與分部範圍（FR-1.4）為每次操作皆由系統執行之共用機制，自動開立續費繳費單（FR-7.3）與學年轉換自動執行（FR-7.4）由系統排程觸發，其細部循序圖見本章。功能需求與使用案例、細部循序圖之對照如{{ref:ucmap}}。');
+d.p('繪製規則與第 3 章相同：生命線標示為「類別（檔名）」，並依 BCE 分類以圖示區分邊界物件、控制物件與領域物件，每個訊息皆對應程式中之方法，HTTP 請求以「方法 路徑」表示前端 API 服務與 Controller 之間的呼叫，物件內部之判斷以註記說明；各訊息之方法皆已與原始碼比對，確認定義於接收訊息之類別。');
+d.h2('功能需求與使用案例對照');
+const FR_FILES = {
+  'FR-1.1': ['D14_seq_fr11_login_logout.png'], 'FR-1.2': ['D15_seq_fr12_user_account.png'], 'FR-1.3': ['D16_seq_fr13_route_access.png'], 'FR-1.4': ['D17_seq_fr14_api_permission.png'],
+  'FR-2.1': ['D18_seq_fr21_department.png'], 'FR-2.2': ['D19_seq_fr22_school_subject_grade.png'], 'FR-2.3': ['D20_seq_fr23_tuition_draft.png'],
+  'FR-3.1': ['D21_seq_fr31_teacher.png'], 'FR-3.2': ['D22_seq_fr32_raise_rule.png'], 'FR-3.3': ['D23_seq_fr33_hourly_wage.png'],
+  'FR-4.1': ['D24_seq_fr41_student.png'], 'FR-4.2': ['D25_seq_fr42_student_schedule.png'], 'FR-4.3': ['D09a_seq_uc01_tuition_calc.png', 'D09b_seq_uc01_create_bill.png'],
+  'FR-4.4': ['D26_seq_fr44_bill_history_import.png'], 'FR-4.5': ['D27_seq_fr45_print_bill.png', 'D10_seq_uc02_receipt_paid.png'], 'FR-4.6': ['D10_seq_uc02_receipt_paid.png'],
+  'FR-5.1': ['D28_seq_fr51_template.png'], 'FR-5.2': ['D29_seq_fr52_curriculum.png'], 'FR-5.3': ['D30_seq_fr53_duplicate_template.png'], 'FR-5.4': ['D31_seq_fr54_generate_courses.png'],
+  'FR-5.5': ['D32_seq_fr55_template_alert.png'], 'FR-5.6': ['D11_seq_uc03_create_course.png'], 'FR-5.7': ['D11_seq_uc03_create_course.png'], 'FR-5.8': ['D12_seq_uc04_attendance.png'], 'FR-5.9': ['D33_seq_fr59_split_course.png'],
+  'FR-6.1': ['D34_seq_fr61_payment_dashboard.png'], 'FR-6.2': ['D35_seq_fr62_parent_notice.png'], 'FR-6.3': ['D36_seq_fr63_branch_notice.png'], 'FR-6.4': ['D37_seq_fr64_branch_inbox.png'],
+  'FR-7.1': ['D38_seq_fr71_home_statistic.png'], 'FR-7.2': ['D13_seq_uc05_semester_transfer.png'], 'FR-7.3': ['D39_seq_fr73_auto_bill.png'], 'FR-7.4': ['D40_seq_fr74_semester_auto.png'],
 };
-d.table('ucmap', '功能需求與細部循序圖對照表', [{ h: '功能需求', w: 1.2 }, { h: '名稱', w: 3.8 }, { h: '細部循序圖', w: 3.4 }, { h: '核心使用案例', w: 1.6 }],
-  FR.map((f) => [f.id, f.name, SEQ_OF[f.id].map((r) => `{{ref:${r}}}`).join('、'), f.uc || '—']), { fontSize: 18, split: true });
+d.table('ucmap', '功能需求與使用案例對照表', [{ h: '功能需求', w: 1.2 }, { h: '名稱', w: 3.4 }, { h: '使用案例', w: 1.6 }, { h: '細部循序圖', w: 3.6 }],
+  FR.map((f) => [f.id, f.name, f.uc || '—（本章）', FR_FILES[f.id].map((x) => `{{ref:${FIGID[x]}}}`).join('、')]), { fontSize: 18, split: true });
+d.h2('共用機制');
+d.p('頁面存取控管與 API 權限檢查不屬於單一使用案例，而是所有使用案例共用之前置步驟：前端依角色與分部只顯示可用之選單與頁面，後端則於每支 API 以切面檢查權限代碼與分部範圍，缺少設定時預設拒絕（fail closed）。');
+d.landscape();
+d.fig('fr13', `FR-1.3 ${FR.find((f) => f.id === 'FR-1.3').name}細部循序圖`, 'D16_seq_fr13_route_access.png');
+d.fig('fr14', `FR-1.4 ${FR.find((f) => f.id === 'FR-1.4').name}細部循序圖`, 'D17_seq_fr14_api_permission.png');
+d.portrait();
+d.h2('系統排程');
+d.p('自動開立續費繳費單與學年轉換自動執行由排程器於設定時間觸發，沒有使用者參與，故未畫入使用案例圖（B 文件第 3.1 節）；排程器為面向時間之邊界物件，以系統身分執行並保留稽核欄位。');
+d.landscape();
+d.fig('fr73', `FR-7.3 ${FR.find((f) => f.id === 'FR-7.3').name}細部循序圖`, 'D39_seq_fr73_auto_bill.png');
+d.fig('fr74', `FR-7.4 ${FR.find((f) => f.id === 'FR-7.4').name}細部循序圖`, 'D40_seq_fr74_semester_auto.png');
+d.portrait();
 d.h2('各模組設計要點');
 d.bullets([
   `**${MODULES[1]}**：登入時系統依序檢查帳號是否因連續失敗而暫時鎖定、比對以雜湊保存之密碼，成功後簽發存取憑證；帳號一律由總部建立。前端依角色與分部之設定只顯示可用之選單與頁面，真正之授權則由後端於每支 API 檢查權限代碼與分部範圍，設定缺漏時預設拒絕。`,
@@ -235,24 +261,6 @@ d.bullets([
   `**${MODULES[6]}**：繳費儀表板依篩選條件組合查詢，並限於可管理分部；家長通知文字由系統依範本產生，由行政人員於系統外傳送，標記已通知前須已通知分部；通知分部僅限總部投遞，整批在同一交易內處理，失敗時記錄並回滾；分部於收件匣查詢投遞給所屬分部之通知。`,
   `**${MODULES[7]}**：首頁統計限可管理分部，營收只計已繳費之繳費單；自動續費開單與學年轉換由排程觸發，以系統身分執行並保留稽核欄位，重複觸發也不會重複建立。`,
 ]);
-const SEQ_FIGS = {
-  1: [['fr11', 'FR-1.1', 'D14_seq_fr11_login_logout.png'], ['fr12', 'FR-1.2', 'D15_seq_fr12_user_account.png'], ['fr13', 'FR-1.3', 'D16_seq_fr13_route_access.png'], ['fr14', 'FR-1.4', 'D17_seq_fr14_api_permission.png']],
-  2: [['fr21', 'FR-2.1', 'D18_seq_fr21_department.png'], ['fr22', 'FR-2.2', 'D19_seq_fr22_school_subject_grade.png'], ['fr23', 'FR-2.3', 'D20_seq_fr23_tuition_draft.png']],
-  3: [['fr31', 'FR-3.1', 'D21_seq_fr31_teacher.png'], ['fr32', 'FR-3.2', 'D22_seq_fr32_raise_rule.png'], ['fr33', 'FR-3.3', 'D23_seq_fr33_hourly_wage.png']],
-  4: [['fr41', 'FR-4.1', 'D24_seq_fr41_student.png'], ['fr42', 'FR-4.2', 'D25_seq_fr42_student_schedule.png'], ['fr44', 'FR-4.4', 'D26_seq_fr44_bill_history_import.png'], ['fr45', 'FR-4.5', 'D27_seq_fr45_print_bill.png', '列印繳費單']],
-  5: [['fr51', 'FR-5.1', 'D28_seq_fr51_template.png'], ['fr52', 'FR-5.2', 'D29_seq_fr52_curriculum.png'], ['fr53', 'FR-5.3', 'D30_seq_fr53_duplicate_template.png'], ['fr54', 'FR-5.4', 'D31_seq_fr54_generate_courses.png'], ['fr55', 'FR-5.5', 'D32_seq_fr55_template_alert.png'], ['fr59', 'FR-5.9', 'D33_seq_fr59_split_course.png']],
-  6: [['fr61', 'FR-6.1', 'D34_seq_fr61_payment_dashboard.png', '繳費狀況查詢'], ['fr62', 'FR-6.2', 'D35_seq_fr62_parent_notice.png'], ['fr63', 'FR-6.3', 'D36_seq_fr63_branch_notice.png', '通知分部'], ['fr64', 'FR-6.4', 'D37_seq_fr64_branch_inbox.png']],
-  7: [['fr71', 'FR-7.1', 'D38_seq_fr71_home_statistic.png'], ['fr73', 'FR-7.3', 'D39_seq_fr73_auto_bill.png'], ['fr74', 'FR-7.4', 'D40_seq_fr74_semester_auto.png']],
-};
-d.landscape();
-for (let m = 1; m <= 7; m++) {
-  d.h2(`${MODULES[m]}`);
-  SEQ_FIGS[m].forEach(([id, fr, file, nm]) => {
-    const name = nm || FR.find((f) => f.id === fr).name;
-    d.fig(id, `${fr} ${name}細部循序圖`, file);
-  });
-}
-d.portrait();
 
 d.h1('設計層次與設計模式');
 d.h2('設計方法');
@@ -343,15 +351,15 @@ d.table('mapD', 'D 文件範本章節與整編處理對照表', [{ h: '範本章
   ['壹、軟體架構圖與五層說明', 'Mermaid', '—', 'C 文件', '改用 C 文件之元件架構圖'],
   ['貳、六大模組物件設計', '七模組 Mermaid 類別圖', '私有方法、列舉、修正後職責', '原始碼', '重繪 PlantUML 並修正'],
   ['貳、六大模組設計（整合）', '整合類別圖', '模組相依方向', '服務相依', '改為模組相依圖'],
-  ['（範本無）情境表、細部循序圖', '無', '老師簡報要求之方法', '簡報第 35–42 頁', '新增第 3 章（UC-01～UC-05）'],
+  ['（範本無）情境表、細部循序圖', '無', '老師簡報要求之方法', '簡報第 35–42 頁', '新增第 3 章（UC-01～UC-18）'],
   ['（範本無）反畫審查、方法對照', '無', '設計與程式之一致性證據', '簡報第 41 頁、原始碼行號', '新增第 3.7、3.8 節與附錄 B'],
-  ['（範本無）各功能需求循序圖', '無', '每項功能需求對應一張循序圖', '老師要求、簡報第 35–41 頁', '新增第 4 章（27 張）與對照表'],
+  ['（範本無）共用機制與系統排程循序圖', '無', '未對應使用案例之功能需求亦須有細部設計', '老師要求、簡報第 35–41 頁', '新增第 4 章（4 張）與功能需求對照表'],
   ['（範本無）設計層次與設計模式', '無', '設計層次、變更影響與採用 pattern 之依據', '老師要求、簡報第 1、3、6 部分', '新增第 5 章'],
 ], { fontSize: 18 });
 d.landscape();
 d.appendix('B', '循序圖方法與原始碼對照表');
 const rows = METHODS.map(([uc, rel, m]) => { const ln = lineOf(rel, m); return [uc, m, rel.replace('FinalProject_backend/src/main/java/com/neo_morpheus/template_backend/', 'backend/…/'), ln ? String(ln) : '未找到']; });
-d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-09 工作目錄（提交 c21fd93）之原始碼於建置時自動擷取。' });
+d.table('methods', '細部循序圖訊息與原始碼宣告位置對照表', [{ h: 'UC', w: 0.9 }, { h: '方法', w: 3 }, { h: '檔案', w: 8 }, { h: '行號', w: 0.9 }], rows, { fontSize: 16, note: '註：行號以 2026-11-09 工作目錄（提交 c21fd93）之原始碼於建置時自動擷取；領域物件之 getter／setter 由 Lombok @Getter／@Setter 依欄位產生，無方法宣告行，不另列。' });
 d.portrait();
 d.lineOf = lineOf; d.METHODS = METHODS;
 return d;

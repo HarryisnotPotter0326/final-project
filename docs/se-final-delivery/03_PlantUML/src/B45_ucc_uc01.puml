@@ -11,9 +11,11 @@ skinparam ArrowFontSize 11
 left to right direction
 actor "行政人員" as A
 rectangle "中央補習班內部管理系統" {
-  usecase "開立繳費單" as C #F8A398
-  usecase "試算學費" as I1
-  usecase "匯入歷史繳費單" as E1
+  rectangle "4.0 學生與繳費模組" #F7F9FC;line:9AA5B1 {
+    usecase "開立繳費單" as C #F8A398
+    usecase "試算學費" as I1
+    usecase "匯入歷史繳費單" as E1
+  }
 }
 A -- C
 C ..> I1 : <<include>>

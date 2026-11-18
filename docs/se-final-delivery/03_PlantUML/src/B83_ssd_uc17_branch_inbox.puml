@@ -1,0 +1,42 @@
+@startuml B83_ssd_uc17_branch_inbox
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«department-notification-\ninbox-page.component.ts»" as UI
+participant "HTTP 客戶端\n«bills-api.service.ts»" as HC
+participant "API 路由\n«BillController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«BillDepartmentNotification\nService»" as SVC
+database "資料庫\n«bill_department_\nnotification、user»" as DB
+A -> UI : 1. 點選「通知與警訊」→「分部繳費通知」
+activate UI
+UI -> HC : GET /api/bills/message/department/inbox
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 BILL:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : inbox()
+activate SVC
+alt 目前角色沒有可管理之分部
+  SVC --> API : 403
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示「載入失敗，請重新整理」
+else 有可管理分部
+  SVC -> DB : 2. SELECT bill_department_notification（投遞給範圍內分部，依投遞時間新到舊）
+  SVC --> API : 通知清單
+  API -> DB : 查詢投遞者姓名（user）
+  API --> HC : 200 OK
+  HC --> UI : 通知清單
+  UI --> A : 顯示通知內容、投遞時間、狀態、操作者
+end
+deactivate SVC
+deactivate API
+deactivate HC
+A -> UI : 3. 點選「查看繳費單」
+UI --> A : 開啟對應之繳費單（4. 依 UC-15 通知家長）
+deactivate UI
+@enduml

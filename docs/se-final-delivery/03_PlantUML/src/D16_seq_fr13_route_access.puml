@@ -3,14 +3,15 @@
 !include _seq_style.iuml
 actor "行政人員" as A
 participant ":Router\n(app.routes.ts)" as R
-participant "authGuard\n(auth.guard.ts)" as AG
-participant "headquartersGuard\n(headquarters.guard.ts)" as HG
+control "authGuard\n(auth.guard.ts)" as AG
+control "headquartersGuard\n(headquarters.guard.ts)" as HG
 participant ":AuthSessionService\n(auth-session.service.ts)" as SE
-participant ":LayoutSideMenuComponent\n(layout-side-menu.component.ts)" as M
-participant ":FrontendAccessService\n(frontend-access.service.ts)" as FA
-participant ":FrontendRouteAccess\nController\n(FrontendRouteAccessController.java)" as C
-participant ":FrontendRouteAccess\nService\n(FrontendRouteAccessService.java)" as S
+boundary ":LayoutSideMenuComponent\n(layout-side-menu.component.ts)" as M
+control ":FrontendAccessService\n(frontend-access.service.ts)" as FA
+boundary ":FrontendRouteAccess\nController\n(FrontendRouteAccessController.java)" as C
+control ":FrontendRouteAccess\nService\n(FrontendRouteAccessService.java)" as S
 participant ":FrontendRouteAccess\nRepository\n(FrontendRouteAccessRepository.java)" as RP
+entity ":FrontendRouteAccessRule\n(FrontendRouteAccessRule.java)" as RU
 A -> R : <<進入受保護頁面>>
 activate R
 R -> AG : authGuard()（canActivate）
@@ -38,10 +39,12 @@ alt 角色為「系統管理員」
 else 其他角色
   S -> RP : findBestMatch(deptId, roleId)
   activate RP
-  RP --> S : frontend_route_access_rule
+  RP --> S : rule
   deactivate RP
   alt 有對應規則
     S -> S : toView(rule, context)
+    S -> RU : getConfig()
+    RU --> S : 選單與頁面設定
   else 未設定
     S -> S : defaultAccessConfig(deptLevel)（僅首頁）
   end

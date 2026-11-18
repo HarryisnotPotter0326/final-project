@@ -2,11 +2,13 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "總部管理者" as A
-participant ":AssistantFormPageComponent\n(assistant-form-page.component.ts)" as P
+boundary ":AssistantFormPageComponent\n(assistant-form-page.component.ts)" as P
 participant ":UsersApiService\n(users-api.service.ts)" as API
-participant ":UserController\n(UserController.java)" as C
-participant ":UserService\n(UserService.java)" as S
+boundary ":UserController\n(UserController.java)" as C
+control ":UserService\n(UserService.java)" as S
 participant ":UserMapper\n(UserMapper.java)" as M
+entity ":User\n(User.java)" as U
+entity ":UserRoleDept\n(UserRoleDept.java)" as RE
 participant ":PasswordHasher\n(PasswordHasher.java)" as PH
 participant ":UserRepository\n(UserRepository.java)" as UR
 participant ":UserRoleDeptRepository\n(UserRoleDeptRepository.java)" as RD
@@ -23,12 +25,22 @@ alt 新增助理
   activate S
   S -> S : ensureRoleExists(roleId)、ensureDeptsExist(deptIds)
   S -> M : toEntity(request)
+  activate M
+  create U
+  M -> U : <<create>>
   M --> S : user
+  deactivate M
+  S -> U : setId(id)
   S -> PH : hash(password)
   PH --> S : BCrypt 雜湊
+  S -> U : setPassword(雜湊)、setCurrentRoleId(roleId)
   S -> UR : save(user)
   UR --> S : saved
-  S -> RD : saveAll(使用者 × 角色 × 分部)
+  loop 每個分部
+    create RE
+    S -> RE : new UserRoleDept(使用者, 角色, 分部)
+  end
+  S -> RD : saveAll(userRoleDepts)
   S -> M : toViewModal(saved)
   S --> C : UserViewModal
   deactivate S
@@ -38,7 +50,9 @@ else 修改助理
   API -> C : PUT /api/users/{id}
   C -> S : update(id, request)
   activate S
-  S -> S : findOrThrow(id)
+  S -> S : user := findOrThrow(id)
+  S -> U : getPassword()
+  U --> S : storedPassword
   S -> M : updateEntity(request, user)
   S -> S : resolveUpdatedPassword(password, storedPassword)
   alt 表單送回之密碼與原值相同
@@ -47,9 +61,13 @@ else 修改助理
     S -> PH : hash(password)
     PH --> S : BCrypt 雜湊
   end
+  S -> U : setPassword(…)、setCurrentRoleId(roleId)
   S -> UR : save(user)
   S -> RD : deleteByIdUserId(id)
-  S -> RD : saveAll(使用者 × 角色 × 分部)
+  loop 每個分部
+    S -> RE : new UserRoleDept(使用者, 角色, 分部)
+  end
+  S -> RD : saveAll(userRoleDepts)
   S --> C : UserViewModal
   deactivate S
 end

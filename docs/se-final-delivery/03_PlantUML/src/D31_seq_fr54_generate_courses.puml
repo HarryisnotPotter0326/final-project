@@ -2,14 +2,17 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
+boundary ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
 participant ":TemplatesApiService\n(templates-api.service.ts)" as API
-participant ":TemplateController\n(TemplateController.java)" as C
-participant ":TemplateCourseGeneration\nService\n(TemplateCourseGenerationService.java)" as G
-participant ":TemplateService\n(TemplateService.java)" as TS
-participant ":CurriculumService\n(CurriculumService.java)" as CS
-participant ":CourseService\n(CourseService.java)" as S
-participant ":TutorDutyService\n(TutorDutyService.java)" as DS
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateCourseGeneration\nService\n(TemplateCourseGenerationService.java)" as G
+control ":TemplateService\n(TemplateService.java)" as TS
+control ":CurriculumService\n(CurriculumService.java)" as CS
+control ":CourseService\n(CourseService.java)" as S
+control ":TutorDutyService\n(TutorDutyService.java)" as DS
+entity ":Template\n(Template.java)" as TP
+entity ":Curriculum\n(Curriculum.java)" as CU
+entity ":Course\n(Course.java)" as CO
 A -> P : <<點選「建立課程」>>\nonOpenGenerateDialog(row)
 activate P
 P -> API : getGenerationPreview(templateId)
@@ -26,8 +29,11 @@ loop 每個勾選之週（forkJoin）
   activate G
   G -> TS : findForGeneration(templateId)
   G -> G : generateCoursesForTemplate(template, startDate, endDate)
+  G -> TP : getStartDate()、getEndDate()、getId()
+  TP --> G : 課表期間
   G -> CS : findByTemplateId(templateId)
   loop 每門課表課程 × 期間內符合星期之日期
+    G -> CU : getWeek()、getId()
     G -> CS : findMembersByCurriculumId(curriculumId)
     G -> S : createGeneratedCourseFromCurriculum(curriculum, members, date)
     activate S
@@ -35,10 +41,14 @@ loop 每個勾選之週（forkJoin）
       S --> G : null（略過，可重複執行）
     else 尚未建立
       S -> S : loadStudentsForGeneration(studentIds, deptId)
+      S -> CU : getSubjectId()、getTeachingMethodId()、\ngetStartTime()、getEndTime()
       S -> S : requireSchedulingHours(students, subjectId,\nteachingMethodId, startTime, endTime, null)
       alt 任一學生可排時數不足
         S --> G : IllegalArgumentException（整批交易回滾，400）
       end
+      create CO
+      S -> CO : courseMapper.toEntity(request)
+      S -> CO : setId(id)、setDeptId(template.getDeptId())
       S -> S : replaceAttends(saved, teacherId, students)
       S --> G : course
     end

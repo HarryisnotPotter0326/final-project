@@ -1,0 +1,46 @@
+@startuml B84_ssd_uc18_home_statistic
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«home-page.\ncomponent.ts»" as UI
+participant "HTTP 客戶端\n«statistics-api.service.ts»" as HC
+participant "API 路由\n«StatisticController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«StatisticService»" as SVC
+database "資料庫\n«student、bill»" as DB
+A -> UI : 1. 登入後進入首頁
+activate UI
+UI -> UI : 判斷總部版或分部版
+UI -> HC : GET /api/statistic
+activate HC
+HC -> API : 統計請求
+activate API
+API -> AUTH : 檢查 STATISTIC:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : get()
+activate SVC
+SVC -> DB : 2. 加總本月已繳費繳費單之金額（依繳費時間）
+SVC -> DB : 計算本月新註冊學生數、已繳費與尚未繳費數量
+SVC -> DB : 計算近 12 個月之學生人數與收益
+SVC --> API : StatisticViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+alt 載入失敗
+  HC --> UI : 錯誤
+  UI --> A : 顯示「重新載入」按鈕
+else 成功
+  HC --> UI : 統計資料
+  UI -> UI : 補齊無資料之月份
+  alt 總部帳號
+    UI --> A : 3. 顯示本月統計與每月學生人數、收益折線圖
+  else 分部帳號
+    UI --> A : 4. 顯示待辦統計與常用功能
+  end
+end
+deactivate HC
+deactivate UI
+@enduml

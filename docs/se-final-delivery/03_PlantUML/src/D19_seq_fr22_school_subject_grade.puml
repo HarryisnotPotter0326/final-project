@@ -2,13 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":SchoolFormPageComponent\n(school-form-page.component.ts)" as P
+boundary ":SchoolFormPageComponent\n(school-form-page.component.ts)" as P
 participant ":StudentsApiService\n(students-api.service.ts)" as API
-participant ":SchoolController\n(SchoolController.java)" as C
-participant ":SchoolService\n(SchoolService.java)" as S
+boundary ":SchoolController\n(SchoolController.java)" as C
+control ":SchoolService\n(SchoolService.java)" as S
 participant ":SchoolMapper\n(SchoolMapper.java)" as M
+entity ":School\n(School.java)" as SC
 participant ":SchoolRepository\n(SchoolRepository.java)" as R
-participant ":GradeService\n(GradeService.java)" as GS
+control ":GradeService\n(GradeService.java)" as GS
+entity ":Grade\n(Grade.java)" as GD
 participant ":GradeRepository\n(GradeRepository.java)" as GR
 == 學校（科目同此結構，另含快取） ==
 A -> P : <<學校名稱、地址>>\nsubmit()
@@ -21,7 +23,10 @@ activate C
 C -> S : create(request)
 activate S
 S -> M : toEntity(request)
+create SC
+M -> SC : <<create>>
 M --> S : school
+S -> SC : setId(id)
 S -> R : save(school)
 R --> S : saved
 S -> M : toViewModal(saved)
@@ -36,6 +41,9 @@ deactivate P
 == 年級（含排序唯一性） ==
 A -> GS : 經 GradeFormPageComponent、GradesApiService\nPOST /api/grades → create(request)
 activate GS
+create GD
+GS -> GD : gradeMapper.toEntity(request)
+GS -> GD : setId(id)
 GS -> GR : saveAndFlush(grade)
 alt 排序值重複（唯一約束）
   GS -> GS : isOrderUniqueConstraintViolation(ex)

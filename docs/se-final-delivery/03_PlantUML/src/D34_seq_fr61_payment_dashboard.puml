@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+boundary ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
 participant ":BillsApiService\n(bills-api.service.ts)" as API
-participant ":BillController\n(BillController.java)" as C
-participant ":BillService\n(BillService.java)" as S
+boundary ":BillController\n(BillController.java)" as C
+control ":BillService\n(BillService.java)" as S
 participant ":BillRepository\n(BillRepository.java)" as R
+entity ":Bill\n(Bill.java)" as BL
 note over C : @RequirePermission：BILL:READ；以學生所屬分部限制範圍
 A -> P : <<條件：學生、繳費狀態、期限、是否通知分部／家長>>\nonSearch(filter)
 activate P
@@ -24,7 +25,11 @@ S -> S : requireManageableDeptIds()
 S -> S : buildExpirationSpec(isExpired, isExpiredSoon)
 S -> R : findAll(spec, pageable)\n（條件含 student.deptId 在可管理範圍內）
 R --> S : Page<Bill>
-S -> S : toListViewModal(bill)
+loop 每張繳費單
+  S -> S : toListViewModal(bill)
+  S -> BL : getStudent()、getGrade()、getItems()
+  BL --> S : 學生、年級與明細
+end
 S --> C : Page<BillListViewModal>
 deactivate S
 C --> API : 200

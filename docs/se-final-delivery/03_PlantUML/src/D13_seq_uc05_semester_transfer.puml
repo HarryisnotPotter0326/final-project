@@ -2,13 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "總部管理者" as A
-participant ":SemesterTransfer\nPageComponent\n(semester-transfer-\npage.component.ts)" as P
+boundary ":SemesterTransfer\nPageComponent\n(semester-transfer-\npage.component.ts)" as P
 participant ":SemesterTransfer\nApiService\n(semester-transfer-\napi.service.ts)" as API
-participant ":SemesterTransfer\nController\n(SemesterTransfer\nController.java)" as C
-participant ":SemesterTransfer\nService\n(SemesterTransfer\nService.java)" as S
+boundary ":SemesterTransfer\nController\n(SemesterTransfer\nController.java)" as C
+control ":SemesterTransfer\nService\n(SemesterTransfer\nService.java)" as S
 participant ":SemesterTransfer\nHistoryRepository" as HR
-participant ":GradeService" as GS
+control ":GradeService" as GS
 participant ":StudentRepository" as SR
+entity ":Student\n(Student.java)" as ST
+entity ":SemesterTransfer\nHistory\n(SemesterTransfer\nHistory.java)" as TH
 note over C : @RequirePermission：SEMESTER_TRANSFER:TRIGGER\n前端另以 headquartersGuard 限制頁面
 A -> P : <<確認升級規則與影響人數>>\nopenConfirmDialog() → triggerTransfer()
 activate P
@@ -39,10 +41,20 @@ else 總部
     S -> SR : findByGradeIdIn(currentGradeIds)
     activate SR
     SR --> S : students
-    S -> SR : saveAll(students)〔gradeId → 下一年級〕
+    deactivate SR
+    loop 每位學生
+      S -> ST : getGradeId()
+      ST --> S : 目前年級
+      S -> ST : setGradeId(下一年級)
+    end
+    S -> SR : saveAll(students)
+    activate SR
     SR --> S
     deactivate SR
-    S -> HR : save(history)（transferYear、MANUAL、轉換人數）
+    create TH
+    S -> TH : new SemesterTransferHistory()
+    S -> TH : setTransferYear(year)、setTriggerType(MANUAL)、\nsetTransferredStudentCount(轉換人數)
+    S -> HR : save(history)
     activate HR
     HR --> S : history
     deactivate HR

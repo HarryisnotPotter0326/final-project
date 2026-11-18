@@ -2,13 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "總部管理者" as A
-participant ":DepartmentFormPageComponent\n(department-form-page.component.ts)" as P
+boundary ":DepartmentFormPageComponent\n(department-form-page.component.ts)" as P
 participant ":UsersApiService\n(users-api.service.ts)" as API
-participant ":DeptController\n(DeptController.java)" as C
-participant ":DeptService\n(DeptService.java)" as S
-participant ":DeptScopeService\n(DeptScopeService.java)" as DS
+boundary ":DeptController\n(DeptController.java)" as C
+control ":DeptService\n(DeptService.java)" as S
+control ":DeptScopeService\n(DeptScopeService.java)" as DS
 participant ":DeptMapper\n(DeptMapper.java)" as M
+entity ":Dept\n(Dept.java)" as DE
 participant ":DeptRepository\n(DeptRepository.java)" as R
+entity ":DeptClosure\n(DeptClosure.java)" as DCL
 participant ":DeptClosureRepository\n(DeptClosureRepository.java)" as CR
 note over C : @RequirePermission：DEPT:CREATE、DEPT:UPDATE
 A -> P : <<分部名稱、上層分部、狀態>>\nsubmit()
@@ -28,12 +30,23 @@ alt 新增分部
     S --> C : IllegalArgumentException（400）／SecurityException（403）
   end
   S -> M : toEntity(request)
+  create DE
+  M -> DE : <<create>>
   M --> S : dept
+  S -> DE : setId(id)
+  opt 未指定狀態
+    S -> DE : setStatus(active)
+  end
   S -> R : save(dept)
   R --> S : saved
   S -> S : createClosure(deptId, parentId)
+  create DCL
+  S -> DCL : new DeptClosure(自身, 自身, 深度 0)
   S -> CR : findByIdDescendantId(parentId)
   CR --> S : 上層之所有祖先
+  loop 每個祖先
+    S -> DCL : new DeptClosure(祖先, 自身, 祖先深度 + 1)
+  end
   S -> CR : saveAll(closures)（自身深度 0、各祖先深度 + 1）
   S --> C : DeptViewModal
   deactivate S

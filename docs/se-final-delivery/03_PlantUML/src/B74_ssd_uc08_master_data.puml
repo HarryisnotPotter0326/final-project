@@ -1,0 +1,65 @@
+@startuml B74_ssd_uc08_master_data
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«school-form-page、\ngrade-form-page\n.component.ts»" as UI
+participant "HTTP 客戶端\n«students-api.service.ts、\ngrades-api.service.ts»" as HC
+participant "API 路由\n«SchoolController、\nGradeController»" as API
+participant "權限檢查\n«PermissionAspect»" as AUTH
+participant "服務層\n«SchoolService、\nGradeService»" as SVC
+database "資料庫\n«school、subject、\ngrade»" as DB
+== 學校（科目同此結構） ==
+A -> UI : 1. 點選「主檔維護」→「學校查詢」
+activate UI
+UI --> A : 顯示學校列表
+A -> UI : 2. 點選「新增學校」
+UI --> A : 顯示學校表單
+A -> UI : 3. 輸入學校名稱、地址，點選「儲存」
+alt 必填欄位未填
+  UI --> A : 顯示「請先完成必填欄位（學校名稱、學校地址）。」
+else 已填寫
+  UI -> HC : POST /api/schools
+  activate HC
+  HC -> API : 新增請求
+  activate API
+  API -> AUTH : 檢查 SCHOOL:CREATE
+  AUTH --> API : 通過
+  API -> SVC : create(request)
+  activate SVC
+  SVC -> DB : 4. INSERT school
+  SVC --> API : SchoolViewModal
+  deactivate SVC
+  API --> HC : 200 OK
+  deactivate API
+  HC --> UI : 結果
+  deactivate HC
+  UI --> A : 回到學校列表
+end
+== 年級 ==
+A -> UI : 5. 於「年級查詢」新增年級，輸入年級名稱與升級排序後儲存
+UI -> HC : POST /api/grades
+activate HC
+HC -> API : 新增請求（GRADE:CREATE）
+activate API
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : INSERT grade（立即寫入）
+alt 升級排序重複（唯一限制）
+  SVC --> API : 400「升級排序 n 已被其他年級使用，請輸入其他數字。」
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 成功
+  SVC -> SVC : 更新年級選單快取
+  SVC --> API : GradeViewModal
+  deactivate SVC
+  API --> HC : 200 OK
+  deactivate API
+  HC --> UI : 結果
+  deactivate HC
+  UI --> A : 回到年級列表
+end
+deactivate UI
+@enduml

@@ -11,9 +11,11 @@ skinparam ArrowFontSize 11
 left to right direction
 actor "總部管理者" as A
 rectangle "中央補習班內部管理系統" {
-  usecase "學年轉換" as C #F8A398
-  usecase "預覽升級規則與影響人數" as I1
-  usecase "設定自動執行時間" as E1
+  rectangle "7.0 首頁與系統設定模組" #F7F9FC;line:9AA5B1 {
+    usecase "學年轉換" as C #F8A398
+    usecase "預覽升級規則與影響人數" as I1
+    usecase "設定自動執行時間" as E1
+  }
 }
 A -- C
 C ..> I1 : <<include>>

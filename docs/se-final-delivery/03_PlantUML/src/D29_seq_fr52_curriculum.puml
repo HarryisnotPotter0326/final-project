@@ -2,13 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseTemplateSchedule\nPageComponent\n(course-template-schedule-page.component.ts)" as P
+boundary ":CourseTemplateSchedule\nPageComponent\n(course-template-schedule-page.component.ts)" as P
 participant ":TemplatesApiService\n(templates-api.service.ts)" as API
-participant ":CurriculumController\n(CurriculumController.java)" as C
-participant ":CurriculumService\n(CurriculumService.java)" as S
-participant ":SubjectService\n(SubjectService.java)" as SS
-participant ":TeachingMethodService\n(TeachingMethodService.java)" as TM
+boundary ":CurriculumController\n(CurriculumController.java)" as C
+control ":CurriculumService\n(CurriculumService.java)" as S
+control ":SubjectService\n(SubjectService.java)" as SS
+control ":TeachingMethodService\n(TeachingMethodService.java)" as TM
+entity ":Curriculum\n(Curriculum.java)" as CU
 participant ":CurriculumRepository\n(CurriculumRepository.java)" as R
+entity ":CurriculumMember\n(CurriculumMember.java)" as CM
 note over C : @RequirePermission：TEMPLATE_CURRICULUM:CREATE\n@DeptRequire
 A -> P : <<在週課表空格新增課程>>\nopenCourseCreate(dayIndex, rowIndex)
 activate P
@@ -26,9 +28,17 @@ S -> SS : get(subjectId)
 S -> TM : get(teachingMethodId)
 S -> S : validateWeekAndTime(week, startTime, endTime)
 S -> S : loadStudents(studentIdList, deptId)（學生須屬於課表之分部）
+create CU
+S -> CU : curriculumMapper.toEntity(request)
+S -> CU : setId(id)
 S -> R : save(curriculum)
 R --> S : saved
 S -> S : replaceMembers(saved, teacherId, studentIdList)
+loop 老師與每位學生
+  create CM
+  S -> CM : new CurriculumMember()
+  S -> CM : setCurriculumId(curriculumId)、setRole(role)、setPersonId(personId)
+end
 S --> C : CurriculumViewModal
 deactivate S
 C --> API : 200

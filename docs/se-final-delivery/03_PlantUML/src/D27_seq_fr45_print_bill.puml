@@ -2,10 +2,11 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+boundary ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
 participant ":BillsApiService\n(bills-api.service.ts)" as API
-participant ":BillController\n(BillController.java)" as C
-participant ":BillService\n(BillService.java)" as S
+boundary ":BillController\n(BillController.java)" as C
+control ":BillService\n(BillService.java)" as S
+entity ":Bill\n(Bill.java)" as BL
 note over C : 列印繳費單：@RequirePermission BILL:READ\n列印收據：BILL:UPDATE（會改為已繳費，見 UC-02）
 A -> P : <<勾選繳費單，按「列印繳費單」>>\nonPrintTuitionFee()
 activate P
@@ -21,7 +22,7 @@ alt 清單為空
 end
 S -> S : requireManageableDeptIds()
 loop 每張繳費單
-  S -> S : findOrThrowInScope(id, deptIds)
+  S -> S : bill := findOrThrowInScope(id, deptIds)
 end
 note right of S : 讀取 Excel 範本「續班用」工作表（Apache POI）
 loop 每 3 張繳費單一個工作表
@@ -29,6 +30,8 @@ loop 每 3 張繳費單一個工作表
   loop 每個區塊
     alt 有繳費單
       S -> S : buildTuitionFeeData(bill)
+      S -> BL : getStudent()、getItems()、getProxyPayment()、\ngetAddtionalTakeOff()、getGrade()
+      BL --> S : 繳費單資料
       S -> S : fillTuitionFeeBlock(…)
     else 區塊空白
       S -> S : clearTuitionFeeBlock(…)

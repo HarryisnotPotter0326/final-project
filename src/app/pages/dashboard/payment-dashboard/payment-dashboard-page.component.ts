@@ -181,7 +181,9 @@ export class PaymentDashboardPageComponent {
       label: this.isHeadquarters() ? '通知分部' : '通知家長',
       severity: 'help',
       onClick: (row) => this.onNotify(row),
-      disabled: (row) => this.updatingNotificationId() === row.id || !this.isHeadquarters(),
+      disabled: (row) =>
+        this.updatingNotificationId() === row.id ||
+        (this.isHeadquarters() ? row.isBranchNotified : !row.isBranchNotified),
       disabledReason: (row) => {
         if (this.isHeadquarters() && row.isBranchNotified) return '已通知分部';
         if (!this.isHeadquarters() && !row.isBranchNotified) return '總部尚未通知分部';

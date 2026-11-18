@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
+boundary ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
 participant ":TemplatesApiService\n(templates-api.service.ts)" as API
-participant ":TemplateController\n(TemplateController.java)" as C
-participant ":TemplateService\n(TemplateService.java)" as S
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateService\n(TemplateService.java)" as S
 participant ":TemplateRepository\n(TemplateRepository.java)" as R
+entity ":Template\n(Template.java)" as TP
 A -> P : <<進入課表模板頁>>
 activate P
 P -> P : loadTemplateAlert()
@@ -20,6 +21,7 @@ S -> S : requireManageableDeptIds()
 S -> R : findAll(spec：deptId 在範圍內, sort：startDate、endDate)
 R --> S : templates
 loop 本年度 1/1～12/31 每一天
+  S -> TP : getStartDate()、getEndDate()（逐一比對各課表）
   note right of S : 檢查是否有課表涵蓋該日，\n累積未涵蓋之連續期間
 end
 alt 全年皆已涵蓋

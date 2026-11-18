@@ -23,7 +23,7 @@ d.h2('系統架構圖');
 d.p('系統採前後端分離之三層式架構：前端層（瀏覽器中的 Angular 單頁應用程式）、後端應用層（Spring Boot）與資料層（PostgreSQL、Redis）。{{ref:arch}}呈現各元件與通訊方式。');
 d.fig('arch', '系統元件架構圖', 'C01_component_architecture.png', { maxHcm: 21 });
 d.p('前端以 HTTPS 呼叫 RESTful API，攔截器附加 JWT 並在 401 時刷新 Token；Nginx 將 /api/ 轉送後端；後端請求先經 Security Filter Chain，再由 Controller、AOP 切面、Service 與 Repository 處理；排程器直接呼叫 Service；Service 經 Repository 存取 PostgreSQL，並以 Redis 作為快取與 Token 儲存。');
-d.p('子系統依使用案例圖切割，如{{ref:subsys}}：B 文件第 3.1.1 節使用案例圖總覽之 7 個套件，對應後端 7 個子系統，各子系統列出所屬之後端模組（app/ 下之資料夾；Report 僅有匯出服務且目前無呼叫端，未列入）。子系統之間只透過 Service 呼叫，依賴集中於「4.0 學生與繳費」（繳費單與課程額度）與「2.0 主檔維護」；每支 API 先經共用機制檢查權限與分部範圍。');
+d.p('子系統依 B 文件之 7 個功能模組（Epic 1～7）切割，如{{ref:subsys}}：7 個功能模組對應後端 7 個業務子系統，各子系統列出所屬之後端模組（app/ 下之資料夾；Report 僅有匯出服務且目前無呼叫端，未列入）。子系統之間只透過 Service 呼叫，依賴集中於「4.0 學生與繳費」（繳費單與課程額度）與「2.0 主檔維護」；每支 API 先經共用機制檢查權限與分部範圍。各子系統之 Repository 皆經 Spring Data JPA 存取 PostgreSQL，主檔與權限之快取、Refresh Token 則存於 Redis。');
 d.p('圖中淡黃色為直接採用之現成軟體（off-the-shelf）：Nginx、Tailscale、PrimeNG、Spring Security 與 jjwt、Spring Data JPA／Hibernate、Apache POI、PostgreSQL 與 Liquibase、Redis 及 NAS；淡藍色為本專案自行開發之部分。現成軟體只透過其公開介面使用，例如資料存取一律經 Repository（JPA），繳費單與收據 Excel 由 BillService 以 Apache POI 產生。', { keepNext: true });
 d.landscape();
 d.fig('subsys', '子系統切割與現成軟體架構圖', 'C07_subsystem_ots.png');

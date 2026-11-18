@@ -2,17 +2,18 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":LoginPageComponent\n(login.component.ts)" as L
-participant ":LayoutHeaderComponent\n(layout-header.component.ts)" as H
+boundary ":LoginPageComponent\n(login.component.ts)" as L
+boundary ":LayoutHeaderComponent\n(layout-header.component.ts)" as H
 participant ":AuthApiService\n(auth-api.service.ts)" as AA
 participant ":AuthSessionService\n(auth-session.service.ts)" as SE
-participant ":AuthController\n(AuthController.java)" as C
-participant ":AuthService\n(AuthService.java)" as S
+boundary ":AuthController\n(AuthController.java)" as C
+control ":AuthService\n(AuthService.java)" as S
 participant ":UserRepository\n(UserRepository.java)" as UR
+entity ":User\n(User.java)" as U
 participant ":PasswordHasher\n(PasswordHasher.java)" as PH
 participant ":JwtUtils\n(JwtUtils.java)" as JU
 == 登入 ==
-A -> L : <<帳號、密碼、記住我>>\nonSubmit()
+A -> L : <<帳號、密碼>>\nonSubmit()
 activate L
 L -> AA : login(account, password, rememberMe)
 activate AA
@@ -28,7 +29,9 @@ S -> UR : findByAccount(account)
 activate UR
 UR --> S : user
 deactivate UR
-S -> PH : matches(password, user.password)
+S -> U : getStatus()、getPassword()
+U --> S : 狀態、已存密碼
+S -> PH : matches(password, 已存密碼)
 activate PH
 PH --> S : 是否相符
 deactivate PH
@@ -39,8 +42,10 @@ else 驗證通過
   S -> S : resetLoginFail(account)
   opt 舊資料仍為明碼
     S -> PH : hash(password)
-    PH --> S : BCrypt 雜湊（改存）
+    PH --> S : BCrypt 雜湊
+    S -> U : setPassword(雜湊)
   end
+  S -> U : setLastLoginAt(now)
   S -> JU : generateAccessToken(userId)
   JU --> S : accessToken（15 分鐘）
   S -> JU : generateRefreshToken(userId)

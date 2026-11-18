@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":TeacherFormPageComponent\n(teacher-form-page.component.ts)" as P
+boundary ":TeacherFormPageComponent\n(teacher-form-page.component.ts)" as P
 participant ":TeachersApiService\n(teachers-api.service.ts)" as API
-participant ":TeacherController\n(TeacherController.java)" as C
-participant ":TeacherService\n(TeacherService.java)" as S
+boundary ":TeacherController\n(TeacherController.java)" as C
+control ":TeacherService\n(TeacherService.java)" as S
 participant ":TeacherMapper\n(TeacherMapper.java)" as M
+entity ":Teacher\n(Teacher.java)" as TE
 participant ":TeacherRepository\n(TeacherRepository.java)" as R
 A -> P : <<姓名、身分證字號、教師等級、聯絡資料>>\nsubmit()
 activate P
@@ -24,7 +25,10 @@ alt 身分證字號重複
 end
 S -> S : ensureTeacherLevelExists(teacherLevelId)
 S -> M : toEntity(request)
+create TE
+M -> TE : <<create>>
 M --> S : teacher
+S -> TE : setId(id)
 S -> S : saveTeacher(teacher)
 S -> R : save(teacher)
 R --> S : saved

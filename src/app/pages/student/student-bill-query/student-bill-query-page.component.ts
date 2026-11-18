@@ -173,7 +173,8 @@ export class StudentBillQueryPageComponent {
       severity: 'help',
       onClick: (row: BillRow) => this.onNotify(row),
       disabled: (row: BillRow) =>
-        this.updatingNotificationId() === row.id || !this.isHeadquarters(),
+        this.updatingNotificationId() === row.id ||
+        (this.isHeadquarters() ? row.isBranchNotified : !row.isBranchNotified),
       disabledReason: (row: BillRow) => {
         if (this.isHeadquarters() && row.isBranchNotified) return '已通知分部';
         if (!this.isHeadquarters() && !row.isBranchNotified) return '總部尚未通知分部';

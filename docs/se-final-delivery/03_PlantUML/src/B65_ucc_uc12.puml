@@ -1,0 +1,21 @@
+@startuml B65_ucc_uc12
+!include _style.iuml
+skinparam packageStyle rectangle
+skinparam UsecaseBackgroundColor #FFFFFF
+skinparam UsecaseBorderColor #2F3B4C
+skinparam UsecaseFontSize 13
+skinparam ActorFontSize 13
+skinparam RectangleFontSize 15
+skinparam RectangleFontStyle bold
+skinparam ArrowFontSize 11
+left to right direction
+actor "行政人員" as A
+rectangle "中央補習班內部管理系統" {
+  rectangle "4.0 學生與繳費模組" #F7F9FC;line:9AA5B1 {
+    usecase "管理學生" as C 
+
+  }
+}
+A -- C
+
+@enduml

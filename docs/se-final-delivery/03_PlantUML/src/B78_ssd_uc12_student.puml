@@ -1,0 +1,51 @@
+@startuml B78_ssd_uc12_student
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«student-form-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«students-api.service.ts»" as HC
+participant "API 路由\n«StudentController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«StudentService、\nTuitionFeeVersionService»" as SVC
+database "資料庫\n«student、\ntuition_fee_version»" as DB
+A -> UI : 1. 點選「學生管理」→「學生查詢」→「新增學生」
+activate UI
+UI -> HC : 載入年級、學校、學費版本選項
+activate HC
+HC --> UI : 選項
+deactivate HC
+UI --> A : 顯示學生表單
+A -> UI : 2. 輸入姓名、生日、電話，選擇年級、學校（學費版本可留空），點選「儲存」
+UI -> HC : POST /api/students
+activate HC
+HC -> API : 新增請求
+activate API
+API -> AUTH : 檢查 STUDENT:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> SVC : 3. 未指定分部時採用目前帳號之分部，並確認在範圍內
+alt 未指定學費版本
+  SVC -> DB : 查詢今日已生效之最新版本
+else 已指定
+  SVC -> DB : 確認學費版本存在
+end
+alt 分部不在範圍內或學費版本不存在
+  SVC --> API : 403／404
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 通過
+  SVC -> DB : 4. INSERT student（續讀預設為是）
+  SVC --> API : StudentViewModal
+  API --> HC : 200 OK
+  HC --> UI : 結果
+  UI --> A : 回到學生列表
+end
+deactivate SVC
+deactivate API
+deactivate HC
+deactivate UI
+@enduml

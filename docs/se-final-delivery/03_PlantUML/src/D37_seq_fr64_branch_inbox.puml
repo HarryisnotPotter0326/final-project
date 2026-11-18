@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "分部行政人員" as A
-participant ":DepartmentNotificationInbox\nPageComponent\n(department-notification-inbox-page.component.ts)" as P
+boundary ":DepartmentNotificationInbox\nPageComponent\n(department-notification-inbox-page.component.ts)" as P
 participant ":BillsApiService\n(bills-api.service.ts)" as API
-participant ":BillController\n(BillController.java)" as C
-participant ":BillDepartmentNotification\nService\n(BillDepartmentNotificationService.java)" as S
+boundary ":BillController\n(BillController.java)" as C
+control ":BillDepartmentNotification\nService\n(BillDepartmentNotificationService.java)" as S
 participant ":BillDepartmentNotification\nRepository\n(BillDepartmentNotificationRepository.java)" as NR
+entity ":BillDepartment\nNotification\n(BillDepartmentNotification.java)" as BN
 A -> P : <<進入分部收件匣>>\nreload()
 activate P
 P -> API : getDepartmentInbox()
@@ -23,6 +24,8 @@ NR --> S : 通知（依投遞時間新到舊）
 S --> C : List<BillDepartmentNotification>
 deactivate S
 C -> C : notificationViews(entries)
+C -> BN : getSentBy()（逐筆取得投遞者，再查詢姓名）
+note over C : Controller 直接讀取實體並查詢使用者姓名，\n列為重構候選第 5 項
 C --> API : 200
 deactivate C
 API --> P : 通知清單

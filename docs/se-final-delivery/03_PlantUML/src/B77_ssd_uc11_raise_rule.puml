@@ -1,0 +1,44 @@
+@startuml B77_ssd_uc11_raise_rule
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as A
+participant "前端頁面\n«raise-rule-form-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«raise-rules-api.service.ts»" as HC
+participant "API 路由\n«RaiseRuleController.java»" as API
+participant "權限檢查\n«PermissionAspect»" as AUTH
+participant "服務層\n«RaiseRuleService»" as SVC
+database "資料庫\n«raise_rule»" as DB
+A -> UI : 1. 點選「老師管理」→「加薪規則查詢」→「新增加薪規則」
+activate UI
+UI -> HC : 載入老師、學生、老師等級、科目選項
+activate HC
+HC --> UI : 條件選項
+deactivate HC
+UI --> A : 顯示加薪規則表單
+A -> UI : 2. 選擇條件（留空為不限），輸入加薪金額，點選「儲存」
+alt 未輸入加薪金額
+  UI --> A : 顯示「請先完成必填欄位（加薪金額）。」
+else 已輸入
+  UI -> HC : POST /api/raise-rules
+  activate HC
+  HC -> API : 新增請求
+  activate API
+  API -> AUTH : 檢查 RAISE_RULE:CREATE
+  AUTH --> API : 通過
+  API -> SVC : create(request)
+  activate SVC
+  SVC -> DB : 3. INSERT raise_rule
+  SVC -> SVC : 補上老師、學生、等級、科目名稱
+  SVC --> API : RaiseRuleViewModal
+  deactivate SVC
+  API --> HC : 200 OK
+  deactivate API
+  HC --> UI : 結果
+  deactivate HC
+  UI --> A : 回到加薪規則列表
+end
+deactivate UI
+@enduml

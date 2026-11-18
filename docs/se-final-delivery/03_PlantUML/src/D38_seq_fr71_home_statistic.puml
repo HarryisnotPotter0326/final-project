@@ -2,13 +2,14 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":HomePageComponent\n(home-page.component.ts)" as P
-participant ":FrontendAccessService\n(frontend-access.service.ts)" as FA
+boundary ":HomePageComponent\n(home-page.component.ts)" as P
+control ":FrontendAccessService\n(frontend-access.service.ts)" as FA
 participant ":StatisticsApiService\n(statistics-api.service.ts)" as API
-participant ":StatisticController\n(StatisticController.java)" as C
-participant ":StatisticService\n(StatisticService.java)" as S
+boundary ":StatisticController\n(StatisticController.java)" as C
+control ":StatisticService\n(StatisticService.java)" as S
 participant ":StudentRepository\n(StudentRepository.java)" as SR
 participant ":BillRepository\n(BillRepository.java)" as BR
+entity ":Bill\n(Bill.java)" as BL
 note over C : @RequirePermission：STATISTIC:READ\n@DeptRequire（統計範圍＝可管理分部）
 A -> P : <<登入後進入首頁>>
 activate P
@@ -25,7 +26,8 @@ S -> S : requireManageableDeptIds()
 S -> S : buildSummary(currentMonth, deptIds)
 S -> S : sumPaidRevenue(deptIds, monthStart, nextMonthStart)
 S -> BR : findAll(spec)（已繳費，依繳費時間）
-BR --> S : 本月已繳費繳費單 → 營收合計
+BR --> S : 本月已繳費繳費單
+S -> BL : getTotalFee()（逐張加總為營收）
 S -> S : countStudentsByRegisterDate(deptIds, from, to)
 S -> SR : count(spec)
 SR --> S : 本月新註冊學生數

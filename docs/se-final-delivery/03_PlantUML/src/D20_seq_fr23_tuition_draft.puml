@@ -2,14 +2,17 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "總部管理者" as A
-participant ":TuitionDraftFormPageComponent\n(tuition-draft-form-page.component.ts)" as F
-participant ":TuitionDraftContentPageComponent\n(tuition-draft-content-page.component.ts)" as CP
+boundary ":TuitionDraftFormPageComponent\n(tuition-draft-form-page.component.ts)" as F
+boundary ":TuitionDraftContentPageComponent\n(tuition-draft-content-page.component.ts)" as CP
 participant ":TuitionFeesApiService\n(tuition-fees-api.service.ts)" as API
-participant ":TuitionFeeVersion\nController\n(TuitionFeeVersionController.java)" as VC
-participant ":TuitionFeeVersion\nService\n(TuitionFeeVersionService.java)" as VS
-participant ":TuitionFeeController\n(TuitionFeeController.java)" as TC
-participant ":TuitionFeeService\n(TuitionFeeService.java)" as TS
+boundary ":TuitionFeeVersion\nController\n(TuitionFeeVersionController.java)" as VC
+control ":TuitionFeeVersion\nService\n(TuitionFeeVersionService.java)" as VS
+entity ":TuitionFeeVersion\n(TuitionFeeVersion.java)" as TV
+participant ":TuitionFeeVersion\nRepository\n(TuitionFeeVersionRepository.java)" as VR
+boundary ":TuitionFeeController\n(TuitionFeeController.java)" as TC
+control ":TuitionFeeService\n(TuitionFeeService.java)" as TS
 participant ":TuitionFeeRepository\n(TuitionFeeRepository.java)" as TR
+entity ":TuitionFee\n(TuitionFee.java)" as TF
 == 新增學費版本 ==
 A -> F : <<版本名稱、生效日>>\nonSave()
 activate F
@@ -23,7 +26,18 @@ VS -> VS : ensureEffectiveDateAvailable(effectiveDate, null)
 alt 生效日已有版本
   VS --> VC : IllegalArgumentException（400）
 end
+create TV
+VS -> TV : tuitionFeeVersionMapper.toEntity(request)
+VS -> TV : setId(id)
+VS -> VR : save(version)
 VS -> VS : copyLatestTuitionFeesTo(versionId)\n（複製最新版本之單價表）
+VS -> TR : findByVersionId(最新版本)
+loop 最新版本之每筆單價
+  create TF
+  VS -> TF : new TuitionFee()〔於 copyTuitionFee 中〕
+  VS -> TF : setVersionId(versionId)、setGradeId(…)、\nsetTeachingMethodId(…)、setTeacherLevelId(…)、setFee(原單價)
+end
+VS -> TR : saveAll(copies)
 VS --> VC : TuitionFeeVersionViewModal
 deactivate VS
 VC --> API : 200
@@ -44,10 +58,12 @@ loop 每一列（forkJoin 並行送出）
   activate TC
   TC -> TS : update(tuitionFeeId, request)
   activate TS
-  TS -> TS : findOrThrow(tuitionFeeId)
+  TS -> TS : tuitionFee := findOrThrow(tuitionFeeId)
+  TS -> TF : getVersionId()、getGradeId()、getTeachingMethodId()
   loop teacherLevelFees 之各教師等級
     TS -> TR : findByVersionIdAndGradeIdAndTeachingMethodIdAndTeacherLevelId(…)
-    TR --> TS : 同組單價
+    TR --> TS : target
+    TS -> TF : setFee(fee)、setComment(comment)
   end
   TS -> TR : saveAll(targets)
   TS --> TC : List<TuitionFeeViewModal>

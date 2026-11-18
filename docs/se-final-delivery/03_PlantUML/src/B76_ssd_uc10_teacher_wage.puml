@@ -1,0 +1,70 @@
+@startuml B76_ssd_uc10_teacher_wage
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«teacher-form、\nteacher-wage\n-page.component.ts»" as UI
+participant "HTTP 客戶端\n«teachers-api.service.ts、\nhourly-wages-api.service.ts»" as HC
+participant "API 路由\n«TeacherController、\nHourlyWageController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«TeacherService、\nHourlyWageService»" as SVC
+database "資料庫\n«teacher、student、\nbasic_guidance_fee、\nraise_rule»" as DB
+== 新增老師 ==
+A -> UI : 1. 點選「老師管理」→「老師查詢」→「新增教師」
+activate UI
+UI --> A : 顯示老師表單
+A -> UI : 2. 輸入姓名、身分證字號、電話、到職日，選擇老師級別，點選「儲存」
+UI -> HC : POST /api/teachers
+activate HC
+HC -> API : 新增請求
+activate API
+API -> AUTH : 檢查 TEACHER:CREATE
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : 3. 確認身分證字號未重複、老師級別存在
+alt 身分證字號已存在
+  SVC --> API : 400「身分證/居留證字號已存在」
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 通過
+  SVC -> DB : INSERT teacher
+  SVC --> API : TeacherViewModel
+  API --> HC : 200 OK
+  HC --> UI : 結果
+  UI --> A : 回到老師列表
+end
+deactivate SVC
+deactivate API
+deactivate HC
+== 時薪試算 ==
+A -> UI : 4. 點選「時薪試算」，選擇課程類別、科目與學生，點選「計算時薪」
+UI -> HC : POST /api/hourly-wages/calculate/detail
+activate HC
+HC -> API : 試算請求
+activate API
+API -> AUTH : 檢查 HOURLY_WAGE:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : calculateDetail(request)
+activate SVC
+SVC -> DB : SELECT teacher、student（確認學生在範圍內）
+alt 學生重複、查無或不在範圍內
+  SVC --> API : 400／404／403
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示「無法計算時薪，請確認課程條件與存取權限。」
+else 通過
+  SVC -> SVC : 5. 依學生人數決定授課方式
+  SVC -> DB : 查詢基本輔導費
+  SVC -> DB : SELECT raise_rule，逐條比對條件並累加
+  SVC --> API : WageDetail（只讀，不寫入）
+  API --> HC : 200 OK
+  HC --> UI : 明細
+  UI --> A : 顯示基本費、適用加薪與合計
+end
+deactivate SVC
+deactivate API
+deactivate HC
+deactivate UI
+@enduml

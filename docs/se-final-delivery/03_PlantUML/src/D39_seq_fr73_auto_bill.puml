@@ -1,13 +1,16 @@
 @startuml D39_seq_fr73_auto_bill
 !include _style.iuml
 !include _seq_style.iuml
-participant ":BillAutoAddScheduler\n(BillAutoAddScheduler.java)" as SC
+boundary ":BillAutoAddScheduler\n(BillAutoAddScheduler.java)" as SC
 participant ":AuditorContext\n(AuditorContext.java)" as AC
-participant ":BillService\n(BillService.java)" as S
+control ":BillService\n(BillService.java)" as S
 participant ":MasterDataRepository\n(MasterDataRepository.java)" as MD
 participant ":StudentCourseBalance\nRepository\n(StudentCourseBalanceRepository.java)" as CB
 participant ":BillRepository\n(BillRepository.java)" as BR
 participant ":StudentRepository\n(StudentRepository.java)" as SR
+entity ":MasterData\n(MasterData.java)" as MDE
+entity ":StudentCourseBalance\n(StudentCourseBalance.java)" as CBE
+entity ":Bill\n(Bill.java)" as BL
 [-> SC : @Scheduled（預設每日 22:00）
 activate SC
 SC -> SC : runDaily()
@@ -17,12 +20,15 @@ AC -> S : triggerAutoAddBills()
 activate S
 S -> S : isAutoAddBillEnabled()
 S -> MD : findByName(自動開單開關)
+S -> MDE : getValue()
+MDE --> S : 開關值
 alt 開關未開啟
   S --> AC : AutoBillRunResult(enabled＝false)
 end
 S -> CB : findAutoBillCandidates(zero, 0.25)
 CB --> S : 續讀學生且剩餘時數 > 0、≤ 已購時數 25% 之額度
 loop 每個候選額度
+  S -> CBE : getStudentId()、getSubjectId()、getTeachingMethodId()
   S -> BR : existsByStudentAndStatusAndCourseType(studentId, 未繳費, subjectId, teachingMethodId)
   alt 已有同課程之未繳費繳費單
     note right of S : 略過（skippedCount + 1）
@@ -34,6 +40,11 @@ loop 每個候選額度
     else
       S -> S : buildAutoBillItem(student, candidate, previousItem)
       S -> S : createSystemBill(request)（狀態未繳費，備註 AUTO_ADD_BILL）
+      create BL
+      S -> BL : billMapper.toEntity(request)
+      S -> BL : setStudent(student)、setTuitionFeeVersionId(…)、\nreplaceItems(…)、setTotalFee(total)
+      S -> BR : save(bill)
+      note right of BL : 之後之版本快照與額度同步同 UC-01
     end
   end
 end

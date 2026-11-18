@@ -2,13 +2,16 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseSchedule\nExcelCalendarComponent\n(course-schedule-excel-\ncalendar.component.ts)" as P
+boundary ":CourseSchedule\nExcelCalendarComponent\n(course-schedule-excel-\ncalendar.component.ts)" as P
 participant ":CourseQuery\nApiService\n(course-query-\napi.service.ts)" as API
-participant ":CourseController\n(CourseController.java)" as C
-participant ":CourseService\n(CourseService.java)" as S
+boundary ":CourseController\n(CourseController.java)" as C
+control ":CourseService\n(CourseService.java)" as S
+entity ":Course\n(Course.java)" as CO
+entity ":CourseAttend\n(CourseAttend.java)" as AT
 participant ":CourseAttend\nRepository" as AR
-participant ":StudentClassBalance\nLedgerService" as LG
-participant ":StudentCourse\nBalanceService" as CB
+control ":StudentClassBalance\nLedgerService" as LG
+entity ":StudentClass\nBalanceLedger\n(StudentClass\nBalanceLedger.java)" as LE
+control ":StudentCourse\nBalanceService" as CB
 note over C : @RequirePermission：COURSE_ATTENDANCE:UPDATE\n@DeptRequire
 A -> P : <<各人出席狀況與時數>>\nsaveAttendance(rows)
 activate P
@@ -18,13 +21,15 @@ API -> C : PUT /api/course/attendance
 activate C
 C -> S : updateAttendance(request)
 activate S
-S -> S : findOrThrowInScope(courseId, requireManageableDeptIds())
+S -> S : course := findOrThrowInScope(courseId, requireManageableDeptIds())
 S -> AR : findByCourseId(courseId)
 activate AR
 AR --> S : attends
 deactivate AR
 loop 每一筆點名資料
   S -> S : validateAttendanceItem(item, course)
+  S -> CO : getStartTime()、getEndTime()
+  CO --> S : 課程長度
   alt 時數 < 0 或超過課程長度
     S --> C : IllegalArgumentException\n「點名時數不可超過課程長度」（400）
   else 同一人重複
@@ -34,17 +39,23 @@ loop 每一筆點名資料
   end
 end
 loop 每一筆點名資料（全部驗證通過後才套用）
-  S -> S : attend.setAttendStatus(status)、attend.setAttendHours(hours)
+  S -> AT : setAttendStatus(status)、setAttendHours(hours)
   alt 學生
-    S -> S : registeredHours＝hours；isRegistered＝hours > 0
+    S -> AT : setRegisteredHours(hours)、setIsRegistered(hours > 0)
     S -> LG : resolveNextSourceVersion(COURSE_ATTEND, attendId)
     activate LG
     LG --> S : version
     S -> LG : syncCourseAttendBalance(attend, studentId, version)
+    opt 時數差 ≠ 0
+      create LE
+      LG -> LE : new StudentClassBalanceLedger()〔於 appendEntry 中〕
+      LG -> LE : setDeltaHours(deltaHours)
+      LG -> LG : recalculateStudents(…)〔更新學生剩餘堂數〕
+    end
     LG --> S
     deactivate LG
   else 老師
-    S -> S : registeredHours＝0；isRegistered＝false
+    S -> AT : setRegisteredHours(0)、setIsRegistered(false)
   end
 end
 S -> AR : saveAll(matchedAttends)

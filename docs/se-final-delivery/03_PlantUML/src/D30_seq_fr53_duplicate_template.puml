@@ -2,11 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
+boundary ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
 participant ":TemplatesApiService\n(templates-api.service.ts)" as API
-participant ":TemplateController\n(TemplateController.java)" as C
-participant ":TemplateService\n(TemplateService.java)" as S
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateService\n(TemplateService.java)" as S
+entity "source:Template\n(Template.java)" as SRC
+entity "duplicate:Template\n(Template.java)" as DUP
 participant ":TemplateRepository\n(TemplateRepository.java)" as TR
+entity ":Curriculum\n(Curriculum.java)" as CU
+entity ":CurriculumMember\n(CurriculumMember.java)" as CM
 participant ":CurriculumRepository\n(CurriculumRepository.java)" as CR
 participant ":CurriculumMemberRepository\n(CurriculumMemberRepository.java)" as MR
 participant ":TutorCurriculumRepository\n(TutorCurriculumRepository.java)" as UR
@@ -19,15 +23,28 @@ API -> C : POST /api/template/duplicate
 activate C
 C -> S : duplicate(request)
 activate S
-S -> S : findOrThrowInScope(templateId, deptIds)
+S -> S : source := findOrThrowInScope(templateId, deptIds)
 S -> S : ensureChronologicalRange(startDate, endDate)
-S -> S : ensureNoOverlap(source.deptId, startDate, endDate)
+S -> SRC : getDeptId()、getComment()
+SRC --> S : 分部、備註
+S -> S : ensureNoOverlap(deptId, startDate, endDate)
 S -> S : nextDuplicateName(source)
-S -> TR : save(duplicate)（同分部、新期間）
+create DUP
+S -> DUP : new Template()
+S -> DUP : setName(duplicateName)、setDeptId(deptId)、\nsetStartDate(startDate)、setEndDate(endDate)、setComment(comment)
+S -> TR : save(duplicate)
 S -> CR : findByTemplateIdOrderByWeekAscStartTimeAsc(sourceId)
 CR --> S : 來源課程
+loop 每筆來源課程
+  create CU
+  S -> CU : new Curriculum()（複製星期、時段、科目與授課方式）
+end
 S -> CR : saveAll(duplicatedCurriculums)
-S -> MR : saveAll(duplicatedMembers)（老師與學生）
+loop 每位來源成員（老師與學生）
+  create CM
+  S -> CM : new CurriculumMember()
+end
+S -> MR : saveAll(duplicatedMembers)
 S -> UR : saveAll(duplicatedTutorCurriculums)（值班）
 S --> C : TemplateViewModal
 deactivate S

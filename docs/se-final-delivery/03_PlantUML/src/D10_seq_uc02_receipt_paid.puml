@@ -2,14 +2,16 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":PaymentDashboard\nPageComponent\n(payment-dashboard-\npage.component.ts)" as P
+boundary ":PaymentDashboard\nPageComponent\n(payment-dashboard-\npage.component.ts)" as P
 participant ":BillsApiService\n(bills-api.\nservice.ts)" as API
-participant ":BillController\n(BillController.java)" as C
-participant ":BillService\n(BillService.java)" as S
+boundary ":BillController\n(BillController.java)" as C
+control ":BillService\n(BillService.java)" as S
 participant ":BillRepository" as BR
+entity ":Bill\n(Bill.java)" as BL
+entity ":BillHistory\n(BillHistory.java)" as BH
 participant ":BillHistory\nRepository" as HR
-participant ":StudentCourse\nBalanceService" as CB
-participant ":StudentClassBalance\nLedgerService" as LG
+control ":StudentCourse\nBalanceService" as CB
+control ":StudentClassBalance\nLedgerService" as LG
 note over C : @RequirePermission：BILL:UPDATE\n@DeptRequire
 A -> P : <<勾選繳費單>> onPrintReceipt()
 activate P
@@ -29,15 +31,24 @@ end
 S -> S : 讀取收據範本，逐筆 fillReceiptSheet(...)（Apache POI）
 S -> S : markBillsPaidAfterReceiptExport(bills)
 loop 每張繳費單
+  S -> BL : getStatus()
+  BL --> S : status
   opt 狀態不是「已繳費」
-    S -> S : copyBillSnapshot(bill)\nbill.setStatus(已繳費)、設定 paymentTime
+    S -> S : previousBillSnapshot := copyBillSnapshot(bill)
+    S -> BL : setStatus(已繳費)
+    opt 尚無繳費時間
+      S -> BL : setPaymentTime(paymentTime)
+    end
     S -> BR : save(bill)
     activate BR
     BR --> S : savedBill
     deactivate BR
-    S -> HR : save(history)（snapshotHistory）
+    S -> S : version := snapshotHistory(savedBill)
+    create BH
+    S -> BH : billMapper.toHistory(savedBill, version, …)
+    S -> HR : save(history)
     activate HR
-    HR --> S : version
+    HR --> S
     deactivate HR
     S -> CB : syncForBill(previousBillSnapshot, savedBill)
     activate CB

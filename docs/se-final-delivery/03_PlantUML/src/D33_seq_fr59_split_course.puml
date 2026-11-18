@@ -2,13 +2,15 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseScheduleExcel\nCalendarComponent\n(course-schedule-excel-calendar.component.ts)" as P
+boundary ":CourseScheduleExcel\nCalendarComponent\n(course-schedule-excel-calendar.component.ts)" as P
 participant ":CourseQueryApiService\n(course-query-api.service.ts)" as API
-participant ":CourseController\n(CourseController.java)" as C
-participant ":CourseService\n(CourseService.java)" as S
+boundary ":CourseController\n(CourseController.java)" as C
+control ":CourseService\n(CourseService.java)" as S
 participant ":CourseAttendRepository\n(CourseAttendRepository.java)" as AR
 participant ":CourseRepository\n(CourseRepository.java)" as CR
-participant ":StudentClassBalance\nLedgerService\n(StudentClassBalanceLedgerService.java)" as LG
+entity ":Course\n(Course.java)" as CO
+entity ":CourseAttend\n(CourseAttend.java)" as AT
+control ":StudentClassBalance\nLedgerService\n(StudentClassBalanceLedgerService.java)" as LG
 note over C : @RequirePermission：COURSE:UPDATE\n@DeptRequire
 A -> P : <<課程視窗輸入子課程日期與時段>>\nonSplitCourse(rows)
 activate P
@@ -18,9 +20,10 @@ API -> C : POST /api/course/{id}/split
 activate C
 C -> S : split(id, request)
 activate S
-S -> S : findOrThrowInScope(id, deptIds)
+S -> S : course := findOrThrowInScope(id, deptIds)
 S -> AR : findByCourseId(id)
 AR --> S : 原出席名單
+S -> AT : getRole()、getPersonId()（區分老師與學生）
 S -> S : validateSplitRequest(course, originalAttends, request)
 alt 已登入時數／子課程時間無效／總時數與原課程不同
   S --> C : IllegalArgumentException（400）
@@ -30,6 +33,7 @@ S -> LG : reverseCourseAttendBalance(attend, studentId, version)
 S -> AR : deleteByCourseId(id)
 S -> CR : delete(course)
 loop 每個子課程
+  S -> CO : getTemplateId()、getSubjectId()、\ngetTeachingMethodId()、getComment()
   S -> S : create(子課程請求)（沿用老師與學生；重新做排課額度檢查）
 end
 S --> C : List<CourseViewModal>

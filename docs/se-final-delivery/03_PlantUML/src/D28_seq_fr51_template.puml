@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":CourseTemplateFormPageComponent\n(course-template-form-page.component.ts)" as P
+boundary ":CourseTemplateFormPageComponent\n(course-template-form-page.component.ts)" as P
 participant ":TemplatesApiService\n(templates-api.service.ts)" as API
-participant ":TemplateController\n(TemplateController.java)" as C
-participant ":TemplateService\n(TemplateService.java)" as S
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateService\n(TemplateService.java)" as S
 participant ":TemplateMapper\n(TemplateMapper.java)" as M
+entity ":Template\n(Template.java)" as TP
 participant ":TemplateRepository\n(TemplateRepository.java)" as R
 note over C : @RequirePermission：TEMPLATE:CREATE\n類別層級 @DeptRequire
 A -> P : <<課表名稱、起訖日期（yyyy-MM-dd）、備註>>\nonSave()
@@ -27,8 +28,11 @@ alt 同分部之課表期間重疊
   S --> C : IllegalArgumentException\n（列出申請期間、現有課表與本年度未涵蓋期間，400）
 end
 S -> M : toEntity(request)
+create TP
+M -> TP : <<create>>
 M --> S : template
-S -> R : save(template)（deptId＝解析之分部）
+S -> TP : setId(id)、setDeptId(deptId)
+S -> R : save(template)
 R --> S : saved
 S --> C : TemplateViewModal
 deactivate S

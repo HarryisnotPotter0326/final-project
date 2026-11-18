@@ -101,14 +101,28 @@ def _defined(ident, paths):
         if cp.endswith('.java'):
             if re.search(r'^\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:public|private|protected|static|final|default|synchronized|abstract|\s)*[\w<>\[\], ?.]+\s+' + ident + r'\s*\(', tx, re.M): return True
             if 'Repository' in os.path.basename(cp) and ident in JPA: return True
+            if _lombok(ident, cp): return True
         elif re.search(r'^\s*(?:export\s+)?(?:public |private |protected |static |async |readonly |override )*' + ident + r'\s*(?:\(|<|=|:)', tx, re.M) or re.search(r'export\s+(?:const|function)\s+' + ident + r'\b', tx):
             return True
+    return False
+def _lombok(ident, cp, depth=0):
+    # Lombok @Getter／@Setter／@Data 產生之存取方法：以欄位宣告判斷（含父類別）
+    tx = _src_cache.setdefault(cp, open(cp, encoding='utf-8').read())
+    m = re.match(r'(get|set|is)([A-Z]\w*)$', ident)
+    if m:
+        kind, field = m.group(1), m.group(2)[0].lower() + m.group(2)[1:]
+        ann = ('@Setter', '@Data') if kind == 'set' else ('@Getter', '@Data')
+        if any(a in tx for a in ann) and re.search(r'^\s*(?:@\w+(?:\([^)]*\))?\s*)*(?:private|protected)\s+[\w<>\[\], ?.]+\s+' + field + r'\s*[;=]', tx, re.M):
+            return True
+    sup = re.search(r'class\s+\w+(?:<[^>]*>)?\s+extends\s+(\w+)', tx)
+    if sup and depth < 3:
+        return any(_lombok(ident, sp, depth + 1) for sp in by_name.get(sup.group(1) + '.java', []))
     return False
 c9_bad, c9_msgs, c9_files = [], 0, sorted(glob.glob(SRC + '/D[0-9]*_seq_*.puml'))
 for pf in c9_files:
     tx = open(pf, encoding='utf-8').read()
     parts = {}
-    for m in re.finditer(r'^(participant|actor|database)\s+"([^"]+)"\s+as\s+(\w+)', tx, re.M):
+    for m in re.finditer(r'^(participant|actor|database|boundary|control|entity)\s+"([^"]+)"\s+as\s+(\w+)', tx, re.M):
         lab = m.group(2).replace('\\n', '')
         fm = re.search(r'\(([\w.-]+\.(?:ts|java))\)', lab)
         cls = re.sub(r'\(.*?\)', '', lab).strip().lstrip(':').split(':')[-1].strip()

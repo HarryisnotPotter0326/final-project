@@ -2,11 +2,12 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "總部管理者" as A
-participant ":RaiseRuleFormPageComponent\n(raise-rule-form-page.component.ts)" as P
+boundary ":RaiseRuleFormPageComponent\n(raise-rule-form-page.component.ts)" as P
 participant ":RaiseRulesApiService\n(raise-rules-api.service.ts)" as API
-participant ":RaiseRuleController\n(RaiseRuleController.java)" as C
-participant ":RaiseRuleService\n(RaiseRuleService.java)" as S
+boundary ":RaiseRuleController\n(RaiseRuleController.java)" as C
+control ":RaiseRuleService\n(RaiseRuleService.java)" as S
 participant ":RaiseRuleMapper\n(RaiseRuleMapper.java)" as M
+entity ":RaiseRule\n(RaiseRule.java)" as RU
 participant ":RaiseRuleRepository\n(RaiseRuleRepository.java)" as R
 A -> P : <<開啟加薪規則表單>>
 activate P
@@ -22,7 +23,10 @@ alt 新增
   C -> S : create(request)
   activate S
   S -> M : toEntity(request)
+  create RU
+  M -> RU : <<create>>
   M --> S : raiseRule
+  S -> RU : setId(id)
   S -> R : save(raiseRule)
   R --> S : saved
   S -> S : toViewModal(saved)（補上老師、學生、等級、科目名稱）

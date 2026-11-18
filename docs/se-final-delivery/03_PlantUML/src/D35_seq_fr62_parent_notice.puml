@@ -2,12 +2,14 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
+boundary ":PaymentDashboardPageComponent\n(payment-dashboard-page.component.ts)" as P
 participant ":BillsApiService\n(bills-api.service.ts)" as API
-participant ":BillController\n(BillController.java)" as C
-participant ":BillService\n(BillService.java)" as S
+boundary ":BillController\n(BillController.java)" as C
+control ":BillService\n(BillService.java)" as S
 participant ":MasterDataRepository\n(MasterDataRepository.java)" as MD
+entity ":MasterData\n(MasterData.java)" as MDE
 participant ":BillRepository\n(BillRepository.java)" as R
+entity ":Bill\n(Bill.java)" as BL
 A -> P : <<點選「通知家長」>>\nonNotify(row)
 activate P
 P -> P : onOpenNotifyDialog(row)
@@ -19,8 +21,12 @@ C -> S : getParentPaymentMessage(id)
 activate S
 S -> S : findOrThrowInScope(id, deptIds)
 S -> MD : findByName(家長繳費通知模板)
-MD --> S : 模板文字
+MD --> S : masterData
+S -> MDE : getValue()
+MDE --> S : 模板文字
 S -> S : sumNumberOfClasses(bill)
+S -> BL : getPaymentDeadline()、getTotalFee()
+BL --> S : 繳費期限、金額
 note right of S : 代入繳費期限 {{date}}、堂數 {{countOfClasses}}、金額 {{fee}}
 S --> C : 家長通知文字
 deactivate S
@@ -39,10 +45,12 @@ C -> S : markParentMessageSent(idList)
 activate S
 S -> S : findOrThrowInScope(id, deptIds)
 S -> S : requireBranchNotified(bill)
+S -> BL : getBranchNotified()
 alt 尚未通知分部
   S --> C : BusinessException（INVALID_PARAMETER，400）
 end
-S -> R : saveAll(bills)（parentNotified＝true）
+S -> BL : setParentNotified(true)
+S -> R : saveAll(bills)
 S --> C
 deactivate S
 C --> API : 200

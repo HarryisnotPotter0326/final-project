@@ -2,14 +2,16 @@
 !include _style.iuml
 !include _seq_style.iuml
 actor "行政人員" as A
-participant ":StudentScheduleQuery\nPageComponent\n(student-schedule-query-page.component.ts)" as P
-participant ":StudentScheduleExcel\nCalendarComponent\n(student-schedule-excel-calendar.component.ts)" as CAL
+boundary ":StudentScheduleQuery\nPageComponent\n(student-schedule-query-page.component.ts)" as P
+boundary ":StudentScheduleExcel\nCalendarComponent\n(student-schedule-excel-calendar.component.ts)" as CAL
 participant ":CoursesApiService\n(courses-api.service.ts)" as API
-participant ":CourseController\n(CourseController.java)" as C
-participant ":CourseService\n(CourseService.java)" as S
+boundary ":CourseController\n(CourseController.java)" as C
+control ":CourseService\n(CourseService.java)" as S
 participant ":CourseRepository\n(CourseRepository.java)" as CR
 participant ":TutorDutyRepository\n(TutorDutyRepository.java)" as TR
 participant ":CourseAttendRepository\n(CourseAttendRepository.java)" as AR
+entity ":Course\n(Course.java)" as CO
+entity ":CourseAttend\n(CourseAttend.java)" as AT
 note over C : 類別層級 @DeptRequire；查詢 COURSE:READ、新增 COURSE:CREATE
 A -> P : <<選擇週次>>\nonCurrentWeek()／onNextWeek()
 activate P
@@ -25,8 +27,10 @@ S -> CR : findByDateBetweenAndDeptIdIn(startDate, endDate, deptIds)
 CR --> S : courses
 S -> TR : findByDateBetweenAndTemplateDeptIdIn(startDate, endDate, deptIds)
 TR --> S : 值班
+S -> CO : getId()（逐堂取得課程 ID）
 S -> AR : findByCourseIdIn(courseIds)
 AR --> S : 出席名單
+S -> AT : getRole()、getPersonId()、getCourseId()\n（逐筆篩選該學生之出席紀錄）
 note right of S : 只保留該學生出席之課程與出席紀錄
 S --> C : CourseScheduleViewModal（依日期與時段分組）
 deactivate S
