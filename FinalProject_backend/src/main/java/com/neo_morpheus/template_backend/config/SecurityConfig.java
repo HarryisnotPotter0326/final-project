@@ -1,12 +1,16 @@
 package com.neo_morpheus.template_backend.config;
 
 import com.neo_morpheus.template_backend.app.OperationLog.OperationLogFilter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 
 @Configuration
 public class SecurityConfig {
@@ -26,10 +30,20 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(
+        HttpSecurity http,
+        @Value("${management.server.port:-1}") int managementPort
+    ) throws Exception {
+        var monitoringPath = PathPatternRequestMatcher.pathPattern(HttpMethod.GET, "/actuator/health/monitoring");
+        RequestMatcher localMonitoring = request -> request.getLocalPort() == managementPort
+            && "127.0.0.1".equals(request.getLocalAddr())
+            && "127.0.0.1".equals(request.getRemoteAddr())
+            && monitoringPath.matches(request);
+
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(localMonitoring).permitAll()
                 .requestMatchers(
                     "/api/auth/**",
                     "/swagger-ui/**",

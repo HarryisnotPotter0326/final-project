@@ -6,6 +6,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -27,8 +28,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.web.SpringJUnitWebConfig;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,6 +40,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 // 以實際之 SecurityFilterChain 驗證：未登入或 Token 無效回 401，權限不足仍回 403
 @SpringJUnitWebConfig(SecurityConfigAuthenticationTest.TestConfig.class)
+@TestPropertySource(properties = "management.server.port=8081")
 class SecurityConfigAuthenticationTest {
 
     @Configuration
@@ -79,6 +83,11 @@ class SecurityConfigAuthenticationTest {
         @GetMapping("/api/auth/probe")
         String open() {
             return "open";
+        }
+
+        @GetMapping("/actuator/health/monitoring")
+        String monitoring() {
+            return "up";
         }
     }
 
@@ -140,5 +149,46 @@ class SecurityConfigAuthenticationTest {
         mvc.perform(get("/api/auth/probe"))
             .andExpect(status().isOk())
             .andExpect(content().string("open"));
+    }
+
+    @Test
+    void monitoringHealthIsReadableOnTheLoopbackManagementPort() throws Exception {
+        mvc.perform(get("/actuator/health/monitoring").with(socket("127.0.0.1", "127.0.0.1", 8081)))
+            .andExpect(status().isOk())
+            .andExpect(content().string("up"));
+    }
+
+    @Test
+    void monitoringHealthRequiresAuthFromTheNetworkEvenWithForwardingHeaders() throws Exception {
+        mvc.perform(get("/actuator/health/monitoring")
+                .with(socket("192.0.2.10", "127.0.0.1", 8081))
+                .header("X-Forwarded-For", "127.0.0.1"))
+            .andExpect(status().isUnauthorized());
+        mvc.perform(get("/actuator/health/monitoring").with(socket("127.0.0.1", "192.0.2.20", 8081)))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void monitoringHealthDoesNotAllowUnauthenticatedAccessOnTheApplicationPort() throws Exception {
+        mvc.perform(get("/actuator/health/monitoring").with(socket("127.0.0.1", "127.0.0.1", 8080)))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void otherManagementRequestsStillRequireAuthenticationOnLoopback() throws Exception {
+        var localManagement = socket("127.0.0.1", "127.0.0.1", 8081);
+        mvc.perform(get("/actuator/health").with(localManagement)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/actuator/health/monitoring/db").with(localManagement)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/actuator/metrics").with(localManagement)).andExpect(status().isUnauthorized());
+        mvc.perform(post("/actuator/health/monitoring").with(localManagement)).andExpect(status().isUnauthorized());
+    }
+
+    private static RequestPostProcessor socket(String remoteAddress, String localAddress, int localPort) {
+        return request -> {
+            request.setRemoteAddr(remoteAddress);
+            request.setLocalAddr(localAddress);
+            request.setLocalPort(localPort);
+            return request;
+        };
     }
 }

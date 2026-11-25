@@ -73,6 +73,11 @@ management:
       show-details: always
       probes:
         enabled: true
+      group:
+        monitoring:
+          include: readinessState,db,redis
+          show-details: never
+          show-components: never
   health:
     livenessstate:
       enabled: true

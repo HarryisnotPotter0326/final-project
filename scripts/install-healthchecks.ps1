@@ -20,7 +20,7 @@ function Get-PingUrl([string]$Prompt) {
 function Send-Report([string]$Check, [string]$PingUrl) {
   if ($Check -eq 'Backend') {
     try {
-      $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/actuator/health' `
+      $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/actuator/health/monitoring' `
         -Method Get -TimeoutSec 8 -MaximumRedirection 0 -UseBasicParsing
       $healthy = $health.status -eq 'UP'
     } catch {
