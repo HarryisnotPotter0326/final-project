@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -47,6 +47,7 @@ type InitialFeeEditDraft = {
   standalone: true,
   imports: [CommonModule, FormsModule, ButtonModule, DialogModule, InputTextModule],
   templateUrl: './tuition-draft-content-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tuition-draft-content-page.component.scss',
 })
 export class TuitionDraftContentPageComponent {

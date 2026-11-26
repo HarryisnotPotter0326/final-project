@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -59,6 +66,7 @@ type FilterState = {
     PaginatorModule,
   ],
   templateUrl: './student-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-query-page.component.scss',
 })
 export class StudentQueryPageComponent {

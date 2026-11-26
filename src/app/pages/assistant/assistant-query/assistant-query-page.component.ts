@@ -1,6 +1,13 @@
 // src/app/pages/assistant/assistant-query/assistant-query-page.component.ts
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { finalize } from 'rxjs';
 import { Router } from '@angular/router';
 import { PageTitleComponent } from '../../../../shared/ui/page-title/page-title.component';
@@ -45,6 +52,7 @@ type FilterState = {
     PaginatorModule,
   ],
   templateUrl: './assistant-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './assistant-query-page.component.scss',
 })
 export class AssistantQueryPageComponent {

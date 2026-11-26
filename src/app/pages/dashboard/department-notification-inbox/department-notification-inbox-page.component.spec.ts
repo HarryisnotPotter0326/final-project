@@ -12,20 +12,28 @@ import { DepartmentNotificationInboxPageComponent } from './department-notificat
 describe('DepartmentNotificationInboxPageComponent', () => {
   beforeEach(() => TestBed.resetTestingModule());
 
-  it('沿用系統頁面標題與資料列表', () => {
+  it('在共用列表顯示通知內容與查看按鈕', () => {
     TestBed.configureTestingModule({
       imports: [DepartmentNotificationInboxPageComponent],
       providers: [
         provideRouter([]),
-        { provide: BillsApiService, useValue: { getDepartmentInbox: () => of([]) } },
+        {
+          provide: BillsApiService,
+          useValue: {
+            getDepartmentInbox: () =>
+              of([{ id: 'notification-1', content: '測試繳費通知', status: '已投遞' }]),
+          },
+        },
       ],
     });
     const fixture = TestBed.createComponent(DepartmentNotificationInboxPageComponent);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('app-page-title')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('app-data-list')).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain('分部繳費通知');
+    const row = fixture.nativeElement.querySelector('app-data-list tbody tr');
+    expect(row?.textContent).toContain('測試繳費通知');
+    expect(row?.querySelector('button')?.textContent).toContain('查看繳費單');
   });
 
   it('較舊的重新整理回應不會覆蓋較新的通知', () => {

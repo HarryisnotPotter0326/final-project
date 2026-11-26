@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { Select } from 'primeng/select';
 import { of, Subject, throwError } from 'rxjs';
 import { describe, it, expect, vi } from 'vitest';
 import { CoursesApiService } from '../../../apis/courses-api.service';
@@ -45,16 +46,16 @@ describe('從學生新增課程', () => {
     expect(fixture.nativeElement.textContent).toContain(
       '僅顯示所選科目與教學方式尚有剩餘堂數的學生',
     );
-    const studentSelect = fixture.debugElement.query(
-      By.css('p-select[formControlName="studentPicker"]'),
-    ).componentInstance;
-    expect(studentSelect.emptyMessage).toBe('請先選擇教學科目與教學方式');
+    const studentSelect = fixture.debugElement
+      .query(By.css('p-select[formControlName="studentPicker"]'))
+      .injector.get(Select);
+    expect(studentSelect.emptyMessage()).toBe('請先選擇教學科目與教學方式');
     fixture.componentInstance['form'].patchValue({
       subjectId: 'math',
       teachingMethodId: 'individual',
     });
     fixture.detectChanges();
-    expect(studentSelect.emptyMessage).toBe('目前沒有該科目與教學方式尚有剩餘堂數的學生');
+    expect(studentSelect.emptyMessage()).toBe('目前沒有該科目與教學方式尚有剩餘堂數的學生');
   });
 
   it('路由學生沒有該課程組合的剩餘堂數時不會被預選', () => {

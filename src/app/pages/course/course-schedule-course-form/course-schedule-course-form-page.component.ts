@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, forkJoin, of } from 'rxjs';
@@ -33,6 +33,7 @@ type Mode = 'create' | 'view' | 'edit';
     TextareaModule,
   ],
   templateUrl: './course-schedule-course-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-schedule-course-form-page.component.scss',
 })
 export class CourseScheduleCourseFormPageComponent {

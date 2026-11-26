@@ -54,18 +54,18 @@
 }
 
 /* 登出紅色 */
-.p-menu .p-menuitem.logout-item .p-menuitem-text,
-.p-menu .p-menuitem.logout-item .p-menuitem-icon {
+.p-menu .p-menu-item.logout-item .p-menu-item-label,
+.p-menu .p-menu-item.logout-item .p-menu-item-icon {
   color: #dc2626 !important;
 }
 
 /* hover */
-.p-menu .p-menuitem.logout-item .p-menuitem-link:hover {
+.p-menu .p-menu-item.logout-item .p-menu-item-link:hover {
   background: rgba(239, 68, 68, 0.1) !important;
 }
 
-.p-menu .p-menuitem.logout-item .p-menuitem-link:hover .p-menuitem-text,
-.p-menu .p-menuitem.logout-item .p-menuitem-link:hover .p-menuitem-icon {
+.p-menu .p-menu-item.logout-item .p-menu-item-link:hover .p-menu-item-label,
+.p-menu .p-menu-item.logout-item .p-menu-item-link:hover .p-menu-item-icon {
   color: #b91c1c !important;
 }
 

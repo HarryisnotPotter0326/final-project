@@ -1,22 +1,24 @@
 <app-form-page-shell title="單堂時薪試算" [errorMessage]="error()">
   <div shell-actions>
+    <button pButton type="button" (click)="backToTeachers()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回老師查詢</span>
+    </button>
     <button
       pButton
       type="button"
-      icon="pi pi-arrow-left"
-      label="返回老師查詢"
-      (click)="backToTeachers()"
-    ></button>
-    <button
-      pButton
-      type="button"
-      icon="pi pi-calculator"
-      label="計算時薪"
       severity="success"
       [loading]="isCalculating()"
       [disabled]="isCalculating()"
       (click)="calculate()"
-    ></button>
+    >
+      @if (isCalculating()) {
+        <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+      } @else {
+        <span pButtonIcon class="pi pi-calculator" aria-hidden="true"></span>
+      }
+      <span pButtonLabel>計算時薪</span>
+    </button>
   </div>
 
   <div shell-body class="wage-content">

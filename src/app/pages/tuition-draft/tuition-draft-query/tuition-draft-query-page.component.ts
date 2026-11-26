@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -46,6 +46,7 @@ type TuitionDraftVersionRow = {
     DataListComponent,
   ],
   templateUrl: './tuition-draft-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tuition-draft-query-page.component.scss',
 })
 export class TuitionDraftQueryPageComponent {

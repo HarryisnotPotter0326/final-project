@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -17,6 +17,7 @@ import {
   standalone: true,
   imports: [CommonModule, FormsModule, ButtonModule, SelectModule, FormPageShellComponent],
   templateUrl: './teacher-wage-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './teacher-wage-page.component.scss',
 })
 export class TeacherWagePageComponent {

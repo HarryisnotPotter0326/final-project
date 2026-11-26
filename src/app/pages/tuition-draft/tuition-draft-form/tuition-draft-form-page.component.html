@@ -39,22 +39,24 @@
       pButton
       type="button"
       class="btn"
-      label="返回"
       severity="info"
-      icon="pi pi-arrow-left"
       [disabled]="isSaving()"
       (click)="onBack()"
-    ></button>
+    >
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
     <button
       pButton
       type="button"
       class="btn"
-      [label]="isSaving() ? '儲存中' : '儲存'"
       severity="success"
-      icon="pi pi-save"
       [disabled]="isSaving() || isLoading()"
       (click)="onSave()"
-    ></button>
+    >
+      <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+      <span pButtonLabel>{{ isSaving() ? '儲存中' : '儲存' }}</span>
+    </button>
   </div>
 </app-form-page-shell>

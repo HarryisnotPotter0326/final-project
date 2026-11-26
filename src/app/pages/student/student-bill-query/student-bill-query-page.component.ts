@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -60,6 +60,7 @@ type FilterState = {
     TextareaModule,
   ],
   templateUrl: './student-bill-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-bill-query-page.component.scss',
 })
 export class StudentBillQueryPageComponent {

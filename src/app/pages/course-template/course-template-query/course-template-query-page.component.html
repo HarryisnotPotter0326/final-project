@@ -133,21 +133,32 @@
         <button
           pButton
           type="button"
-          label="取消"
           severity="secondary"
           [disabled]="isDuplicating()"
           (click)="onDuplicateDialogVisibleChange(false)"
-        ></button>
+        >
+          <span pButtonLabel>取消</span>
+        </button>
         <button
           pButton
           type="button"
-          label="複製並編輯"
-          icon="pi pi-copy"
           severity="success"
           [loading]="isDuplicating()"
-          [disabled]="!selectedTemplateId() || !isDuplicateDateRangeValid() || isDuplicating()"
+          [disabled]="
+            !selectedTemplateId() ||
+            !isDuplicateDateRangeValid() ||
+            isDuplicating() ||
+            isDuplicating()
+          "
           (click)="onDuplicateTemplate()"
-        ></button>
+        >
+          @if (isDuplicating()) {
+            <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+          } @else {
+            <span pButtonIcon class="pi pi-copy" aria-hidden="true"></span>
+          }
+          <span pButtonLabel>複製並編輯</span>
+        </button>
       </div>
     </div>
   </p-dialog>
@@ -234,23 +245,32 @@
           <button
             pButton
             type="button"
-            label="取消"
             severity="secondary"
             [disabled]="isGenerating()"
             (click)="onGenerateDialogVisibleChange(false)"
-          ></button>
+          >
+            <span pButtonLabel>取消</span>
+          </button>
           <button
             pButton
             type="button"
-            icon="pi pi-calendar-plus"
             severity="success"
             [loading]="isGenerating()"
-            [label]="'建立選取的 ' + selectedGenerationWeeks().length + ' 週'"
             [disabled]="
-              !selectedGenerationWeeks().length || isGenerating() || isLoadingGenerationWeeks()
+              !selectedGenerationWeeks().length ||
+              isGenerating() ||
+              isLoadingGenerationWeeks() ||
+              isGenerating()
             "
             (click)="onGenerateCourses()"
-          ></button>
+          >
+            @if (isGenerating()) {
+              <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+            } @else {
+              <span pButtonIcon class="pi pi-calendar-plus" aria-hidden="true"></span>
+            }
+            <span pButtonLabel>{{ '建立選取的 ' + selectedGenerationWeeks().length + ' 週' }}</span>
+          </button>
         </div>
       </div>
     </div>

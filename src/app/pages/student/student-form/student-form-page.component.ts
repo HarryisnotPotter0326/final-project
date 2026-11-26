@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, forkJoin, of } from 'rxjs';
@@ -50,6 +50,7 @@ type StudentUpsert = {
     SelectModule,
   ],
   templateUrl: './student-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-form-page.component.scss',
 })
 export class StudentFormPageComponent {

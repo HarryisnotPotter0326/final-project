@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { finalize } from 'rxjs';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -48,6 +55,7 @@ type FilterState = {
     SelectModule,
   ],
   templateUrl: './teacher-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './teacher-query-page.component.scss',
 })
 export class TeacherQueryPageComponent {

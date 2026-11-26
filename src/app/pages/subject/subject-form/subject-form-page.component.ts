@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, of } from 'rxjs';
@@ -25,6 +25,7 @@ type Mode = 'create' | 'view' | 'edit';
     TextareaModule,
   ],
   templateUrl: './subject-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './subject-form-page.component.scss',
 })
 export class SubjectFormPageComponent {

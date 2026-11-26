@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -53,6 +53,7 @@ type SortDirection = 'ASC' | 'DESC';
     SelectModule,
   ],
   templateUrl: './course-template-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-template-query-page.component.scss',
 })
 export class CourseTemplateQueryPageComponent {
