@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -23,6 +23,7 @@ import { SelectModule } from 'primeng/select';
     SelectModule,
   ],
   templateUrl: './student-schedule-template-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-schedule-template-form-page.component.scss',
 })
 export class StudentScheduleTemplateFormPageComponent {

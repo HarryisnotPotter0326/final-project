@@ -1,5 +1,5 @@
-<p-panel [toggleable]="true" styleClass="settings-card">
-  <ng-template pTemplate="header">
+<p-panel [toggleable]="true" class="settings-card">
+  <ng-template #header>
     <div class="settings-header">
       <div class="settings-header__text">
         <div class="card-title">Theme</div>
@@ -17,25 +17,25 @@
     <section class="setting-section">
       <div class="setting-section__label">顯示模式</div>
 
-      <p-selectButton
+      <p-selectbutton
         [options]="modeOptions"
         [ngModel]="mode()"
         (ngModelChange)="setMode($event)"
         optionLabel="label"
         optionValue="value"
-      ></p-selectButton>
+      ></p-selectbutton>
     </section>
 
     <section class="setting-section">
       <div class="setting-section__label">Preset</div>
 
-      <p-selectButton
+      <p-selectbutton
         [options]="themeOptions"
         [ngModel]="preset()"
         (ngModelChange)="setThemePreset($event)"
         optionLabel="label"
         optionValue="value"
-      ></p-selectButton>
+      ></p-selectbutton>
     </section>
 
     <section class="setting-section">
@@ -43,12 +43,12 @@
         <span class="setting-section__label">Primary</span>
 
         <div class="color-meta">
-          <p-colorPicker
+          <p-colorpicker
             [ngModel]="primary()"
             (ngModelChange)="setPrimaryColor($event)"
             format="hex"
             appendTo="body"
-          ></p-colorPicker>
+          ></p-colorpicker>
 
           <span class="hex">{{ primary() }}</span>
         </div>
@@ -73,12 +73,12 @@
         <span class="setting-section__label">Surface</span>
 
         <div class="color-meta">
-          <p-colorPicker
+          <p-colorpicker
             [ngModel]="surface()"
             (ngModelChange)="setSurfaceColor($event)"
             format="hex"
             appendTo="body"
-          ></p-colorPicker>
+          ></p-colorpicker>
 
           <span class="hex">{{ surface() }}</span>
         </div>

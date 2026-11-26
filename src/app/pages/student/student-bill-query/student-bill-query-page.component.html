@@ -6,14 +6,10 @@
     </div>
 
     <div class="page-title-card__actions">
-      <button
-        pButton
-        type="button"
-        icon="pi pi-plus"
-        label="新增繳費單"
-        severity="success"
-        (click)="onCreateBill()"
-      ></button>
+      <button pButton type="button" severity="success" (click)="onCreateBill()">
+        <span pButtonIcon class="pi pi-plus" aria-hidden="true"></span>
+        <span pButtonLabel>新增繳費單</span>
+      </button>
     </div>
   </section>
 
@@ -87,22 +83,24 @@
         <button
           pButton
           type="button"
-          icon="pi pi-receipt"
-          label="列印收據"
           severity="success"
           (click)="onPrintReceipt()"
           [disabled]="isPrinting()"
-        ></button>
+        >
+          <span pButtonIcon class="pi pi-receipt" aria-hidden="true"></span>
+          <span pButtonLabel>列印收據</span>
+        </button>
 
         <button
           pButton
           type="button"
-          icon="pi pi-file-excel"
-          label="列印繳費單"
           severity="info"
           (click)="onPrintTuitionFee()"
           [disabled]="isPrinting()"
-        ></button>
+        >
+          <span pButtonIcon class="pi pi-file-excel" aria-hidden="true"></span>
+          <span pButtonLabel>列印繳費單</span>
+        </button>
       </div>
 
       @if (isPrinting()) {
@@ -150,21 +148,30 @@
           <button
             pButton
             type="button"
-            label="取消"
             severity="secondary"
             (click)="onDepartmentNotifyDialogVisibleChange(false)"
             [disabled]="!!updatingNotificationId()"
-          ></button>
+          >
+            <span pButtonLabel>取消</span>
+          </button>
 
           <button
             pButton
             type="button"
-            icon="pi pi-send"
-            label="{{ departmentNotifications().length ? '重新投遞' : '確認通知' }}"
             severity="help"
             (click)="onConfirmDepartmentNotify()"
+            [disabled]="!!updatingNotificationId()"
             [loading]="!!updatingNotificationId()"
-          ></button>
+          >
+            @if (!!updatingNotificationId()) {
+              <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+            } @else {
+              <span pButtonIcon class="pi pi-send" aria-hidden="true"></span>
+            }
+            <span pButtonLabel>{{
+              departmentNotifications().length ? '重新投遞' : '確認通知'
+            }}</span>
+          </button>
         </div>
       }
     </div>
@@ -205,23 +212,29 @@
         <button
           pButton
           type="button"
-          icon="pi pi-arrow-left"
-          label="返回"
           severity="secondary"
           (click)="onNotifyDialogVisibleChange(false)"
           [disabled]="isCopyingParentMessage()"
-        ></button>
+        >
+          <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+          <span pButtonLabel>返回</span>
+        </button>
 
         <button
           pButton
           type="button"
-          icon="pi pi-copy"
-          label="複製"
           severity="success"
           (click)="onCopyParentMessage()"
-          [disabled]="isLoadingParentMessage() || !parentMessage()"
+          [disabled]="isLoadingParentMessage() || !parentMessage() || isCopyingParentMessage()"
           [loading]="isCopyingParentMessage()"
-        ></button>
+        >
+          @if (isCopyingParentMessage()) {
+            <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+          } @else {
+            <span pButtonIcon class="pi pi-copy" aria-hidden="true"></span>
+          }
+          <span pButtonLabel>複製</span>
+        </button>
       </div>
     </div>
   </p-dialog>

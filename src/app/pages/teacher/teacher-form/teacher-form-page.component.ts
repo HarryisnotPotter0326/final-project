@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   ReactiveFormsModule,
@@ -40,6 +40,7 @@ type Option = { label: string; value: string };
     SelectModule,
   ],
   templateUrl: './teacher-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './teacher-form-page.component.scss',
 })
 export class TeacherFormPageComponent {

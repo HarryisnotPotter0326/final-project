@@ -1,6 +1,6 @@
 // src/shared/ui/data-list/data-list.component.ts
 
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -16,6 +16,7 @@ import { DataListAction, DataListColumn } from './data-list.model';
   standalone: true,
   imports: [CommonModule, FormsModule, TableModule, ButtonModule, SelectModule],
   templateUrl: './data-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './data-list.component.scss',
 })
 export class DataListComponent<T extends Record<string, any>> {

@@ -1,4 +1,12 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 const onlyDigits = (s: string): string => (s ?? '').replace(/\D/g, '');
 
@@ -7,6 +15,7 @@ const onlyDigits = (s: string): string => (s ?? '').replace(/\D/g, '');
   standalone: true,
   imports: [],
   templateUrl: './otp-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './otp-input.component.scss',
 })
 export class OtpInputComponent {

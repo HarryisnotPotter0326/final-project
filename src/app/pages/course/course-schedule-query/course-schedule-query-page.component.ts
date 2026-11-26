@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  computed,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -67,6 +74,7 @@ type CalendarSession = CourseScheduleSession & {
     CourseScheduleExcelCalendarComponent,
   ],
   templateUrl: './course-schedule-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-schedule-query-page.component.scss',
 })
 export class CourseScheduleQueryPageComponent {

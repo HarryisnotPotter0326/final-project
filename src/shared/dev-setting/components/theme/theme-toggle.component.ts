@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { PanelModule } from 'primeng/panel';
@@ -13,6 +13,7 @@ import { ThemeMode, ThemePreset } from './model/theme-settings.model';
   standalone: true,
   imports: [FormsModule, PanelModule, SelectButtonModule, ColorPickerModule, TagModule],
   templateUrl: './theme-toggle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './theme-toggle.component.scss',
 })
 export class ThemeToggleComponent {

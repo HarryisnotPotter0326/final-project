@@ -1,15 +1,29 @@
 <div class="step">
   <div class="hint">
-    已寄送驗證碼至 <b class="email">{{ email }}</b>，請輸入 6 位驗證碼
+    已寄送驗證碼至 <b class="email">{{ email }}</b
+    >，請輸入 6 位驗證碼
   </div>
 
-  <app-otp-input class="otp" [disabled]="disabled" [value]="otp" (valueChange)="otpChange.emit($event)"></app-otp-input>
+  <app-otp-input
+    class="otp"
+    [disabled]="disabled"
+    [value]="otp"
+    (valueChange)="otpChange.emit($event)"
+  ></app-otp-input>
 
   <div class="actions">
-    <button pButton type="button" class="secondary-btn" label="重新寄送" [disabled]="disabled"
-      (click)="resend.emit()"></button>
+    <button
+      pButton
+      type="button"
+      class="secondary-btn"
+      [disabled]="disabled"
+      (click)="resend.emit()"
+    >
+      <span pButtonLabel>重新寄送</span>
+    </button>
 
-    <button pButton type="button" class="secondary-btn" label="回上一步" [disabled]="disabled"
-      (click)="back.emit()"></button>
+    <button pButton type="button" class="secondary-btn" [disabled]="disabled" (click)="back.emit()">
+      <span pButtonLabel>回上一步</span>
+    </button>
   </div>
 </div>

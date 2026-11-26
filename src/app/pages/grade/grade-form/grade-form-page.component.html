@@ -4,15 +4,10 @@
   [errorMessage]="errorMessage()"
 >
   <div shell-actions>
-    <button
-      pButton
-      type="button"
-      class="btn"
-      icon="pi pi-arrow-left"
-      label="返回"
-      (click)="backToList()"
-      [disabled]="isLoading()"
-    ></button>
+    <button pButton type="button" class="btn" (click)="backToList()" [disabled]="isLoading()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
     @if (mode() === 'view' && gradeId()) {
       <button
@@ -20,11 +15,12 @@
         type="button"
         class="btn"
         severity="success"
-        icon="pi pi-pencil"
-        label="修改"
         (click)="toEdit()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-pencil" aria-hidden="true"></span>
+        <span pButtonLabel>修改</span>
+      </button>
     }
 
     @if (canEdit()) {
@@ -33,11 +29,12 @@
         type="button"
         class="btn"
         severity="success"
-        icon="pi pi-save"
-        label="儲存"
         (click)="submit()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+        <span pButtonLabel>儲存</span>
+      </button>
     }
   </div>
 
@@ -93,11 +90,12 @@
         type="button"
         class="btn"
         severity="danger"
-        icon="pi pi-trash"
-        label="刪除"
         (click)="onDeleteClick()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+        <span pButtonLabel>刪除</span>
+      </button>
     }
   </div>
 
@@ -108,11 +106,12 @@
         type="button"
         class="btn"
         severity="success"
-        icon="pi pi-save"
-        label="儲存"
         (click)="submit()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+        <span pButtonLabel>儲存</span>
+      </button>
     }
   </div>
 </app-form-page-shell>

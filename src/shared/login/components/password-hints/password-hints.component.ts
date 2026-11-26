@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PasswordRuleResult } from '../../models/password-rule-result.model';
 import { PasswordStrengthLevel, strengthLabelZh } from '../../utils/password-strength';
 
@@ -7,6 +7,7 @@ import { PasswordStrengthLevel, strengthLabelZh } from '../../utils/password-str
   standalone: true,
   imports: [],
   templateUrl: './password-hints.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './password-hints.component.scss',
 })
 export class PasswordHintsComponent {

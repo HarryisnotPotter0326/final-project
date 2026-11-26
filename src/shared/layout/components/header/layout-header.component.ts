@@ -6,6 +6,7 @@ import {
   computed,
   inject,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/router';
 import { Menu, MenuModule } from 'primeng/menu';
@@ -53,6 +54,7 @@ const ROUTE_LABELS: Record<string, string> = {
   standalone: true,
   imports: [MenuModule, RouterModule, ToolbarModule],
   templateUrl: './layout-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './layout-header.component.scss',
 })
 export class LayoutHeaderComponent implements AfterViewInit {

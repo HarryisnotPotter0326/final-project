@@ -7,11 +7,14 @@
         pButton
         type="button"
         class="action-btn"
-        [label]="secondaryActionLabel"
-        [icon]="secondaryActionIcon"
         [severity]="secondaryActionSeverity"
         (click)="secondaryActionClick.emit()"
-      ></button>
+      >
+        @if (secondaryActionIcon) {
+          <span pButtonIcon [class]="secondaryActionIcon" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>{{ secondaryActionLabel }}</span>
+      </button>
     }
 
     @if (actionLabel) {
@@ -19,11 +22,14 @@
         pButton
         type="button"
         class="action-btn"
-        [label]="actionLabel"
-        [icon]="actionIcon"
         [severity]="actionSeverity"
         (click)="actionClick.emit()"
-      ></button>
+      >
+        @if (actionIcon) {
+          <span pButtonIcon [class]="actionIcon" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>{{ actionLabel }}</span>
+      </button>
     }
   </div>
 </section>

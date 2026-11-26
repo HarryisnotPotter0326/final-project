@@ -1,12 +1,8 @@
 <div class="dev-settings-wrapper">
-  <button
-    pButton
-    type="button"
-    class="dev-settings-fab app-button"
-    label="Dev Settings"
-    icon="pi pi-sliders-h"
-    (click)="open()"
-  ></button>
+  <button pButton type="button" class="dev-settings-fab app-button" (click)="open()">
+    <span pButtonIcon class="pi pi-sliders-h" aria-hidden="true"></span>
+    <span pButtonLabel>Dev Settings</span>
+  </button>
 </div>
 
 <p-dialog

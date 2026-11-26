@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
@@ -8,6 +8,7 @@ import { CardModule } from 'primeng/card';
   standalone: true,
   imports: [RouterLink, ButtonModule, CardModule],
   templateUrl: './error-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './error-page.component.scss',
 })
 export class ErrorPageComponent {}

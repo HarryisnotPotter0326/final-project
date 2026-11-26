@@ -77,13 +77,18 @@
             <button
               pButton
               type="button"
-              icon="pi pi-save"
-              label="儲存設定"
               severity="success"
               [disabled]="!canSave() || isSaving()"
               [loading]="isSaving()"
               (click)="saveSettings()"
-            ></button>
+            >
+              @if (isSaving()) {
+                <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+              } @else {
+                <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+              }
+              <span pButtonLabel>儲存設定</span>
+            </button>
           </div>
         </article>
 
@@ -103,12 +108,13 @@
             <button
               pButton
               type="button"
-              icon="pi pi-play"
-              [label]="executedThisYear() ? '本年度已執行' : '立即執行轉換'"
               severity="warn"
               [disabled]="executedThisYear() || isTriggering()"
               (click)="openConfirmDialog()"
-            ></button>
+            >
+              <span pButtonIcon class="pi pi-play" aria-hidden="true"></span>
+              <span pButtonLabel>{{ executedThisYear() ? '本年度已執行' : '立即執行轉換' }}</span>
+            </button>
           </div>
 
           <div class="notice" [class.notice--done]="executedThisYear()">
@@ -226,20 +232,27 @@
       <button
         pButton
         type="button"
-        label="取消"
         severity="secondary"
         [disabled]="isTriggering()"
         (click)="closeConfirmDialog()"
-      ></button>
+      >
+        <span pButtonLabel>取消</span>
+      </button>
       <button
         pButton
         type="button"
-        icon="pi pi-play"
-        label="確認執行"
         severity="warn"
+        [disabled]="isTriggering()"
         [loading]="isTriggering()"
         (click)="triggerTransfer()"
-      ></button>
+      >
+        @if (isTriggering()) {
+          <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+        } @else {
+          <span pButtonIcon class="pi pi-play" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>確認執行</span>
+      </button>
     </div>
   </div>
 </p-dialog>

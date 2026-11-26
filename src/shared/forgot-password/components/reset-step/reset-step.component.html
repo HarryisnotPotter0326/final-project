@@ -89,8 +89,9 @@
     pButton
     type="button"
     class="app-button primary-btn"
-    label="修改密碼"
     [disabled]="disabled || !allRulesPassed || !passwordsMatch"
     (click)="submit.emit()"
-  ></button>
+  >
+    <span pButtonLabel>修改密碼</span>
+  </button>
 </div>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -36,6 +36,7 @@ type UserStatus = 'active' | 'locked';
     SelectModule,
   ],
   templateUrl: './assistant-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './assistant-form-page.component.scss',
 })
 export class AssistantFormPageComponent {

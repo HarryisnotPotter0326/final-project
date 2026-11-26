@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { Select } from 'primeng/select';
 import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { CourseQueryApiService } from '../../../apis/course-query-api.service';
@@ -39,17 +40,17 @@ describe('課程管理新增課程', () => {
       '僅顯示所選科目與教學方式尚有剩餘堂數的學生',
     );
     const component = fixture.componentInstance;
-    const studentSelect = fixture.debugElement.query(
-      By.css('p-select[formControlName="studentPicker"]'),
-    ).componentInstance;
+    const studentSelect = fixture.debugElement
+      .query(By.css('p-select[formControlName="studentPicker"]'))
+      .injector.get(Select);
     expect(component['studentSelectionEmptyMessage']()).toBe('請先選擇教學科目與教學方式');
-    expect(studentSelect.emptyMessage).toBe('請先選擇教學科目與教學方式');
+    expect(studentSelect.emptyMessage()).toBe('請先選擇教學科目與教學方式');
     component['form'].patchValue({ subjectId: 'math', teachingMethodId: 'individual' });
     fixture.detectChanges();
     expect(component['studentSelectionEmptyMessage']()).toBe(
       '目前沒有該科目與教學方式尚有剩餘堂數的學生',
     );
-    expect(studentSelect.emptyMessage).toBe('目前沒有該科目與教學方式尚有剩餘堂數的學生');
+    expect(studentSelect.emptyMessage()).toBe('目前沒有該科目與教學方式尚有剩餘堂數的學生');
   });
 
   it('學生選項載入失敗時顯示中文錯誤訊息', () => {

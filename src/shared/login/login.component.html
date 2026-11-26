@@ -1,5 +1,5 @@
 <section class="auth-shell">
-  <p-card styleClass="auth-card">
+  <p-card class="auth-card">
     <ng-template #title>
       <div class="brand-row">
         <img
@@ -195,10 +195,15 @@
         pButton
         type="button"
         class="app-button primary-btn"
-        label="登入"
+        [disabled]="isSubmitting"
         [loading]="isSubmitting"
         (click)="submit()"
-      ></button>
+      >
+        @if (isSubmitting) {
+          <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>登入</span>
+      </button>
 
       <!-- 已依需求先註解：回到登入按鈕拿掉 -->
       <!--
@@ -207,10 +212,11 @@
           pButton
           type="button"
           class="secondary-btn"
-          label="已經有帳號了？回到登入"
           [disabled]="isSubmitting"
           (click)="setMode('login')"
-        ></button>
+        >
+          <span pButtonLabel>已經有帳號了？回到登入</span>
+        </button>
       }
       -->
 

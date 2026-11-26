@@ -10,10 +10,15 @@
           class="toggle-btn"
           severity="secondary"
           text
-          [icon]="collapsed() ? 'pi pi-angle-down' : 'pi pi-angle-up'"
-          [label]="collapsed() ? '展開' : '收合'"
           (click)="toggleCollapsed()"
-        ></button>
+        >
+          <span
+            pButtonIcon
+            [class]="collapsed() ? 'pi pi-angle-down' : 'pi pi-angle-up'"
+            aria-hidden="true"
+          ></span>
+          <span pButtonLabel>{{ collapsed() ? '展開' : '收合' }}</span>
+        </button>
       }
     </div>
   </div>
@@ -47,13 +52,13 @@
             }
 
             @case ('date') {
-              <p-datePicker
+              <p-datepicker
                 class="control"
                 [formControlName]="f.key"
                 [placeholder]="f.placeholder ?? '選擇日期'"
                 [dateFormat]="f.dateFormat ?? 'yy/mm/dd'"
                 [showIcon]="true"
-              ></p-datePicker>
+              ></p-datepicker>
             }
           }
         </div>
@@ -61,25 +66,15 @@
     </div>
 
     <div class="actions-row">
-      <button
-        pButton
-        type="button"
-        class="btn-reset"
-        severity="secondary"
-        text
-        label="清除"
-        icon="pi pi-refresh"
-        (click)="onReset()"
-      ></button>
+      <button pButton type="button" class="btn-reset" severity="secondary" text (click)="onReset()">
+        <span pButtonIcon class="pi pi-refresh" aria-hidden="true"></span>
+        <span pButtonLabel>清除</span>
+      </button>
 
-      <button
-        pButton
-        type="button"
-        class="btn-search"
-        label="搜尋"
-        icon="pi pi-search"
-        (click)="onSearch()"
-      ></button>
+      <button pButton type="button" class="btn-search" (click)="onSearch()">
+        <span pButtonIcon class="pi pi-search" aria-hidden="true"></span>
+        <span pButtonLabel>搜尋</span>
+      </button>
     </div>
   }
 </section>

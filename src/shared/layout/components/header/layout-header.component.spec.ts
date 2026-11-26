@@ -16,6 +16,27 @@ class EmptyPageComponent {}
 describe('LayoutHeaderComponent breadcrumbs', () => {
   beforeEach(() => TestBed.resetTestingModule());
 
+  it('可從使用者選單找到登出動作', async () => {
+    TestBed.configureTestingModule({
+      imports: [LayoutHeaderComponent],
+      providers: [
+        provideRouter([]),
+        { provide: AuthSessionService, useValue: { getUserName: () => '測試者' } },
+        { provide: AuthApiService, useValue: {} },
+      ],
+    });
+    const fixture = TestBed.createComponent(LayoutHeaderComponent);
+    fixture.detectChanges();
+
+    const trigger = fixture.nativeElement.querySelector('[aria-label="使用者選單"]');
+    expect(trigger).not.toBeNull();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(document.body.querySelector('[role="menu"]')?.textContent).toContain('登出');
+  });
+
   it.each([
     ['/semester-transfer', '學年轉換設定'],
     ['/department-notifications', '分部繳費通知'],

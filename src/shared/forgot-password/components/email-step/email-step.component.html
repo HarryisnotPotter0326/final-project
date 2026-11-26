@@ -19,8 +19,9 @@
     pButton
     type="button"
     class="app-button primary-btn"
-    label="寄送驗證碼"
     [disabled]="disabled"
     (click)="submit.emit()"
-  ></button>
+  >
+    <span pButtonLabel>寄送驗證碼</span>
+  </button>
 </div>

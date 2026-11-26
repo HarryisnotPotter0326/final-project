@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
@@ -26,6 +26,7 @@ import { PageTitleComponent } from '../../../shared/ui/page-title/page-title.com
     PageTitleComponent,
   ],
   templateUrl: './semester-transfer-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './semester-transfer-page.component.scss',
 })
 export class SemesterTransferPageComponent {

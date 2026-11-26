@@ -1,24 +1,16 @@
 <div class="error-page">
-  <p-card styleClass="error-card">
+  <p-card class="error-card">
     <div class="error-content">
       <p class="error-code">404</p>
       <h1 class="error-title">找不到這個頁面</h1>
       <p class="error-subtitle">你要找的路徑不存在，請回到首頁或登入頁。</p>
       <div class="error-actions">
-        <button
-          pButton
-          type="button"
-          label="回首頁"
-          routerLink="/"
-          styleClass="app-button"
-        ></button>
-        <button
-          pButton
-          type="button"
-          label="回登入"
-          routerLink="/login"
-          styleClass="p-button-outlined"
-        ></button>
+        <button pButton type="button" routerLink="/" class="app-button">
+          <span pButtonLabel>回首頁</span>
+        </button>
+        <button pButton type="button" routerLink="/login" class="p-button-outlined">
+          <span pButtonLabel>回登入</span>
+        </button>
       </div>
     </div>
   </p-card>
