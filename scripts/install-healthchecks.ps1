@@ -1,12 +1,14 @@
 # Install from an elevated Windows PowerShell session on the Lab computer.
 [CmdletBinding()]
 param(
-  [ValidateSet('Install', 'Host', 'Backend')]
+  [ValidateSet('Install', 'UpdateDockerBackend', 'Host', 'Backend')]
   [string]$Mode = 'Install'
 )
 
 $ErrorActionPreference = 'Stop'
 $installDirectory = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) 'FinalProject-Healthchecks'
+$inheritance = [Security.AccessControl.InheritanceFlags]::ContainerInherit -bor
+  [Security.AccessControl.InheritanceFlags]::ObjectInherit
 
 function Get-PingUrl([string]$Prompt) {
   $secret = Read-Host $Prompt -AsSecureString
@@ -27,6 +29,15 @@ function Send-Report([string]$Check, [string]$PingUrl) {
       $healthy = $false
     }
     if (-not $healthy) {
+      try {
+        $docker = Get-Command docker.exe -CommandType Application
+        $body = & $docker.Source exec finalproject_backend-backend-1 curl --fail --silent --max-time 5 http://127.0.0.1:8081/actuator/health/monitoring 2>$null
+        $healthy = $LASTEXITCODE -eq 0 -and ($body | ConvertFrom-Json).status -eq 'UP'
+      } catch {
+        $healthy = $false
+      }
+    }
+    if (-not $healthy) {
       $PingUrl += '/fail'
     }
   }
@@ -38,12 +49,19 @@ function Send-Report([string]$Check, [string]$PingUrl) {
   }
 }
 
-function New-TaskXml([string]$Check, [string]$ScriptPath, [datetime]$FirstRun) {
-  $command = [Security.SecurityElement]::Escape((Join-Path $PSHOME 'powershell.exe'))
-  $arguments = [Security.SecurityElement]::Escape(
-    "-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File `"$ScriptPath`" -Mode $Check"
-  )
+function New-TaskXml([string]$Check, [string]$ScriptPath, [datetime]$FirstRun, [string]$DockerUserSid) {
+  $executable = Join-Path $PSHOME 'powershell.exe'
+  $commandLine = "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File `"$ScriptPath`" -Mode $Check"
   $start = $FirstRun.ToString('yyyy-MM-ddTHH:mm:ss', [Globalization.CultureInfo]::InvariantCulture)
+  $principal = '<UserId>S-1-5-19</UserId>'
+  if ($DockerUserSid) {
+    $principal = "<UserId>$DockerUserSid</UserId><LogonType>InteractiveToken</LogonType>"
+    $launcher = Join-Path (Split-Path -Parent $ScriptPath) 'run-hidden.vbs'
+    $commandLine = "//B //NoLogo `"$launcher`" `"$executable`" `"$ScriptPath`""
+    $executable = Join-Path $env:SystemRoot 'System32\wscript.exe'
+  }
+  $command = [Security.SecurityElement]::Escape($executable)
+  $arguments = [Security.SecurityElement]::Escape($commandLine)
   return @"
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <Triggers>
@@ -53,7 +71,7 @@ function New-TaskXml([string]$Check, [string]$ScriptPath, [datetime]$FirstRun) {
     </TimeTrigger>
   </Triggers>
   <Principals>
-    <Principal id="LocalService"><UserId>S-1-5-19</UserId></Principal>
+    <Principal id="Heartbeat">$principal</Principal>
   </Principals>
   <Settings>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
@@ -62,14 +80,14 @@ function New-TaskXml([string]$Check, [string]$ScriptPath, [datetime]$FirstRun) {
     <StartWhenAvailable>true</StartWhenAvailable>
     <ExecutionTimeLimit>PT1M</ExecutionTimeLimit>
   </Settings>
-  <Actions Context="LocalService">
+  <Actions Context="Heartbeat">
     <Exec><Command>$command</Command><Arguments>$arguments</Arguments></Exec>
   </Actions>
 </Task>
 "@
 }
 
-if ($Mode -ne 'Install') {
+if ($Mode -in 'Host', 'Backend') {
   $pingUrl = [IO.File]::ReadAllText((Join-Path $installDirectory "$Mode.url"))
   Send-Report -Check $Mode -PingUrl $pingUrl
   return
@@ -81,6 +99,47 @@ if ($PSVersionTable.PSEdition -ne 'Desktop') {
 }
 if (-not $operator.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
   throw 'Open Windows PowerShell as administrator, then run this installer again.'
+}
+
+if ($Mode -eq 'UpdateDockerBackend') {
+  $directory = Get-Item -LiteralPath $installDirectory
+  if (-not $directory.PSIsContainer -or $directory.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    throw 'The Healthchecks installation directory must be a regular directory.'
+  }
+  if (-not (Test-Path -LiteralPath (Join-Path $installDirectory 'Backend.url') -PathType Leaf)) {
+    throw 'The existing Lab backend Ping URL was not found.'
+  }
+
+  $docker = Get-Command docker.exe -CommandType Application
+  $null = & $docker.Source exec finalproject_backend-backend-1 curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8081/actuator/health/monitoring
+  if ($LASTEXITCODE -ne 0) { throw 'Verify Docker Desktop and the backend container before updating the task.' }
+
+  $installedScript = Join-Path $installDirectory 'healthchecks.ps1'
+  $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+  $acl = $directory.GetAccessControl()
+  $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
+    $identity.User, 'ReadAndExecute', $inheritance, 'None', 'Allow'
+  ))
+  $directory.SetAccessControl($acl)
+  Copy-Item -LiteralPath $PSCommandPath -Destination $installedScript -Force
+  @'
+Option Explicit
+Dim shell, arguments
+Set shell = CreateObject("WScript.Shell")
+Set arguments = WScript.Arguments
+WScript.Quit shell.Run(Quote(arguments(0)) & " -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File " & Quote(arguments(1)) & " -Mode Backend", 0, True)
+
+Function Quote(value)
+  Quote = Chr(34) & value & Chr(34)
+End Function
+'@ | Set-Content -LiteralPath (Join-Path $installDirectory 'run-hidden.vbs') -Encoding Ascii
+
+  $taskName = 'FinalProject-Healthchecks-Backend'
+  $xml = New-TaskXml -Check 'Backend' -ScriptPath $installedScript -FirstRun (Get-Date).AddMinutes(1) -DockerUserSid $identity.User.Value
+  Register-ScheduledTask -TaskName $taskName -Xml $xml -Force | Out-Null
+  Start-ScheduledTask -TaskName $taskName
+  Write-Host 'The Docker backend heartbeat task was updated and started.'
+  return
 }
 
 $hostUrl = Get-PingUrl 'Paste the Lab host heartbeat Ping URL'
@@ -98,7 +157,7 @@ foreach ($entry in @(
 )) {
   $identity = [Security.Principal.SecurityIdentifier]::new($entry.Sid)
   $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new(
-    $identity, $entry.Rights, 'ContainerInherit, ObjectInherit', 'None', 'Allow'
+    $identity, $entry.Rights, $inheritance, 'None', 'Allow'
   ))
 }
 
