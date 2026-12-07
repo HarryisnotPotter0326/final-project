@@ -97,7 +97,7 @@ npx ng serve --proxy-config proxy.local.conf.json --port 4200
 - `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/v3/api-docs` 回 200（這個路徑不需登入；`/actuator/health` 在主埠需要登入，會回 401）。
 - 前端操作時，後端日誌有收到 `/api` 請求，證明前端打的是本機。
 
-**登入帳號**：本機資料庫由 Liquibase 建立種子管理員。請人把帳密設成環境變數 `E2E_HQ_USER`、`E2E_HQ_PASSWORD`，不要從 changelog 抄進任何檔案。分部帳號、助理帳號由測試的 global setup 透過 API 建立，密碼用隨機值，只存在記憶體。登入驗證碼預設關閉（`app.auth.captcha-enabled=false`）。
+**登入帳號**：本機總部管理員的帳密存在專案根目錄的 `.env.e2e.local`（已列入 `.gitignore`）。需要時用 `source .env.e2e.local` 載入環境變數 `E2E_HQ_USER`、`E2E_HQ_PASSWORD`，測試程式只從環境變數讀取。不得讀出或印出這個檔的內容，也不得把帳密寫進測試程式、報告或其他檔案。如果這組帳密在本機資料庫登入失敗，停下來問人，不要從 changelog 找其他帳號。分部帳號、助理帳號由測試的 global setup 透過 API 建立，密碼用隨機值，只存在記憶體。登入驗證碼預設關閉（`app.auth.captcha-enabled=false`）。
 
 **Spring Boot 測試不會載入 `.env`**（`.env` 只在 `main()` 讀取），所以整合測試可以照常用 `@SpringBootTest`。
 
