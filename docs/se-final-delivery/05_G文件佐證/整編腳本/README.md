@@ -53,3 +53,24 @@
 執行方式（於腳本所在之 build 目錄）：`NODE_PATH=<docx 套件所在 node_modules> node build_all.js <輸出目錄> A,B,C,D,G`，再以 `finalize.sh <文件名稱>` 更新欄位並匯出 PDF。
 
 統一 WBS 與舊版 G 文件 v2.0 之內容來源（wbs.py、ai.py、export.py、gantt2.py）位於 06\_專案時程甘特圖/產生腳本；export.py 產生 docA.js（及舊版 docG\_舊版v2.js）讀取之 wbs.json。
+
+## E、F 文件（2026-12-07，Windows）
+
+E 測試計畫與 F 專案測試報告沿用 lib.js 與 A～D 相同之版面。本機為 Windows、沒有 Python，因此後處理改用 Node 版，Word 更新欄位與匯出 PDF 改用 PowerShell 呼叫 Word（COM）。
+
+| 檔案                | 用途                                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| docE.js             | E 測試計畫之內容（測試目的、範圍、方法、進入與完成準則、環境、職責時程與交付物）；業務規則與階段取自 docs/quality/AI測試執行任務書.md |
+| docF.js             | F 專案測試報告之內容；大型表格直接解析 docs/quality/test-results/測試結果彙整.md 與 驗收測試矩陣.md，數字不轉抄                       |
+| build_ef.js         | 建置 E、F 之 .raw.docx（先編號、後輸出）                                                                                              |
+| postprocess.js      | postprocess.py 之 Node 版（標題樣式連結多層次編號）                                                                                   |
+| word_update_win.ps1 | 以另一個隱藏之 Word 執行個體更新目錄與欄位、存檔並匯出 PDF（對應 word_update.applescript；不影響其他已開啟之文件）                    |
+| gen_load_chart.mjs  | F 圖 5-1：讀取 raw/load/t17-rep*-vus*.json 之 p95，以本機 Playwright 繪製 PNG（docs/quality/test-results/charts/）                    |
+
+執行方式（需 docx、jszip 套件；本次安裝於工作階段暫存資料夾，未加入專案依賴）：
+
+```bash
+NODE_PATH=<node_modules> node build_ef.js <輸出目錄> E,F
+NODE_PATH=<node_modules> node postprocess.js <輸出目錄>/E-測試計畫.raw.docx <輸出目錄>/E-測試計畫.docx
+powershell -NoProfile -ExecutionPolicy Bypass -File word_update_win.ps1 <輸出目錄>/E-測試計畫.docx <輸出目錄>/E-測試計畫.pdf
+```

@@ -1,0 +1,86 @@
+{
+  "steps": [
+    {
+      "at": "2026-12-06T13:07:48.902Z",
+      "step": "A-before-restart",
+      "url": "/students",
+      "api": [
+        "GET /api/schools 200",
+        "GET /api/grades 200",
+        "GET /api/students 200",
+        "GET /api/schools/9c7fbe60-7eb8-46f5-97c4-b53083d2663c 200",
+        "GET /api/grades/7a29ebf9-3676-4f83-a67c-090f09580fdd 200",
+        "GET /api/frontend-route-access 200"
+      ]
+    },
+    {
+      "at": "2026-12-06T13:07:48.904Z",
+      "step": "A-cookies",
+      "cookies": [
+        {
+          "name": "refresh_token",
+          "httpOnly": true,
+          "sameSite": "Strict"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-06T13:07:55.231Z",
+      "step": "B-wait-down",
+      "ms": 6327
+    },
+    {
+      "at": "2026-12-06T13:07:59.423Z",
+      "step": "B-backend-down",
+      "url": "/students",
+      "api": [
+        "GET /api/frontend-route-access 502",
+        "GET /api/grades 502",
+        "GET /api/schools 502",
+        "GET /api/students 502"
+      ]
+    },
+    {
+      "at": "2026-12-06T13:08:23.982Z",
+      "step": "C-wait-up",
+      "ms": 24557
+    },
+    {
+      "at": "2026-12-06T13:08:28.119Z",
+      "step": "C1-after-restart-same-token",
+      "url": "/students",
+      "api": [
+        "GET /api/frontend-route-access 200",
+        "GET /api/grades 200",
+        "GET /api/schools 200",
+        "GET /api/students 200"
+      ]
+    },
+    {
+      "at": "2026-12-06T13:08:32.246Z",
+      "step": "C2-expired-access-token-refresh",
+      "url": "/students",
+      "api": [
+        "POST /api/auth/refresh 200",
+        "GET /api/grades 200",
+        "GET /api/schools 200",
+        "GET /api/students 200",
+        "GET /api/frontend-route-access 200"
+      ]
+    },
+    {
+      "at": "2026-12-06T13:08:32.250Z",
+      "step": "C2-token-after",
+      "tokenPresent": true,
+      "replacedByNewToken": true
+    },
+    {
+      "at": "2026-12-06T13:08:36.591Z",
+      "step": "C3-refresh-invalid-redirect",
+      "url": "/login",
+      "api": [
+        "POST /api/auth/refresh 401"
+      ]
+    }
+  ]
+}

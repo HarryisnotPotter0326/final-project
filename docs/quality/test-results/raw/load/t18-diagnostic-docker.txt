@@ -1,0 +1,4 @@
+22:14:04 xp-test-postgres cpu=134.37% mem=253.3MiB / 31.3GiB 
+22:14:40 xp-test-postgres cpu=78.27% mem=273.2MiB / 31.3GiB 
+22:15:18 xp-test-postgres cpu=126.41% mem=278.3MiB / 31.3GiB 
+22:15:54 xp-test-postgres cpu=16.06% mem=229MiB / 31.3GiB 

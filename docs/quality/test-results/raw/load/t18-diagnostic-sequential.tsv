@@ -1,0 +1,2 @@
+GET /api/bills（無負載，20 次）	bills=17190	median_ms=518.3	max_ms=672.5
+GET /api/students（無負載，20 次）	bills=17190	median_ms=31.0	max_ms=61.4

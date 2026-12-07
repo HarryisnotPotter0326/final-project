@@ -1,0 +1,14 @@
+{
+  "tool": "gitleaks git (redact)",
+  "commitsScanned": 70,
+  "findings": [
+    {
+      "rule": "generic-api-key",
+      "file": "_bmad/_config/files-manifest.csv",
+      "line": 48,
+      "commit": "be4ce21f",
+      "secret": "REDACTED",
+      "classification": "誤報：檔案內容雜湊（hash 欄位）"
+    }
+  ]
+}

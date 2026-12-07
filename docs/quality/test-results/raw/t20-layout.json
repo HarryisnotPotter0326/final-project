@@ -1,0 +1,86 @@
+[
+  {
+    "page": "login",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "home",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "students",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "student-new",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "payment-dashboard",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "courses",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "semester-transfer",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "page": "login",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "home",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "students",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "student-new",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "payment-dashboard",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "courses",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "page": "semester-transfer",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  }
+]
