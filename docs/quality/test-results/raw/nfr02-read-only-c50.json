@@ -1,0 +1,17 @@
+{
+  "scenario": "GET /api/course?page=0&size=10",
+  "environment": "http://127.0.0.1:18080",
+  "datasetRows": "26",
+  "concurrency": 50,
+  "requests": 2000,
+  "success": 2000,
+  "failure": 0,
+  "successRate": 1,
+  "throughputPerSecond": 132.91,
+  "durationSeconds": 15.05,
+  "latencyMs": {
+    "p50": 362.51,
+    "p95": 528.84,
+    "p99": 635.06
+  }
+}

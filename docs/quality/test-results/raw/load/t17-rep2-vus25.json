@@ -1,0 +1,46 @@
+{
+  "vus": 25,
+  "duration": "3m",
+  "total": {
+    "requests": 3995,
+    "rps": 22.02,
+    "errorRate": 0,
+    "p50": 31.2,
+    "p95": 433.2,
+    "p99": 682.7
+  },
+  "endpoints": {
+    "students": {
+      "requests": 1207,
+      "rps": 6.65,
+      "errorRate": 0,
+      "p50": 15.2,
+      "p95": 57.1,
+      "p99": 256.9
+    },
+    "bills": {
+      "requests": 1210,
+      "rps": 6.67,
+      "errorRate": 0,
+      "p50": 316.3,
+      "p95": 599.7,
+      "p99": 738.7
+    },
+    "schedule": {
+      "requests": 787,
+      "rps": 4.34,
+      "errorRate": 0,
+      "p50": 21.7,
+      "p95": 76,
+      "p99": 230.6
+    },
+    "create_bill": {
+      "requests": 786,
+      "rps": 4.33,
+      "errorRate": 0,
+      "p50": 29.4,
+      "p95": 100.6,
+      "p99": 304.1
+    }
+  }
+}

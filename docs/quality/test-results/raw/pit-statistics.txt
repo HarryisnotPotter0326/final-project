@@ -1,0 +1,10 @@
+# 第一次（補測前）
+>> Line Coverage (for mutated classes only): 665/2267 (29%)
+>> Generated 1081 mutations Killed 191 (18%)
+>> Mutations with no coverage 805. Test strength 69%
+>> Ran 614 tests (0.57 tests per mutation)
+# 第二次（補測後）
+>> Line Coverage (for mutated classes only): 710/2267 (31%)
+>> Generated 1081 mutations Killed 237 (22%)
+>> Mutations with no coverage 777. Test strength 78%
+>> Ran 908 tests (0.84 tests per mutation)

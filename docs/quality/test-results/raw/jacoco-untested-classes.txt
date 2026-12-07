@@ -1,0 +1,14 @@
+app.Bill.BillService.BillItemBalance
+app.Bill.BillService.BillItemLot
+app.Bill.BillService.CourseBalanceKey
+app.Bill.BillService.ReceiptData
+app.Bill.BillService.RefundedBillItemTotal
+app.Bill.BillService.TuitionFeeData
+app.Bill.Domain.BillHistory.BillHistoryId
+app.Bill.Domain.Refund.BillRefund
+app.Template.TemplateDateSupport
+app.TuitionFee.TuitionFeeService.FeeKey
+app.TuitionFee.TuitionFeeService.TeacherLevelCombination
+common.BaseEntity
+common.IdNameView
+domain.ContactAddress

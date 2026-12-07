@@ -1,0 +1,17 @@
+class,status,count
+AuthService,KILLED,23
+AuthService,NO_COVERAGE,39
+AuthService,SURVIVED,2
+BillService,KILLED,62
+BillService,NO_COVERAGE,581
+BillService,SURVIVED,23
+CourseService,KILLED,72
+CourseService,NO_COVERAGE,119
+CourseService,SURVIVED,24
+PermissionAspect,KILLED,5
+StudentClassBalanceLedgerService,KILLED,29
+StudentClassBalanceLedgerService,NO_COVERAGE,18
+StudentClassBalanceLedgerService,SURVIVED,7
+StudentCourseBalanceService,KILLED,46
+StudentCourseBalanceService,NO_COVERAGE,20
+StudentCourseBalanceService,SURVIVED,11

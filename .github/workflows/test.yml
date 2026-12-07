@@ -1,0 +1,90 @@
+# T-21 CI 品質關卡：只在 GitHub 代管的 ubuntu-latest 執行，絕不使用 self-hosted（那是正式機器）。
+# 觸發：pull_request，以及推送到「分支」（tag 推送不觸發；部署仍由既有 deploy.yml 負責，未修改）。
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - '**'
+    tags-ignore:
+      - '**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend（Vitest、建置、套件弱點）
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: 單元測試＋壓測 CLI 測試
+        run: npm run test:quality
+      - name: Production build
+        run: npm run build
+      - name: 套件弱點（high 以上失敗）
+        run: npm audit --omit=dev --audit-level=high
+
+  backend:
+    name: Backend（單元＋Testcontainers 整合測試）
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: FinalProject_backend
+    # TemplateBackendApplicationTests 會連 localhost 的 PostgreSQL／Redis：用 CI 專用、用完即丟的服務容器。
+    # 密碼只屬於這個暫時容器，不是任何環境的帳密。
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: app
+          POSTGRES_USER: xp_test_ci
+          POSTGRES_PASSWORD: xp_test_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U xp_test_ci -d app"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    env:
+      SPRING_PROFILES_ACTIVE: default
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/app
+      SPRING_DATASOURCE_USERNAME: xp_test_ci
+      SPRING_DATASOURCE_PASSWORD: xp_test_ci_only
+      # 排程在測試期間不自動觸發
+      APP_SEMESTER_TRANSFER_SCHEDULE_CRON: '-'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: 單元測試＋整合測試（Testcontainers 在 GitHub 主機可用）
+        # 任務書寫 ./mvnw -B test；整合測試（*IT）由 failsafe 在 verify 階段執行，因此用 verify 才會一起跑
+        run: ./mvnw -B verify
+      - name: 上傳測試與覆蓋率報告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: |
+            FinalProject_backend/target/surefire-reports
+            FinalProject_backend/target/failsafe-reports
+            FinalProject_backend/target/site/jacoco
+          retention-days: 14
