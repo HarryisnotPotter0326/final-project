@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="PingFang TC, Heiti TC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8C9BB5"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="470" fill="#FFFFFF"/>
+  <!-- 延伸層：效能與壓力測試 -->
+  <rect x="250" y="20" width="240" height="64" fill="#EEF3FB" stroke="#7F9CCB" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="370" y="60" font-size="24" font-weight="600" text-anchor="middle" fill="#1F2A44">效能與壓力測試</text>
+  <text x="680" y="58" font-size="18" fill="#5C7AB0">← 延伸驗證：負載下之回應時間與效能極限</text>
+  <line x1="370" y1="128" x2="370" y2="92" stroke="#8C9BB5" stroke-width="3" marker-end="url(#ah)"/>
+  <!-- 端對端測試 -->
+  <rect x="200" y="130" width="340" height="64" fill="#E3EBF8" stroke="#7F9CCB" stroke-width="2"/>
+  <text x="370" y="170" font-size="24" font-weight="600" text-anchor="middle" fill="#1F2A44">端對端測試</text>
+  <text x="680" y="168" font-size="18" fill="#5C7AB0">← 完整使用者操作流程與跨角色流程</text>
+  <line x1="370" y1="238" x2="370" y2="202" stroke="#8C9BB5" stroke-width="3" marker-end="url(#ah)"/>
+  <!-- 整合測試 -->
+  <rect x="145" y="240" width="450" height="64" fill="#E3EBF8" stroke="#7F9CCB" stroke-width="2"/>
+  <text x="370" y="280" font-size="24" font-weight="600" text-anchor="middle" fill="#1F2A44">整合測試（含契約測試）</text>
+  <text x="680" y="278" font-size="18" fill="#5C7AB0">← 真實資料庫下之交易與跨模組流程</text>
+  <line x1="370" y1="348" x2="370" y2="312" stroke="#8C9BB5" stroke-width="3" marker-end="url(#ah)"/>
+  <!-- 單元測試 -->
+  <rect x="90" y="350" width="560" height="64" fill="#E3EBF8" stroke="#7F9CCB" stroke-width="2"/>
+  <text x="370" y="390" font-size="24" font-weight="600" text-anchor="middle" fill="#1F2A44">單元測試</text>
+  <text x="680" y="388" font-size="18" fill="#5C7AB0">← 業務規則與單一類別、元件</text>
+  <text x="90" y="450" font-size="16" fill="#6B7280">虛線框為金字塔之延伸層；越下層測試數量越多、執行越快。</text>
+</svg>

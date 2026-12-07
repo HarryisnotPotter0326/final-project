@@ -241,7 +241,7 @@ function figure(doc, b, orient) {
   const img = new Paragraph({
     alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 0, line: 240 },
     children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: wpx, height: hpx },
-      altText: { title: b.caption, description: b.o.dir ? `${b.label} ${b.caption}（系統畫面截圖：${b.file}）` : `${b.label} ${b.caption}（PlantUML 原始檔：${b.file.replace('.png', '.puml')}）`, name: b.file } })],
+      altText: { title: b.caption, description: b.o.alt ? `${b.label} ${b.caption}（${b.o.alt}）` : b.o.dir ?`${b.label} ${b.caption}（系統畫面截圖：${b.file}）` : `${b.label} ${b.caption}（PlantUML 原始檔：${b.file.replace('.png', '.puml')}）`, name: b.file } })],
   });
   const out = [img, captionPara(b)];
   if (b.o.note) out.push(new Paragraph({ style: 'TableNote', alignment: AlignmentType.CENTER, children: inline(doc, b.o.note, { size: 18 }) }));
