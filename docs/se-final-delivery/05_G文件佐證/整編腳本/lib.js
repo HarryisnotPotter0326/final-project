@@ -51,11 +51,19 @@ class Doc {
   landscape() { this.blocks.push({ type: 'orient', value: 'landscape' }); return this; }
   portrait() { this.blocks.push({ type: 'orient', value: 'portrait' }); return this; }
   pageBreak() { this.blocks.push({ type: 'pb' }); return this; }
+  // 格線表單（測試個案表單）：rows 為列陣列，每格 { t: 文字或文字陣列, span, h: 表頭灰底, align, img: { id, caption, file, o } }；
+  // 每列 span 合計須等於 o.grid（預設 24）。img 依文件順序編為「圖 章-序」。
+  form(rows, o = {}) { this.blocks.push({ type: 'form', rows, o }); return this; }
 
   // 第一階段：計算章號與圖表編號，登錄至 REGISTRY
   number() {
     let ch = 0, appx = null; const fc = {}, tc = {}, cc = {};
+    const items = [];
     for (const b of this.blocks) {
+      items.push(b);
+      if (b.type === 'form') for (const r of b.rows) for (const c of r) if (c.img) items.push(Object.assign(c.img, { type: 'fig', o: c.img.o || {} }));
+    }
+    for (const b of items) {
       if (b.type === 'h' && b.level === 1) { ch++; appx = null; }
       if (b.type === 'appx') { appx = b.letter; }
       if (b.type === 'table' || b.type === 'fig' || b.type === 'code') {
@@ -248,6 +256,57 @@ function figure(doc, b, orient) {
   return out;
 }
 
+// 格線表單：全格線、表頭灰底粗體置中（仿學長姐 F 文件之測試個案表單）
+function formTable(doc, b, orient) {
+  const totalW = b.o.width || TEXT_W[orient];
+  const G = b.o.grid || 24;
+  const unit = Math.floor(totalW / G);
+  const widths = Array(G).fill(unit);
+  widths[G - 1] += totalW - unit * G;
+  const fsz = b.o.fontSize || 20;
+  const LINE = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
+  const rows = b.rows.map((r, ri) => {
+    const total = r.reduce((a, c) => a + (c.span || 1), 0);
+    if (total !== G) throw new Error(`表單第 ${ri + 1} 列欄寬合計 ${total}，應為 ${G}：${JSON.stringify(r.map((c) => c.t)).slice(0, 80)}`);
+    const headRow = r.every((c) => c.h);
+    // o.together：整張表單盡量同頁（除最後一列外皆 keepNext；超過一頁時 Word 仍會分頁）
+    const keep = headRow || (!!b.o.together && ri < b.rows.length - 1);
+    let start = 0;
+    const cells = r.map((c) => {
+      const span = c.span || 1;
+      const w = widths.slice(start, start + span).reduce((a, x) => a + x, 0);
+      start += span;
+      let children;
+      if (c.img) {
+        // captionPara 以 type === 'table' 決定 keepNext；同頁表單之圖說需與下一列相連
+        children = figure(doc, keep ? { ...c.img, type: 'table' } : c.img, orient);
+      } else {
+        const lines = (Array.isArray(c.t) ? c.t : [c.t ?? '']).flatMap((x) => String(x).split('\n'));
+        const align = c.h || c.align === 'center' ? AlignmentType.CENTER : AlignmentType.LEFT;
+        children = lines.map((line) => new Paragraph({
+          style: 'TableText', alignment: align, keepNext: keep,
+          children: inline(doc, line, { size: fsz, ...(c.h ? { bold: true } : {}) }),
+        }));
+      }
+      return new TableCell({
+        width: { size: w, type: WidthType.DXA }, columnSpan: span > 1 ? span : undefined,
+        verticalAlign: VerticalAlign.CENTER,
+        shading: c.h ? { type: d.ShadingType.CLEAR, color: 'auto', fill: 'D9D9D9' } : undefined,
+        children,
+      });
+    });
+    return new TableRow({ cantSplit: true, children: cells });
+  });
+  const t = new Table({
+    width: { size: totalW, type: WidthType.DXA }, columnWidths: widths, layout: TableLayoutType.FIXED,
+    alignment: AlignmentType.CENTER,
+    borders: { top: LINE, bottom: LINE, left: LINE, right: LINE, insideHorizontal: LINE, insideVertical: LINE },
+    margins: { top: 50, bottom: 50, left: 90, right: 90 },
+    rows,
+  });
+  return [t, new Paragraph({ spacing: { after: 200, line: 240 }, children: [] })];
+}
+
 // 「■　項目：」後以定位點對齊內容；編號行（1. 2. 或 3a、*a）之續行再縮排一個編號寬
 function fieldParas(doc, b) {
   const lines = (Array.isArray(b.content) ? b.content : [b.content]).filter((t) => t !== undefined && t !== null);
@@ -364,6 +423,7 @@ async function build(doc, outFile) {
     else if (b.type === 'field') children.push(...fieldParas(doc, b));
     else if (b.type === 'table') children.push(...table3(doc, b, orient));
     else if (b.type === 'fig') children.push(...figure(doc, b, orient));
+    else if (b.type === 'form') children.push(...formTable(doc, b, orient));
     else if (b.type === 'pb') children.push(new Paragraph({ children: [new d.PageBreak()] }));
   }
   flush();
