@@ -58,15 +58,15 @@
 
 E 測試計畫與 F 專案測試報告沿用 lib.js 與 A～D 相同之版面。本機為 Windows、沒有 Python，因此後處理改用 Node 版，Word 更新欄位與匯出 PDF 改用 PowerShell 呼叫 Word（COM）。
 
-| 檔案                | 用途                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| docE.js             | E 測試計畫之內容（測試目的、範圍、方法、執行原則、進入與完成準則、環境）；業務規則與缺陷嚴重度移至 F 文件                 |
-| docF.js             | F 專案測試報告之內容；大型表格直接解析 docs/quality/test-results/測試結果彙整.md 與 驗收測試矩陣.md，數字不轉抄           |
-| fcases.js           | F 第 1.1 節功能測試個案（TC_m.0-n）之程序、輸入與截圖；預期與結果由 docF.js 自驗收測試矩陣讀取，90 個情境列各對應一個步驟 |
-| build_ef.js         | 建置 E、F 之 .raw.docx（先編號、後輸出）                                                                                  |
-| postprocess.js      | postprocess.py 之 Node 版（標題樣式連結多層次編號）                                                                       |
-| word_update_win.ps1 | 以另一個隱藏之 Word 執行個體更新目錄與欄位、存檔並匯出 PDF（對應 word_update.applescript；不影響其他已開啟之文件）        |
-| gen_load_chart.mjs  | F 圖 5-1：讀取 raw/load/t17-rep*-vus*.json 之 p95，以本機 Playwright 繪製 PNG（docs/quality/test-results/charts/）        |
+| 檔案                | 用途                                                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| docE.js             | E 測試計畫之內容（測試目的、範圍、方法、執行原則、進入與完成準則、環境）；業務規則與缺陷嚴重度移至 F 文件                                                                      |
+| docF.js             | F 專案測試報告之內容；大型表格直接解析 docs/quality/test-results/測試結果彙整.md、驗收測試矩陣.md 與 重跑結果-2026-12-08.md；第 4 章數字讀 raw/load/rerun-summary.json，不轉抄 |
+| fcases.js           | F 第 1.1 節功能測試個案（TC_m.0-n）之程序、輸入與截圖；預期與結果由 docF.js 自驗收測試矩陣讀取，90 個情境列各對應一個步驟                                                      |
+| build_ef.js         | 建置 E、F 之 .raw.docx（先編號、後輸出）                                                                                                                                       |
+| postprocess.js      | postprocess.py 之 Node 版（標題樣式連結多層次編號）                                                                                                                            |
+| word_update_win.ps1 | 以另一個隱藏之 Word 執行個體更新目錄與欄位、存檔並匯出 PDF（對應 word_update.applescript；不影響其他已開啟之文件）                                                             |
+| gen_load_chart.mjs  | F 圖 5-1：讀取 raw/load/t17-rep*-vus*.json 之 p95，以本機 Playwright 繪製 PNG（docs/quality/test-results/charts/）                                                             |
 
 執行方式（需 docx、jszip 套件；本次安裝於工作階段暫存資料夾，未加入專案依賴）：
 

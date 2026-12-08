@@ -1,13 +1,13 @@
 // F 文件第 1.1 節之功能測試個案（TC_m.0-n）。2026-12-07。
 // 每個步驟之 row 為《驗收測試矩陣.md》之情境列號；預期結果、實際結果與測試證據由 docF.js 自矩陣讀取，不在此轉抄。
 // 沒有 row 之步驟（ex）為矩陣以外、但有實際測試證據之驗證項目（共用機制、背景排程、DEF-07），其 expect／actual／ev 依《測試結果彙整.md》。
-// figs：shots＝screenshots/（T-20 版面測試擷取之頁面），manual＝screenshots/manual/（手動測試個案之結果畫面）。
+// figs：tc＝screenshots/tc/（2026-12-08 重跑之結果畫面，見檔尾 FIGS），manual＝screenshots/manual/（2026-12-06 畫面操作測試個案之截圖）。
 
 module.exports = [
   {
     code: 'TC_1.0', name: '帳號與權限模組', fr: 'FR-1.1～FR-1.4', uc: 'UC-06、UC-07',
     goal: '驗證登入與登出、登入失敗鎖定、Token 到期與刷新、助理帳號管理、頁面存取控管與 API 權限檢查是否正常。',
-    method: '以 Playwright 端對端測試（E2E-01、E2E-08、E2E-10）操作瀏覽器；後端單元測試（`AuthLoginLockoutTest`、`ControllerAccessApiTest` 等）、整合測試（`SecurityIT`）與前端元件測試（`auth.guard.spec`）驗證規則；新增助理之畫面例外以手動測試個案 M-07、M-08 於瀏覽器操作並截圖。',
+    method: '以 Playwright 端對端測試（E2E-01、E2E-08、E2E-10）操作瀏覽器；後端單元測試（`AuthLoginLockoutTest`、`ControllerAccessApiTest` 等）、整合測試（`SecurityIT`）與前端元件測試（`auth.guard.spec`）驗證規則；新增助理之畫面例外以畫面操作測試個案 M-07、M-08 以腳本操作瀏覽器並截圖。',
     cases: [
       { id: 'TC_1.0-1', name: '登入與登出', fr: 'FR-1.1', uc: 'UC-06',
         desc: '驗證帳號密碼正確時可登入並登出，密碼錯誤或未輸入帳密時顯示提示且不登入。',
@@ -77,7 +77,7 @@ module.exports = [
   {
     code: 'TC_2.0', name: '主檔維護模組', fr: 'FR-2.1～FR-2.3', uc: 'UC-08、UC-09',
     goal: '驗證分部、學校、科目、年級與學費工作底稿之新增與維護，以及必填、唯一性與升級排序之檢查。',
-    method: '以 Playwright 端對端測試（E2E-08）操作瀏覽器；整合測試（`MasterDataCacheIT`）驗證快取；既有後端單元測試（`GradeServiceTest`、`DeptServiceTest`、`TuitionFeeVersionServiceTest`）與前端元件測試；手動測試個案 M-09、M-10 於瀏覽器操作並截圖，M-19 以 API 送出並記錄回應。',
+    method: '以 Playwright 端對端測試（E2E-08）操作瀏覽器；整合測試（`MasterDataCacheIT`）驗證快取；既有後端單元測試（`GradeServiceTest`、`DeptServiceTest`、`TuitionFeeVersionServiceTest`）與前端元件測試；畫面操作測試個案 M-09、M-10 以腳本操作瀏覽器並截圖，M-19 以 API 送出並記錄回應。',
     cases: [
       { id: 'TC_2.0-1', name: '新增學校、科目與年級', fr: 'FR-2.2', uc: 'UC-08',
         desc: '驗證學校、科目與年級可新增並出現在列表與選單，必填欄位未填時提示且不送出。',
@@ -116,7 +116,7 @@ module.exports = [
   {
     code: 'TC_3.0', name: '老師管理模組', fr: 'FR-3.1～FR-3.3', uc: 'UC-10、UC-11',
     goal: '驗證老師資料維護、加薪規則設定與單堂時薪試算之結果是否正確。',
-    method: '以 Playwright 端對端測試（E2E-06）操作瀏覽器；既有後端單元測試（`HourlyWageDetailTest`）與前端元件測試（`teacher-wage-page.component.spec`）；API 參數驗證測試；手動測試個案 M-12 於瀏覽器操作並截圖，M-11 以 API 送出並記錄回應。',
+    method: '以 Playwright 端對端測試（E2E-06）操作瀏覽器；既有後端單元測試（`HourlyWageDetailTest`）與前端元件測試（`teacher-wage-page.component.spec`）；API 參數驗證測試；畫面操作測試個案 M-12 以腳本操作瀏覽器並截圖，M-11 以 API 送出並記錄回應。',
     cases: [
       { id: 'TC_3.0-1', name: '老師身分證字號重複', fr: 'FR-3.1', uc: 'UC-10',
         desc: '驗證新增老師時，身分證字號不可與既有老師重複。',
@@ -144,7 +144,7 @@ module.exports = [
   {
     code: 'TC_4.0', name: '學生與繳費模組', fr: 'FR-4.1～FR-4.6', uc: 'UC-01、UC-02、UC-12、UC-13',
     goal: '驗證學生管理與學生課表、開立繳費單與學費試算、列印繳費單與收據，以及收款確認後已購時數之重算。',
-    method: '以 Playwright 端對端測試（E2E-02、E2E-04）操作瀏覽器；後端單元測試（`BillTuitionFeeBoundaryTest`、`BillUpdateBalanceSyncTest` 等）、property-based 測試與整合測試（`BillRulesIT`、`PaymentTransactionIT`）；前端元件測試；手動測試個案 M-01～M-04、M-13 於瀏覽器操作並截圖。FR-4.4 匯入歷史繳費單沒有對應之驗收情境，本次未測試。',
+    method: '以 Playwright 端對端測試（E2E-02、E2E-04）操作瀏覽器；後端單元測試（`BillTuitionFeeBoundaryTest`、`BillUpdateBalanceSyncTest` 等）、property-based 測試與整合測試（`BillRulesIT`、`PaymentTransactionIT`）；前端元件測試；畫面操作測試個案 M-01～M-04、M-13 以腳本操作瀏覽器並截圖。FR-4.4 匯入歷史繳費單沒有對應之驗收情境，本次未測試。',
     cases: [
       { id: 'TC_4.0-1', name: '新增、檢視與修改學生', fr: 'FR-4.1', uc: 'UC-12',
         desc: '驗證學生之新增、檢視與修改，以及必填檢查與送出期間防止重複送出（NFR-06）。',
@@ -227,7 +227,7 @@ module.exports = [
   {
     code: 'TC_5.0', name: '課程管理模組', fr: 'FR-5.1～FR-5.9', uc: 'UC-03、UC-04、UC-14',
     goal: '驗證新增課程與排課額度檢查、課程點名與時數同步，以及課表模板與由模板產生課程。',
-    method: '以 Playwright 端對端測試（E2E-03、E2E-04）操作瀏覽器；後端單元測試與 property-based 測試（`CourseAttendanceBoundaryTest`、`CourseBalancePropertyTest`）；整合測試（`SwimlaneFlowIT`、`SchedulingConcurrencyIT`）；手動測試個案 M-05、M-14、M-15 以 API 送出並記錄回應。FR-5.5 課表提醒與 FR-5.9 拆課沒有對應之驗收情境，拆課只以前端 API 服務測試涵蓋呼叫方式。',
+    method: '以 Playwright 端對端測試（E2E-03、E2E-04）操作瀏覽器；後端單元測試與 property-based 測試（`CourseAttendanceBoundaryTest`、`CourseBalancePropertyTest`）；整合測試（`SwimlaneFlowIT`、`SchedulingConcurrencyIT`）；畫面操作測試個案 M-05、M-14、M-15 以 API 送出並記錄回應。FR-5.5 課表提醒與 FR-5.9 拆課沒有對應之驗收情境，拆課只以前端 API 服務測試涵蓋呼叫方式。',
     cases: [
       { id: 'TC_5.0-1', name: '新增課程與排課額度檢查', fr: 'FR-5.6、FR-5.7', uc: 'UC-03',
         desc: '驗證可排時數（已購 − 已消耗 − 已預約未點名）足夠時可排課，不足時拒絕（BR-06）。',
@@ -285,7 +285,7 @@ module.exports = [
   {
     code: 'TC_6.0', name: '通知與警訊模組', fr: 'FR-6.1～FR-6.4', uc: 'UC-02（輔助說明 2）、UC-15、UC-16、UC-17',
     goal: '驗證繳費狀況查詢與到期統計、總部通知分部、分部收件匣，以及「先通知分部、才能通知家長」之順序（BR-08）。',
-    method: '以 Playwright 端對端測試（E2E-05，總部與分部各用一個瀏覽器 context）操作瀏覽器；後端決策表測試（`BillNotificationDecisionTableTest`）與前端決策表測試（兩個頁面各 8 列）；整合測試（`SwimlaneFlowIT`、`BillRulesIT`）；手動測試個案 M-16、M-16b、M-17 於瀏覽器操作並截圖。',
+    method: '以 Playwright 端對端測試（E2E-05，總部與分部各用一個瀏覽器 context）操作瀏覽器；後端決策表測試（`BillNotificationDecisionTableTest`）與前端決策表測試（兩個頁面各 8 列）；整合測試（`SwimlaneFlowIT`、`BillRulesIT`）；畫面操作測試個案 M-16、M-16b、M-17 以腳本操作瀏覽器並截圖。',
     cases: [
       { id: 'TC_6.0-1', name: '繳費狀況查詢與到期統計', fr: 'FR-6.1', uc: 'UC-02、UC-15',
         desc: '驗證即將到期（未繳費且期限在 3 天內，含兩端）與已到期之判定，以及統計與列表篩選一致（BR-03）。',
@@ -336,7 +336,7 @@ module.exports = [
   {
     code: 'TC_7.0', name: '首頁與系統設定模組', fr: 'FR-7.1～FR-7.4', uc: 'UC-05、UC-18',
     goal: '驗證首頁營運統計、學年轉換之手動與自動執行，以及每日自動開立續費繳費單。',
-    method: '以 Playwright 端對端測試（E2E-07、E2E-09）操作瀏覽器；後端決策表測試（`SemesterTransferDecisionTableTest`）；整合測試（`SemesterTransferIT`、`BillRulesIT`，直接呼叫排程方法以免依賴時間）；手動測試個案 M-06、M-18 於瀏覽器操作並截圖。',
+    method: '以 Playwright 端對端測試（E2E-07、E2E-09）操作瀏覽器；後端決策表測試（`SemesterTransferDecisionTableTest`）；整合測試（`SemesterTransferIT`、`BillRulesIT`，直接呼叫排程方法以免依賴時間）；畫面操作測試個案 M-06、M-18 以腳本操作瀏覽器並截圖。',
     cases: [
       { id: 'TC_7.0-1', name: '首頁營運統計', fr: 'FR-7.1', uc: 'UC-18',
         desc: '驗證總部首頁之本月統計與統計 API 一致，分部首頁顯示待辦統計，缺少權限時拒絕。',
@@ -376,3 +376,45 @@ module.exports = [
     ],
   },
 ];
+
+// ── 2026-12-08 重跑之結果畫面（screenshots/tc/，見《重跑結果-2026-12-08.md》任務 A） ──
+// 取代原本 T-20 版面測試擷取之空白頁面與不合格之手動截圖（M-03、M-04、M-13、M-16、M-17、M-18）；
+// 其餘個案沿用上方之 manual 截圖。每張圖上方之深色字幕為測試腳本加上之說明，不是系統畫面。
+const TC = (file, caption) => ({ dir: 'tc', file: `${file}.png`, caption });
+const FIGS = {
+  'TC_1.0-1': [TC('TC_1.0-1-1', '總部帳號登入後進入首頁，右上角顯示使用者名稱'),
+    TC('TC_1.0-1-2', '登出後回到登入畫面；直接輸入學生頁網址仍導回登入')],
+  'TC_1.0-2': [TC('TC_1.0-2-1', '輸入錯誤密碼：顯示登入失敗提示並留在登入畫面'),
+    TC('TC_1.0-2-2', '連續錯誤 5 次後輸入正確密碼仍被拒（畫面只顯示一般之登入失敗訊息，見 Q-24）')],
+  'TC_1.0-7': [TC('TC_1.0-7-1', '分部帳號直接輸入學年轉換頁網址，被導回首頁')],
+  'TC_2.0-2': [TC('TC_2.0-2-1', '新增年級時升級排序與既有年級重複：被拒並顯示錯誤訊息')],
+  'TC_2.0-3': [TC('TC_2.0-3-1', '新增分部（上層＝總部）成功，分部列表出現該分部')],
+  'TC_3.0-2': [TC('TC_3.0-2-1', '時薪試算結果：基本費加上本次設定之國文加薪 137 元')],
+  'TC_4.0-1': [TC('TC_4.0-1-1', '新增學生：填妥姓名、生日、年級、學校、電話與聯絡人'),
+    TC('TC_4.0-1-2', '儲存後以檢視模式開啟，輸入之資料皆已存入')],
+  'TC_4.0-2': [TC('TC_4.0-2-1', '以姓名搜尋學生，列出 3 位學生（總筆數未隨姓名過濾，見 DEF-06）')],
+  'TC_4.0-3': [TC('TC_4.0-3-1', '國文、一對一、週一回、12 堂：系統試算學費與雜費'),
+    TC('TC_4.0-3-2', '儲存後繳費單列表出現一張「未繳費」之繳費單')],
+  'TC_4.0-6': [TC('TC_4.0-6-1', '未勾選任何繳費單時不顯示「批次列印」按鈕'),
+    TC('TC_4.0-6-2', '列印收據之繳費單改為已繳費；列印繳費單者仍為未繳費')],
+  'TC_4.0-7': [TC('TC_4.0-7-1', '12 堂之繳費單由「未繳費」改為「已繳費」'),
+    TC('TC_4.0-7-2', '收款後學生之剩餘課堂由 0 增為 18（12 堂 × 1.5 小時）')],
+  'TC_4.0-8': [TC('TC_4.0-8-1', '沒有課程之學生：課表顯示「目前尚無課表資料」')],
+  'TC_5.0-1': [TC('TC_5.0-1-1', '課程查詢列出剛排之 08:00～09:30 國文課'),
+    TC('TC_5.0-1-2', '再排 2 小時（只剩 1.5 小時可排）：顯示「已付款課程額度不足」')],
+  'TC_5.0-4': [TC('TC_5.0-4-1', '點名：出席狀況選「出席」、時數 1.5'),
+    TC('TC_5.0-4-2', '點名儲存後，學生之剩餘課堂由 3 扣為 1.5')],
+  'TC_5.0-6': [TC('TC_5.0-6-1', '由課表模板建立第 1 週後，學生課表出現 18:00～19:30 之國文課')],
+  'TC_6.0-1': [TC('TC_6.0-1-1', '繳費儀表板：尚未繳費、即將到期、已到期、已繳費之統計與繳費單列表')],
+  'TC_6.0-2': [TC('TC_6.0-5-1', '總部通知分部後：該列只有停用之「通知分部」，沒有「通知家長」')],
+  'TC_6.0-3': [TC('TC_6.0-3-1', '沒有任何通知之分部帳號：顯示「目前沒有分部繳費通知」')],
+  'TC_6.0-4': [TC('TC_6.0-4-1', '總部已通知分部後，分部按「通知家長」：顯示家長訊息'),
+    TC('TC_6.0-4-2', '按「複製」後，該列「家長通知」改為「已通知」')],
+  'TC_7.0-1': [TC('TC_7.0-1-1', '總部首頁：本月統計與近 12 個月趨勢已載入'),
+    TC('TC_7.0-1-2', '分部首頁：待辦統計與常用功能已載入')],
+  'TC_7.0-2': [TC('TC_7.0-2-1', '按「立即執行轉換」→「確認執行」：顯示轉換完成與更新之學生人數'),
+    TC('TC_7.0-2-2', '再執行一次：按鈕停用並提示本年度已完成')],
+};
+for (const m of module.exports) for (const c of m.cases) if (FIGS[c.id]) c.figs = FIGS[c.id];
+const unknown = Object.keys(FIGS).filter((id) => !module.exports.some((m) => m.cases.some((c) => c.id === id)));
+if (unknown.length) throw new Error(`FIGS 中有不存在之測試個案：${unknown.join('、')}`);
