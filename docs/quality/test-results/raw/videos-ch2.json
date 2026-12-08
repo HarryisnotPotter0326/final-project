@@ -1,0 +1,167 @@
+[
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-01-1-開單試算.webm",
+    "seconds": 28.7,
+    "segment": "IT-SW-01-1-開單試算",
+    "title": "新增學生 → 開立繳費單",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 27.8
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-01-2-確認收款.webm",
+    "seconds": 21.4,
+    "segment": "IT-SW-01-2-確認收款",
+    "title": "確認收款 → 已購時數增加",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 20.5
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-01-3-排課額度.webm",
+    "seconds": 29.2,
+    "segment": "IT-SW-01-3-排課額度",
+    "title": "新增課程與額度檢查",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 28.4
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-01-4-點名扣時數.webm",
+    "seconds": 19.7,
+    "segment": "IT-SW-01-4-點名扣時數",
+    "title": "課程點名 → 扣除時數",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 18.8
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-02-1-分部尚不可通知家長.webm",
+    "seconds": 15.8,
+    "segment": "IT-SW-02-1-分部尚不可通知家長",
+    "title": "總部尚未通知前，分部不能通知家長",
+    "role": "分部",
+    "result": "通過",
+    "contextSeconds": 14.9
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-02-2-總部通知分部.webm",
+    "seconds": 18,
+    "segment": "IT-SW-02-2-總部通知分部",
+    "title": "總部通知分部",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 17.1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-02-3-分部通知家長.webm",
+    "seconds": 19.8,
+    "segment": "IT-SW-02-3-分部通知家長",
+    "title": "分部收到通知 → 通知家長",
+    "role": "分部",
+    "result": "通過",
+    "contextSeconds": 18.8
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-03-1-執行學年轉換.webm",
+    "seconds": 21.2,
+    "segment": "IT-SW-03-1-執行學年轉換",
+    "title": "手動執行學年轉換",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 20.4
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/IT-SW-03-2-再次執行被拒.webm",
+    "seconds": 20,
+    "segment": "IT-SW-03-2-再次執行被拒",
+    "title": "同一年度再執行一次",
+    "role": "總部",
+    "result": "通過",
+    "contextSeconds": 19.1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-grid-s1.webm",
+    "seconds": 20.2,
+    "segment": "多使用者情境 1（格狀畫面）",
+    "note": "以 scripts/video/video-tool.mjs grid 將 5 支使用者影片同時播放並錄成 3 欄格狀畫面（本機沒有 ffmpeg，代替 xstack；各支影片起點相差不到 1 秒）",
+    "contextSeconds": 20.2
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-grid-s2.webm",
+    "seconds": 27.1,
+    "segment": "多使用者情境 2（格狀畫面）",
+    "note": "以 scripts/video/video-tool.mjs grid 將 5 支使用者影片同時播放並錄成 3 欄格狀畫面（本機沒有 ffmpeg，代替 xstack；各支影片起點相差不到 1 秒）",
+    "contextSeconds": 27.1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u1.webm",
+    "seconds": 15.8,
+    "segment": "多使用者情境 1",
+    "user": 1,
+    "contextSeconds": 15.4
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u2.webm",
+    "seconds": 16.8,
+    "segment": "多使用者情境 1",
+    "user": 2,
+    "contextSeconds": 16.1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u3.webm",
+    "seconds": 17.6,
+    "segment": "多使用者情境 1",
+    "user": 3,
+    "contextSeconds": 16.8
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u4.webm",
+    "seconds": 18.4,
+    "segment": "多使用者情境 1",
+    "user": 4,
+    "contextSeconds": 17.5
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u5.webm",
+    "seconds": 19.2,
+    "segment": "多使用者情境 1",
+    "user": 5,
+    "contextSeconds": 18.2
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u1.webm",
+    "seconds": 22.4,
+    "segment": "多使用者情境 2",
+    "user": 1,
+    "contextSeconds": 21.8
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u2.webm",
+    "seconds": 23.4,
+    "segment": "多使用者情境 2",
+    "user": 2,
+    "contextSeconds": 22.7
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u3.webm",
+    "seconds": 24.2,
+    "segment": "多使用者情境 2",
+    "user": 3,
+    "contextSeconds": 23.6
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u4.webm",
+    "seconds": 25.1,
+    "segment": "多使用者情境 2",
+    "user": 4,
+    "contextSeconds": 24.5
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u5.webm",
+    "seconds": 26.2,
+    "segment": "多使用者情境 2",
+    "user": 5,
+    "contextSeconds": 25.4
+  }
+]

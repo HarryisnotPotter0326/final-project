@@ -1,0 +1,3578 @@
+{
+  "generatedAt": "2026-12-07T18:11:30.680Z",
+  "source": {
+    "dir": "docs/quality/test-results/raw/load",
+    "prefix": "rerun",
+    "runsFile": "rerun-runs.jsonl"
+  },
+  "crashPoint": {
+    "vus": 400,
+    "rule": "錯誤率中位數 > 1% 或 p95 中位數 > 3000 ms 的第一級"
+  },
+  "levels": {
+    "10": {
+      "runs": 3,
+      "tags": [
+        "10vu-r1",
+        "10vu-r2",
+        "10vu-r3"
+      ],
+      "requests": {
+        "median": 1726,
+        "min": 1723,
+        "max": 1726,
+        "values": [
+          1726,
+          1726,
+          1723
+        ]
+      },
+      "rps": {
+        "median": 9.53,
+        "min": 9.52,
+        "max": 9.53,
+        "values": [
+          9.53,
+          9.53,
+          9.52
+        ]
+      },
+      "p50": {
+        "median": 32,
+        "min": 28.7,
+        "max": 33.1,
+        "values": [
+          28.7,
+          32,
+          33.1
+        ]
+      },
+      "p95": {
+        "median": 114.2,
+        "min": 114.1,
+        "max": 115.7,
+        "values": [
+          114.2,
+          114.1,
+          115.7
+        ]
+      },
+      "p99": {
+        "median": 137.2,
+        "min": 131.6,
+        "max": 141.8,
+        "values": [
+          141.8,
+          131.6,
+          137.2
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 1721,
+          "min": 1718,
+          "max": 1721,
+          "values": [
+            1721,
+            1721,
+            1718
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 50.4,
+          "min": 46.9,
+          "max": 54.5,
+          "values": [
+            46.9,
+            50.4,
+            54.5
+          ]
+        },
+        "bills": {
+          "median": 130.4,
+          "min": 129.5,
+          "max": 133.4,
+          "values": [
+            130.4,
+            129.5,
+            133.4
+          ]
+        },
+        "schedule": {
+          "median": 50.6,
+          "min": 45.1,
+          "max": 53.8,
+          "values": [
+            45.1,
+            50.6,
+            53.8
+          ]
+        },
+        "create_bill": {
+          "median": 75.2,
+          "min": 72,
+          "max": 80.1,
+          "values": [
+            75.2,
+            72,
+            80.1
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 1342,
+        "min": 1336,
+        "max": 1362,
+        "values": [
+          1362,
+          1336,
+          1342
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 20.1,
+        "min": 17.4,
+        "max": 21.1,
+        "values": [
+          21.1,
+          17.4,
+          20.1
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 923,
+        "min": 916.4,
+        "max": 927.7,
+        "values": [
+          927.7,
+          916.4,
+          923
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 23,
+        "min": 19.2,
+        "max": 24.9,
+        "values": [
+          23,
+          19.2,
+          24.9
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 241.3,
+        "min": 239.2,
+        "max": 241.8,
+        "values": [
+          241.8,
+          239.2,
+          241.3
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 26,
+        "min": 24,
+        "max": 37,
+        "values": [
+          37,
+          26,
+          24
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "25": {
+      "runs": 3,
+      "tags": [
+        "25vu-r1",
+        "25vu-r2",
+        "25vu-r3"
+      ],
+      "requests": {
+        "median": 4290,
+        "min": 4290,
+        "max": 4292,
+        "values": [
+          4292,
+          4290,
+          4290
+        ]
+      },
+      "rps": {
+        "median": 23.69,
+        "min": 23.69,
+        "max": 23.69,
+        "values": [
+          23.69,
+          23.69,
+          23.69
+        ]
+      },
+      "p50": {
+        "median": 27.1,
+        "min": 26,
+        "max": 27.1,
+        "values": [
+          26,
+          27.1,
+          27.1
+        ]
+      },
+      "p95": {
+        "median": 135.5,
+        "min": 133,
+        "max": 136.5,
+        "values": [
+          135.5,
+          136.5,
+          133
+        ]
+      },
+      "p99": {
+        "median": 169.8,
+        "min": 168.1,
+        "max": 173.3,
+        "values": [
+          169.8,
+          173.3,
+          168.1
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 4285,
+          "min": 4285,
+          "max": 4287,
+          "values": [
+            4287,
+            4285,
+            4285
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 48.7,
+          "min": 46.4,
+          "max": 49,
+          "values": [
+            46.4,
+            48.7,
+            49
+          ]
+        },
+        "bills": {
+          "median": 153.9,
+          "min": 153,
+          "max": 155.3,
+          "values": [
+            155.3,
+            153.9,
+            153
+          ]
+        },
+        "schedule": {
+          "median": 48.8,
+          "min": 46.4,
+          "max": 49,
+          "values": [
+            46.4,
+            49,
+            48.8
+          ]
+        },
+        "create_bill": {
+          "median": 66.9,
+          "min": 66.9,
+          "max": 75.3,
+          "values": [
+            66.9,
+            75.3,
+            66.9
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 1874,
+        "min": 1845,
+        "max": 1903,
+        "values": [
+          1845,
+          1903,
+          1874
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 47.7,
+        "min": 46.3,
+        "max": 49.8,
+        "values": [
+          46.3,
+          49.8,
+          47.7
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 929.7,
+        "min": 927.3,
+        "max": 931.2,
+        "values": [
+          927.3,
+          929.7,
+          931.2
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 59.9,
+        "min": 59.8,
+        "max": 70.8,
+        "values": [
+          59.9,
+          70.8,
+          59.8
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 250.2,
+        "min": 249.8,
+        "max": 251.1,
+        "values": [
+          250.2,
+          251.1,
+          249.8
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 44,
+        "min": 40,
+        "max": 45,
+        "values": [
+          44,
+          45,
+          40
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "50": {
+      "runs": 3,
+      "tags": [
+        "50vu-r1",
+        "50vu-r2",
+        "50vu-r3"
+      ],
+      "requests": {
+        "median": 8429,
+        "min": 8385,
+        "max": 8437,
+        "values": [
+          8429,
+          8437,
+          8385
+        ]
+      },
+      "rps": {
+        "median": 46.54,
+        "min": 46.28,
+        "max": 46.57,
+        "values": [
+          46.54,
+          46.57,
+          46.28
+        ]
+      },
+      "p50": {
+        "median": 31.8,
+        "min": 31.6,
+        "max": 35.1,
+        "values": [
+          31.8,
+          31.6,
+          35.1
+        ]
+      },
+      "p95": {
+        "median": 209.8,
+        "min": 204.1,
+        "max": 234,
+        "values": [
+          209.8,
+          204.1,
+          234
+        ]
+      },
+      "p99": {
+        "median": 301.6,
+        "min": 289.5,
+        "max": 345,
+        "values": [
+          301.6,
+          289.5,
+          345
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 8424,
+          "min": 8380,
+          "max": 8432,
+          "values": [
+            8424,
+            8432,
+            8380
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 65.5,
+          "min": 65.2,
+          "max": 82.6,
+          "values": [
+            65.2,
+            65.5,
+            82.6
+          ]
+        },
+        "bills": {
+          "median": 254,
+          "min": 243.1,
+          "max": 306.5,
+          "values": [
+            254,
+            243.1,
+            306.5
+          ]
+        },
+        "schedule": {
+          "median": 69.8,
+          "min": 68,
+          "max": 86.7,
+          "values": [
+            68,
+            69.8,
+            86.7
+          ]
+        },
+        "create_bill": {
+          "median": 109.2,
+          "min": 105.2,
+          "max": 135,
+          "values": [
+            109.2,
+            105.2,
+            135
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 2699,
+        "min": 2684,
+        "max": 2712,
+        "values": [
+          2699,
+          2712,
+          2684
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 113,
+        "min": 105.3,
+        "max": 114.8,
+        "values": [
+          114.8,
+          105.3,
+          113
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 1440.7,
+        "min": 1279.3,
+        "max": 1441.2,
+        "values": [
+          1279.3,
+          1440.7,
+          1441.2
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 173.2,
+        "min": 163.6,
+        "max": 224.2,
+        "values": [
+          163.6,
+          173.2,
+          224.2
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 256.1,
+        "min": 253.8,
+        "max": 264.7,
+        "values": [
+          256.1,
+          253.8,
+          264.7
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 66,
+        "min": 62,
+        "max": 77,
+        "values": [
+          77,
+          62,
+          66
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "100": {
+      "runs": 3,
+      "tags": [
+        "100vu-r1",
+        "100vu-r2",
+        "100vu-r3"
+      ],
+      "requests": {
+        "median": 13378,
+        "min": 13302,
+        "max": 13511,
+        "values": [
+          13511,
+          13378,
+          13302
+        ]
+      },
+      "rps": {
+        "median": 73.52,
+        "min": 73.13,
+        "max": 74.33,
+        "values": [
+          74.33,
+          73.52,
+          73.13
+        ]
+      },
+      "p50": {
+        "median": 269.1,
+        "min": 253.6,
+        "max": 283.3,
+        "values": [
+          253.6,
+          269.1,
+          283.3
+        ]
+      },
+      "p95": {
+        "median": 959.5,
+        "min": 912.8,
+        "max": 965,
+        "values": [
+          912.8,
+          965,
+          959.5
+        ]
+      },
+      "p99": {
+        "median": 1318.2,
+        "min": 1195,
+        "max": 1352.9,
+        "values": [
+          1195,
+          1352.9,
+          1318.2
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 13373,
+          "min": 13297,
+          "max": 13506,
+          "values": [
+            13506,
+            13373,
+            13297
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 800.4,
+          "min": 782.5,
+          "max": 818,
+          "values": [
+            782.5,
+            800.4,
+            818
+          ]
+        },
+        "bills": {
+          "median": 1140.5,
+          "min": 1076.7,
+          "max": 1157.4,
+          "values": [
+            1076.7,
+            1157.4,
+            1140.5
+          ]
+        },
+        "schedule": {
+          "median": 805.7,
+          "min": 773.9,
+          "max": 843.3,
+          "values": [
+            773.9,
+            805.7,
+            843.3
+          ]
+        },
+        "create_bill": {
+          "median": 853.6,
+          "min": 846.9,
+          "max": 861.3,
+          "values": [
+            853.6,
+            846.9,
+            861.3
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 3682,
+        "min": 3632,
+        "max": 3732,
+        "values": [
+          3632,
+          3732,
+          3682
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 214.4,
+        "min": 209.4,
+        "max": 215.4,
+        "values": [
+          214.4,
+          215.4,
+          209.4
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 2489.4,
+        "min": 2488.3,
+        "max": 2489.9,
+        "values": [
+          2488.3,
+          2489.4,
+          2489.9
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 357.6,
+        "min": 352.4,
+        "max": 369.1,
+        "values": [
+          352.4,
+          357.6,
+          369.1
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 270.7,
+        "min": 269.6,
+        "max": 273.1,
+        "values": [
+          270.7,
+          273.1,
+          269.6
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 97,
+        "min": 97,
+        "max": 100,
+        "values": [
+          97,
+          97,
+          100
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "200": {
+      "runs": 3,
+      "tags": [
+        "200vu-r1",
+        "200vu-r2",
+        "200vu-r3"
+      ],
+      "requests": {
+        "median": 14288,
+        "min": 13918,
+        "max": 14313,
+        "values": [
+          14313,
+          13918,
+          14288
+        ]
+      },
+      "rps": {
+        "median": 78.18,
+        "min": 76.09,
+        "max": 78.3,
+        "values": [
+          78.3,
+          76.09,
+          78.18
+        ]
+      },
+      "p50": {
+        "median": 1455.7,
+        "min": 1425.7,
+        "max": 1549.8,
+        "values": [
+          1425.7,
+          1549.8,
+          1455.7
+        ]
+      },
+      "p95": {
+        "median": 2894.8,
+        "min": 2866.9,
+        "max": 2920.3,
+        "values": [
+          2920.3,
+          2894.8,
+          2866.9
+        ]
+      },
+      "p99": {
+        "median": 3491.2,
+        "min": 3473.3,
+        "max": 3523.8,
+        "values": [
+          3523.8,
+          3491.2,
+          3473.3
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 14283,
+          "min": 13913,
+          "max": 14308,
+          "values": [
+            14308,
+            13913,
+            14283
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 2749.7,
+          "min": 2695.2,
+          "max": 2751,
+          "values": [
+            2749.7,
+            2751,
+            2695.2
+          ]
+        },
+        "bills": {
+          "median": 3134.4,
+          "min": 3110.7,
+          "max": 3146,
+          "values": [
+            3146,
+            3134.4,
+            3110.7
+          ]
+        },
+        "schedule": {
+          "median": 2717,
+          "min": 2683.2,
+          "max": 2753.2,
+          "values": [
+            2753.2,
+            2717,
+            2683.2
+          ]
+        },
+        "create_bill": {
+          "median": 2822.7,
+          "min": 2804.5,
+          "max": 2851.9,
+          "values": [
+            2851.9,
+            2804.5,
+            2822.7
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 3887,
+        "min": 3760,
+        "max": 3972,
+        "values": [
+          3972,
+          3760,
+          3887
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 220.2,
+        "min": 218.6,
+        "max": 222.3,
+        "values": [
+          218.6,
+          222.3,
+          220.2
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 2497.4,
+        "min": 2496.9,
+        "max": 2497.8,
+        "values": [
+          2496.9,
+          2497.4,
+          2497.8
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 366.3,
+        "min": 357.8,
+        "max": 381.9,
+        "values": [
+          381.9,
+          366.3,
+          357.8
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 270.2,
+        "min": 265.3,
+        "max": 270.7,
+        "values": [
+          270.2,
+          265.3,
+          270.7
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 100,
+        "min": 99,
+        "max": 100,
+        "values": [
+          100,
+          100,
+          99
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "400": {
+      "runs": 3,
+      "tags": [
+        "400vu-r1",
+        "400vu-r2",
+        "400vu-r3"
+      ],
+      "requests": {
+        "median": 14175,
+        "min": 14165,
+        "max": 14479,
+        "values": [
+          14165,
+          14479,
+          14175
+        ]
+      },
+      "rps": {
+        "median": 76.06,
+        "min": 75.89,
+        "max": 77.6,
+        "values": [
+          76.06,
+          77.6,
+          75.89
+        ]
+      },
+      "p50": {
+        "median": 4078.9,
+        "min": 3964.4,
+        "max": 4181.7,
+        "values": [
+          4078.9,
+          3964.4,
+          4181.7
+        ]
+      },
+      "p95": {
+        "median": 6469.4,
+        "min": 6459.4,
+        "max": 6670,
+        "values": [
+          6459.4,
+          6469.4,
+          6670
+        ]
+      },
+      "p99": {
+        "median": 7312.2,
+        "min": 7246.1,
+        "max": 7640.1,
+        "values": [
+          7246.1,
+          7312.2,
+          7640.1
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 14170,
+          "min": 14160,
+          "max": 14474,
+          "values": [
+            14160,
+            14474,
+            14170
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 6345.8,
+          "min": 6263.3,
+          "max": 6536.8,
+          "values": [
+            6345.8,
+            6263.3,
+            6536.8
+          ]
+        },
+        "bills": {
+          "median": 6758.9,
+          "min": 6615.8,
+          "max": 6959.3,
+          "values": [
+            6615.8,
+            6758.9,
+            6959.3
+          ]
+        },
+        "schedule": {
+          "median": 6333.4,
+          "min": 6293.7,
+          "max": 6539.4,
+          "values": [
+            6293.7,
+            6333.4,
+            6539.4
+          ]
+        },
+        "create_bill": {
+          "median": 6374.6,
+          "min": 6306,
+          "max": 6523.9,
+          "values": [
+            6374.6,
+            6306,
+            6523.9
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 3839,
+        "min": 3814,
+        "max": 3956,
+        "values": [
+          3839,
+          3814,
+          3956
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 221,
+        "min": 220.4,
+        "max": 222.3,
+        "values": [
+          221,
+          222.3,
+          220.4
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 2498,
+        "min": 2497.9,
+        "max": 2498.2,
+        "values": [
+          2497.9,
+          2498,
+          2498.2
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 384.5,
+        "min": 383.5,
+        "max": 389.2,
+        "values": [
+          389.2,
+          383.5,
+          384.5
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 273.8,
+        "min": 268.3,
+        "max": 275.8,
+        "values": [
+          275.8,
+          273.8,
+          268.3
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 99,
+        "min": 99,
+        "max": 100,
+        "values": [
+          99,
+          100,
+          99
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "1000": {
+      "runs": 3,
+      "tags": [
+        "1000vu-r1",
+        "1000vu-r2",
+        "1000vu-r3"
+      ],
+      "requests": {
+        "median": 14811,
+        "min": 14716,
+        "max": 14849,
+        "values": [
+          14849,
+          14716,
+          14811
+        ]
+      },
+      "rps": {
+        "median": 74.75,
+        "min": 74.41,
+        "max": 74.94,
+        "values": [
+          74.75,
+          74.41,
+          74.94
+        ]
+      },
+      "p50": {
+        "median": 11862,
+        "min": 11737.9,
+        "max": 12092.1,
+        "values": [
+          11862,
+          11737.9,
+          12092.1
+        ]
+      },
+      "p95": {
+        "median": 17015.6,
+        "min": 16592.8,
+        "max": 17349.2,
+        "values": [
+          17349.2,
+          16592.8,
+          17015.6
+        ]
+      },
+      "p99": {
+        "median": 18102.4,
+        "min": 17983.5,
+        "max": 18921.6,
+        "values": [
+          18921.6,
+          18102.4,
+          17983.5
+        ]
+      },
+      "errorRate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "values": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outcomes": {
+        "outcome_2xx": {
+          "median": 14806,
+          "min": 14711,
+          "max": 14844,
+          "values": [
+            14844,
+            14711,
+            14806
+          ]
+        },
+        "outcome_4xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_5xx": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_timeout_1050": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_dial_121x": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_reset_1220": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "outcome_other_network": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "endpointsP95": {
+        "students": {
+          "median": 16815.8,
+          "min": 16479,
+          "max": 17220.9,
+          "values": [
+            17220.9,
+            16479,
+            16815.8
+          ]
+        },
+        "bills": {
+          "median": 17262.6,
+          "min": 16873.3,
+          "max": 17575.8,
+          "values": [
+            17575.8,
+            16873.3,
+            17262.6
+          ]
+        },
+        "schedule": {
+          "median": 16940.3,
+          "min": 16393.5,
+          "max": 17130.2,
+          "values": [
+            17130.2,
+            16393.5,
+            16940.3
+          ]
+        },
+        "create_bill": {
+          "median": 16970.6,
+          "min": 16622.1,
+          "max": 17170.4,
+          "values": [
+            17170.4,
+            16622.1,
+            16970.6
+          ]
+        }
+      },
+      "billsBefore": {
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "values": [
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "billsAfter": {
+        "median": 3952,
+        "min": 3886,
+        "max": 4016,
+        "values": [
+          4016,
+          3886,
+          3952
+        ]
+      },
+      "backendCpuPeakPct": {
+        "median": 224.1,
+        "min": 219.7,
+        "max": 224.7,
+        "values": [
+          224.1,
+          219.7,
+          224.7
+        ]
+      },
+      "backendWorkingSetPeakMB": {
+        "median": 2502.9,
+        "min": 2498.4,
+        "max": 2503.7,
+        "values": [
+          2498.4,
+          2503.7,
+          2502.9
+        ]
+      },
+      "postgresCpuPeakPct": {
+        "median": 396.1,
+        "min": 382.5,
+        "max": 400.5,
+        "values": [
+          382.5,
+          400.5,
+          396.1
+        ]
+      },
+      "postgresMemPeakMiB": {
+        "median": 273.6,
+        "min": 272.8,
+        "max": 276.2,
+        "values": [
+          273.6,
+          276.2,
+          272.8
+        ]
+      },
+      "hostCpuPeakPct": {
+        "median": 100,
+        "min": 99,
+        "max": 100,
+        "values": [
+          99,
+          100,
+          100
+        ]
+      },
+      "k6Exit": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "recovery": {
+    "tag": "recovery-10vu",
+    "vus": 10,
+    "duration": "2m",
+    "k6Exit": 0,
+    "startedAt": "2026-12-08T02:07:00+08:00",
+    "endedAt": "2026-12-08T02:09:04+08:00",
+    "billsBefore": null,
+    "billsAfter": 4191,
+    "restored": false,
+    "total": {
+      "requests": 1115,
+      "rps": 9.22,
+      "errorRate": 0,
+      "p50": 30.6,
+      "p95": 247.8,
+      "p99": 282.2
+    },
+    "endpoints": {
+      "students": {
+        "requests": 327,
+        "rps": 2.7,
+        "errorRate": 0,
+        "p50": 15.5,
+        "p95": 51.6,
+        "p99": 59.7
+      },
+      "bills": {
+        "requests": 317,
+        "rps": 2.62,
+        "errorRate": 0,
+        "p50": 223.8,
+        "p95": 270.2,
+        "p99": 308.2
+      },
+      "schedule": {
+        "requests": 227,
+        "rps": 1.88,
+        "errorRate": 0,
+        "p50": 15.4,
+        "p95": 51.5,
+        "p99": 58.4
+      },
+      "create_bill": {
+        "requests": 239,
+        "rps": 1.98,
+        "errorRate": 0,
+        "p50": 30.1,
+        "p95": 80.9,
+        "p99": 95.6
+      }
+    },
+    "outcomes": {
+      "outcome_2xx": 1110,
+      "outcome_4xx": 0,
+      "outcome_5xx": 0,
+      "outcome_timeout_1050": 0,
+      "outcome_dial_121x": 0,
+      "outcome_reset_1220": 0,
+      "outcome_other_network": 0
+    },
+    "resources": {
+      "samples": 5,
+      "backendCpuPeakPct": 32.9,
+      "backendCpuPeakHostPct": 4.1,
+      "backendWorkingSetPeakMB": 2503.1,
+      "backendPrivatePeakMB": 2592.7,
+      "postgresCpuPeakPct": 48.5,
+      "postgresMemPeakMiB": 252.5,
+      "redisCpuPeakPct": 1.2,
+      "hostCpuPeakPct": 34
+    },
+    "summaryFile": "docs/quality/test-results/raw/load/rerun-recovery-10vu.json"
+  },
+  "previous": {
+    "note": "12/6 T-17（每級 3 次的平均，次與次之間未還原資料庫）與 T-18（400 VU、2 分鐘、1 次）",
+    "t17": {
+      "10": {
+        "requests": 1646.6666666666667,
+        "rps": 9.090000000000002,
+        "errorRate": 0,
+        "p50": 30.53333333333333,
+        "p95": 289,
+        "p99": 361.6666666666667
+      },
+      "25": {
+        "requests": 3989.3333333333335,
+        "rps": 22.006666666666664,
+        "errorRate": 0,
+        "p50": 37.5,
+        "p95": 430.8666666666666,
+        "p99": 603.2666666666668
+      },
+      "50": {
+        "requests": 6528.333333333333,
+        "rps": 35.93,
+        "errorRate": 0,
+        "p50": 370.06666666666666,
+        "p95": 1060.8,
+        "p99": 1300.9333333333334
+      },
+      "100": {
+        "requests": 7151,
+        "rps": 39.29666666666666,
+        "errorRate": 0,
+        "p50": 1763.3666666666668,
+        "p95": 2948.3666666666663,
+        "p99": 3504.433333333333
+      },
+      "200": {
+        "requests": 6321.333333333333,
+        "rps": 34.18666666666667,
+        "errorRate": 0.00013333333333333334,
+        "p50": 5140.466666666666,
+        "p95": 7201.3,
+        "p99": 8242.333333333334
+      }
+    },
+    "t18vus400": {
+      "requests": 3138,
+      "rps": 22.88,
+      "errorRate": 0,
+      "p50": 16015.9,
+      "p95": 18937,
+      "p99": 20419.3
+    },
+    "recovery": {
+      "requests": 1019,
+      "rps": 8.39,
+      "errorRate": 0,
+      "p50": 28.1,
+      "p95": 597.1,
+      "p99": 668.3
+    }
+  },
+  "runs": [
+    {
+      "tag": "10vu-r1",
+      "vus": 10,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:00:47+08:00",
+      "endedAt": "2026-12-08T01:03:51+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1362,
+      "restored": true,
+      "total": {
+        "requests": 1726,
+        "rps": 9.53,
+        "errorRate": 0,
+        "p50": 28.7,
+        "p95": 114.2,
+        "p99": 141.8
+      },
+      "endpoints": {
+        "students": {
+          "requests": 533,
+          "rps": 2.94,
+          "errorRate": 0,
+          "p50": 16,
+          "p95": 46.9,
+          "p99": 59.3
+        },
+        "bills": {
+          "requests": 507,
+          "rps": 2.8,
+          "errorRate": 0,
+          "p50": 98,
+          "p95": 130.4,
+          "p99": 168
+        },
+        "schedule": {
+          "requests": 319,
+          "rps": 1.76,
+          "errorRate": 0,
+          "p50": 16.6,
+          "p95": 45.1,
+          "p99": 64.7
+        },
+        "create_bill": {
+          "requests": 362,
+          "rps": 2,
+          "errorRate": 0,
+          "p50": 30.8,
+          "p95": 75.2,
+          "p99": 105.2
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 1721,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 21.1,
+        "backendCpuPeakHostPct": 2.6,
+        "backendWorkingSetPeakMB": 927.7,
+        "backendPrivatePeakMB": 962.1,
+        "postgresCpuPeakPct": 23,
+        "postgresMemPeakMiB": 241.8,
+        "redisCpuPeakPct": 1.2,
+        "hostCpuPeakPct": 37
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-10vu-r1.json"
+    },
+    {
+      "tag": "10vu-r2",
+      "vus": 10,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:03:54+08:00",
+      "endedAt": "2026-12-08T01:06:58+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1336,
+      "restored": true,
+      "total": {
+        "requests": 1726,
+        "rps": 9.53,
+        "errorRate": 0,
+        "p50": 32,
+        "p95": 114.1,
+        "p99": 131.6
+      },
+      "endpoints": {
+        "students": {
+          "requests": 551,
+          "rps": 3.04,
+          "errorRate": 0,
+          "p50": 15.9,
+          "p95": 50.4,
+          "p99": 61.8
+        },
+        "bills": {
+          "requests": 522,
+          "rps": 2.88,
+          "errorRate": 0,
+          "p50": 95.9,
+          "p95": 129.5,
+          "p99": 139.9
+        },
+        "schedule": {
+          "requests": 312,
+          "rps": 1.72,
+          "errorRate": 0,
+          "p50": 17.2,
+          "p95": 50.6,
+          "p99": 66
+        },
+        "create_bill": {
+          "requests": 336,
+          "rps": 1.86,
+          "errorRate": 0,
+          "p50": 32.1,
+          "p95": 72,
+          "p99": 104.1
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 1721,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 17.4,
+        "backendCpuPeakHostPct": 2.2,
+        "backendWorkingSetPeakMB": 916.4,
+        "backendPrivatePeakMB": 951.3,
+        "postgresCpuPeakPct": 19.2,
+        "postgresMemPeakMiB": 239.2,
+        "redisCpuPeakPct": 1.2,
+        "hostCpuPeakPct": 26
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-10vu-r2.json"
+    },
+    {
+      "tag": "10vu-r3",
+      "vus": 10,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:07:01+08:00",
+      "endedAt": "2026-12-08T01:10:05+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1342,
+      "restored": true,
+      "total": {
+        "requests": 1723,
+        "rps": 9.52,
+        "errorRate": 0,
+        "p50": 33.1,
+        "p95": 115.7,
+        "p99": 137.2
+      },
+      "endpoints": {
+        "students": {
+          "requests": 511,
+          "rps": 2.82,
+          "errorRate": 0,
+          "p50": 15.9,
+          "p95": 54.5,
+          "p99": 62.9
+        },
+        "bills": {
+          "requests": 522,
+          "rps": 2.88,
+          "errorRate": 0,
+          "p50": 96.9,
+          "p95": 133.4,
+          "p99": 145.5
+        },
+        "schedule": {
+          "requests": 343,
+          "rps": 1.9,
+          "errorRate": 0,
+          "p50": 17,
+          "p95": 53.8,
+          "p99": 66.7
+        },
+        "create_bill": {
+          "requests": 342,
+          "rps": 1.89,
+          "errorRate": 0,
+          "p50": 32.7,
+          "p95": 80.1,
+          "p99": 105.6
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 1718,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 20.1,
+        "backendCpuPeakHostPct": 2.5,
+        "backendWorkingSetPeakMB": 923,
+        "backendPrivatePeakMB": 957.4,
+        "postgresCpuPeakPct": 24.9,
+        "postgresMemPeakMiB": 241.3,
+        "redisCpuPeakPct": 1.4,
+        "hostCpuPeakPct": 24
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-10vu-r3.json"
+    },
+    {
+      "tag": "25vu-r1",
+      "vus": 25,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:10:08+08:00",
+      "endedAt": "2026-12-08T01:13:11+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1845,
+      "restored": true,
+      "total": {
+        "requests": 4292,
+        "rps": 23.69,
+        "errorRate": 0,
+        "p50": 26,
+        "p95": 135.5,
+        "p99": 169.8
+      },
+      "endpoints": {
+        "students": {
+          "requests": 1244,
+          "rps": 6.87,
+          "errorRate": 0,
+          "p50": 13.7,
+          "p95": 46.4,
+          "p99": 69.1
+        },
+        "bills": {
+          "requests": 1338,
+          "rps": 7.38,
+          "errorRate": 0,
+          "p50": 110.3,
+          "p95": 155.3,
+          "p99": 188.1
+        },
+        "schedule": {
+          "requests": 860,
+          "rps": 4.75,
+          "errorRate": 0,
+          "p50": 13.8,
+          "p95": 46.4,
+          "p99": 65.5
+        },
+        "create_bill": {
+          "requests": 845,
+          "rps": 4.66,
+          "errorRate": 0,
+          "p50": 26.6,
+          "p95": 66.9,
+          "p99": 98.9
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 4287,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 46.3,
+        "backendCpuPeakHostPct": 5.8,
+        "backendWorkingSetPeakMB": 927.3,
+        "backendPrivatePeakMB": 961.7,
+        "postgresCpuPeakPct": 59.9,
+        "postgresMemPeakMiB": 250.2,
+        "redisCpuPeakPct": 2.6,
+        "hostCpuPeakPct": 44
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-25vu-r1.json"
+    },
+    {
+      "tag": "25vu-r2",
+      "vus": 25,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:13:14+08:00",
+      "endedAt": "2026-12-08T01:16:18+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1903,
+      "restored": true,
+      "total": {
+        "requests": 4290,
+        "rps": 23.69,
+        "errorRate": 0,
+        "p50": 27.1,
+        "p95": 136.5,
+        "p99": 173.3
+      },
+      "endpoints": {
+        "students": {
+          "requests": 1284,
+          "rps": 7.09,
+          "errorRate": 0,
+          "p50": 13.7,
+          "p95": 48.7,
+          "p99": 98.4
+        },
+        "bills": {
+          "requests": 1276,
+          "rps": 7.04,
+          "errorRate": 0,
+          "p50": 111.3,
+          "p95": 153.9,
+          "p99": 227
+        },
+        "schedule": {
+          "requests": 822,
+          "rps": 4.54,
+          "errorRate": 0,
+          "p50": 14.1,
+          "p95": 49,
+          "p99": 111.4
+        },
+        "create_bill": {
+          "requests": 903,
+          "rps": 4.99,
+          "errorRate": 0,
+          "p50": 27.4,
+          "p95": 75.3,
+          "p99": 144.8
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 4285,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 49.8,
+        "backendCpuPeakHostPct": 6.2,
+        "backendWorkingSetPeakMB": 929.7,
+        "backendPrivatePeakMB": 963.7,
+        "postgresCpuPeakPct": 70.8,
+        "postgresMemPeakMiB": 251.1,
+        "redisCpuPeakPct": 2.4,
+        "hostCpuPeakPct": 45
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-25vu-r2.json"
+    },
+    {
+      "tag": "25vu-r3",
+      "vus": 25,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:16:20+08:00",
+      "endedAt": "2026-12-08T01:19:23+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 1874,
+      "restored": true,
+      "total": {
+        "requests": 4290,
+        "rps": 23.69,
+        "errorRate": 0,
+        "p50": 27.1,
+        "p95": 133,
+        "p99": 168.1
+      },
+      "endpoints": {
+        "students": {
+          "requests": 1237,
+          "rps": 6.83,
+          "errorRate": 0,
+          "p50": 13.6,
+          "p95": 49,
+          "p99": 65.7
+        },
+        "bills": {
+          "requests": 1309,
+          "rps": 7.23,
+          "errorRate": 0,
+          "p50": 109.7,
+          "p95": 153,
+          "p99": 215
+        },
+        "schedule": {
+          "requests": 865,
+          "rps": 4.78,
+          "errorRate": 0,
+          "p50": 14,
+          "p95": 48.8,
+          "p99": 65.3
+        },
+        "create_bill": {
+          "requests": 874,
+          "rps": 4.83,
+          "errorRate": 0,
+          "p50": 27.3,
+          "p95": 66.9,
+          "p99": 87
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 4285,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 47.7,
+        "backendCpuPeakHostPct": 6,
+        "backendWorkingSetPeakMB": 931.2,
+        "backendPrivatePeakMB": 964.7,
+        "postgresCpuPeakPct": 59.8,
+        "postgresMemPeakMiB": 249.8,
+        "redisCpuPeakPct": 1.8,
+        "hostCpuPeakPct": 40
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-25vu-r3.json"
+    },
+    {
+      "tag": "50vu-r1",
+      "vus": 50,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:19:26+08:00",
+      "endedAt": "2026-12-08T01:22:30+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 2699,
+      "restored": true,
+      "total": {
+        "requests": 8429,
+        "rps": 46.54,
+        "errorRate": 0,
+        "p50": 31.8,
+        "p95": 209.8,
+        "p99": 301.6
+      },
+      "endpoints": {
+        "students": {
+          "requests": 2504,
+          "rps": 13.83,
+          "errorRate": 0,
+          "p50": 15,
+          "p95": 65.2,
+          "p99": 199.2
+        },
+        "bills": {
+          "requests": 2529,
+          "rps": 13.96,
+          "errorRate": 0,
+          "p50": 152.9,
+          "p95": 254,
+          "p99": 395.5
+        },
+        "schedule": {
+          "requests": 1692,
+          "rps": 9.34,
+          "errorRate": 0,
+          "p50": 15.5,
+          "p95": 68,
+          "p99": 127.9
+        },
+        "create_bill": {
+          "requests": 1699,
+          "rps": 9.38,
+          "errorRate": 0,
+          "p50": 31.1,
+          "p95": 109.2,
+          "p99": 221.7
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 8424,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 114.8,
+        "backendCpuPeakHostPct": 14.4,
+        "backendWorkingSetPeakMB": 1279.3,
+        "backendPrivatePeakMB": 1325.3,
+        "postgresCpuPeakPct": 163.6,
+        "postgresMemPeakMiB": 256.1,
+        "redisCpuPeakPct": 4.1,
+        "hostCpuPeakPct": 77
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-50vu-r1.json"
+    },
+    {
+      "tag": "50vu-r2",
+      "vus": 50,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:22:33+08:00",
+      "endedAt": "2026-12-08T01:25:37+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 2712,
+      "restored": true,
+      "total": {
+        "requests": 8437,
+        "rps": 46.57,
+        "errorRate": 0,
+        "p50": 31.6,
+        "p95": 204.1,
+        "p99": 289.5
+      },
+      "endpoints": {
+        "students": {
+          "requests": 2603,
+          "rps": 14.37,
+          "errorRate": 0,
+          "p50": 14.9,
+          "p95": 65.5,
+          "p99": 113
+        },
+        "bills": {
+          "requests": 2458,
+          "rps": 13.57,
+          "errorRate": 0,
+          "p50": 151.7,
+          "p95": 243.1,
+          "p99": 387.7
+        },
+        "schedule": {
+          "requests": 1659,
+          "rps": 9.16,
+          "errorRate": 0,
+          "p50": 14.7,
+          "p95": 69.8,
+          "p99": 230.4
+        },
+        "create_bill": {
+          "requests": 1712,
+          "rps": 9.45,
+          "errorRate": 0,
+          "p50": 30.7,
+          "p95": 105.2,
+          "p99": 152.7
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 8432,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 105.3,
+        "backendCpuPeakHostPct": 13.2,
+        "backendWorkingSetPeakMB": 1440.7,
+        "backendPrivatePeakMB": 1491.9,
+        "postgresCpuPeakPct": 173.2,
+        "postgresMemPeakMiB": 253.8,
+        "redisCpuPeakPct": 3.5,
+        "hostCpuPeakPct": 62
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-50vu-r2.json"
+    },
+    {
+      "tag": "50vu-r3",
+      "vus": 50,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:25:40+08:00",
+      "endedAt": "2026-12-08T01:28:43+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 2684,
+      "restored": true,
+      "total": {
+        "requests": 8385,
+        "rps": 46.28,
+        "errorRate": 0,
+        "p50": 35.1,
+        "p95": 234,
+        "p99": 345
+      },
+      "endpoints": {
+        "students": {
+          "requests": 2470,
+          "rps": 13.63,
+          "errorRate": 0,
+          "p50": 15,
+          "p95": 82.6,
+          "p99": 198.4
+        },
+        "bills": {
+          "requests": 2555,
+          "rps": 14.1,
+          "errorRate": 0,
+          "p50": 152.3,
+          "p95": 306.5,
+          "p99": 381.8
+        },
+        "schedule": {
+          "requests": 1671,
+          "rps": 9.22,
+          "errorRate": 0,
+          "p50": 15.5,
+          "p95": 86.7,
+          "p99": 228.1
+        },
+        "create_bill": {
+          "requests": 1684,
+          "rps": 9.29,
+          "errorRate": 0,
+          "p50": 31.3,
+          "p95": 135,
+          "p99": 291.8
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 8380,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 113,
+        "backendCpuPeakHostPct": 14.1,
+        "backendWorkingSetPeakMB": 1441.2,
+        "backendPrivatePeakMB": 1492,
+        "postgresCpuPeakPct": 224.2,
+        "postgresMemPeakMiB": 264.7,
+        "redisCpuPeakPct": 3.5,
+        "hostCpuPeakPct": 66
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-50vu-r3.json"
+    },
+    {
+      "tag": "100vu-r1",
+      "vus": 100,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:28:46+08:00",
+      "endedAt": "2026-12-08T01:31:50+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3632,
+      "restored": true,
+      "total": {
+        "requests": 13511,
+        "rps": 74.33,
+        "errorRate": 0,
+        "p50": 253.6,
+        "p95": 912.8,
+        "p99": 1195
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4045,
+          "rps": 22.25,
+          "errorRate": 0,
+          "p50": 159.8,
+          "p95": 782.5,
+          "p99": 1009.7
+        },
+        "bills": {
+          "requests": 4081,
+          "rps": 22.45,
+          "errorRate": 0,
+          "p50": 418,
+          "p95": 1076.7,
+          "p99": 1303.5
+        },
+        "schedule": {
+          "requests": 2748,
+          "rps": 15.12,
+          "errorRate": 0,
+          "p50": 154.3,
+          "p95": 773.9,
+          "p99": 993.9
+        },
+        "create_bill": {
+          "requests": 2632,
+          "rps": 14.48,
+          "errorRate": 0,
+          "p50": 212.6,
+          "p95": 853.6,
+          "p99": 1121.9
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 13506,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 214.4,
+        "backendCpuPeakHostPct": 26.8,
+        "backendWorkingSetPeakMB": 2488.3,
+        "backendPrivatePeakMB": 2577.5,
+        "postgresCpuPeakPct": 352.4,
+        "postgresMemPeakMiB": 270.7,
+        "redisCpuPeakPct": 5.6,
+        "hostCpuPeakPct": 97
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-100vu-r1.json"
+    },
+    {
+      "tag": "100vu-r2",
+      "vus": 100,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:31:52+08:00",
+      "endedAt": "2026-12-08T01:34:56+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3732,
+      "restored": true,
+      "total": {
+        "requests": 13378,
+        "rps": 73.52,
+        "errorRate": 0,
+        "p50": 269.1,
+        "p95": 965,
+        "p99": 1352.9
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4025,
+          "rps": 22.12,
+          "errorRate": 0,
+          "p50": 175.6,
+          "p95": 800.4,
+          "p99": 1139.1
+        },
+        "bills": {
+          "requests": 4003,
+          "rps": 22,
+          "errorRate": 0,
+          "p50": 449.1,
+          "p95": 1157.4,
+          "p99": 1524.4
+        },
+        "schedule": {
+          "requests": 2613,
+          "rps": 14.36,
+          "errorRate": 0,
+          "p50": 175,
+          "p95": 805.7,
+          "p99": 1139.1
+        },
+        "create_bill": {
+          "requests": 2732,
+          "rps": 15.01,
+          "errorRate": 0,
+          "p50": 226.5,
+          "p95": 846.9,
+          "p99": 1204.3
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 13373,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 215.4,
+        "backendCpuPeakHostPct": 26.9,
+        "backendWorkingSetPeakMB": 2489.4,
+        "backendPrivatePeakMB": 2577.8,
+        "postgresCpuPeakPct": 357.6,
+        "postgresMemPeakMiB": 273.1,
+        "redisCpuPeakPct": 6.2,
+        "hostCpuPeakPct": 97
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-100vu-r2.json"
+    },
+    {
+      "tag": "100vu-r3",
+      "vus": 100,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:34:58+08:00",
+      "endedAt": "2026-12-08T01:38:02+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3682,
+      "restored": true,
+      "total": {
+        "requests": 13302,
+        "rps": 73.13,
+        "errorRate": 0,
+        "p50": 283.3,
+        "p95": 959.5,
+        "p99": 1318.2
+      },
+      "endpoints": {
+        "students": {
+          "requests": 3975,
+          "rps": 21.85,
+          "errorRate": 0,
+          "p50": 191.8,
+          "p95": 818,
+          "p99": 1126.3
+        },
+        "bills": {
+          "requests": 3978,
+          "rps": 21.87,
+          "errorRate": 0,
+          "p50": 450.9,
+          "p95": 1140.5,
+          "p99": 1456.3
+        },
+        "schedule": {
+          "requests": 2662,
+          "rps": 14.63,
+          "errorRate": 0,
+          "p50": 201.2,
+          "p95": 843.3,
+          "p99": 1120.5
+        },
+        "create_bill": {
+          "requests": 2682,
+          "rps": 14.74,
+          "errorRate": 0,
+          "p50": 228.7,
+          "p95": 861.3,
+          "p99": 1139.7
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 13297,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 209.4,
+        "backendCpuPeakHostPct": 26.2,
+        "backendWorkingSetPeakMB": 2489.9,
+        "backendPrivatePeakMB": 2577.9,
+        "postgresCpuPeakPct": 369.1,
+        "postgresMemPeakMiB": 269.6,
+        "redisCpuPeakPct": 7.1,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-100vu-r3.json"
+    },
+    {
+      "tag": "200vu-r1",
+      "vus": 200,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:38:05+08:00",
+      "endedAt": "2026-12-08T01:41:09+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3972,
+      "restored": true,
+      "total": {
+        "requests": 14313,
+        "rps": 78.3,
+        "errorRate": 0,
+        "p50": 1425.7,
+        "p95": 2920.3,
+        "p99": 3523.8
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4296,
+          "rps": 23.5,
+          "errorRate": 0,
+          "p50": 1338,
+          "p95": 2749.7,
+          "p99": 3280.6
+        },
+        "bills": {
+          "requests": 4139,
+          "rps": 22.64,
+          "errorRate": 0,
+          "p50": 1633.7,
+          "p95": 3146,
+          "p99": 3740
+        },
+        "schedule": {
+          "requests": 2901,
+          "rps": 15.87,
+          "errorRate": 0,
+          "p50": 1317.8,
+          "p95": 2753.2,
+          "p99": 3324.6
+        },
+        "create_bill": {
+          "requests": 2972,
+          "rps": 16.26,
+          "errorRate": 0,
+          "p50": 1414.3,
+          "p95": 2851.9,
+          "p99": 3387.7
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14308,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 218.6,
+        "backendCpuPeakHostPct": 27.3,
+        "backendWorkingSetPeakMB": 2496.9,
+        "backendPrivatePeakMB": 2587.2,
+        "postgresCpuPeakPct": 381.9,
+        "postgresMemPeakMiB": 270.2,
+        "redisCpuPeakPct": 8.9,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-200vu-r1.json"
+    },
+    {
+      "tag": "200vu-r2",
+      "vus": 200,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:41:11+08:00",
+      "endedAt": "2026-12-08T01:44:15+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3760,
+      "restored": true,
+      "total": {
+        "requests": 13918,
+        "rps": 76.09,
+        "errorRate": 0,
+        "p50": 1549.8,
+        "p95": 2894.8,
+        "p99": 3491.2
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4142,
+          "rps": 22.64,
+          "errorRate": 0,
+          "p50": 1440.8,
+          "p95": 2751,
+          "p99": 3355.6
+        },
+        "bills": {
+          "requests": 4263,
+          "rps": 23.31,
+          "errorRate": 0,
+          "p50": 1781,
+          "p95": 3134.4,
+          "p99": 3754.1
+        },
+        "schedule": {
+          "requests": 2748,
+          "rps": 15.02,
+          "errorRate": 0,
+          "p50": 1477.3,
+          "p95": 2717,
+          "p99": 3194.8
+        },
+        "create_bill": {
+          "requests": 2760,
+          "rps": 15.09,
+          "errorRate": 0,
+          "p50": 1489.8,
+          "p95": 2804.5,
+          "p99": 3407.7
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 13913,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 222.3,
+        "backendCpuPeakHostPct": 27.8,
+        "backendWorkingSetPeakMB": 2497.4,
+        "backendPrivatePeakMB": 2587.5,
+        "postgresCpuPeakPct": 366.3,
+        "postgresMemPeakMiB": 265.3,
+        "redisCpuPeakPct": 7.5,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-200vu-r2.json"
+    },
+    {
+      "tag": "200vu-r3",
+      "vus": 200,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:44:18+08:00",
+      "endedAt": "2026-12-08T01:47:22+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3887,
+      "restored": true,
+      "total": {
+        "requests": 14288,
+        "rps": 78.18,
+        "errorRate": 0,
+        "p50": 1455.7,
+        "p95": 2866.9,
+        "p99": 3473.3
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4240,
+          "rps": 23.2,
+          "errorRate": 0,
+          "p50": 1361.7,
+          "p95": 2695.2,
+          "p99": 3245.3
+        },
+        "bills": {
+          "requests": 4246,
+          "rps": 23.23,
+          "errorRate": 0,
+          "p50": 1612,
+          "p95": 3110.7,
+          "p99": 3622.3
+        },
+        "schedule": {
+          "requests": 2910,
+          "rps": 15.92,
+          "errorRate": 0,
+          "p50": 1375,
+          "p95": 2683.2,
+          "p99": 3264.7
+        },
+        "create_bill": {
+          "requests": 2887,
+          "rps": 15.8,
+          "errorRate": 0,
+          "p50": 1448.4,
+          "p95": 2822.7,
+          "p99": 3458.1
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14283,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 220.2,
+        "backendCpuPeakHostPct": 27.5,
+        "backendWorkingSetPeakMB": 2497.8,
+        "backendPrivatePeakMB": 2587.9,
+        "postgresCpuPeakPct": 357.8,
+        "postgresMemPeakMiB": 270.7,
+        "redisCpuPeakPct": 6.9,
+        "hostCpuPeakPct": 99
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-200vu-r3.json"
+    },
+    {
+      "tag": "400vu-r1",
+      "vus": 400,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:47:25+08:00",
+      "endedAt": "2026-12-08T01:50:32+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3839,
+      "restored": true,
+      "total": {
+        "requests": 14165,
+        "rps": 76.06,
+        "errorRate": 0,
+        "p50": 4078.9,
+        "p95": 6459.4,
+        "p99": 7246.1
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4181,
+          "rps": 22.45,
+          "errorRate": 0,
+          "p50": 3999.8,
+          "p95": 6345.8,
+          "p99": 7187.2
+        },
+        "bills": {
+          "requests": 4322,
+          "rps": 23.21,
+          "errorRate": 0,
+          "p50": 4276.4,
+          "p95": 6615.8,
+          "p99": 7419.9
+        },
+        "schedule": {
+          "requests": 2818,
+          "rps": 15.13,
+          "errorRate": 0,
+          "p50": 4011.1,
+          "p95": 6293.7,
+          "p99": 7035.7
+        },
+        "create_bill": {
+          "requests": 2839,
+          "rps": 15.24,
+          "errorRate": 0,
+          "p50": 3987.2,
+          "p95": 6374.6,
+          "p99": 7079.4
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14160,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 221,
+        "backendCpuPeakHostPct": 27.6,
+        "backendWorkingSetPeakMB": 2497.9,
+        "backendPrivatePeakMB": 2588,
+        "postgresCpuPeakPct": 389.2,
+        "postgresMemPeakMiB": 275.8,
+        "redisCpuPeakPct": 9.2,
+        "hostCpuPeakPct": 99
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-400vu-r1.json"
+    },
+    {
+      "tag": "400vu-r2",
+      "vus": 400,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:50:35+08:00",
+      "endedAt": "2026-12-08T01:53:43+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3814,
+      "restored": true,
+      "total": {
+        "requests": 14479,
+        "rps": 77.6,
+        "errorRate": 0,
+        "p50": 3964.4,
+        "p95": 6469.4,
+        "p99": 7312.2
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4419,
+          "rps": 23.68,
+          "errorRate": 0,
+          "p50": 3796.8,
+          "p95": 6263.3,
+          "p99": 7215
+        },
+        "bills": {
+          "requests": 4313,
+          "rps": 23.12,
+          "errorRate": 0,
+          "p50": 4212.8,
+          "p95": 6758.9,
+          "p99": 7505.2
+        },
+        "schedule": {
+          "requests": 2928,
+          "rps": 15.69,
+          "errorRate": 0,
+          "p50": 3920,
+          "p95": 6333.4,
+          "p99": 7214.6
+        },
+        "create_bill": {
+          "requests": 2814,
+          "rps": 15.08,
+          "errorRate": 0,
+          "p50": 3901,
+          "p95": 6306,
+          "p99": 7180.2
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14474,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 222.3,
+        "backendCpuPeakHostPct": 27.8,
+        "backendWorkingSetPeakMB": 2498,
+        "backendPrivatePeakMB": 2588,
+        "postgresCpuPeakPct": 383.5,
+        "postgresMemPeakMiB": 273.8,
+        "redisCpuPeakPct": 9.2,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-400vu-r2.json"
+    },
+    {
+      "tag": "400vu-r3",
+      "vus": 400,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:53:45+08:00",
+      "endedAt": "2026-12-08T01:56:53+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3956,
+      "restored": true,
+      "total": {
+        "requests": 14175,
+        "rps": 75.89,
+        "errorRate": 0,
+        "p50": 4181.7,
+        "p95": 6670,
+        "p99": 7640.1
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4136,
+          "rps": 22.14,
+          "errorRate": 0,
+          "p50": 4104,
+          "p95": 6536.8,
+          "p99": 7340.9
+        },
+        "bills": {
+          "requests": 4217,
+          "rps": 22.58,
+          "errorRate": 0,
+          "p50": 4430,
+          "p95": 6959.3,
+          "p99": 7842.8
+        },
+        "schedule": {
+          "requests": 2861,
+          "rps": 15.32,
+          "errorRate": 0,
+          "p50": 4067.4,
+          "p95": 6539.4,
+          "p99": 7667.3
+        },
+        "create_bill": {
+          "requests": 2956,
+          "rps": 15.83,
+          "errorRate": 0,
+          "p50": 4037.1,
+          "p95": 6523.9,
+          "p99": 7472.2
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14170,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 220.4,
+        "backendCpuPeakHostPct": 27.6,
+        "backendWorkingSetPeakMB": 2498.2,
+        "backendPrivatePeakMB": 2588.2,
+        "postgresCpuPeakPct": 384.5,
+        "postgresMemPeakMiB": 268.3,
+        "redisCpuPeakPct": 8.4,
+        "hostCpuPeakPct": 99
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-400vu-r3.json"
+    },
+    {
+      "tag": "1000vu-r1",
+      "vus": 1000,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T01:56:56+08:00",
+      "endedAt": "2026-12-08T02:00:16+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 4016,
+      "restored": true,
+      "total": {
+        "requests": 14849,
+        "rps": 74.75,
+        "errorRate": 0,
+        "p50": 11862,
+        "p95": 17349.2,
+        "p99": 18921.6
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4423,
+          "rps": 22.26,
+          "errorRate": 0,
+          "p50": 11694.8,
+          "p95": 17220.9,
+          "p99": 18878.1
+        },
+        "bills": {
+          "requests": 4455,
+          "rps": 22.43,
+          "errorRate": 0,
+          "p50": 12028.3,
+          "p95": 17575.8,
+          "p99": 19253.8
+        },
+        "schedule": {
+          "requests": 2950,
+          "rps": 14.85,
+          "errorRate": 0,
+          "p50": 11821.5,
+          "p95": 17130.2,
+          "p99": 18728.4
+        },
+        "create_bill": {
+          "requests": 3016,
+          "rps": 15.18,
+          "errorRate": 0,
+          "p50": 11879.1,
+          "p95": 17170.4,
+          "p99": 18858.9
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14844,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 224.1,
+        "backendCpuPeakHostPct": 28,
+        "backendWorkingSetPeakMB": 2498.4,
+        "backendPrivatePeakMB": 2588.3,
+        "postgresCpuPeakPct": 382.5,
+        "postgresMemPeakMiB": 273.6,
+        "redisCpuPeakPct": 8.7,
+        "hostCpuPeakPct": 99
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-1000vu-r1.json"
+    },
+    {
+      "tag": "1000vu-r2",
+      "vus": 1000,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T02:00:19+08:00",
+      "endedAt": "2026-12-08T02:03:38+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3886,
+      "restored": true,
+      "total": {
+        "requests": 14716,
+        "rps": 74.41,
+        "errorRate": 0,
+        "p50": 11737.9,
+        "p95": 16592.8,
+        "p99": 18102.4
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4402,
+          "rps": 22.26,
+          "errorRate": 0,
+          "p50": 11651,
+          "p95": 16479,
+          "p99": 18055.2
+        },
+        "bills": {
+          "requests": 4468,
+          "rps": 22.59,
+          "errorRate": 0,
+          "p50": 11848.4,
+          "p95": 16873.3,
+          "p99": 18295.6
+        },
+        "schedule": {
+          "requests": 2955,
+          "rps": 14.94,
+          "errorRate": 0,
+          "p50": 11732.1,
+          "p95": 16393.5,
+          "p99": 18025
+        },
+        "create_bill": {
+          "requests": 2886,
+          "rps": 14.59,
+          "errorRate": 0,
+          "p50": 11743.6,
+          "p95": 16622.1,
+          "p99": 17947
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14711,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 219.7,
+        "backendCpuPeakHostPct": 27.5,
+        "backendWorkingSetPeakMB": 2503.7,
+        "backendPrivatePeakMB": 2593.6,
+        "postgresCpuPeakPct": 400.5,
+        "postgresMemPeakMiB": 276.2,
+        "redisCpuPeakPct": 7.4,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-1000vu-r2.json"
+    },
+    {
+      "tag": "1000vu-r3",
+      "vus": 1000,
+      "duration": "3m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T02:03:41+08:00",
+      "endedAt": "2026-12-08T02:07:00+08:00",
+      "billsBefore": 1000,
+      "billsAfter": 3952,
+      "restored": true,
+      "total": {
+        "requests": 14811,
+        "rps": 74.94,
+        "errorRate": 0,
+        "p50": 12092.1,
+        "p95": 17015.6,
+        "p99": 17983.5
+      },
+      "endpoints": {
+        "students": {
+          "requests": 4371,
+          "rps": 22.12,
+          "errorRate": 0,
+          "p50": 11881.4,
+          "p95": 16815.8,
+          "p99": 17744.3
+        },
+        "bills": {
+          "requests": 4486,
+          "rps": 22.7,
+          "errorRate": 0,
+          "p50": 12293.3,
+          "p95": 17262.6,
+          "p99": 18200.1
+        },
+        "schedule": {
+          "requests": 2997,
+          "rps": 15.16,
+          "errorRate": 0,
+          "p50": 12054.7,
+          "p95": 16940.3,
+          "p99": 17840
+        },
+        "create_bill": {
+          "requests": 2952,
+          "rps": 14.94,
+          "errorRate": 0,
+          "p50": 12105.2,
+          "p95": 16970.6,
+          "p99": 17947.3
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 14806,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 7,
+        "backendCpuPeakPct": 224.7,
+        "backendCpuPeakHostPct": 28.1,
+        "backendWorkingSetPeakMB": 2502.9,
+        "backendPrivatePeakMB": 2592.6,
+        "postgresCpuPeakPct": 396.1,
+        "postgresMemPeakMiB": 272.8,
+        "redisCpuPeakPct": 9.5,
+        "hostCpuPeakPct": 100
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-1000vu-r3.json"
+    },
+    {
+      "tag": "recovery-10vu",
+      "vus": 10,
+      "duration": "2m",
+      "k6Exit": 0,
+      "startedAt": "2026-12-08T02:07:00+08:00",
+      "endedAt": "2026-12-08T02:09:04+08:00",
+      "billsBefore": null,
+      "billsAfter": 4191,
+      "restored": false,
+      "total": {
+        "requests": 1115,
+        "rps": 9.22,
+        "errorRate": 0,
+        "p50": 30.6,
+        "p95": 247.8,
+        "p99": 282.2
+      },
+      "endpoints": {
+        "students": {
+          "requests": 327,
+          "rps": 2.7,
+          "errorRate": 0,
+          "p50": 15.5,
+          "p95": 51.6,
+          "p99": 59.7
+        },
+        "bills": {
+          "requests": 317,
+          "rps": 2.62,
+          "errorRate": 0,
+          "p50": 223.8,
+          "p95": 270.2,
+          "p99": 308.2
+        },
+        "schedule": {
+          "requests": 227,
+          "rps": 1.88,
+          "errorRate": 0,
+          "p50": 15.4,
+          "p95": 51.5,
+          "p99": 58.4
+        },
+        "create_bill": {
+          "requests": 239,
+          "rps": 1.98,
+          "errorRate": 0,
+          "p50": 30.1,
+          "p95": 80.9,
+          "p99": 95.6
+        }
+      },
+      "outcomes": {
+        "outcome_2xx": 1110,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "resources": {
+        "samples": 5,
+        "backendCpuPeakPct": 32.9,
+        "backendCpuPeakHostPct": 4.1,
+        "backendWorkingSetPeakMB": 2503.1,
+        "backendPrivatePeakMB": 2592.7,
+        "postgresCpuPeakPct": 48.5,
+        "postgresMemPeakMiB": 252.5,
+        "redisCpuPeakPct": 1.2,
+        "hostCpuPeakPct": 34
+      },
+      "summaryFile": "docs/quality/test-results/raw/load/rerun-recovery-10vu.json"
+    }
+  ]
+}

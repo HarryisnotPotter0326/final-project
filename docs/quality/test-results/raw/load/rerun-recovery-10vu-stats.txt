@@ -1,0 +1,26 @@
+# rerun-recovery-10vu：VUS=10 DURATION=2m。每 30 秒記錄 docker stats（xp-test 容器；CPU% 以 Docker VM 的 8 核計，最高 800%）與主機上後端 java 行程（PID 7248）的累計 CPU 秒數、記憶體，以及主機整體 CPU 負載
+=== sample 0 t=0s at 2026-12-08T02:07:00+08:00
+xp-test-mailpit	0.00%	27.69MiB / 31.3GiB	0.09%
+xp-test-redis	1.08%	5.16MiB / 31.3GiB	0.02%
+xp-test-postgres	48.48%	252.1MiB / 31.3GiB	0.79%
+backend-java pid=7248 cpuSeconds=5791.11 workingSetMB=2503.1 privateMB=2592.7 hostCpuLoadPct=19
+=== sample 1 t=30s at 2026-12-08T02:07:30+08:00
+xp-test-mailpit	0.00%	27.82MiB / 31.3GiB	0.09%
+xp-test-redis	1.13%	4.789MiB / 31.3GiB	0.01%
+xp-test-postgres	12.82%	252.2MiB / 31.3GiB	0.79%
+backend-java pid=7248 cpuSeconds=5800.97 workingSetMB=2503.0 privateMB=2592.6 hostCpuLoadPct=34
+=== sample 2 t=60s at 2026-12-08T02:08:00+08:00
+xp-test-mailpit	0.00%	27.51MiB / 31.3GiB	0.09%
+xp-test-redis	0.88%	4.977MiB / 31.3GiB	0.02%
+xp-test-postgres	25.36%	252.4MiB / 31.3GiB	0.79%
+backend-java pid=7248 cpuSeconds=5809.75 workingSetMB=2503.0 privateMB=2592.6 hostCpuLoadPct=25
+=== sample 3 t=90s at 2026-12-08T02:08:30+08:00
+xp-test-mailpit	0.00%	27.6MiB / 31.3GiB	0.09%
+xp-test-redis	1.24%	4.93MiB / 31.3GiB	0.02%
+xp-test-postgres	38.74%	252.5MiB / 31.3GiB	0.79%
+backend-java pid=7248 cpuSeconds=5818.58 workingSetMB=2503.1 privateMB=2592.7 hostCpuLoadPct=16
+=== sample 4 t=120s at 2026-12-08T02:09:00+08:00
+xp-test-mailpit	0.00%	27.71MiB / 31.3GiB	0.09%
+xp-test-redis	1.09%	4.805MiB / 31.3GiB	0.01%
+xp-test-postgres	0.00%	252.1MiB / 31.3GiB	0.79%
+backend-java pid=7248 cpuSeconds=5825.48 workingSetMB=2503.1 privateMB=2592.7 hostCpuLoadPct=6
