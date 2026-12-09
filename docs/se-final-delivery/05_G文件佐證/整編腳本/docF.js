@@ -47,7 +47,11 @@ const DEF09_LEVELS = [50, 100].map((vus) => {
 });
 const DEF09_SLA = DEF09_LEVELS.every(({ after }) => after.total.p95 <= 1000)
   ? '在此次本機之 50、100 VU 兩個級距皆符合 NFR-01'
-  : `此次本機達成 NFR-01 的級距：${DEF09_LEVELS.filter(({ after }) => after.total.p95 <= 1000).map(({ vus }) => `${vus} VU`).join('、') || '無'}`;
+  : `此次本機達成 NFR-01 的級距：${
+      DEF09_LEVELS.filter(({ after }) => after.total.p95 <= 1000)
+        .map(({ vus }) => `${vus} VU`)
+        .join('、') || '無'
+    }`;
 const FRAMES = path.join(SHOT, 'video-frames'); // 影片結尾之結果畫面（以瀏覽器播放影片擷取）
 const VIDEO_DIR = 'docs/quality/test-results/videos';
 // 錄影檔之雲端資料夾（子資料夾與 VIDEO_DIR 相同）；空字串時文中改寫儲存庫之路徑
@@ -209,7 +213,10 @@ for (const m of MODULES) {
       ...c,
       module: m,
       result,
-      reason: rs.filter((x) => rowStatus(x.result) !== '通過').map((x) => x.result).join('；'),
+      reason: rs
+        .filter((x) => rowStatus(x.result) !== '通過')
+        .map((x) => x.result)
+        .join('；'),
       defs: ids(text, /DEF-\d\d/g),
     };
     CASES.push(done);
@@ -240,12 +247,16 @@ const box = (r) =>
   ['成功', '失敗', '不符合規格'].map((k) => `${k === r ? '■' : '□'} ${k}`).join('　');
 // 截圖腳本（e2e/specs/tc-screenshots.e2e.ts）之清單：{ tc, step, file, content }，依個案分組、依步驟與檔名排序
 const STEP_SHOTS = {};
-for (const x of JSON.parse(fs.readFileSync(path.join(RESULT_DIR, 'raw/tc-screenshots.json'), 'utf8'))) {
+for (const x of JSON.parse(
+  fs.readFileSync(path.join(RESULT_DIR, 'raw/tc-screenshots.json'), 'utf8'),
+)) {
   if (!('step' in x) || !fs.existsSync(path.join(REPO, x.file))) continue;
   (STEP_SHOTS[x.tc] = STEP_SHOTS[x.tc] || []).push(x);
 }
 for (const k of Object.keys(STEP_SHOTS))
-  STEP_SHOTS[k].sort((a, b) => a.step - b.step || a.file.localeCompare(b.file, 'en', { numeric: true }));
+  STEP_SHOTS[k].sort(
+    (a, b) => a.step - b.step || a.file.localeCompare(b.file, 'en', { numeric: true }),
+  );
 const MISSING_SHOTS = [];
 const figKey = (s) => s.replace(/[^A-Za-z0-9]/g, '_');
 function caseForm(d, c) {
@@ -284,7 +295,10 @@ function caseForm(d, c) {
   rows.push([H('測試結果', 24)]);
   rows.push([
     C(
-      [`${ok ? '■' : '□'} 成功`, `${ok ? '□' : '■'} ${ok ? '失敗' : c.result}，原因：${ok ? '' : c.reason}`],
+      [
+        `${ok ? '■' : '□'} 成功`,
+        `${ok ? '□' : '■'} ${ok ? '失敗' : c.result}，原因：${ok ? '' : c.reason}`,
+      ],
       24,
     ),
   ]);
@@ -442,8 +456,20 @@ function itForm(d, t) {
     [H('測試編號', 5), C(`${t.id}（${t.name}整合測試）`, 19)],
     [H('測試目標', 5), C(t.goal, 19)],
     [H('說明影片', 5), C('待補充', 19)],
-    [H('測試步驟', 5), C(t.steps.map((s, i) => `${i + 1}. ${s}`), 19)],
-    [H('預期結果', 5), C(t.expect.map((e) => `• ${e}`), 19)],
+    [
+      H('測試步驟', 5),
+      C(
+        t.steps.map((s, i) => `${i + 1}. ${s}`),
+        19,
+      ),
+    ],
+    [
+      H('預期結果', 5),
+      C(
+        t.expect.map((e) => `• ${e}`),
+        19,
+      ),
+    ],
     [H('測試結果', 5), C('待執行', 19)],
   ];
   d.form(rows, { fontSize: 19, together: true });
@@ -496,11 +522,13 @@ const FIXED = {
   'DEF-01': '點名時數改為四捨五入至小數 2 位（`CourseService`、`TutorDutyService`）',
   'DEF-02': '新增資料庫變更集，於全新資料庫建立家長繳費訊息範本（`PARENT_PAYMENT_MESSAGE`）',
   'DEF-03': '`JwtUtils.createToken` 直接以傳入之到期時刻為到期時間，不再加一次現在時間',
-  'DEF-04': '`GlobalExceptionHandler` 處理缺少與型別錯誤之查詢參數，回應 400 與「缺少必要參數」或「參數格式錯誤」',
+  'DEF-04':
+    '`GlobalExceptionHandler` 處理缺少與型別錯誤之查詢參數，回應 400 與「缺少必要參數」或「參數格式錯誤」',
   'DEF-05': '`JwtUtils.createToken` 為每個 Token 加上唯一識別（jti）',
   'DEF-06': '學生查詢將姓名、年級與學校條件送至後端查詢，不再只過濾目前頁面',
   'DEF-07': '學校、科目、年級與分部表單頁之標題改為「主檔維護」',
-  'DEF-08': '`UserService` 新增與修改使用者時立即寫入資料庫，帳號重複時回應「使用者建立失敗：資料完整性衝突。」',
+  'DEF-08':
+    '`UserService` 新增與修改使用者時立即寫入資料庫，帳號重複時回應「使用者建立失敗：資料完整性衝突。」',
   'DEF-09': '繳費單列表以資料庫分頁，僅批次載入本頁所需的學生及品項；性能複測見第 4.5 節',
   'DEF-10': '統計 API 新增待點名課程數與過期未繳繳費單數，分部首頁改以其顯示',
 };
@@ -928,7 +956,13 @@ module.exports = function () {
   );
   const regress = mdTable(RES, '### T-22 回歸測試原則');
   regress.body = regress.body.map((r) =>
-    r[0] === '本次 DEF-01～09' ? ['本次 DEF-01～DEF-10', r[1], '各缺陷之重現測試均於修正後啟用，DEF-09 的補充回歸見第 4.5 節'] : r,
+    r[0] === '本次 DEF-01～09'
+      ? [
+          '本次 DEF-01～DEF-10',
+          r[1],
+          '各缺陷之重現測試均於修正後啟用，DEF-09 的補充回歸見第 4.5 節',
+        ]
+      : r,
   );
   addMd(d, 'regress', '現有之回歸測試', regress, {
     fontSize: 16,
@@ -975,9 +1009,7 @@ module.exports = function () {
   });
 
   d.h2('整合測試');
-  d.p(
-    '各單元組合之整合測試如下。本版之測試個案尚未執行，說明影片待補充，測試結果標示為待執行。',
-  );
+  d.p('各單元組合之整合測試如下。本版之測試個案尚未執行，說明影片待補充，測試結果標示為待執行。');
   for (const t of ITSW) itForm(d, t);
 
   d.h2('自動化測試');
@@ -1191,7 +1223,9 @@ module.exports = function () {
       textLines: scene.scriptLines,
     });
     if (n === 2) {
-      d.note('存取隔離、通知前置條件與姓名查詢列於詳細步驟。家長通知驗證至產生與複製訊息及更新通知狀態。');
+      d.note(
+        '存取隔離、通知前置條件與姓名查詢列於詳細步驟。家長通知驗證至產生與複製訊息及更新通知狀態。',
+      );
     } else if (n === 3) {
       d.note('分部存取例外與自動轉換列於詳細步驟。自動轉換另於本年度尚未轉換之環境執行。');
     }
@@ -1212,7 +1246,9 @@ module.exports = function () {
       { fontSize: 19, split: true },
     );
     if (n === 1) {
-      d.p(`錄影來源為 ${videoAt('ch3-scenarios')}。原 S1-01～S1-03 共用一支登入影片，帳號鎖定沿用原 S1-12 影片。`);
+      d.p(
+        `錄影來源為 ${videoAt('ch3-scenarios')}。原 S1-01～S1-03 共用一支登入影片，帳號鎖定沿用原 S1-12 影片。`,
+      );
     } else if (n === 2) {
       d.p(
         `4 堂續費鏈引用 ${videoAt('ch2-swimlane')} 之 1-1、2-1～2-2、3-1～3-4、4-1～4-3。原情境錄影位於 ${videoAt('ch3-scenarios')}，使用 2 堂的首次繳費單，原 S2-10 為人工新增未繳單。兩批次分別引用。`,
@@ -1668,16 +1704,11 @@ module.exports = function () {
   d.p(
     `{{ref:fig_break_timeline}}呈現 4,000 VU 第 1 次的失效過程。每 10 秒區間的 p50 從第 0 秒的 ${p50at(0)} 秒升至第 60 秒的 ${p50at(60)} 秒及第 120 秒的 ${p50at(120)} 秒。第一筆逾時發生在第 129 秒；第 160 秒區間的 p50 達 60 秒，並出現 ${cell(r1, 160, 'timeout1050')} 筆逾時。第 180 秒起進入收尾階段。三次執行的錯誤分布見{{ref:breaktl}}。`,
   );
-  d.fig(
-    'fig_break_timeline',
-    '4,000 VU 第 1 次的延遲與請求結果',
-    'breakpoint-4000vu-r1.png',
-    {
-      dir: path.join(RESULT_DIR, 'charts'),
-      maxHcm: 10,
-      note: '橫軸以 10 秒區間起點標記。灰色直線標示第 180 秒開始收尾。延遲與請求筆數依各區間收到的結果計算，資料取自 raw/load/sup-4000vu-r1-timeline.json。',
-    },
-  );
+  d.fig('fig_break_timeline', '4,000 VU 第 1 次的延遲與請求結果', 'breakpoint-4000vu-r1.png', {
+    dir: path.join(RESULT_DIR, 'charts'),
+    maxHcm: 10,
+    note: '橫軸以 10 秒區間起點標記。灰色直線標示第 180 秒開始收尾。延遲與請求筆數依各區間收到的結果計算，資料取自 raw/load/sup-4000vu-r1-timeline.json。',
+  });
   d.table(
     'breaktl',
     '4,000 並行之錯誤數（每 10 秒；未列之格皆為 0）',
@@ -1776,11 +1807,23 @@ module.exports = function () {
       { h: '判定', w: 4.8 },
     ],
     [
-      ['100', `p95 ${n0(L(100).p95.median)} 毫秒，錯誤率 0%`, '12/8 最高達標的受測級距，接近 1 秒門檻。'],
+      [
+        '100',
+        `p95 ${n0(L(100).p95.median)} 毫秒，錯誤率 0%`,
+        '12/8 最高達標的受測級距，接近 1 秒門檻。',
+      ],
       ['200', `p95 ${n0(L(200).p95.median)} 毫秒，錯誤率 0%`, '12/8 首次超過 1 秒，請求仍可完成。'],
       ['400', `p95 ${n0(L(400).p95.median)} 毫秒，錯誤率 0%`, '12/8 首次超過 3 秒，呈現嚴重延遲。'],
-      ['3,000', `錯誤率 ${b3.map((r) => pct(r.errorRate)).join('、')}`, '首次觀察到失效的級距，3 次中 1 次超過 5%。'],
-      ['4,000', `錯誤率 ${failureRange}；成功吞吐量約 ${Math.min(...b4.map(successRps)).toFixed(1)}～${Math.max(...b4.map(successRps)).toFixed(1)} RPS`, '三次皆超過 5% 門檻，以逾時為主。'],
+      [
+        '3,000',
+        `錯誤率 ${b3.map((r) => pct(r.errorRate)).join('、')}`,
+        '首次觀察到失效的級距，3 次中 1 次超過 5%。',
+      ],
+      [
+        '4,000',
+        `錯誤率 ${failureRange}；成功吞吐量約 ${Math.min(...b4.map(successRps)).toFixed(1)}～${Math.max(...b4.map(successRps)).toFixed(1)} RPS`,
+        '三次皆超過 5% 門檻，以逾時為主。',
+      ],
     ],
     { fontSize: 17 },
   );
@@ -1821,10 +1864,20 @@ module.exports = function () {
     ],
     DEF09_LEVELS.flatMap(({ vus, before, after }) => [
       [String(vus), '整體 p95（毫秒）', n0(before.total.p95), n0(after.total.p95)],
-      [String(vus), '繳費單列表 p95（毫秒）', n0(before.endpoints.bills.p95), n0(after.endpoints.bills.p95)],
+      [
+        String(vus),
+        '繳費單列表 p95（毫秒）',
+        n0(before.endpoints.bills.p95),
+        n0(after.endpoints.bills.p95),
+      ],
       [String(vus), '整體吞吐量（RPS）', n2(before.total.rps), n2(after.total.rps)],
       [String(vus), '錯誤率', pct(before.total.errorRate), pct(after.total.errorRate)],
-      [String(vus), '記憶體分頁警告（含預熱）', n0(before.hibernatePagingWarnings), n0(after.hibernatePagingWarnings)],
+      [
+        String(vus),
+        '記憶體分頁警告（含預熱）',
+        n0(before.hibernatePagingWarnings),
+        n0(after.hibernatePagingWarnings),
+      ],
     ]),
     { fontSize: 17 },
   );
@@ -1922,7 +1975,15 @@ module.exports = function () {
         '原兩個錄影情境之歷史批次；S2-03 略過，DEF-06 修正後回歸通過。新版三情境未合併重跑（第 3.5 節）',
       ],
       ['整合測試個案（IT-SW）', '—', '7', '—', '—', '—', '待執行（第 2.2 節）'],
-      ['泳道流程錄影', '12/9', '19', '19', '0', '0', '依泳道圖全部活動分段錄影（`videos/ch2-swimlane/`）'],
+      [
+        '泳道流程錄影',
+        '12/9',
+        '19',
+        '19',
+        '0',
+        '0',
+        '依泳道圖全部活動分段錄影（`videos/ch2-swimlane/`）',
+      ],
       ['多使用者同時操作', '12/8', '2', '2', '0', '0', '5 位使用者同時排課與開單（第 2.3.4 節）'],
       [
         '混合負載測試',
@@ -1952,15 +2013,7 @@ module.exports = function () {
         '—',
         'M-02（Q-19）、M-08（DEF-08）、M-09（DEF-07）以修正後之畫面判定',
       ],
-      [
-        '驗收矩陣情境列',
-        '—',
-        '90',
-        '90',
-        '0',
-        '—',
-        '涵蓋 18 個使用案例',
-      ],
+      ['驗收矩陣情境列', '—', '90', '90', '0', '—', '涵蓋 18 個使用案例'],
       [
         '功能測試個案（TC_m.0-n）',
         '—',
@@ -2110,7 +2163,10 @@ module.exports = function () {
     d.field('預期', plain(r[3]));
     d.field('實際', plain(r[4]));
     d.field('重現測試', r[5]);
-    d.field('處理狀態', FIXED[r[0]] ? `已修正：${FIXED[r[0]]}；重現測試已啟用並通過` : '未修正，重現測試標記為略過');
+    d.field(
+      '處理狀態',
+      FIXED[r[0]] ? `已修正：${FIXED[r[0]]}；重現測試已啟用並通過` : '未修正，重現測試標記為略過',
+    );
   }
 
   d.landscape();
