@@ -66,6 +66,10 @@
         </label>
       </div>
 
+      @if (errorMessage) {
+        <div class="schedule-dialog__error" role="alert">{{ errorMessage }}</div>
+      }
+
       <div class="schedule-dialog__footer">
         <button
           type="button"
@@ -218,6 +222,10 @@
         </label>
       </div>
 
+      @if (errorMessage) {
+        <div class="schedule-dialog__error" role="alert">{{ errorMessage }}</div>
+      }
+
       <div class="schedule-dialog__footer">
         @if (mode === 'course-edit') {
           <span
@@ -328,6 +336,10 @@
         </div> -->
       </div>
 
+      @if (errorMessage) {
+        <div class="schedule-dialog__error" role="alert">{{ errorMessage }}</div>
+      }
+
       <div class="schedule-dialog__footer">
         <button
           type="button"
@@ -425,6 +437,10 @@
           <button type="button" class="split-add-button" (click)="addSplitRow()">＋</button>
         </div>
       </div>
+
+      @if (errorMessage) {
+        <div class="schedule-dialog__error" role="alert">{{ errorMessage }}</div>
+      }
 
       <div class="schedule-dialog__footer">
         <button

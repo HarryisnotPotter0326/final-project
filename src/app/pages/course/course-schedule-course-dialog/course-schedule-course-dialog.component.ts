@@ -47,6 +47,8 @@ export class CourseScheduleCourseDialogComponent {
   @Input() subjects: SelectionOptionDto[] = [];
   @Input() teachingMethods: SelectionOptionDto[] = [];
   @Input() attends: CourseAttendDto[] = [];
+  /** 送出失敗時由父元件傳入之錯誤訊息 */
+  @Input() errorMessage = '';
 
   @Output() readonly modeChange = new EventEmitter<ScheduleDialogMode>();
   @Output() readonly draftChange = new EventEmitter<ScheduleDraft>();
