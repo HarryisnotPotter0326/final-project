@@ -52,7 +52,7 @@ d.table('exc', '例外類型與 HTTP 回應對照表', [{ h: '例外', w: 3 }, {
   ['未認證（Spring Security 由 ApiAuthenticationEntryPoint 處理）', '401', '未登入、Access Token 無效或過期；回應 ApiResponse(UNAUTHORIZED) 並附 WWW-Authenticate: Bearer，前端攔截器據此刷新 Token 後重送'],
   ['SecurityException、AccessDeniedException', '403', '無權限、非可管理分部、非總部執行學年轉換或分部通知投遞（SecurityException 訊息含 not authenticated 者回 401）'],
   ['EntityNotFoundException', '404', '學生、課程、繳費單、學費設定不存在；學生未綁定年級'],
-  ['BusinessException', '依 ErrorCode', 'Refresh Token 無效（401）；未通知分部即通知家長或於修改繳費單標記家長已通知（INVALID_PARAMETER，400）'],
+  ['BusinessException', '依 ErrorCode', 'Refresh Token 無效（401）；未通知分部即通知家長或於修改繳費單標記家長已通知（INVALID_PARAMETER，400）；新增助理之帳號已存在（CONFLICT，409）'],
   ['DataIntegrityViolationException', '500', '資料完整性衝突'],
   ['其他例外（含 IllegalStateException）', '500', '未預期之錯誤，例如範本缺少工作表、設定值無效'],
 ], { fontSize: 18 });
