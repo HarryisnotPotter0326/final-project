@@ -39,7 +39,7 @@ class LiquibaseMigrationIT extends AbstractIntegrationIT {
     void NFR13_every_changelog_in_master_is_applied_on_empty_database() throws Exception {
         PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
         Resource[] changelogs = resolver.getResources("classpath:/db/changelogs/*.xml");
-        assertThat(changelogs).as("changelog 檔案數").hasSize(78);
+        assertThat(changelogs).as("changelog 檔案數").hasSize(79);
 
         Pattern changeSet = Pattern.compile("<changeSet\\s[^>]*\\bid=\"([^\"]+)\"");
         int expectedChangeSets = 0;
@@ -55,7 +55,7 @@ class LiquibaseMigrationIT extends AbstractIntegrationIT {
         Integer appliedFiles = jdbc.queryForObject(
             "select count(distinct regexp_replace(filename, '^.*/', '')) from databasechangelog", Integer.class);
         assertThat(applied).as("已套用的 changeSet 數").isEqualTo(expectedChangeSets);
-        assertThat(appliedFiles).as("已套用的 changelog 檔案數").isEqualTo(78);
+        assertThat(appliedFiles).as("已套用的 changelog 檔案數").isEqualTo(79);
         Integer failed = jdbc.queryForObject(
             "select count(*) from databasechangelog where exectype not in ('EXECUTED', 'MARK_RAN')", Integer.class);
         assertThat(failed).isZero();

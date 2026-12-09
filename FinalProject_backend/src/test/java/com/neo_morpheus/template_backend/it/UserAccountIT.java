@@ -127,6 +127,9 @@ class UserAccountIT extends AbstractIntegrationIT {
         assertThat(branch.get("/api/bills?page=0&size=10").status()).isEqualTo(200);
         assertThat(branch.get("/api/users?page=0&size=10").status()).isEqualTo(403);
         assertThat(branch.delete("/api/depts/" + dept).status()).isEqualTo(403);
+        // 分部不能列出或讀取分部清單（BR-12：只能存取可管理分部範圍內之資料；分部頁面不需要分部清單）
+        assertThat(branch.get("/api/depts?page=0&size=10").status()).isEqualTo(403);
+        assertThat(branch.get("/api/depts/selections").status()).isEqualTo(403);
         assertThat(branch.get("/api/semester-transfer").status()).isEqualTo(403);
     }
 

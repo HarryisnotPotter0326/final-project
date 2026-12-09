@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <!--
+        內建「分部行政人員」不應讀取分部清單：
+        - DEPT:READ 使分部帳號可以 GET /api/depts、/api/depts/selections 列出所有分部，違反 BR-12
+          （只能存取可管理分部範圍內之資料）。
+        - 分部可用之頁面都不需要分部清單（前端只有總部專屬之助理表單呼叫分部 API）。
+        另立 changeSet 移除，不修改已執行之 20261210-0000-00-seed-branch-staff-role。
+    -->
+    <changeSet id="20261210-0100-00-revoke-branch-staff-dept-read" author="claude">
+        <sql>
+            delete from group_permission
+            where group_id = 'da3500e5-38fa-4c40-b449-e0a6ec008f34'
+              and perm_id in (select id from permission where code = 'DEPT:READ')
+        </sql>
+        <rollback>
+            <sql>
+                insert into group_permission (group_id, perm_id)
+                select 'da3500e5-38fa-4c40-b449-e0a6ec008f34', id from permission where code = 'DEPT:READ'
+            </sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
