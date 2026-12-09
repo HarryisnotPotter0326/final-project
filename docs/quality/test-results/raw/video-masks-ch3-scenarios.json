@@ -1,0 +1,59 @@
+[
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-11.webm",
+    "form": 1,
+    "window": [
+      5.5,
+      11.3
+    ],
+    "field": {
+      "x": 1133,
+      "y": 311,
+      "w": 259,
+      "h": 43
+    },
+    "seconds": 29.4,
+    "formFrames": 36,
+    "masked": 36,
+    "leaks": [],
+    "ok": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-11.webm",
+    "form": 2,
+    "window": [
+      12.1,
+      17.8
+    ],
+    "field": {
+      "x": 1133,
+      "y": 311,
+      "w": 259,
+      "h": 43
+    },
+    "seconds": 29.4,
+    "formFrames": 36,
+    "masked": 36,
+    "leaks": [],
+    "ok": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-11.webm",
+    "form": 3,
+    "window": [
+      18.6,
+      24.4
+    ],
+    "field": {
+      "x": 1133,
+      "y": 311,
+      "w": 259,
+      "h": 43
+    },
+    "seconds": 29.4,
+    "formFrames": 37,
+    "masked": 37,
+    "leaks": [],
+    "ok": true
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "vus": 1500,
+  "duration": "3m",
+  "total": {
+    "requests": 15981,
+    "rps": 78.24,
+    "errorRate": 0.025,
+    "p50": 17555.4,
+    "p95": 24809.5,
+    "p99": 25690
+  },
+  "endpoints": {
+    "students": {
+      "requests": 4840,
+      "rps": 23.7,
+      "errorRate": 0.0246,
+      "p50": 17430,
+      "p95": 24731.5,
+      "p99": 25659.2
+    },
+    "bills": {
+      "requests": 4744,
+      "rps": 23.23,
+      "errorRate": 0.0306,
+      "p50": 17674.2,
+      "p95": 24989.6,
+      "p99": 25965.8
+    },
+    "schedule": {
+      "requests": 3252,
+      "rps": 15.92,
+      "errorRate": 0.0218,
+      "p50": 17521.7,
+      "p95": 24661.9,
+      "p99": 25549
+    },
+    "create_bill": {
+      "requests": 3140,
+      "rps": 15.37,
+      "errorRate": 0.0207,
+      "p50": 17555.4,
+      "p95": 24712,
+      "p99": 25560.9
+    }
+  },
+  "outcomes": {
+    "outcome_2xx": 15576,
+    "outcome_4xx": 0,
+    "outcome_5xx": 0,
+    "outcome_timeout_1050": 0,
+    "outcome_dial_121x": 400,
+    "outcome_reset_1220": 0,
+    "outcome_other_network": 0
+  }
+}

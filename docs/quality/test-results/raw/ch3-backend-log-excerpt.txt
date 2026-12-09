@@ -1,0 +1,25 @@
+# app_sup_ch3 後端日誌摘錄：只保留時間、logger、訊息，以及請求的 path/method/status/clientIp（不含 Token、帳號、userId、traceId）
+
+[啟動] The following 1 profile is active: "default"
+[啟動] jdbc:postgresql://127.0.0.1:15432/app_sup_ch3
+
+2026-12-09T03:36:12.490 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:36:21.146 path=/api/auth/login method=POST status= clientIp=127.0.0.1
+2026-12-09T03:36:21.149 path=/api/auth/login method=POST status=401 clientIp=127.0.0.1
+2026-12-09T03:36:26.667 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:36:34.432 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:37:47.179 GlobalExceptionHandler [IllegalArgument] path=/api/grades, msg=升級排序 8744 已被其他年級使用，請輸入其他數字。
+2026-12-09T03:38:38.297 GlobalExceptionHandler [ValidationError] path=/api/hourly-wages/calculate, detail=formal: formal 只能是 儲備 或 正式
+2026-12-09T03:39:38.879 GlobalExceptionHandler [BusinessException] path=/api/auth/refresh, code=401001, msg=Refresh token not found.
+2026-12-09T03:39:39.142 GlobalExceptionHandler [BusinessException] path=/api/auth/refresh, code=401001, msg=Refresh token not found.
+2026-12-09T03:41:11.173 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:41:18.968 GlobalExceptionHandler [IllegalArgument] path=/api/course, msg=已付款課程額度不足：可排 1.50 小時，需 2.00 小時。
+2026-12-09T03:42:15.969 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:43:32.196 GlobalExceptionHandler [SecurityException] path=/api/users, msg=您沒有此功能的權限: USER:READ
+2026-12-09T03:43:36.366 GlobalExceptionHandler [SecurityException] path=/api/depts, msg=您沒有此功能的權限: DEPT:READ
+2026-12-09T03:43:36.372 GlobalExceptionHandler [SecurityException] path=/api/depts, msg=您沒有此功能的權限: DEPT:READ
+2026-12-09T03:43:51.660 GlobalExceptionHandler [SecurityException] path=/api/students/2140604b-013f-4bec-8355-20739edc82d4, msg=無權限存取此學生資料。id=2140604b-013f-4bec-8355-20739edc82d4
+2026-12-09T03:43:52.015 GlobalExceptionHandler [SecurityException] path=/api/students/2140604b-013f-4bec-8355-20739edc82d4, msg=無權限存取此學生資料。id=2140604b-013f-4bec-8355-20739edc82d4
+2026-12-09T03:44:51.328 GlobalExceptionHandler [IllegalArgument] path=/api/semester-transfer/trigger, msg=本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL
+
+登入請求總數：49；其中 clientIp=127.0.0.1：49

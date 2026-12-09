@@ -1,0 +1,209 @@
+[
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-1-分部與學費.webm",
+    "seconds": 26.8,
+    "title": "0-1　總部　登入 → 維護分部與學費設定（UC-06、UC-09）",
+    "role": "總部",
+    "result": "通過",
+    "deptAId": "b5119f29-7dd9-43f1-9fc7-23cbba0c3c4b",
+    "versionId": "8079b8af-a096-47bb-8e8b-0d23964f7d58",
+    "effectiveDate": "2026-12-09",
+    "unitBefore": 4700,
+    "unit": 2600
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-2-助理帳號.webm",
+    "seconds": 16.8,
+    "title": "0-2　總部　建立分部 A 的助理帳號（UC-07）",
+    "role": "總部",
+    "result": "通過",
+    "account": "e2e-branch-a-d36019",
+    "masks": [
+      {
+        "field": {
+          "x": 1133,
+          "y": 311,
+          "w": 259,
+          "h": 43
+        },
+        "title": {
+          "x": 308,
+          "y": 168,
+          "w": 158,
+          "h": 23
+        },
+        "from": 5.6,
+        "to": 11.5
+      }
+    ],
+    "createdRole": "E2E-分部行政人員-96df10"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-3-加薪規則.webm",
+    "seconds": 16.5,
+    "title": "0-3　總部　設定加薪規則（UC-11）",
+    "role": "總部",
+    "result": "通過",
+    "raiseAmount": 123
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-4-分部登入首頁.webm",
+    "seconds": 16.1,
+    "title": "0-4　分部 A　登入並查看首頁統計（UC-06、UC-18）",
+    "role": "分部 A",
+    "result": "通過",
+    "monthlyUnpaidBillCount": 0,
+    "deptName": "E2E-分部A-d36019",
+    "routeAccessRule": null,
+    "visibleMenus": [
+      "home"
+    ]
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-5-學校科目年級.webm",
+    "seconds": 24.1,
+    "title": "0-5　分部 A　維護學校、科目與年級（UC-08）",
+    "role": "分部 A",
+    "result": "通過",
+    "gradeOrder": 1293
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-1-1-學生與老師.webm",
+    "seconds": 26.8,
+    "title": "1-1　分部 A　建立學生與老師資料（UC-12、UC-10）",
+    "role": "分部 A",
+    "result": "通過",
+    "studentId": "95b0c873-7803-43a6-9d59-7bfe45000f0e",
+    "teacherId": "387e4c42-7f8a-44cd-a916-83e659a64d9f",
+    "studentVersionId": "8079b8af-a096-47bb-8e8b-0d23964f7d58"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-1-2-課表模板.webm",
+    "seconds": 22.6,
+    "title": "1-2　分部 A　建立課表模板並安排課程（UC-14）",
+    "role": "分部 A",
+    "result": "通過",
+    "templateId": "a84bb982-74ee-4a2b-90aa-c03c0471571f",
+    "week": 3,
+    "periods": [
+      "15:10",
+      "18:30"
+    ],
+    "curriculumCount": 2
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-2-1-開單試算.webm",
+    "seconds": 20.5,
+    "title": "2-1　分部 A　開立繳費單（UC-01）",
+    "role": "分部 A",
+    "result": "通過",
+    "billId": "1927e05d-8eef-46e2-87ed-afae64e08913",
+    "months": 1,
+    "rate": 1,
+    "tuition": 2600,
+    "supplement": 200,
+    "unit": 2600
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-2-2-列印收據.webm",
+    "seconds": 18.4,
+    "title": "2-2　分部 A　收款後列印收據（UC-02）",
+    "role": "分部 A",
+    "result": "通過",
+    "download": "收據-測試-泳道學生d36019-20261216-0329.xlsx",
+    "remaining": 6
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-3-1-排課額度.webm",
+    "seconds": 27.2,
+    "title": "3-1　分部 A　新增課程與可排時數檢查（UC-03）",
+    "role": "分部 A",
+    "result": "通過",
+    "rejectedStatus": 400,
+    "rejectedMessage": "已付款課程額度不足：可排 4.50 小時，需 5.00 小時。"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-3-2-模板產生課程.webm",
+    "seconds": 16.4,
+    "title": "3-2　分部 A　由課表模板安排課程（UC-14）",
+    "role": "分部 A",
+    "result": "通過",
+    "status": "COMPLETED",
+    "generated": 2
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-3-3-學生課表.webm",
+    "seconds": 16.2,
+    "title": "3-3　分部 A　於學生課表確認課程（UC-13）",
+    "role": "分部 A",
+    "result": "通過",
+    "backendCourses": [
+      "08:00-09:30",
+      "15:10-16:40",
+      "18:30-20:00"
+    ]
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-3-4-點名扣時數.webm",
+    "seconds": 25.8,
+    "title": "3-4　分部 A　上課後點名（UC-04）",
+    "role": "分部 A",
+    "result": "通過",
+    "remaining": 1.5,
+    "purchased": 6
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-4-1-自動續費單.webm",
+    "seconds": 21.7,
+    "title": "4-1　系統排程　找出剩餘時數 ≤ 已購 25% 的學生 → 自動開立續費繳費單（FR-7.3）",
+    "role": "系統排程（以分部 A 畫面觀察）",
+    "result": "通過",
+    "autoAddBillBefore": "false",
+    "autoAddBillAfter": "true",
+    "waitedSeconds": 11,
+    "autoBillId": "ddc579aa-9aaa-4d4e-a15f-5c7f9bd4c537"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-4-2-總部通知分部.webm",
+    "seconds": 17.4,
+    "title": "4-2　總部　查詢未繳費的繳費單 → 通知分部繳費（UC-15、UC-16）",
+    "role": "總部",
+    "result": "通過",
+    "branchNotified": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-4-3-分部通知家長.webm",
+    "seconds": 18.5,
+    "title": "4-3　分部 A　查看分部繳費通知 → 通知家長並標記已通知（UC-17、UC-15）",
+    "role": "分部 A",
+    "result": "通過",
+    "parentNotified": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-5-1-自動學年轉換.webm",
+    "seconds": 96.8,
+    "title": "5-1　總部　設定學年轉換 → 系統排程在設定時間自動執行（UC-05、FR-7.4）",
+    "role": "總部",
+    "result": "通過",
+    "autoTriggerValue": "12-09T03:34",
+    "waitedSeconds": 78,
+    "transferred": 3
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-5-2-學生升級.webm",
+    "seconds": 16.2,
+    "title": "5-2　分部 A　確認學生升級至下一年級（UC-05）",
+    "role": "分部 A",
+    "result": "通過",
+    "grade": "國二"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-5-3-再次執行被拒.webm",
+    "seconds": 16.3,
+    "title": "5-3　總部　同一年度再執行一次學年轉換（UC-05、每年度只能成功一次）",
+    "role": "總部",
+    "result": "通過",
+    "status": 400,
+    "message": "本年度已執行過學生升級轉換。year=2026, triggerType=AUTOMATIC"
+  }
+]

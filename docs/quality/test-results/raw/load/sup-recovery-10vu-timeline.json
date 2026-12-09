@@ -1,0 +1,122 @@
+{
+  "source": "sup-recovery-10vu.csv.gz",
+  "bucketSeconds": 10,
+  "maxVus": 10,
+  "requests": 1115,
+  "errors": 0,
+  "errorRate": 0,
+  "byClass": {
+    "ok": 1115
+  },
+  "serverSideErrors": 0,
+  "clientSideErrors": 0,
+  "otherErrors": 0,
+  "firstError": null,
+  "topErrorMessages": [],
+  "timeline": [
+    {
+      "t": 0,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 39.9,
+      "p95": 402.3
+    },
+    {
+      "t": 10,
+      "vus": 10,
+      "requests": 91,
+      "ok": 91,
+      "p50": 33.3,
+      "p95": 248.3
+    },
+    {
+      "t": 20,
+      "vus": 10,
+      "requests": 91,
+      "ok": 91,
+      "p50": 39.4,
+      "p95": 250.8
+    },
+    {
+      "t": 30,
+      "vus": 10,
+      "requests": 94,
+      "ok": 94,
+      "p50": 25.2,
+      "p95": 231.1
+    },
+    {
+      "t": 40,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 28.2,
+      "p95": 251.6
+    },
+    {
+      "t": 50,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 27.6,
+      "p95": 247.6
+    },
+    {
+      "t": 60,
+      "vus": 10,
+      "requests": 91,
+      "ok": 91,
+      "p50": 36.1,
+      "p95": 248.3
+    },
+    {
+      "t": 70,
+      "vus": 10,
+      "requests": 92,
+      "ok": 92,
+      "p50": 40.7,
+      "p95": 196.7
+    },
+    {
+      "t": 80,
+      "vus": 10,
+      "requests": 94,
+      "ok": 94,
+      "p50": 30,
+      "p95": 190.5
+    },
+    {
+      "t": 90,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 31.6,
+      "p95": 189.4
+    },
+    {
+      "t": 100,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 42.1,
+      "p95": 194.8
+    },
+    {
+      "t": 110,
+      "vus": 10,
+      "requests": 93,
+      "ok": 93,
+      "p50": 38.1,
+      "p95": 200.3
+    },
+    {
+      "t": 120,
+      "vus": 10,
+      "requests": 4,
+      "ok": 4,
+      "p50": 15.3,
+      "p95": 191
+    }
+  ]
+}

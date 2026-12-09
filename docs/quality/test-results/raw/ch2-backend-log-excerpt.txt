@@ -1,0 +1,27 @@
+# app_sup_ch2 後端日誌摘錄：只保留時間、logger、訊息，以及請求的 path/method/status/clientIp（不含 Token、帳號、userId、traceId）
+
+[啟動] The following 1 profile is active: "default"
+[啟動] jdbc:postgresql://127.0.0.1:15432/app_sup_ch2
+
+2026-12-09T03:27:07.145 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:27:11.072 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:27:37.949 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:27:44.959 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:27:45.118 path=/api/auth/login method=POST status=200 clientIp=127.0.0.1
+2026-12-09T03:28:00.019 BillAutoAddScheduler Auto bill creation finished. enabled=false, created=0, skipped=0
+2026-12-09T03:29:00.020 BillAutoAddScheduler Auto bill creation finished. enabled=false, created=0, skipped=0
+2026-12-09T03:30:00.017 BillAutoAddScheduler Auto bill creation finished. enabled=false, created=0, skipped=0
+2026-12-09T03:30:28.570 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:30:39.069 GlobalExceptionHandler [IllegalArgument] path=/api/course, msg=已付款課程額度不足：可排 4.50 小時，需 5.00 小時。
+2026-12-09T03:31:00.006 BillAutoAddScheduler Auto bill creation finished. enabled=false, created=0, skipped=0
+2026-12-09T03:31:22.841 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:31:28.325 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:31:33.765 GlobalExceptionHandler [SecurityException] path=/api/course/tutor, msg=您沒有此功能的權限: COURSE_TUTOR:READ
+2026-12-09T03:32:00.063 BillAutoAddScheduler Auto bill creation finished. enabled=true, created=1, skipped=0
+2026-12-09T03:33:00.013 BillAutoAddScheduler Auto bill creation finished. enabled=true, created=0, skipped=1
+2026-12-09T03:34:00.008 BillAutoAddScheduler Auto bill creation finished. enabled=true, created=0, skipped=1
+2026-12-09T03:34:00.029 SemesterTransferScheduler Semester transfer triggered automatically. year=2026, count=3
+2026-12-09T03:34:41.339 GlobalExceptionHandler [IllegalArgument] path=/api/semester-transfer/trigger, msg=本年度已執行過學生升級轉換。year=2026, triggerType=AUTOMATIC
+2026-12-09T03:35:00.009 BillAutoAddScheduler Auto bill creation finished. enabled=true, created=0, skipped=1
+
+登入請求總數：22；其中 clientIp=127.0.0.1：22

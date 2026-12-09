@@ -1,0 +1,73 @@
+# sup-3000vu-r3：VUS=3000 DURATION=3m。每 30 秒記錄 docker stats（xp-test 容器；CPU% 以 Docker VM 的 8 核計，最高 800%）、主機上後端 java（PID 8164）與 k6 行程的累計 CPU 秒數與記憶體、主機 CPU 與可用記憶體、TCP 連線狀態、Actuator 指標
+=== sample 0 t=0s at 2026-12-09T01:49:35+08:00
+xp-test-mailpit	0.00%	27.41MiB / 31.3GiB	0.09%
+xp-test-redis	7.33%	5.496MiB / 31.3GiB	0.02%
+xp-test-postgres	201.63%	245.9MiB / 31.3GiB	0.77%
+backend-java pid=8164 cpuSeconds=3858.11 workingSetMB=2772.3 privateMB=2880.7
+k6 pid=25096 cpuSeconds=3.72 workingSetMB=859.1 privateMB=890.2
+host cpuLoadPct=97 freeMemMB=35516
+tcp clientEstablished=3001 serverEstablished=3001 timeWait=59 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=190 hikariMax=10 hikariTimeouts=0 threadsLive=238 heapUsedMB=1006.724 heapMaxMB=16368 processCpu=0.143
+=== sample 1 t=30s at 2026-12-09T01:50:05+08:00
+xp-test-mailpit	0.00%	27.45MiB / 31.3GiB	0.09%
+xp-test-redis	7.71%	5.215MiB / 31.3GiB	0.02%
+xp-test-postgres	310.84%	264.8MiB / 31.3GiB	0.83%
+backend-java pid=8164 cpuSeconds=3922.42 workingSetMB=2772.3 privateMB=2880.7
+k6 pid=25096 cpuSeconds=5.67 workingSetMB=948.8 privateMB=984.0
+host cpuLoadPct=94 freeMemMB=35438
+tcp clientEstablished=3001 serverEstablished=3001 timeWait=59 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=190 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=1396.463 heapMaxMB=16368 processCpu=0.266
+=== sample 2 t=60s at 2026-12-09T01:50:35+08:00
+xp-test-mailpit	0.00%	27.6MiB / 31.3GiB	0.09%
+xp-test-redis	6.41%	5MiB / 31.3GiB	0.02%
+xp-test-postgres	308.93%	267.8MiB / 31.3GiB	0.84%
+backend-java pid=8164 cpuSeconds=3984.95 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 cpuSeconds=7.48 workingSetMB=1038.7 privateMB=1077.5
+host cpuLoadPct=91 freeMemMB=35341
+tcp clientEstablished=3001 serverEstablished=3001 timeWait=59 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=189 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=887.974 heapMaxMB=16368 processCpu=0.26
+=== sample 3 t=90s at 2026-12-09T01:51:05+08:00
+xp-test-mailpit	0.00%	27.7MiB / 31.3GiB	0.09%
+xp-test-redis	6.19%	4.68MiB / 31.3GiB	0.01%
+xp-test-postgres	346.44%	270.5MiB / 31.3GiB	0.84%
+backend-java pid=8164 cpuSeconds=4045.48 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 cpuSeconds=9.25 workingSetMB=1087.6 privateMB=1127.8
+host cpuLoadPct=96 freeMemMB=35279
+tcp clientEstablished=3001 serverEstablished=3001 timeWait=61 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=188 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=1209.429 heapMaxMB=16368 processCpu=0.259
+=== sample 4 t=120s at 2026-12-09T01:51:35+08:00
+xp-test-mailpit	0.00%	27.89MiB / 31.3GiB	0.09%
+xp-test-redis	7.56%	5MiB / 31.3GiB	0.02%
+xp-test-postgres	321.49%	277.9MiB / 31.3GiB	0.87%
+backend-java pid=8164 cpuSeconds=4109.20 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 cpuSeconds=10.48 workingSetMB=1088.9 privateMB=1128.6
+host cpuLoadPct=97 freeMemMB=35286
+tcp clientEstablished=3000 serverEstablished=3000 timeWait=40 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=188 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=737.709 heapMaxMB=16368 processCpu=0.267
+=== sample 5 t=150s at 2026-12-09T01:52:05+08:00
+xp-test-mailpit	0.00%	27.68MiB / 31.3GiB	0.09%
+xp-test-redis	6.26%	5.078MiB / 31.3GiB	0.02%
+xp-test-postgres	351.67%	279.1MiB / 31.3GiB	0.87%
+backend-java pid=8164 cpuSeconds=4169.47 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 cpuSeconds=11.22 workingSetMB=1090.9 privateMB=1128.6
+host cpuLoadPct=99 freeMemMB=35188
+tcp clientEstablished=3000 serverEstablished=3000 timeWait=40 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=188 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=1120.642 heapMaxMB=16368 processCpu=0.248
+=== sample 6 t=180s at 2026-12-09T01:52:35+08:00
+xp-test-mailpit	0.00%	27.2MiB / 31.3GiB	0.08%
+xp-test-redis	6.73%	4.871MiB / 31.3GiB	0.02%
+xp-test-postgres	387.56%	288.9MiB / 31.3GiB	0.90%
+backend-java pid=8164 cpuSeconds=4230.22 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 cpuSeconds=12.06 workingSetMB=1093.4 privateMB=1128.8
+host cpuLoadPct=99 freeMemMB=35205
+tcp clientEstablished=3000 serverEstablished=3000 timeWait=41 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=190 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=649.841 heapMaxMB=16368 processCpu=0.252
+=== sample 7 t=210s at 2026-12-09T01:53:05+08:00
+xp-test-mailpit	0.00%	27.87MiB / 31.3GiB	0.09%
+xp-test-redis	5.10%	5.039MiB / 31.3GiB	0.02%
+xp-test-postgres	339.34%	276.2MiB / 31.3GiB	0.86%
+backend-java pid=8164 cpuSeconds=4293.09 workingSetMB=2772.4 privateMB=2880.7
+k6 pid=25096 gone
+host cpuLoadPct=94 freeMemMB=36364
+tcp clientEstablished=0 serverEstablished=0 timeWait=31 synSent=0
+actuator requestsActive=200 hikariActive=10 hikariPending=190 hikariMax=10 hikariTimeouts=0 threadsLive=237 heapUsedMB=335.418 heapMaxMB=16368 processCpu=0.264

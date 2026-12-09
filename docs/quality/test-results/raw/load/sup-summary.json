@@ -1,0 +1,825 @@
+{
+  "generatedFrom": "sup-runs.jsonl",
+  "cores": 8,
+  "rows": [
+    {
+      "tag": "1000vu-r1",
+      "vus": 1000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:30:46+08:00",
+      "endedAt": "2026-12-09T01:34:03+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 14345,
+      "rps": 72.85,
+      "errorRate": 0,
+      "p50": 12728.3,
+      "p95": 16989.3,
+      "p99": 18141.4,
+      "outcomes": {
+        "outcome_2xx": 14340,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 14340
+      },
+      "serverSide": 0,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": null,
+      "lastErrorBucket": null,
+      "topErrorMessages": [],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 0,
+      "billsAfter": 3855,
+      "timeWait": {
+        "atStart": 256,
+        "beforeK6": 257,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0.8,
+        "cpuAvgPct": 0.6,
+        "workingSetPeakMB": 432,
+        "privatePeakMB": 459.9
+      },
+      "backend": {
+        "cpuPeakPct": 26.4,
+        "workingSetPeakMB": 2767.8
+      },
+      "host": {
+        "cpuLoadPeakPct": 99,
+        "freeMemMinMB": 36710
+      },
+      "postgresCpuPeakPct": 371.35,
+      "tcp": {
+        "clientEstablishedPeak": 1001,
+        "timeWaitPeak": 265,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1341.8,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.264
+      },
+      "samples": 7
+    },
+    {
+      "tag": "1500vu-r1",
+      "vus": 1500,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:34:07+08:00",
+      "endedAt": "2026-12-09T01:37:37+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 15139,
+      "rps": 72.64,
+      "errorRate": 0,
+      "p50": 17578.4,
+      "p95": 28057.4,
+      "p99": 29281.3,
+      "outcomes": {
+        "outcome_2xx": 15134,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 15134
+      },
+      "serverSide": 0,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": null,
+      "lastErrorBucket": null,
+      "topErrorMessages": [],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 0,
+      "billsAfter": 4047,
+      "timeWait": {
+        "atStart": 40,
+        "beforeK6": 50,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 1,
+        "cpuAvgPct": 0.6,
+        "workingSetPeakMB": 623.1,
+        "privatePeakMB": 653.8
+      },
+      "backend": {
+        "cpuPeakPct": 27.4,
+        "workingSetPeakMB": 2769.8
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 36174
+      },
+      "postgresCpuPeakPct": 375.33,
+      "tcp": {
+        "clientEstablishedPeak": 1501,
+        "timeWaitPeak": 64,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1464.2,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.269
+      },
+      "samples": 7
+    },
+    {
+      "tag": "2000vu-r1",
+      "vus": 2000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:37:41+08:00",
+      "endedAt": "2026-12-09T01:41:16+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 14951,
+      "rps": 71.13,
+      "errorRate": 0,
+      "p50": 24547.7,
+      "p95": 36512.4,
+      "p99": 38508.2,
+      "outcomes": {
+        "outcome_2xx": 14946,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 14946
+      },
+      "serverSide": 0,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": null,
+      "lastErrorBucket": null,
+      "topErrorMessages": [],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 1,
+      "billsAfter": 4041,
+      "timeWait": {
+        "atStart": 39,
+        "beforeK6": 42,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0.8,
+        "cpuAvgPct": 0.6,
+        "workingSetPeakMB": 814.5,
+        "privatePeakMB": 849.6
+      },
+      "backend": {
+        "cpuPeakPct": 27.4,
+        "workingSetPeakMB": 2771.1
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 35737
+      },
+      "postgresCpuPeakPct": 363.87,
+      "tcp": {
+        "clientEstablishedPeak": 2001,
+        "timeWaitPeak": 63,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 237,
+        "heapUsedPeakMB": 1323.2,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.269
+      },
+      "samples": 8
+    },
+    {
+      "tag": "3000vu-r1",
+      "vus": 3000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:41:27+08:00",
+      "endedAt": "2026-12-09T01:45:02+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 16623,
+      "rps": 79.07,
+      "errorRate": 0.0919,
+      "p50": 34596.2,
+      "p95": 52125.4,
+      "p99": 53450.4,
+      "outcomes": {
+        "outcome_2xx": 15091,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 1527,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 15091,
+        "refused": 1527
+      },
+      "serverSide": 1527,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": {
+        "second": 0,
+        "class": "refused",
+        "status": 0,
+        "errorCode": 1212
+      },
+      "lastErrorBucket": 0,
+      "topErrorMessages": [
+        {
+          "class": "refused",
+          "errorCode": "1212",
+          "message": "dial: connection refused",
+          "count": 1527
+        }
+      ],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 20,
+      "billsAfter": 4371,
+      "timeWait": {
+        "atStart": 38,
+        "beforeK6": 57,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 1.2,
+        "cpuAvgPct": 0.8,
+        "workingSetPeakMB": 1157.9,
+        "privatePeakMB": 1210.8
+      },
+      "backend": {
+        "cpuPeakPct": 26.4,
+        "workingSetPeakMB": 2771.9
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 35483
+      },
+      "postgresCpuPeakPct": 384.15,
+      "tcp": {
+        "clientEstablishedPeak": 3001,
+        "timeWaitPeak": 70,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1026.4,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.265
+      },
+      "samples": 8
+    },
+    {
+      "tag": "3000vu-r2",
+      "vus": 3000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:45:32+08:00",
+      "endedAt": "2026-12-09T01:49:06+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 15323,
+      "rps": 72.92,
+      "errorRate": 0,
+      "p50": 36253.7,
+      "p95": 53092.6,
+      "p99": 54692.9,
+      "outcomes": {
+        "outcome_2xx": 15318,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 15318
+      },
+      "serverSide": 0,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": null,
+      "lastErrorBucket": null,
+      "topErrorMessages": [],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 19,
+      "billsAfter": 4244,
+      "timeWait": {
+        "atStart": 42,
+        "beforeK6": 60,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 1.3,
+        "cpuAvgPct": 0.8,
+        "workingSetPeakMB": 1120.8,
+        "privatePeakMB": 1161.1
+      },
+      "backend": {
+        "cpuPeakPct": 27.3,
+        "workingSetPeakMB": 2772.2
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 35201
+      },
+      "postgresCpuPeakPct": 339.32,
+      "tcp": {
+        "clientEstablishedPeak": 3001,
+        "timeWaitPeak": 62,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1215.1,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.275
+      },
+      "samples": 8
+    },
+    {
+      "tag": "3000vu-r3",
+      "vus": 3000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:49:35+08:00",
+      "endedAt": "2026-12-09T01:53:09+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 15063,
+      "rps": 71.62,
+      "errorRate": 0.0001,
+      "p50": 35886.9,
+      "p95": 56387.5,
+      "p99": 57649.2,
+      "outcomes": {
+        "outcome_2xx": 15057,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 1,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 15057,
+        "timeout1050": 1
+      },
+      "serverSide": 1,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": {
+        "second": 186,
+        "class": "timeout1050",
+        "status": 0,
+        "errorCode": 1050
+      },
+      "lastErrorBucket": 180,
+      "topErrorMessages": [
+        {
+          "class": "timeout1050",
+          "errorCode": "1050",
+          "message": "request timeout",
+          "count": 1
+        }
+      ],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 20,
+      "billsAfter": 4238,
+      "timeWait": {
+        "atStart": 38,
+        "beforeK6": 57,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0.8,
+        "cpuAvgPct": 0.6,
+        "workingSetPeakMB": 1093.4,
+        "privatePeakMB": 1128.8
+      },
+      "backend": {
+        "cpuPeakPct": 26.8,
+        "workingSetPeakMB": 2772.4
+      },
+      "host": {
+        "cpuLoadPeakPct": 99,
+        "freeMemMinMB": 35188
+      },
+      "postgresCpuPeakPct": 387.56,
+      "tcp": {
+        "clientEstablishedPeak": 3001,
+        "timeWaitPeak": 61,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1396.5,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.267
+      },
+      "samples": 8
+    },
+    {
+      "tag": "4000vu-r1",
+      "vus": 4000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T01:53:38+08:00",
+      "endedAt": "2026-12-09T01:57:12+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 15844,
+      "rps": 75.35,
+      "errorRate": 0.2091,
+      "p50": 49194.2,
+      "p95": 60000.7,
+      "p99": 60002.2,
+      "outcomes": {
+        "outcome_2xx": 12526,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 3313,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 12526,
+        "timeout1050": 3313
+      },
+      "serverSide": 3313,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": {
+        "second": 129,
+        "class": "timeout1050",
+        "status": 0,
+        "errorCode": 1050
+      },
+      "lastErrorBucket": 210,
+      "topErrorMessages": [
+        {
+          "class": "timeout1050",
+          "errorCode": "1050",
+          "message": "request timeout",
+          "count": 3313
+        }
+      ],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 0,
+      "apiDocsOkAfterSec": 43,
+      "billsAfter": 4519,
+      "timeWait": {
+        "atStart": 40,
+        "beforeK6": 58,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0.9,
+        "cpuAvgPct": 0.6,
+        "workingSetPeakMB": 1403.4,
+        "privatePeakMB": 1448.4
+      },
+      "backend": {
+        "cpuPeakPct": 27.4,
+        "workingSetPeakMB": 2772.7
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 34816
+      },
+      "postgresCpuPeakPct": 381.21,
+      "tcp": {
+        "clientEstablishedPeak": 4001,
+        "timeWaitPeak": 62,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 238,
+        "heapUsedPeakMB": 1467.2,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.267
+      },
+      "samples": 8
+    },
+    {
+      "tag": "recovery-10vu",
+      "vus": 10,
+      "duration": "2m",
+      "startedAt": "2026-12-09T01:57:58+08:00",
+      "endedAt": "2026-12-09T02:00:02+08:00",
+      "restoreAttempts": null,
+      "k6Exit": 0,
+      "requests": 1120,
+      "rps": 9.26,
+      "errorRate": 0,
+      "p50": 32.9,
+      "p95": 241.5,
+      "p99": 282.5,
+      "outcomes": {
+        "outcome_2xx": 1115,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 0,
+        "outcome_dial_121x": 0,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "ok": 1115
+      },
+      "serverSide": 0,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": null,
+      "lastErrorBucket": null,
+      "topErrorMessages": [],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 200,
+      "apiDocsOkAfterSec": 0,
+      "billsAfter": 4773,
+      "timeWait": {
+        "atStart": 31,
+        "beforeK6": 32,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0.2,
+        "cpuAvgPct": 0.2,
+        "workingSetPeakMB": 38,
+        "privatePeakMB": 65.9
+      },
+      "backend": {
+        "cpuPeakPct": 4.6,
+        "workingSetPeakMB": 2772.8
+      },
+      "host": {
+        "cpuLoadPeakPct": 34,
+        "freeMemMinMB": 36311
+      },
+      "postgresCpuPeakPct": 26.14,
+      "tcp": {
+        "clientEstablishedPeak": 11,
+        "timeWaitPeak": 41,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 1,
+        "hikariActivePeak": 1,
+        "hikariPendingPeak": 0,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 237,
+        "heapUsedPeakMB": 1633.7,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.256
+      },
+      "samples": 5
+    },
+    {
+      "tag": "4000vu-r2",
+      "vus": 4000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T11:34:09+08:00",
+      "endedAt": "2026-12-09T11:37:43+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 17970,
+      "rps": 85.41,
+      "errorRate": 0.3373,
+      "p50": 45533.8,
+      "p95": 60000.8,
+      "p99": 60002.3,
+      "outcomes": {
+        "outcome_2xx": 11903,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 3556,
+        "outcome_dial_121x": 2506,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "refused": 2506,
+        "ok": 11903,
+        "timeout1050": 3556
+      },
+      "serverSide": 6062,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": {
+        "second": 0,
+        "class": "refused",
+        "status": 0,
+        "errorCode": 1212
+      },
+      "lastErrorBucket": 210,
+      "topErrorMessages": [
+        {
+          "class": "timeout1050",
+          "errorCode": "1050",
+          "message": "request timeout",
+          "count": 3556
+        },
+        {
+          "class": "refused",
+          "errorCode": "1212",
+          "message": "dial: connection refused",
+          "count": 2506
+        }
+      ],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 0,
+      "apiDocsOkAfterSec": 42,
+      "billsAfter": 4466,
+      "timeWait": {
+        "atStart": 20,
+        "beforeK6": 21,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 0,
+        "cpuAvgPct": 0,
+        "workingSetPeakMB": 9.3,
+        "privatePeakMB": 6.3
+      },
+      "backend": {
+        "cpuPeakPct": 42.5,
+        "workingSetPeakMB": 2468.2
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 34152
+      },
+      "postgresCpuPeakPct": 366.18,
+      "tcp": {
+        "clientEstablishedPeak": 4001,
+        "timeWaitPeak": 58,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 244,
+        "heapUsedPeakMB": 1170.9,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.479
+      },
+      "samples": 8
+    },
+    {
+      "tag": "4000vu-r3",
+      "vus": 4000,
+      "duration": "3m",
+      "startedAt": "2026-12-09T11:38:35+08:00",
+      "endedAt": "2026-12-09T11:42:10+08:00",
+      "restoreAttempts": 1,
+      "k6Exit": 0,
+      "requests": 18504,
+      "rps": 87.98,
+      "errorRate": 0.3073,
+      "p50": 44273.6,
+      "p95": 60000.7,
+      "p99": 60002,
+      "outcomes": {
+        "outcome_2xx": 12812,
+        "outcome_4xx": 0,
+        "outcome_5xx": 0,
+        "outcome_timeout_1050": 3432,
+        "outcome_dial_121x": 2255,
+        "outcome_reset_1220": 0,
+        "outcome_other_network": 0
+      },
+      "byClass": {
+        "refused": 2255,
+        "ok": 12812,
+        "timeout1050": 3432
+      },
+      "serverSide": 5687,
+      "clientSide": 0,
+      "otherErrors": 0,
+      "firstError": {
+        "second": 0,
+        "class": "refused",
+        "status": 0,
+        "errorCode": 1212
+      },
+      "lastErrorBucket": 200,
+      "topErrorMessages": [
+        {
+          "class": "timeout1050",
+          "errorCode": "1050",
+          "message": "request timeout",
+          "count": 3432
+        },
+        {
+          "class": "refused",
+          "errorCode": "1212",
+          "message": "dial: connection refused",
+          "count": 2255
+        }
+      ],
+      "backendAlive": true,
+      "apiDocsFirstAfter": 0,
+      "apiDocsOkAfterSec": 41,
+      "billsAfter": 4581,
+      "timeWait": {
+        "atStart": 33,
+        "beforeK6": 52,
+        "waitedSec": 0
+      },
+      "k6": {
+        "cpuPeakPct": 1.3,
+        "cpuAvgPct": 0.8,
+        "workingSetPeakMB": 1571.8,
+        "privatePeakMB": 1659.8
+      },
+      "backend": {
+        "cpuPeakPct": 27.2,
+        "workingSetPeakMB": 2475.8
+      },
+      "host": {
+        "cpuLoadPeakPct": 100,
+        "freeMemMinMB": 33880
+      },
+      "postgresCpuPeakPct": 391.34,
+      "tcp": {
+        "clientEstablishedPeak": 4001,
+        "timeWaitPeak": 69,
+        "synSentPeak": 0
+      },
+      "actuator": {
+        "requestsActivePeak": 200,
+        "hikariActivePeak": 10,
+        "hikariPendingPeak": 190,
+        "hikariMax": 10,
+        "hikariTimeoutsEnd": 0,
+        "threadsLivePeak": 240,
+        "heapUsedPeakMB": 1324.7,
+        "heapMaxMB": 16368,
+        "processCpuPeak": 0.265
+      },
+      "samples": 8
+    }
+  ]
+}

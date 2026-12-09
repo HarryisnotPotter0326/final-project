@@ -8,8 +8,9 @@
 //        → 擷取指定秒數的畫面（PNG）
 //   node scripts/video/video-tool.mjs mask <in.webm> <out.webm> <rects.json>
 //        → 播放影片並在指定時間蓋上遮罩後重新錄影（rects.json：[{x,y,w,h,from,to,label}]，from／to 為原影片秒數）
-//   node scripts/video/video-tool.mjs leakcheck <a.webm> <x,y,w,h> <tx,ty,tw,th>
+//   node scripts/video/video-tool.mjs leakcheck <a.webm> <x,y,w,h> <tx,ty,tw,th> [from,to]
 //        → 每 0.1 秒檢查：標題區（tx..）有文字時，欄位區（x..）是空白、遮罩或有文字（leaks＝有文字的秒數）
+//          選用 from,to（秒）只檢查這段時間（例如表單開啟到儲存之間）
 //   node scripts/video/video-tool.mjs grid <out.webm> <cols> <a.webm> [b.webm ...]
 //        → 同時播放多支影片排成格狀畫面並錄成一支影片（沒有 ffmpeg 時代替 xstack）
 //
@@ -151,9 +152,11 @@ try {
     server.close();
     console.log(JSON.stringify({ input, output, sourceSeconds: round(d) }));
   } else if (cmd === 'leakcheck') {
-    const [file, field, title] = args;
+    const [file, field, title, windowArg] = args;
     const [x, y, w, h] = field.split(',').map(Number);
     const [tx, ty, tw, th] = title.split(',').map(Number);
+    // 選用的第 4 個參數「from,to」（秒）：只把這段時間內的畫格當成表單畫格（列表頁與表單頁標題位置相同時使用）
+    const [from, to] = windowArg ? windowArg.split(',').map(Number) : [0, Infinity];
     const { server, base } = await serve([file]);
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     const d = await load(page, base);
@@ -187,7 +190,7 @@ try {
       { d, x, y, w, h, tx, ty, tw, th, W, H },
     );
     server.close();
-    const inForm = frames.filter((f) => f.form);
+    const inForm = frames.filter((f) => f.form && f.t >= from && f.t <= to);
     console.log(
       JSON.stringify({
         file,
