@@ -4,8 +4,8 @@ import { apiAs, loginViaUi } from '../support/ui';
 /**
  * E2E-10（BR-12）：分部帳號直接輸入總部功能網址會被擋；讀取其他分部的學生得到 403。
  *
- * 「被擋」的判定：被前端路由守衛導離（例如學年轉換有 headquarters guard），或頁面的資料請求被後端以 403 拒絕、
- * 畫面不顯示任何資料。觀察：助理、分部等頁沒有前端路由守衛，頁面框架與「新增」按鈕仍會顯示（記在規則疑義）。
+ * 「被擋」的判定：被前端路由守衛導回首頁（學年轉換有 headquarters guard；助理、分部等頁由 pageAccessGuard
+ * 依側欄選單規則擋下），且不送出該頁之資料請求；後端仍以 403 拒絕跨分部之資料讀取。
  */
 test.describe('E2E-10 分部帳號存取控制', () => {
   test('分部直接輸入 /semester-transfer：被前端守衛導離', async ({ page }) => {
@@ -15,18 +15,23 @@ test.describe('E2E-10 分部帳號存取控制', () => {
     await expect(page.getByRole('button', { name: '立即執行轉換' })).toHaveCount(0);
   });
 
-  for (const { url, api, empty } of [
-    { url: '/assistants', api: '/api/users', empty: '目前尚無助理資料' },
-    { url: '/departments', api: '/api/depts', empty: '目前尚無分部資料' },
+  for (const { url, api } of [
+    { url: '/assistants', api: '/api/users' },
+    { url: '/departments', api: '/api/depts' },
   ]) {
-    test(`分部直接輸入 ${url}：資料請求 403，畫面不顯示資料`, async ({ page }) => {
+    test(`分部直接輸入 ${url}：被前端守衛導回首頁，不送出資料請求`, async ({ page }) => {
       await loginViaUi(page, 'branch');
-      const data = page.waitForResponse((r) => new URL(r.url()).pathname === api);
+      const requested: string[] = [];
+      page.on('request', (r) => {
+        if (new URL(r.url()).pathname === api) requested.push(r.url());
+      });
       await page.goto(url);
-      const response = await data;
-      expect(response.status()).toBe(403);
-      await expect(page.getByText(/您沒有此功能的權限/)).toBeVisible();
-      await expect(page.getByText(empty)).toBeVisible();
+      await expect(page).toHaveURL(/\/$/);
+      await expect(page.getByRole('heading', { name: '首頁' })).toBeVisible();
+      expect(requested).toEqual([]);
+
+      const branch = await apiAs('branch');
+      expect((await branch.get(api)).status).toBe(403);
     });
   }
 

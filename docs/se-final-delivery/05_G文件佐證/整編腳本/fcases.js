@@ -85,7 +85,7 @@ module.exports = [
         steps: [
           { row: '8-1', proc: '依序於「新增學校」「新增科目」「新增年級」輸入資料後儲存', input: '學校名稱與地址、科目名稱、年級名稱與升級排序' },
           { row: '8-3', proc: '於「新增學校」不填任何欄位，直接按「儲存」', input: '空白' },
-          { ex: true, proc: '開啟學校、科目、年級與分部之新增、修改與檢視頁，檢查頁面標題', input: '—', expect: '標題為「主檔維護 - …」（側欄模組名稱）', actual: '符合預期：標題皆為「主檔維護 - …」（DEF-07 已修正；修正前誤植為「主黨維護 - …」）', ev: '前端 `school-form-page.component.spec.ts`（DEF-07 回歸測試）' },
+          { ex: true, proc: '開啟學校、科目、年級與分部之新增、修改與檢視頁，檢查頁面標題', input: '—', expect: '標題為「主檔維護 - …」（側欄模組名稱）', actual: '符合預期：標題皆為「主檔維護 - …」（DEF-07 已修正）', ev: '前端 `school-form-page.component.spec.ts`（DEF-07 回歸測試）' },
         ],
         figs: [{ dir: 'manual', file: 'M-09.png', caption: '新增學校必填欄位未填（M-09；截圖於 DEF-07 修正前，標題仍為「主黨維護」）' }] },
       { id: 'TC_2.0-2', name: '年級升級排序與快取更新', fr: 'FR-2.2', uc: 'UC-08',
