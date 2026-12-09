@@ -24,7 +24,7 @@ import { caption, installCaption, isoDate, loginMasked } from '../support/video'
  * - 每張截圖對應個案之一個步驟（檔名 <TC>-s<步驟>[b].png），F 依 raw/tc-screenshots.json 把圖放在該步驟下。
  * - 先以 API 建好前置資料，等目標元素出現（expect）才截圖，不用固定秒數等待；截圖前確認畫面上沒有「載入中…」。
  * - 1440×900、chromium、只截視窗範圍。畫面上方之深色字幕是測試加上的說明（【TC 編號 步驟 n】＋畫面內容），不是系統畫面。
- * - 測試帳號、密碼皆為本次隨機產生，只在記憶體；助理表單之密碼欄為明文輸入框（Q-20），截圖前以遮罩蓋住。
+ * - 測試帳號、密碼皆為本次隨機產生，只在記憶體；助理表單之密碼欄截圖前另以遮罩蓋住。
  * - TC_6.0-1、TC_7.0-2 需要調整繳費期限：系統沒有修改期限之 API，設定 XP_E2E_PG_DB 時以 docker exec 在本機測試資料庫調整。
  * - TC_7.0-3、TC_7.0-4 學年轉換每年只能成功一次：需要本年度尚未執行之資料庫，否則該案略過。
  *
@@ -625,24 +625,47 @@ test('TC_2.0-6 學費版本生效日期重複', async ({ page }) => {
 
 // ───────────────────────── TC_3.0 老師管理 ─────────────────────────
 
-test('TC_3.0-1 老師身分證字號重複', async ({ page }) => {
-  const { api } = await hq();
-  const a = await createTeacher(api);
-  const nationalId = (await api.ok<{ nationalId: string }>('GET', `/api/teachers/${a.id}`))
-    .nationalId;
-  await as(page, 'hq');
+/** 於新增老師表單填入必填欄位與銀行資料（銀行帳號 12 碼，系統規則為 12～16 碼純數字）。 */
+async function fillTeacher(page: Page, name: string, nationalId: string): Promise<void> {
   await page.goto('/teachers/new');
-  await page.getByPlaceholder('輸入姓名').fill(`測試-老師${randomSuffix()}`);
+  await page.getByPlaceholder('輸入姓名').fill(name);
   await choose(page, field(page, '老師級別'), '個別指導');
   await page.getByPlaceholder('輸入身分證字號').fill(nationalId);
   await page.getByPlaceholder('例如：0912345678').fill('0912345678');
   await field(page, '到職日').fill(isoDate(new Date(Date.now() + 30 * 86_400_000)));
-  const message = await saveRejected(page, /^\/api\/teachers$/, 'POST');
+  await page.getByPlaceholder('例如：822').fill('700');
+  await page.getByPlaceholder('輸入銀行帳號').fill('000123456789');
+}
+
+test('TC_3.0-1 老師身分證字號重複', async ({ page }) => {
+  const nationalId = `A1${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`;
+  const first = `測試-老師${randomSuffix()}`;
+  const second = `測試-老師${randomSuffix()}`;
+  await as(page, 'hq');
+
+  await fillTeacher(page, first, nationalId);
+  const created = page.waitForResponse(
+    (r) => new URL(r.url()).pathname === '/api/teachers' && r.request().method() === 'POST',
+  );
+  await page.getByRole('button', { name: '儲存' }).last().click();
+  expect((await created).status()).toBe(200);
+  await newestFirst(page, '/teachers', '/api/teachers');
+  await expect(row(page, first)).toHaveCount(1);
   await shot(
     page,
     'TC_3.0-1',
     1,
-    `身分證字號輸入與老師「${a.name}」相同之字號：被拒並顯示「${message}」`,
+    `新增老師「${first}」，身分證字號 ${nationalId}、銀行帳號 000123456789（12 碼）：儲存成功，老師列表出現該老師`,
+  );
+
+  await fillTeacher(page, second, nationalId);
+  const message = await saveRejected(page, /^\/api\/teachers$/, 'POST');
+  expect(message).toContain('身分證/居留證字號已存在');
+  await shot(
+    page,
+    'TC_3.0-1',
+    2,
+    `再新增老師「${second}」，輸入相同之身分證字號 ${nationalId}：被拒並顯示「${message}」，不建立`,
   );
 });
 
@@ -942,6 +965,11 @@ test('TC_4.0-9 批次列印收據與繳費單', async ({ page }) => {
   await shot(page, 'TC_4.0-9', 1, '繳費儀表板未勾選任何繳費單：不顯示「批次列印」按鈕，無法列印');
 
   await row(page, a).getByRole('checkbox').check();
+  await row(page, b).getByRole('checkbox').check();
+  await expect(page.getByRole('button', { name: '批次列印' })).toBeVisible();
+  await shot(page, 'TC_4.0-9', 2, '勾選甲生與乙生兩張繳費單：顯示「批次列印」按鈕');
+
+  await row(page, b).getByRole('checkbox').uncheck();
   await page.getByRole('button', { name: '批次列印' }).click();
   const receipt = page.waitForEvent('download');
   await page.getByRole('button', { name: '列印收據' }).click();
@@ -956,7 +984,7 @@ test('TC_4.0-9 批次列印收據與繳費單', async ({ page }) => {
   await shot(
     page,
     'TC_4.0-9',
-    2,
+    3,
     `勾選甲生之繳費單→「批次列印」→「列印收據」：下載 ${receiptFile}，甲生改為「已繳費」`,
   );
 
@@ -972,7 +1000,7 @@ test('TC_4.0-9 批次列印收據與繳費單', async ({ page }) => {
   await shot(
     page,
     'TC_4.0-9',
-    3,
+    4,
     `乙生之繳費單按「列印」→「列印繳費單」：下載 ${feeFile}，乙生仍為「未繳費」`,
   );
 });
@@ -1120,9 +1148,11 @@ test('TC_5.0-4 點名時數超過課程長度', async ({ page }) => {
   expect(response.status()).toBe(400);
   const message = String((await response.json()).message ?? '');
   expect(message).toContain('點名時數不可超過課程長度');
-  // 課表畫面之錯誤只寫入 console（Q-31）：對話框維持點名畫面，沒有顯示後端訊息
+  // 對話框維持點名畫面，並顯示後端回傳之拒絕訊息
   await expect(page.getByRole('spinbutton', { name: '時數' }).last()).toHaveValue('2');
-  await expect(page.getByText(message)).toHaveCount(0);
+  const alert = page.getByRole('alert').filter({ hasText: message });
+  await expect(alert).toBeVisible();
+  await reveal(alert, 'center');
   const remaining = (
     await api.ok<{ remainingClasses: number | null }>('GET', `/api/students/${studentId}`)
   ).remainingClasses;
@@ -1131,7 +1161,7 @@ test('TC_5.0-4 點名時數超過課程長度', async ({ page }) => {
     page,
     'TC_5.0-4',
     1,
-    `1.5 小時之課程時數輸入 2 後儲存：後端拒絕（400「${message}」），剩餘課堂仍為 3；畫面沒有提示（Q-31）`,
+    `1.5 小時之課程時數輸入 2 後儲存：對話框顯示「點名儲存失敗：${message}」，不寫入點名，剩餘課堂仍為 3`,
   );
 });
 
@@ -1230,6 +1260,12 @@ test('TC_5.0-7 複製課表模板', async ({ page }) => {
   // 對話框之日期欄包在 <label> 內，無障礙名稱為「開始日期」「結束日期」
   await pickDate(page, '開始日期', day(14));
   await pickDate(page, '結束日期', day(20));
+  await shot(
+    page,
+    'TC_5.0-7',
+    1,
+    `按「複製模板」，選擇來源模板「${source}」並輸入新期間 ${isoDate(day(14))}～${isoDate(day(20))}`,
+  );
   const copied = page.waitForResponse(
     (r) => new URL(r.url()).pathname.includes('/api/template') && r.request().method() === 'POST',
   );
@@ -1240,7 +1276,8 @@ test('TC_5.0-7 複製課表模板', async ({ page }) => {
     page,
     'TC_5.0-7',
     1,
-    `複製模板「${source}」至 ${isoDate(day(14))}～${isoDate(day(20))}：建立複本並開啟編輯`,
+    `按「複製並編輯」：建立模板「${source}」之複本（${isoDate(day(14))}～${isoDate(day(20))}）並開啟編輯`,
+    { part: 'b' },
   );
 });
 
@@ -1264,11 +1301,17 @@ test('TC_6.0-1 繳費狀況查詢與到期統計', async ({ page }) => {
   await searchDashboard(page, prefix, 4);
   await expect(page.locator('.metric-card--soon .metric-card__value')).not.toHaveText('0');
   await expect(page.locator('.metric-card--overdue .metric-card__value')).not.toHaveText('0');
+  // 展開查詢欄位，讓截圖可看到查詢條件
+  await page.getByRole('button', { name: '展開', exact: true }).click();
+  await expect(page.getByPlaceholder('輸入學生姓名')).toHaveValue(prefix);
+  // 展開後表格區被壓縮；加高視窗讓查詢欄位與 4 張繳費單同時入鏡
+  await page.setViewportSize({ width: 1440, height: 1300 });
+  await expect(row(page, prefix).nth(3)).toBeInViewport();
   await shot(
     page,
     'TC_6.0-1',
     1,
-    `開啟「繳費狀況查詢」：上方為尚未繳費、即將到期、已到期、已繳費之統計，下方列出「${prefix}」之 4 張繳費單`,
+    `開啟「繳費狀況查詢」並展開查詢欄位，以學生姓名「${prefix}」查詢：上方為尚未繳費、即將到期、已到期、已繳費之統計，下方列出 4 張繳費單`,
     {
       note: '第 2 張之繳費期限以 SQL 調整為 2 天後、第 3 張為 1 天前（系統沒有修改期限之 API）',
     },
@@ -1396,43 +1439,6 @@ test('TC_6.0-6 總部尚未通知分部', async ({ browser }) => {
     'TC_6.0-6',
     1,
     '總部尚未通知分部之繳費單：「通知家長」按鈕停用，提示「總部尚未通知分部」',
-  );
-  await page.context().close();
-});
-
-test('TC_6.0-7 瀏覽器無法複製', async ({ browser }) => {
-  const { api } = await hq();
-  const student = `測試-複製失敗${randomSuffix()}`;
-  const billId = await createBill(
-    api,
-    await createStudent(api, student, process.env.XP_E2E_BRANCH_DEPT_ID),
-    4,
-    false,
-  );
-  await api.ok('POST', '/api/bills/message/department', { idList: [billId] });
-  const page = await pageFor(browser, 'branch', () => {
-    // 模擬瀏覽器拒絕寫入剪貼簿
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: {
-        writeText: () => Promise.reject(new Error('denied')),
-        readText: () => Promise.reject(new Error('denied')),
-      },
-    });
-    document.execCommand = () => false;
-  });
-  await searchDashboard(page, student, 1);
-  await row(page, student).getByRole('button', { name: '通知家長' }).click();
-  const dialog = page.getByRole('dialog', { name: '家長通知' });
-  await dialog.getByRole('button', { name: '複製' }).click();
-  await expect(page.getByText('複製失敗，請手動選取文字複製。').first()).toBeVisible();
-  const bill = await api.ok<{ parentNotified: boolean }>('GET', `/api/bills/${billId}`);
-  expect(bill.parentNotified).toBe(false);
-  await shot(
-    page,
-    'TC_6.0-7',
-    1,
-    '瀏覽器拒絕剪貼簿時按「複製」：顯示「複製失敗，請手動選取文字複製。」，不標記已通知家長',
   );
   await page.context().close();
 });

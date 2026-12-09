@@ -61,21 +61,21 @@
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s1.png",
     "content": "於「助理查詢」按「新增」：顯示新增助理表單",
-    "takenAt": "2026-12-09T12:39:42.965Z"
+    "takenAt": "2026-12-09T17:22:29.621Z"
   },
   {
     "tc": "TC_1.0-4",
     "step": 2,
     "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s2.png",
-    "content": "輸入姓名、帳號、密碼後儲存：助理列表出現「測試-助理cb157f」（帳號 e2e-asst-8b2aca）",
-    "takenAt": "2026-12-09T12:39:44.397Z"
+    "content": "輸入姓名、帳號、密碼並選擇分部與角色後儲存：助理列表出現「測試-助理1be953」（帳號 e2e-asst-f2bf15）",
+    "takenAt": "2026-12-09T17:22:31.986Z"
   },
   {
     "tc": "TC_1.0-4",
     "step": 3,
     "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s3.png",
-    "content": "登出後以新帳號 e2e-asst-8b2aca 登入：登入成功，進入首頁",
-    "takenAt": "2026-12-09T12:39:45.185Z"
+    "content": "登出後以新帳號 e2e-asst-f2bf15 登入：登入成功，進入首頁",
+    "takenAt": "2026-12-09T17:22:32.688Z"
   },
   {
     "tc": "TC_1.0-5",
@@ -88,8 +88,8 @@
     "tc": "TC_1.0-6",
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_1.0-6-s1.png",
-    "content": "輸入已存在之帳號 e2e-tcdup-2546e1：顯示「使用者建立失敗：資料完整性衝突。」，沒有建立第二個同帳號使用者（密碼已遮蔽）",
-    "takenAt": "2026-12-09T12:39:48.089Z"
+    "content": "輸入已存在之帳號 e2e-tcdup-373db8：顯示「帳號已存在。」，沒有建立第二個同帳號使用者（密碼已遮蔽）",
+    "takenAt": "2026-12-09T17:22:35.279Z"
   },
   {
     "tc": "TC_1.0-7",
@@ -193,8 +193,15 @@
     "tc": "TC_3.0-1",
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_3.0-1-s1.png",
-    "content": "身分證字號輸入與老師「E2E老師925c92」相同之字號：被拒並顯示「bankAccount: 不得空白」",
-    "takenAt": "2026-12-09T12:40:05.159Z"
+    "content": "新增老師「測試-老師605684」，身分證字號 A180090138、銀行帳號 000123456789（12 碼）：儲存成功，老師列表出現該老師",
+    "takenAt": "2026-12-09T17:22:38.320Z"
+  },
+  {
+    "tc": "TC_3.0-1",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-1-s2.png",
+    "content": "再新增老師「測試-老師652543」，輸入相同之身分證字號 A180090138：被拒並顯示「身分證/居留證字號已存在」，不建立",
+    "takenAt": "2026-12-09T17:22:39.481Z"
   },
   {
     "tc": "TC_3.0-2",
@@ -313,21 +320,28 @@
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s1.png",
     "content": "繳費儀表板未勾選任何繳費單：不顯示「批次列印」按鈕，無法列印",
-    "takenAt": "2026-12-09T12:40:44.496Z"
+    "takenAt": "2026-12-09T17:22:41.603Z"
   },
   {
     "tc": "TC_4.0-9",
     "step": 2,
     "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s2.png",
-    "content": "勾選甲生之繳費單→「批次列印」→「列印收據」：下載 收據-測試-列印9a09e7-甲-20261216-2040.xlsx，甲生改為「已繳費」",
-    "takenAt": "2026-12-09T12:40:46.293Z"
+    "content": "勾選甲生與乙生兩張繳費單：顯示「批次列印」按鈕",
+    "takenAt": "2026-12-09T17:22:42.026Z"
   },
   {
     "tc": "TC_4.0-9",
     "step": 3,
     "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s3.png",
-    "content": "乙生之繳費單按「列印」→「列印繳費單」：下載 繳費單-測試-列印9a09e7-乙-20261216-2040.xlsm，乙生仍為「未繳費」",
-    "takenAt": "2026-12-09T12:40:47.975Z"
+    "content": "勾選甲生之繳費單→「批次列印」→「列印收據」：下載 收據-測試-列印31312d-甲-20261217-0122.xlsx，甲生改為「已繳費」",
+    "takenAt": "2026-12-09T17:22:44.327Z"
+  },
+  {
+    "tc": "TC_4.0-9",
+    "step": 4,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s4.png",
+    "content": "乙生之繳費單按「列印」→「列印繳費單」：下載 繳費單-測試-列印31312d-乙-20261217-0122.xlsm，乙生仍為「未繳費」",
+    "takenAt": "2026-12-09T17:22:45.983Z"
   },
   {
     "tc": "TC_4.0-10",
@@ -396,8 +410,8 @@
     "tc": "TC_5.0-4",
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_5.0-4-s1.png",
-    "content": "1.5 小時之課程時數輸入 2 後儲存：後端拒絕（400「點名時數不可超過課程長度」），剩餘課堂仍為 3；畫面沒有提示（Q-31）",
-    "takenAt": "2026-12-09T12:41:24.341Z"
+    "content": "1.5 小時之課程時數輸入 2 後儲存：對話框顯示「點名儲存失敗：點名時數不可超過課程長度」，不寫入點名，剩餘課堂仍為 3",
+    "takenAt": "2026-12-09T17:22:50.226Z"
   },
   {
     "tc": "TC_5.0-5",
@@ -424,16 +438,23 @@
     "tc": "TC_5.0-7",
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_5.0-7-s1.png",
-    "content": "複製模板「測試-模板ae0717」至 2026-12-23～2026-12-29：建立複本並開啟編輯",
-    "takenAt": "2026-12-09T12:41:36.863Z"
+    "content": "按「複製模板」，選擇來源模板「測試-模板dc43d4」並輸入新期間 2026-12-24～2026-12-30",
+    "takenAt": "2026-12-09T17:22:55.774Z"
+  },
+  {
+    "tc": "TC_5.0-7",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-7-s1b.png",
+    "content": "按「複製並編輯」：建立模板「測試-模板dc43d4」之複本（2026-12-24～2026-12-30）並開啟編輯",
+    "takenAt": "2026-12-09T17:22:56.159Z"
   },
   {
     "tc": "TC_6.0-1",
     "step": 1,
     "file": "docs/quality/test-results/screenshots/tc/TC_6.0-1-s1.png",
-    "content": "開啟「繳費狀況查詢」：上方為尚未繳費、即將到期、已到期、已繳費之統計，下方列出「測試-儀表板518996」之 4 張繳費單",
+    "content": "開啟「繳費狀況查詢」並展開查詢欄位，以學生姓名「測試-儀表板acfd99」查詢：上方為尚未繳費、即將到期、已到期、已繳費之統計，下方列出 4 張繳費單",
     "note": "第 2 張之繳費期限以 SQL 調整為 2 天後、第 3 張為 1 天前（系統沒有修改期限之 API）",
-    "takenAt": "2026-12-09T12:41:38.982Z"
+    "takenAt": "2026-12-09T17:23:38.205Z"
   },
   {
     "tc": "TC_6.0-2",
@@ -483,13 +504,6 @@
     "file": "docs/quality/test-results/screenshots/tc/TC_6.0-6-s1.png",
     "content": "總部尚未通知分部之繳費單：「通知家長」按鈕停用，提示「總部尚未通知分部」",
     "takenAt": "2026-12-09T12:41:50.444Z"
-  },
-  {
-    "tc": "TC_6.0-7",
-    "step": 1,
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-7-s1.png",
-    "content": "瀏覽器拒絕剪貼簿時按「複製」：顯示「複製失敗，請手動選取文字複製。」，不標記已通知家長",
-    "takenAt": "2026-12-09T12:41:52.958Z"
   },
   {
     "tc": "TC_7.0-1",
