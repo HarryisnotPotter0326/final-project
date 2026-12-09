@@ -77,9 +77,8 @@ test('E2E-02 新增學生 → 開立繳費單 → 確認收款 → 已購時數�
   await expect(page.getByRole('row').filter({ hasText: name })).toContainText('18');
 });
 
-test.skip('E2E-02 DEF-06 學生查詢依姓名搜尋，可找到不在第 1 頁的學生（UC-12）', async ({ page }) => {
-  // 已確認失敗：前端只在「目前這一頁」的資料中過濾姓名，API 沒有帶 name 參數；
-  // 學生不在第 1 頁時顯示「目前尚無學生資料」，但分頁仍顯示全部筆數。
+test('E2E-02 DEF-06 學生查詢依姓名搜尋，可找到不在第 1 頁的學生（UC-12）', async ({ page }) => {
+  // DEF-06 回歸測試：姓名條件送至後端查詢，最後一頁之學生也能被找到。
   const api = await apiAs('hq');
   for (let i = 0; i < 11; i++) {
     await createStudent(api, `E2E填充${randomSuffix()}`);
@@ -93,6 +92,7 @@ test.skip('E2E-02 DEF-06 學生查詢依姓名搜尋，可找到不在第 1 頁�
   await page.getByRole('button', { name: '搜尋' }).click();
 
   await expect(page.getByRole('row').filter({ hasText: name })).toHaveCount(1);
+  await expect(page.getByText(/共 1 筆/)).toBeVisible();
 });
 
 async function remaining(api: Awaited<ReturnType<typeof apiAs>>, studentId: string): Promise<number> {

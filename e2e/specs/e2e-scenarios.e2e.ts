@@ -505,8 +505,8 @@ test.describe.serial('情境二 完整系統交互（總部、分部 A、分部 
     );
   });
 
-  test.skip('S2-03 DEF-06 依姓名搜尋，可找到不在第 1 頁的學生（UC-12）', async ({ page }) => {
-    // 照舊保留 skip（已知缺陷 DEF-06）：前端只在「目前這一頁」過濾姓名，API 沒有帶 name 參數。
+  test('S2-03 DEF-06 依姓名搜尋，可找到不在第 1 頁的學生（UC-12）', async ({ page }) => {
+    // DEF-06 回歸測試：姓名條件送至後端查詢，最後一頁之學生也能被找到。
     const api = await apiAs('hq');
     for (let i = 0; i < 11; i++) {
       await createStudent(api, `E2E填充${randomSuffix()}`);
