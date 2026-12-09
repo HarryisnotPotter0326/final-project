@@ -24,6 +24,8 @@ import com.neo_morpheus.template_backend.app.Dept.DeptRepository;
 import com.neo_morpheus.template_backend.app.Dept.Domain.Dept;
 import com.neo_morpheus.template_backend.app.Permission.Domain.Permission;
 import com.neo_morpheus.template_backend.common.Annotation.Dept.DeptScopeService;
+import com.neo_morpheus.template_backend.common.BusinessException;
+import com.neo_morpheus.template_backend.common.ErrorCode;
 import com.neo_morpheus.template_backend.common.SelectionView;
 import com.neo_morpheus.template_backend.common.UuidRetryExecutor;
 import com.neo_morpheus.template_backend.domain.UserStatus;
@@ -86,6 +88,10 @@ public class UserService {
         try {
             ensureRoleExists(request.roleId());
             ensureDeptsExist(request.deptIds());
+            // UC-07 4b：帳號重複屬於使用者輸入衝突，回 409「帳號已存在。」而不是 500（Q-23）
+            if (userRepository.existsByAccount(request.account())) {
+                throw duplicateAccount();
+            }
 
             return uuidRetryExecutor.executeWithUuid(id -> {
                 User user = userMapper.toEntity(request);
@@ -93,7 +99,7 @@ public class UserService {
                 user.setPassword(passwordHasher.hash(request.password()));
                 user.setCurrentRoleId(request.roleId());
 
-                // 綁定角色與部門；立即 flush，帳號重複之唯一鍵錯誤才會在此拋出並換成規格之訊息，
+                // 綁定角色與部門；立即 flush，唯一鍵錯誤才會在此拋出並換成規格之訊息，
                 // 而不是在交易提交時以原始 SQL 錯誤回給畫面（DEF-08）
                 User saved = userRepository.saveAndFlush(user);
                 userRoleDeptRepository.saveAllAndFlush(request.deptIds().stream()
@@ -101,13 +107,18 @@ public class UserService {
                     .toList()
                 );
 
-                return userMapper.toViewModal(saved);
+                return userMapper.toViewModal(saved, request.deptIds());
             });
         } catch (DataIntegrityViolationException ex) {
+            // 兩個請求同時以相同帳號建立時，事前檢查都會通過，由帳號唯一索引擋下其中之一
+            if (isDuplicateAccount(ex)) {
+                throw duplicateAccount();
+            }
             throw new DataIntegrityViolationException("使用者建立失敗：資料完整性衝突。", ex);
         } catch (ConstraintViolationException ex) {
             throw new ConstraintViolationException("使用者建立失敗：資料驗證不通過。", ex.getConstraintViolations());
-        } catch (jakarta.persistence.EntityNotFoundException | SecurityException | IllegalArgumentException ex) {
+        } catch (jakarta.persistence.EntityNotFoundException | SecurityException | IllegalArgumentException
+                 | BusinessException ex) {
             throw ex;
         } catch (Exception ex) {
             throw new RuntimeException("使用者建立失敗：發生未預期錯誤。", ex);
@@ -180,12 +191,14 @@ public class UserService {
             user.setPassword(resolveUpdatedPassword(request.password(), storedPassword));
             user.setCurrentRoleId(request.roleId());
             User saved = userRepository.saveAndFlush(user);
+            // 先把舊關聯刪除寫入資料庫，再重建；否則相同主鍵之關聯在同一個持久化內容中先刪後合併，修改會失敗
             userRoleDeptRepository.deleteByIdUserId(id);
+            userRoleDeptRepository.flush();
             userRoleDeptRepository.saveAllAndFlush(request.deptIds().stream()
                 .map(deptId -> new UserRoleDept(new UserRoleDeptId(id, request.roleId(), deptId)))
                 .toList()
             );
-            return userMapper.toViewModal(saved);
+            return userMapper.toViewModal(saved, request.deptIds());
         } catch (DataIntegrityViolationException ex) {
             throw new DataIntegrityViolationException("使用者更新失敗：資料完整性衝突。id=" + id, ex);
         } catch (ConstraintViolationException ex) {
@@ -217,12 +230,28 @@ public class UserService {
         userRepository.save(user);
     }
 
-    // 修改帳號表單會帶回目前的密碼值；未變更時保留原值，變更時才雜湊
+    // 查看與修改 API 不回傳密碼雜湊；修改時密碼留空代表不變更，有輸入才重新雜湊
     private String resolveUpdatedPassword(String requestedPassword, String storedPassword) {
-        if (requestedPassword == null || requestedPassword.isBlank() || requestedPassword.equals(storedPassword)) {
+        if (requestedPassword == null || requestedPassword.isBlank()) {
             return storedPassword;
         }
         return passwordHasher.hash(requestedPassword);
+    }
+
+    private static final String UNIQUE_ACCOUNT_INDEX = "uk_user_account_active";
+
+    private static BusinessException duplicateAccount() {
+        return new BusinessException(ErrorCode.CONFLICT, "帳號已存在。");
+    }
+
+    private static boolean isDuplicateAccount(DataIntegrityViolationException ex) {
+        for (Throwable cause = ex; cause != null; cause = cause.getCause()) {
+            String message = cause.getMessage();
+            if (message != null && message.contains(UNIQUE_ACCOUNT_INDEX)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Transactional

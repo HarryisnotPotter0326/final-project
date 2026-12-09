@@ -15,8 +15,6 @@ public record UserViewModal(
     String name,
     @Schema(description = "帳號", example = "ming.wang")
     String account,
-    @Schema(description = "密碼", example = "P@ssw0rd123")
-    String password,
     @Schema(description = "建立時間", example = "2026-02-13T16:30:00", nullable = true)
     LocalDateTime createdAt,
     @Schema(description = "最後登入時間", example = "2026-02-13T16:30:00", nullable = true)

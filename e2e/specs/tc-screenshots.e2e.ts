@@ -418,7 +418,7 @@ test('TC_1.0-6 新增助理帳號重複', async ({ page }) => {
   await page.getByPlaceholder('輸入密碼').fill(randomPassword());
   await choose(page, field(page, '分部選擇'), '總部');
   await choose(page, field(page, '角色'), '系統管理員');
-  const message = await saveRejected(page, /^\/api\/users$/, 'POST', 500);
+  const message = await saveRejected(page, /^\/api\/users$/, 'POST', 409);
   await maskPassword(page);
   await shot(
     page,

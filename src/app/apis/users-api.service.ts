@@ -47,7 +47,6 @@ export type UserItem = {
   id: string;
   name: string;
   account: string;
-  password?: string;
 
   lastLoginAt: string | null;
   failedLoginCount: number;
@@ -88,7 +87,8 @@ export type CreateUserBody = {
 export type UpdateUserBody = {
   name: string;
   status: string;
-  password: string;
+  /** 新密碼；不送代表不變更 */
+  password?: string;
   roleId: string;
   deptIds: string[];
   comment?: string | null;

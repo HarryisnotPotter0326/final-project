@@ -27,9 +27,14 @@ public interface UserMapper {
     User toEntity(UserCreateModal request);
 
     @Mapping(target = "deptIds", ignore = true)
+    @Mapping(target = "password", ignore = true)
     void updateEntity(UserUpdateModal request, @MappingTarget User user);
 
     UserViewModal toViewModal(User user);
+
+    /** 建立或修改後回傳：分部以剛寫入之清單為準，不讀取尚未同步之關聯集合 */
+    @Mapping(target = "deptIds", source = "deptIds")
+    UserViewModal toViewModal(User user, List<UUID> deptIds);
 
     UserListViewModal toListViewModal(User user, String roleName, List<String> deptNameList);
 

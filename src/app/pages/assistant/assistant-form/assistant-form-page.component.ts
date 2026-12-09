@@ -72,7 +72,8 @@ export class AssistantFormPageComponent {
   protected readonly form = this.fb.group({
     name: ['', [Validators.required]],
     account: ['', [Validators.required]],
-    password: ['', [Validators.required]],
+    // 只有新增時必填；修改時留空代表不變更（後端不回傳密碼雜湊）
+    password: ['', this.mode === 'create' ? [Validators.required] : []],
     roleId: ['', [Validators.required]],
     deptId: ['', [Validators.required]],
     status: ['active' as UserStatus],
@@ -204,7 +205,6 @@ export class AssistantFormPageComponent {
           {
             name: u.name ?? '',
             account: u.account ?? '',
-            password: u.password ?? '',
             roleId: u.roleId ?? u.currentRoleId ?? '',
             deptId: Array.isArray(u.deptIds) && u.deptIds.length ? u.deptIds[0] : '',
             status: this.normalizeStatus(u.status),
@@ -262,8 +262,9 @@ export class AssistantFormPageComponent {
       roleId: String(v.roleId ?? '').trim(),
       deptIds: [String(v.deptId ?? '').trim()],
       comment: this.toNullableComment(v.comment),
-      password: String(v.password ?? '').trim(),
     };
+    const password = String(v.password ?? '').trim();
+    if (password) body.password = password;
 
     this.isLoading.set(true);
     this.api

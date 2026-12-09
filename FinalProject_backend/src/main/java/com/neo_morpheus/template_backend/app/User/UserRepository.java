@@ -15,6 +15,8 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     Optional<User> findByAccount(String account);
 
+    boolean existsByAccount(String account);
+
     Optional<User> findByEmail(String email);
 
     @Query("select new com.neo_morpheus.template_backend.common.SelectionView(u.id, u.name) from User u where u.status = :status")

@@ -62,17 +62,19 @@
       ></p-select>
     </div>
 
-    <div class="field">
-      <label>密碼</label>
-      <p-password
-        formControlName="password"
-        [feedback]="false"
-        [toggleMask]="mode !== 'view'"
-        [fluid]="true"
-        placeholder="輸入密碼"
-        autocomplete="new-password"
-      ></p-password>
-    </div>
+    @if (mode !== 'view') {
+      <div class="field">
+        <label>{{ mode === 'create' ? '密碼' : '新密碼' }}</label>
+        <p-password
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          [placeholder]="mode === 'create' ? '輸入密碼' : '留空表示不變更'"
+          autocomplete="new-password"
+        ></p-password>
+      </div>
+    }
 
     @if (mode !== 'create') {
       <div class="field wide">

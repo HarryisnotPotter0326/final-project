@@ -20,9 +20,8 @@ public record UserUpdateModal(
     @NotNull
     @Schema(description = "使用者狀態", example = "active")
     UserStatus status,
-    @NotBlank
     @Size(max = 255)
-    @Schema(description = "密碼", example = "P@ssw0rd123")
+    @Schema(description = "新密碼；留空代表不變更", example = "P@ssw0rd123", nullable = true)
     String password,
     @NotNull
     @Schema(description = "當前角色 ID", example = "550e8400-e29b-41d4-a716-446655440000")

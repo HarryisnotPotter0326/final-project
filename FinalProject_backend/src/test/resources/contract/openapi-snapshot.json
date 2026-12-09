@@ -7022,7 +7022,7 @@
             "minLength" : 0
           }
         },
-        "required" : [ "deptIds", "name", "password", "roleId", "status" ]
+        "required" : [ "deptIds", "name", "roleId", "status" ]
       },
       "ApiResponseUserViewModal" : {
         "type" : "object",
@@ -7075,11 +7075,6 @@
             "type" : "string",
             "description" : "帳號",
             "example" : "ming.wang"
-          },
-          "password" : {
-            "type" : "string",
-            "description" : "密碼",
-            "example" : "P@ssw0rd123"
           },
           "createdAt" : {
             "type" : "string",
