@@ -11,7 +11,8 @@ import {
   cellByHeader,
   createAssistantViaUi,
   createBillViaUi,
-  createBranchAdminRole,
+  builtInBranchRole,
+  expectBranchHome,
   createCourseViaUi,
   createDeptViaUi,
   parentDeptId,
@@ -51,12 +52,12 @@ import {
  * 《補充測試任務書》任務 B：依泳道圖 B04「補習班營運主流程」重錄第 2 章整合測試 demo。
  * - 同一位學生從階段 0 走到階段 5；每一段是一個 test，各用一個 browser context（一個角色）錄一支影片，
  *   存到 docs/quality/test-results/videos/ch2-swimlane/。
- * - 泳道上的活動都在畫面上操作；API 只用來驗證，以及三件前置作業（結果檔有說明）：
- *   1. 「分部行政人員」角色（前端沒有角色管理頁面）
- *   2. 4-1 前把主檔 AUTO_ADD_BILL 改成 true（前端沒有主檔參數頁面）
- *   3. 後端啟動前以一行 SQL 把學年轉換自動執行時間預設為 12-31 23:59（避免排程在 0 階段就先執行）
+ * - 泳道上的活動都在畫面上操作；API 只用來驗證，以及兩件前置作業（結果檔有說明）：
+ *   1. 4-1 前把主檔 AUTO_ADD_BILL 改成 true（前端沒有主檔參數頁面）
+ *   2. 後端啟動前以一行 SQL 把學年轉換自動執行時間預設為 12-31 23:59（避免排程在 0 階段就先執行）
+ * - 分部 A 的帳號使用系統內建的「分部行政人員」角色（種子資料，含權限與前端路由規則）。
  * - 本段需要的後端啟動參數：--app.bill-auto-add.schedule-cron="0 * * * * *"（只限任務 B），且不關閉學年轉換排程。
- * - 帳密只在記憶體；登入時確認密碼欄是 type=password；助理表單的密碼欄加上「密碼已遮蔽」遮罩。
+ * - 帳密只在記憶體；登入頁與助理表單的密碼欄都斷言是 type=password（遮蔽輸入）。
  *
  * 執行：npx playwright test -c playwright.video.config.ts e2e/specs/it-swimlane-full.e2e.ts
  */
@@ -106,8 +107,8 @@ test.describe.serial('IT-SW 補習班營運主流程（B04 泳道，階段 0～5
   test.beforeAll(async () => {
     hq = await apiAs('hq');
     hqActor = { role: '總部', ...credentials('hq') };
-    // 前置作業 1：分部行政人員角色（API；前端沒有角色管理頁面）
-    role = await createBranchAdminRole(hq);
+    // 系統內建「分部行政人員」角色（只查 id，不建立）
+    role = await builtInBranchRole(hq);
   });
 
   // ─────────────── 階段 0 系統設定 ───────────────
@@ -144,7 +145,7 @@ test.describe.serial('IT-SW 補習班營運主流程（B04 泳道，階段 0～5
       log,
       { file: `${DIR}/IT-SW-0-2-助理帳號.webm`, title: '0-2　總部　建立分部 A 的助理帳號（UC-07）', actor: hqActor },
       async (page, notes, rec) => {
-        await say(page, '0-2 步驟：助理管理 → 新增助理：分部＝分部 A、角色＝分部行政人員（密碼欄已遮蔽）');
+        await say(page, '0-2 步驟：助理管理 → 新增助理：分部＝分部 A、角色＝分部行政人員（系統內建；密碼欄為遮蔽輸入）');
         const masked = await createAssistantViaUi(page, {
           name: names.assistant,
           account: names.account,
@@ -158,7 +159,7 @@ test.describe.serial('IT-SW 補習班營運主流程（B04 泳道，階段 0～5
         branchActor = { role: '分部 A', account: names.account, password: branchPassword };
         branch = new Api(await login(names.account, branchPassword));
         await say(page, '結果：助理列表出現新帳號；後端確認分部＝分部 A、角色＝分部行政人員，可用設定的密碼登入', 500);
-        Object.assign(notes, { account: names.account, masks: [masked], createdRole: role.name });
+        Object.assign(notes, { account: names.account, passwordField: masked, roleName: role.name });
       },
     );
   });
@@ -197,42 +198,14 @@ test.describe.serial('IT-SW 補習班營運主流程（B04 泳道，階段 0～5
       log,
       { file: `${DIR}/IT-SW-0-4-分部登入首頁.webm`, title: '0-4　分部 A　登入並查看首頁統計（UC-06、UC-18）', actor: branchActor },
       async (page, notes) => {
-        const todo = page.getByRole('region', { name: '分部待辦統計' });
-        await expect(todo).toBeVisible();
-        await expect(page.getByRole('region', { name: '常用功能' })).toBeVisible();
-        await expect(page.getByRole('region', { name: '本月統計' })).toHaveCount(0);
-        const { summary } = await branch.ok<{ summary: { monthlyUnpaidBillCount: number } }>('GET', '/api/statistic');
-        await expect(todo.getByRole('article').filter({ hasText: '待通知家長繳費' })).toContainText(
-          Math.round(summary.monthlyUnpaidBillCount).toLocaleString('zh-TW'),
-        );
-        await say(page, `首頁：分部版「分部待辦統計」已載入（待通知家長繳費 ${summary.monthlyUnpaidBillCount}＝/api/statistic）`, 2500);
-        // 觀察：資料庫沒有 frontend_route_access_rule 時，非系統管理員角色拿到預設設定，側邊選單只顯示「首頁」；
-        // 分部人員改由首頁「常用功能」卡片或網址進入各頁（產品行為，記錄在結果檔的觀察事項）
-        const menu = page.locator('aside.side-menu');
-        await expect(menu.getByText('首頁').first()).toBeVisible();
-        await expect(menu.getByText('系統設定')).toHaveCount(0);
-        await expect(menu.getByText('學年轉換設定')).toHaveCount(0);
-        await expect(menu.getByText('學生管理')).toHaveCount(0);
+        await say(page, '0-4 步驟：分部 A 登入後進入首頁，查看「分部待辦統計」與側邊選單');
+        const home = await expectBranchHome(page, branch, deptAId);
         const shortcuts = page.getByRole('region', { name: '常用功能' });
         for (const label of ['前往課程', '前往學生管理', '前往繳費管理', '前往老師管理']) {
           await expect(shortcuts.getByText(label)).toBeVisible();
         }
-        const access = await branch.ok<{
-          ruleId: string | null;
-          context: { deptId: string; deptName: string };
-          config: { menus: Record<string, boolean> };
-        }>('GET', '/api/frontend-route-access');
-        expect(access.context.deptId).toBe(deptAId);
-        expect(access.ruleId).toBeNull();
-        expect(access.config.menus['home']).toBe(true);
-        expect(access.config.menus['semesterTransfer']).toBe(false);
-        await say(page, '結果：選單沒有總部功能（系統設定／學年轉換設定）；分部由首頁「常用功能」進入各頁；後端確認登入身分屬於分部 A', 500);
-        Object.assign(notes, {
-          monthlyUnpaidBillCount: summary.monthlyUnpaidBillCount,
-          deptName: access.context.deptName,
-          routeAccessRule: access.ruleId,
-          visibleMenus: Object.entries(access.config.menus).filter(([, v]) => v).map(([k]) => k),
-        });
+        await say(page, '結果：分部版首頁與待辦統計（＝/api/statistic）；選單只有分部業務頁面；後端確認分部＝分部 A、角色＝分部行政人員', 500);
+        Object.assign(notes, { ...home.todo, roleName: home.roleName, routeAccessRule: home.ruleId, visibleMenus: Object.entries(home.menus).filter(([, v]) => v).map(([k]) => k) });
       },
     );
   });

@@ -1,50 +1,24 @@
 import { Browser, BrowserContext, Locator, Page, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { Api, HQ_DEPT_ID, login, randomSuffix, selectionId } from './api';
-import { BRANCH_PERMISSIONS } from './permissions';
 import { choose, field } from './ui';
 import { Recording, VideoEntry, caption, isoDate, loginMasked, startRecording, stopRecording } from './video';
 
 /**
  * 《補充測試任務書》任務 B（泳道全流程）與任務 C（兩個 E2E 情境）共用的畫面操作與驗證。
  * - 只新增本檔，不改既有的 api.ts／ui.ts／video.ts（既有 spec 依賴它們）。
- * - 泳道與步驟表上的活動都在畫面上操作；API 只用來驗證（例外：分部行政人員角色，見 createBranchAdminRole）。
- * - 帳密只在記憶體；助理表單的密碼欄若為明文輸入框，錄影時以 installPasswordMask 加上「密碼已遮蔽」；Q-20 修正後為 type="password"，不需遮罩。
+ * - 泳道與步驟表上的活動都在畫面上操作；API 只用來驗證；分部帳號使用系統內建的「分部行政人員」角色。
+ * - 帳密只在記憶體；助理表單的密碼欄為 type="password"（Q-20 已修正），expectPasswordMasked 會斷言；若為明文輸入框才以 installPasswordMask 加上遮罩。
  */
 
-/** 「分部行政人員」角色：分部助理權限，再加上學校、科目、年級、老師的新增與修改（任務書 3.1）。 */
-export const BRANCH_ADMIN_PERMISSIONS = [
-  ...BRANCH_PERMISSIONS,
-  'SCHOOL:CREATE',
-  'SCHOOL:UPDATE',
-  'SUBJECT:CREATE',
-  'SUBJECT:UPDATE',
-  'GRADE:CREATE',
-  'GRADE:UPDATE',
-  'TEACHER:CREATE',
-  'TEACHER:UPDATE',
-];
+/** 系統內建「分部行政人員」角色（Liquibase 20261210-0000-00-seed-branch-staff-role，含權限與前端路由規則）。 */
+export const BRANCH_STAFF_ROLE = '分部行政人員';
 
-/**
- * 前置作業（任務書 3.1、3.2 允許）：前端沒有角色管理頁面，以 API 建立「群組 → 角色 → 權限」。
- * 做法同 api.ts 的 createRole，只是角色名稱固定為「E2E-分部行政人員-xxxxxx」，讓助理表單可以依名稱選取。
- */
-export async function createBranchAdminRole(admin: Api): Promise<{ id: string; name: string; codes: string[] }> {
-  const permissions = await admin.ok<{ content: { id: string; code: string }[] }>(
-    'GET',
-    '/api/permissions?page=0&size=1000',
-  );
-  const ids = permissions.content.filter((p) => BRANCH_ADMIN_PERMISSIONS.includes(p.code)).map((p) => p.id);
-  if (ids.length !== BRANCH_ADMIN_PERMISSIONS.length) {
-    const found = new Set(permissions.content.map((p) => p.code));
-    throw new Error(`權限碼不存在：${BRANCH_ADMIN_PERMISSIONS.filter((c) => !found.has(c)).join('、')}`);
-  }
-  const suffix = randomSuffix();
-  const group = await admin.ok<{ id: string }>('POST', '/api/groups', { name: `E2E-群組-${suffix}`, status: 'active' });
-  const name = `E2E-分部行政人員-${suffix}`;
-  const role = await admin.ok<{ id: string }>('POST', '/api/roles', { groupId: group.id, name, status: 'active' });
-  await admin.ok('POST', `/api/roles/${role.id}/permissions`, { permissionIds: ids });
-  return { id: role.id, name, codes: [...BRANCH_ADMIN_PERMISSIONS] };
+/** 取得內建「分部行政人員」角色的 id（角色下拉選單 API）；種子資料沒有這個角色時直接失敗。 */
+export async function builtInBranchRole(admin: Api): Promise<{ id: string; name: string }> {
+  const id = await selectionId(admin, '/api/roles/selections', BRANCH_STAFF_ROLE);
+  expect(id, '種子資料要有內建「分部行政人員」角色').toBeTruthy();
+  return { id, name: BRANCH_STAFF_ROLE };
 }
 
 // ───────────────────────────── 錄影 ─────────────────────────────
@@ -420,7 +394,7 @@ export type MaskRecord = {
   to: number;
 };
 
-/** UC-07 新增助理帳號（密碼欄已遮蔽），回傳密碼欄位置與表單出現的時間（逐格檢查用）。 */
+/** UC-07 新增助理帳號（密碼欄為 type=password），回傳密碼欄位置與表單出現的時間（逐格檢查用）。 */
 export async function createAssistantViaUi(
   page: Page,
   input: { name: string; account: string; password: string; dept: string; role: string },
@@ -434,6 +408,8 @@ export async function createAssistantViaUi(
   await page.getByPlaceholder('輸入姓名').fill(input.name);
   await page.getByPlaceholder('輸入帳號').fill(input.account);
   await choose(page, field(page, '分部選擇'), input.dept);
+  // Q-20 修正後助理表單的密碼欄是遮蔽輸入（type=password），錄影不會露出明碼
+  await expect(page.getByPlaceholder('輸入密碼')).toHaveAttribute('type', 'password');
   const rect = await expectPasswordMasked(page);
   const titleBox = (await page.locator('.page-head .title').first().boundingBox())!;
   await page.getByPlaceholder('輸入密碼').fill(input.password);
@@ -864,3 +840,96 @@ export async function hasStoredToken(page: Page): Promise<boolean> {
 }
 
 export { isoDate };
+
+// ───────────────────────────── 分部首頁與側邊選單（UC-18、Q-25、DEF-10） ─────────────────────────────
+
+/** 內建「分部行政人員」角色的路由規則應開放與關閉的選單（Liquibase 種子資料）。 */
+export const BRANCH_MENU = {
+  shown: ['學校查詢', '科目查詢', '年級查詢', '老師查詢', '學生查詢', '課表模板查詢', '課程查詢', '繳費狀況查詢', '分部繳費通知'],
+  hidden: ['助理查詢', '分部查詢', '學費工作底稿查詢', '加薪規則查詢', '學年轉換設定'],
+};
+
+/**
+ * 分部首頁：「分部待辦統計」三張卡片＝/api/statistic（DEF-10 修正後為實際計數）；沒有總部版「本月統計」。
+ * 側邊選單：展開各群組，分部業務頁面都在，總部專屬頁面與「系統設定」都不在（Q-25 修正後）。
+ * 後端：/api/frontend-route-access 的分部、角色與路由規則。
+ */
+export async function expectBranchHome(
+  page: Page,
+  api: Api,
+  deptId: string,
+): Promise<{
+  todo: { notify: number; attendance: number; overdue: number };
+  roleName: string;
+  ruleId: string | null;
+  menus: Record<string, boolean>;
+}> {
+  const todo = page.getByRole('region', { name: '分部待辦統計' });
+  await expect(todo).toBeVisible();
+  await expect(page.getByRole('region', { name: '常用功能' })).toBeVisible();
+  await expect(page.getByRole('region', { name: '本月統計' })).toHaveCount(0);
+  const { summary } = await api.ok<{
+    summary: { monthlyUnpaidBillCount: number; pendingAttendanceCount: number; overdueUnpaidBillCount: number };
+  }>('GET', '/api/statistic');
+  const count = (n: number) => Math.round(Number(n ?? 0)).toLocaleString('zh-TW');
+  const card = (label: string) => todo.getByRole('article').filter({ hasText: label });
+  await expect(card('待通知家長繳費')).toContainText(count(summary.monthlyUnpaidBillCount));
+  await expect(card('堂課等待點名')).toContainText(count(summary.pendingAttendanceCount));
+  await expect(card('個繳費單過期尚未繳')).toContainText(count(summary.overdueUnpaidBillCount));
+  await say(
+    page,
+    `分部待辦統計＝/api/statistic：待通知家長繳費 ${count(summary.monthlyUnpaidBillCount)}、堂課等待點名 ${count(summary.pendingAttendanceCount)}、繳費單過期尚未繳 ${count(summary.overdueUnpaidBillCount)}`,
+    2500,
+  );
+
+  // 右上角使用者選單顯示實際角色（不是寫死的「管理員」）
+  await expect(page.locator('.user-trigger__role')).toHaveText(BRANCH_STAFF_ROLE);
+  const menu = page.locator('aside.side-menu');
+  // 選單項目的名稱前面有圖示字元（例如「 主檔維護」），以「前面只有非文字字元」比對完整名稱
+  const named = (label: string) => new RegExp(`^\\W*${label}$`);
+  await expect(menu.getByRole('button', { name: named('系統設定') })).toHaveCount(0);
+  // 各群組的一個子項目：子項目沒有出現代表群組收合（只有「主檔維護」預設展開），點群組名稱展開
+  const firstChild: Record<string, string> = {
+    主檔維護: '學校查詢',
+    老師管理: '老師查詢',
+    學生管理: '學生查詢',
+    課程管理: '課表模板查詢',
+    通知與警訊: '繳費狀況查詢',
+  };
+  for (const [group, child] of Object.entries(firstChild)) {
+    const toggle = menu.getByRole('button', { name: named(group) });
+    await expect(toggle).toBeVisible();
+    if ((await menu.getByRole('link', { name: named(child) }).count()) === 0) {
+      await toggle.click();
+    }
+  }
+  for (const label of BRANCH_MENU.shown) {
+    await expect(menu.getByRole('link', { name: named(label) })).toBeVisible();
+  }
+  for (const label of BRANCH_MENU.hidden) {
+    await expect(menu.getByText(label, { exact: true })).toHaveCount(0);
+    await expect(menu.getByRole('link', { name: named(label) })).toHaveCount(0);
+  }
+  const access = await api.ok<{
+    ruleId: string | null;
+    context: { deptId: string; roleName: string };
+    config: { menus: Record<string, boolean> };
+  }>('GET', '/api/frontend-route-access');
+  expect(access.context.deptId).toBe(deptId);
+  expect(access.context.roleName).toBe(BRANCH_STAFF_ROLE);
+  expect(access.ruleId, '內建角色有前端路由規則').toBeTruthy();
+  expect(access.config.menus['students']).toBe(true);
+  expect(access.config.menus['semesterTransfer']).toBe(false);
+  expect(access.config.menus['assistants']).toBe(false);
+  await say(page, '右上角角色＝分部行政人員；側邊選單：分部業務頁面都在；助理、分部、學費工作底稿、加薪規則與學年轉換等總部功能不顯示', 2500);
+  return {
+    todo: {
+      notify: Number(summary.monthlyUnpaidBillCount ?? 0),
+      attendance: Number(summary.pendingAttendanceCount ?? 0),
+      overdue: Number(summary.overdueUnpaidBillCount ?? 0),
+    },
+    roleName: access.context.roleName,
+    ruleId: access.ruleId,
+    menus: access.config.menus,
+  };
+}

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { Api, HQ_DEPT_ID, createStudent, login, randomPassword, randomSuffix, selectionId } from '../support/api';
-import { apiAs, choose, credentials, field, loginViaUi } from '../support/ui';
+import { apiAs, choose, credentials, field } from '../support/ui';
 import { VideoEntry, loginMasked, writeManifest } from '../support/video';
 import {
   Actor,
@@ -10,7 +10,8 @@ import {
   br01,
   createAssistantViaUi,
   createBillViaUi,
-  createBranchAdminRole,
+  builtInBranchRole,
+  expectBranchHome,
   createCourseViaUi,
   createDeptViaUi,
   parentDeptId,
@@ -56,7 +57,7 @@ import {
  * - 情境二：完整系統交互（多角色：總部、分部 A、分部 B），沿用情境一在畫面上建立的帳號與主檔（只放在記憶體變數）。
  * - 每個 test 只開這一步需要的角色（一個 browser context），各錄一支影片到 docs/quality/test-results/videos/ch3-scenarios/。
  * - 斷言沿用舊 test，不放寬；舊 test 與新步驟的對照寫在結果檔。
- * - 前置作業：「分部行政人員」角色以 API 建立（前端沒有角色管理頁面）；其餘都在畫面上操作，API 只用來驗證。
+ * - 分部帳號使用系統內建的「分部行政人員」角色；S2-03 的 12 位查詢用學生以 API 預先建立（查詢的前置資料）；其餘都在畫面上操作，API 只用來驗證。
  * - 後端以 12/8 的參數啟動（學年轉換排程關閉，S2-16 手動執行）；需要本年度尚未執行學年轉換的全新資料庫。
  *
  * 執行：npx playwright test -c playwright.video.config.ts e2e/specs/e2e-scenarios.e2e.ts --workers=1
@@ -355,7 +356,7 @@ test.describe.serial('情境一 系統後台流程（總部管理者）', () => 
   });
 
   test('S1-11 新增分部 A、分部 B 與鎖定測試用的助理帳號', async ({ browser }) => {
-    D.role = await createBranchAdminRole(hq); // 前置作業：角色（API）
+    D.role = await builtInBranchRole(hq); // 系統內建角色（只查 id）
     await recordSegment(
       browser,
       log,
@@ -367,18 +368,19 @@ test.describe.serial('情境一 系統後台流程（總部管理者）', () => 
           ['分部 B', N.accountB, PW.b, N.deptB, D.deptBId!],
           ['鎖定測試', N.lockout, PW.lockout, N.deptA, D.deptAId!],
         ] as const) {
-          await say(page, `S1-11：新增「${label}」助理帳號（角色＝分部行政人員；密碼欄已遮蔽）`);
+          await say(page, `S1-11：新增「${label}」助理帳號（角色＝分部行政人員；密碼欄為遮蔽輸入）`);
           fields.push(
             await createAssistantViaUi(page, { name: `測試-${label}行政-${s}`, account, password, dept, role: D.role!.name }, rec.started),
           );
           const verified = await verifyAssistant(hq, account, password, deptId, D.role!.id);
           expect(verified.deptName).toBe(dept);
+          expect(verified.roleName).toBe(D.role!.name);
         }
         for (const account of [N.accountA, N.accountB, N.lockout]) {
           await expect(row(page, account)).toHaveCount(1);
         }
         await say(page, '結果：三個帳號都出現在助理列表；後端確認分部與角色正確，且都能用設定的密碼登入', 500);
-        Object.assign(notes, { masks: fields, createdRole: D.role!.name });
+        Object.assign(notes, { passwordFields: fields, roleName: D.role!.name });
       },
     );
   });
@@ -467,20 +469,10 @@ test.describe.serial('情境二 完整系統交互（總部、分部 A、分部 
       log,
       { file: `${DIR}/E2E-S2-01-分部A.webm`, title: 'S2-01　分部 A　用情境一建立的帳號登入（UC-06、UC-18）', actor: actorA() },
       async (page, notes) => {
-        const todo = page.getByRole('region', { name: '分部待辦統計' });
-        await expect(todo).toBeVisible();
-        await expect(page.getByRole('region', { name: '常用功能' })).toBeVisible();
-        const { summary } = await branchA.ok<{ summary: { monthlyUnpaidBillCount: number } }>('GET', '/api/statistic');
-        await expect(todo.getByRole('article').filter({ hasText: '待通知家長繳費' })).toContainText(
-          Math.round(summary.monthlyUnpaidBillCount).toLocaleString('zh-TW'),
-        );
-        const menu = page.locator('aside.side-menu');
-        await expect(menu.getByText('系統設定')).toHaveCount(0);
-        await expect(menu.getByText('學年轉換設定')).toHaveCount(0);
-        const access = await branchA.ok<{ context: { deptId: string } }>('GET', '/api/frontend-route-access');
-        expect(access.context.deptId).toBe(D.deptAId);
-        await say(page, '結果：登入成功，進入分部版首頁（分部待辦統計已載入）；選單沒有總部功能', 500);
-        Object.assign(notes, { monthlyUnpaidBillCount: summary.monthlyUnpaidBillCount });
+        await say(page, 'S2-01：用 S1-11 建立的分部 A 帳號登入 → 分部版首頁');
+        const home = await expectBranchHome(page, branchA, D.deptAId!);
+        await say(page, '結果：登入成功，進入分部版首頁（分部待辦統計＝API）；選單只有分部業務頁面，沒有總部功能', 500);
+        Object.assign(notes, { ...home.todo, roleName: home.roleName, routeAccessRule: home.ruleId });
       },
     );
   });
@@ -505,20 +497,38 @@ test.describe.serial('情境二 完整系統交互（總部、分部 A、分部 
     );
   });
 
-  test('S2-03 DEF-06 依姓名搜尋，可找到不在第 1 頁的學生（UC-12）', async ({ page }) => {
-    // DEF-06 回歸測試：姓名條件送至後端查詢，最後一頁之學生也能被找到。
-    const api = await apiAs('hq');
+  test('S2-03 依姓名搜尋不在第 1 頁的學生（UC-12、DEF-06）', async ({ browser }) => {
+    // 前置資料（API）：11 位填充學生，再建立要搜尋的學生；學生列表預設依建立時間舊→新、每頁 10 筆，最新的學生不在第 1 頁
     for (let i = 0; i < 11; i++) {
-      await createStudent(api, `E2E填充${randomSuffix()}`);
+      await createStudent(hq, `E2E填充${randomSuffix()}`);
     }
     const name = `E2E搜尋${randomSuffix()}`;
-    await createStudent(api, name);
-    await loginViaUi(page, 'hq');
-    await page.goto('/students');
-    await page.getByRole('button', { name: '展開', exact: true }).click();
-    await page.getByPlaceholder('輸入姓名').fill(name);
-    await page.getByRole('button', { name: '搜尋' }).click();
-    await expect(page.getByRole('row').filter({ hasText: name })).toHaveCount(1);
+    await createStudent(hq, name);
+    await recordSegment(
+      browser,
+      log,
+      { file: `${DIR}/E2E-S2-03-總部.webm`, title: 'S2-03　總部　依姓名搜尋不在第 1 頁的學生（UC-12）', actor: hqActor() },
+      async (page, notes) => {
+        await say(page, 'S2-03 步驟 1：學生管理 → 學生列表第 1 頁（依建立時間舊→新，每頁 10 筆）');
+        const listed = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/students' && r.request().method() === 'GET');
+        await page.goto('/students');
+        const first = (await (await listed).json()).data as { totalElements: number };
+        expect(first.totalElements).toBeGreaterThan(10);
+        await expect(page.getByRole('row').filter({ hasText: name })).toHaveCount(0);
+        await say(page, `第 1 頁沒有「${name}」（共 ${first.totalElements} 位學生）`, 2000);
+        await say(page, `S2-03 步驟 2：展開查詢條件 → 姓名＝${name} → 搜尋`);
+        await page.getByRole('button', { name: '展開', exact: true }).click();
+        await page.getByPlaceholder('輸入姓名').fill(name);
+        const searched = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/students' && r.url().includes('name='));
+        await page.getByRole('button', { name: '搜尋' }).click();
+        const response = await searched;
+        expect(response.status()).toBe(200);
+        await expect(page.getByRole('row').filter({ hasText: name })).toHaveCount(1);
+        await expect(page.getByText(/共 1 筆/)).toBeVisible();
+        await say(page, '結果：姓名條件送到後端查詢，找到 1 筆（不在第 1 頁的學生也找得到）', 500);
+        Object.assign(notes, { totalBefore: first.totalElements, found: 1 });
+      },
+    );
   });
 
   test('S2-04 開立繳費單 → 系統試算 → 存成未繳費', async ({ browser }) => {
@@ -772,26 +782,29 @@ test.describe.serial('情境二 完整系統交互（總部、分部 A、分部 
       log,
       { file: `${DIR}/E2E-S2-13-分部A.webm`, title: 'S2-13　分部 A　直接輸入總部功能網址（BR-12）', actor: actorA() },
       async (page, notes) => {
-        await say(page, 'S2-13 步驟 1：直接輸入 /semester-transfer');
-        await page.goto('/semester-transfer');
-        await expect(page).not.toHaveURL(/\/semester-transfer$/);
-        await expect(page).toHaveURL(/\/$/);
-        await expect(page.getByRole('button', { name: '立即執行轉換' })).toHaveCount(0);
-        await say(page, '被前端守衛導回首頁', 2000);
         const results: Record<string, number> = {};
-        for (const { url, api, empty } of [
-          { url: '/assistants', api: '/api/users', empty: '目前尚無助理資料' },
-          { url: '/departments', api: '/api/depts', empty: '目前尚無分部資料' },
+        for (const { url, api } of [
+          { url: '/semester-transfer', api: '/api/semester-transfer' },
+          { url: '/assistants', api: '/api/users' },
+          { url: '/departments', api: '/api/depts' },
         ]) {
           await say(page, `S2-13 步驟：直接輸入 ${url}`);
-          const data = page.waitForResponse((r) => new URL(r.url()).pathname === api);
+          const requested: string[] = [];
+          const watch = (r: { url(): string }) => {
+            if (new URL(r.url()).pathname.startsWith(api)) requested.push(r.url());
+          };
+          page.on('request', watch);
           await page.goto(url);
-          const response = await data;
-          expect(response.status()).toBe(403);
-          await expect(page.getByText(/您沒有此功能的權限/)).toBeVisible();
-          await expect(page.getByText(empty)).toBeVisible();
-          results[url] = response.status();
-          await say(page, `${url}：資料請求 HTTP 403，畫面顯示沒有權限、不顯示資料`, 2000);
+          await expect(page).toHaveURL(/\/$/);
+          await expect(page.getByRole('heading', { name: '首頁', level: 1 })).toBeVisible();
+          await expect(page.getByRole('button', { name: '立即執行轉換' })).toHaveCount(0);
+          page.off('request', watch);
+          expect(requested, `${url} 不送出資料請求`).toEqual([]);
+          // 後端：分部直接呼叫該頁的資料 API 也被拒（只讀）
+          const status = (await branchA.get(api)).status;
+          expect(status).toBe(403);
+          results[url] = status;
+          await say(page, `${url}：被前端守衛導回首頁，不送出資料請求；直接呼叫 ${api} 回 HTTP ${status}`, 2000);
         }
         Object.assign(notes, { results });
       },
