@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <!-- DEF-02：UC-15 通知家長需要家長繳費訊息範本；已有資料庫若已手動建立同名範本則略過 -->
+    <changeSet id="20261209-0000-00-seed-parent-payment-message" author="claude">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from master_data where name = 'PARENT_PAYMENT_MESSAGE'</sqlCheck>
+        </preConditions>
+        <insert tableName="master_data">
+            <column name="id" value="3b8f2c64-9a1e-4d57-8c0b-5e2f7a91d4c3"/>
+            <column name="name" value="PARENT_PAYMENT_MESSAGE"/>
+            <column name="value" value="家長您好，貴子弟本期共 {{countOfClasses}} 堂課，學費 {{fee}} 元，請於 {{date}} 前完成繳費，謝謝。"/>
+            <column name="description" value="通知家長繳費之訊息範本；{{date}} 為繳費期限、{{countOfClasses}} 為堂數、{{fee}} 為學費。"/>
+            <column name="created_at" valueDate="2026-12-09T00:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-12-09T00:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="master_data">
+                <where>id = '3b8f2c64-9a1e-4d57-8c0b-5e2f7a91d4c3'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

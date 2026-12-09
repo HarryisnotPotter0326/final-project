@@ -153,7 +153,6 @@ class SwimlaneFlowIT extends AbstractIntegrationIT {
     }
 
     @Test
-    @org.junit.jupiter.api.Disabled("DEF-02 Liquibase 沒有種子 PARENT_PAYMENT_MESSAGE 範本：全新資料庫上 GET /api/bills/{id}/message/parents 回 404，分部無法取得家長通知訊息（UC-15）")
     void DEF02_liquibase_seeds_parent_payment_message_template() throws Exception {
         // UC-15 的前置條件：家長訊息範本存在。全新資料庫只有 Liquibase 資料，因此範本必須由 changelog 建立。
         var resolver = new org.springframework.core.io.support.PathMatchingResourcePatternResolver();
@@ -163,6 +162,10 @@ class SwimlaneFlowIT extends AbstractIntegrationIT {
             seeded |= xml.contains("PARENT_PAYMENT_MESSAGE");
         }
         assertThat(seeded).isTrue();
+        // 容器資料庫只跑過 Liquibase：範本確實存在，且含三個替換欄位
+        String template = jdbc.queryForObject(
+            "select value from master_data where name = 'PARENT_PAYMENT_MESSAGE' and is_deleted = false", String.class);
+        assertThat(template).contains("{{date}}", "{{countOfClasses}}", "{{fee}}");
     }
 
     private void ensureParentMessageTemplate() {
