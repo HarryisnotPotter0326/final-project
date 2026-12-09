@@ -20,12 +20,19 @@ on run argv
     if not ok then error "target document is not active: " & inPath
     set d to active document
     set n to count of (tables of contents of d)
+    set f to count of (tables of figures of d)
     repeat with i from 1 to n
       update (table of contents i of d)
+    end repeat
+    repeat with i from 1 to f
+      update (table of figures i of d)
     end repeat
     update fields (text object of d)
     repeat with i from 1 to n
       update (table of contents i of d)
+    end repeat
+    repeat with i from 1 to f
+      update page numbers (table of figures i of d)
     end repeat
     if (full name of active document as string) is not hfsPath then error "active document changed before save"
     save d
@@ -33,5 +40,5 @@ on run argv
     if (full name of active document as string) is not hfsPath then error "active document changed before close"
     close d saving no
   end tell
-  return "ok tocs=" & n
+  return "ok tocs=" & n & " figure/table lists=" & f
 end run

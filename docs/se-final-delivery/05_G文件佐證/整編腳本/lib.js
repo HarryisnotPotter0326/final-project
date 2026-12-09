@@ -567,6 +567,20 @@ function codeBlock(doc, b, orient) {
 }
 
 function figure(doc, b, orient) {
+  if (b.o.textLines) {
+    const flow = new Paragraph({
+      style: 'BodyText',
+      alignment: AlignmentType.LEFT,
+      indent: { firstLine: 0 },
+      spacing: { before: 0, after: 0, line: 320 },
+      keepNext: true,
+      keepLines: true,
+      children: b.o.textLines.map((text, i) =>
+        new TextRun({ text, font: FONT, size: 22, ...(i ? { break: 1 } : {}) }),
+      ),
+    });
+    return [flow, captionPara(b)];
+  }
   const file = path.join(b.o.dir || PNG_DIR, b.file);
   const { w, h } = pngSize(file);
   const maxWcm = b.o.maxWcm || (orient === 'landscape' ? 25.0 : 15.9);
