@@ -2,9 +2,10 @@ package com.neo_morpheus.template_backend.it;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -29,24 +30,70 @@ class BillListPagingIT extends AbstractIntegrationIT {
 
     @Test
     void NFR01_bill_list_returns_one_page_of_the_requested_size() {
-        // Given 至少 11 張繳費單
         var student = data.createStudent(HQ_DEPT_ID);
+        List<String> billIds = new ArrayList<>();
         for (int i = 0; i < 11; i++) {
-            data.createBill(student, 12);
+            billIds.add(data.createBill(student, 12).toString());
         }
+        jdbc.update("update bill set created_at = timestamp '2026-01-01 00:00:00' where student = ?", student);
+        billIds.sort(String::compareTo);
 
-        // When 查第 1 頁、每頁 10 筆
-        var page = admin.get("/api/bills?page=0&size=10");
+        String url = "/api/bills?sortBy=createdAt&direction=ASC&size=10&studentId=" + student;
+        var first = admin.get(url + "&page=0");
+        var second = admin.get(url + "&page=1");
+        var empty = admin.get(url + "&page=2");
 
-        // Then 只回 10 筆
-        assertThat(page.status()).as(page.toString()).isEqualTo(200);
-        List<Object> content = page.json("$.data.content");
-        assertThat(content).hasSize(10);
+        assertThat(first.status()).as(first.toString()).isEqualTo(200);
+        assertThat(second.status()).as(second.toString()).isEqualTo(200);
+        assertThat(empty.status()).as(empty.toString()).isEqualTo(200);
+        assertThat(first.<List<String>>json("$.data.content[*].id")).containsExactlyElementsOf(billIds.subList(0, 10));
+        assertThat(second.<List<String>>json("$.data.content[*].id")).containsExactly(billIds.get(10));
+        assertThat(empty.<List<String>>json("$.data.content[*].id")).isEmpty();
+        for (var page : List.of(first, second, empty)) {
+            assertThat(page.<Integer>json("$.data.totalElements")).isEqualTo(11);
+        }
     }
 
     @Test
-    @Disabled("DEF-09 BillRepository.findAll(Specification, Pageable) 以 @EntityGraph 抓取 items 集合，"
-        + "Hibernate 改在記憶體分頁（HHH90003004），每次列表都讀出全部繳費單；17,190 張時單次查詢中位數 518 ms")
+    void course_filter_counts_each_accessible_bill_once_and_keeps_all_items() {
+        var branch = data.createBranchDept();
+        var student = data.createStudent(branch);
+        var outsideStudent = data.createStudent(data.createBranchDept());
+        var otherSubject = jdbc.queryForObject(
+            "select id from subject where is_deleted = false and id <> ? order by id limit 1",
+            UUID.class,
+            data.subjectId
+        );
+        var matched = admin.post("/api/bills", """
+            {"studentId":"%s","proxyPayment":0,"depositPaid":0,"addtionalTakeOff":0,
+             "billItems":[%s,%s,%s]}
+            """.formatted(student, billItem(data.subjectId, 8), billItem(data.subjectId, 12), billItem(otherSubject, 4)));
+        assertThat(matched.status()).as(matched.toString()).isEqualTo(200);
+        var nonmatching = admin.post("/api/bills", """
+            {"studentId":"%s","proxyPayment":0,"depositPaid":0,"addtionalTakeOff":0,
+             "billItems":[%s]}
+            """.formatted(student, billItem(otherSubject, 4)));
+        assertThat(nonmatching.status()).as(nonmatching.toString()).isEqualTo(200);
+        data.createBill(outsideStudent, 8);
+        var account = data.createAccount(branch, List.of("BILL:READ"));
+        var branchApi = api(jwtUtils.generateAccessToken(account.userId()));
+
+        var page = branchApi.get("/api/bills?page=0&size=1&subjectId=" + data.subjectId);
+
+        assertThat(page.status()).as(page.toString()).isEqualTo(200);
+        assertThat(page.<List<String>>json("$.data.content[*].id")).containsExactly(matched.id());
+        assertThat(page.<Integer>json("$.data.totalElements")).isEqualTo(1);
+        assertThat(page.<List<Integer>>json("$.data.content[0].billItems[*].numberOfClasses")).containsExactlyInAnyOrder(8, 12, 4);
+    }
+
+    private String billItem(UUID subjectId, int classes) {
+        return """
+            {"subjectId":"%s","teachingMethodId":"%s","numbersOfWeekId":"%s",
+             "teacherLevel":{"%s":1},"numberOfClassesId":%d,"tuitionFee":1000,"supplementFee":200}
+            """.formatted(subjectId, data.teachingMethodId, data.weeklyOnceId, data.teacherLevelId, classes);
+    }
+
+    @Test
     void DEF09_bill_list_is_paged_in_the_database_not_in_memory(CapturedOutput output) {
         // Given 至少 11 張繳費單
         var student = data.createStudent(HQ_DEPT_ID);

@@ -68,6 +68,8 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
@@ -78,9 +80,13 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 
 @Service
 public class BillService {
@@ -619,7 +625,7 @@ public class BillService {
         );
     }
 
-    @Transactional
+    @org.springframework.transaction.annotation.Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Page<BillListViewModal> list(
         UUID studentId,
         UUID gradeId,
@@ -646,8 +652,24 @@ public class BillService {
             .and(SpecUtils.equal("parentNotified", parentNotified))
             .and(buildExpirationSpec(isExpired, isExpiredSoon));
 
-        return billRepository.findAll(spec, pageable)
-            .map(this::toListViewModal);
+        Sort sort = pageable.getSort();
+        if (sort.getOrderFor("id") == null) {
+            sort = sort.and(Sort.by("id"));
+        }
+        Pageable orderedPage = pageable.isPaged()
+            ? PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort)
+            : Pageable.unpaged(sort);
+
+        // Page the bill rows in SQL before fetching their one-to-many items.
+        Page<UUID> ids = billRepository.findAll(spec, orderedPage).map(Bill::getId);
+        if (ids.isEmpty()) {
+            return new PageImpl<>(List.of(), ids.getPageable(), ids.getTotalElements());
+        }
+
+        Map<UUID, Bill> bills = billRepository
+            .findAllByIdInAndStudentDeptIdIn(ids.getContent(), manageableDeptIds).stream()
+            .collect(Collectors.toMap(Bill::getId, Function.identity()));
+        return ids.map(id -> toListViewModal(bills.get(id)));
     }
 
     @Transactional

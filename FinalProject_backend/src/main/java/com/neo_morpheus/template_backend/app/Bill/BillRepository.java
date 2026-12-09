@@ -6,9 +6,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -21,9 +18,8 @@ public interface BillRepository extends JpaRepository<Bill, UUID>, JpaSpecificat
     @EntityGraph(attributePaths = {"student", "items"})
     Optional<Bill> findById(UUID id);
 
-    @Override
     @EntityGraph(attributePaths = {"student", "items"})
-    Page<Bill> findAll(Specification<Bill> spec, Pageable pageable);
+    List<Bill> findAllByIdInAndStudentDeptIdIn(Collection<UUID> ids, Collection<UUID> deptIds);
 
     @EntityGraph(attributePaths = {"student", "items"})
     Optional<Bill> findByIdAndStudentDeptIdIn(UUID id, Collection<UUID> deptIds);
