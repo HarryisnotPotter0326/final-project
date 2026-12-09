@@ -550,7 +550,7 @@ export async function createTeacherViaUi(page: Page, api: Api, name: string): Pr
   await page.getByPlaceholder('輸入身分證字號').fill(fakeNationalId());
   await page.getByPlaceholder('例如：0912345678').fill('0912345678');
   await field(page, '到職日').fill(todayIso());
-  // 觀察：前端表單沒有把銀行帳號標為必填，但後端 @ValidBankAccount 空白會回 400「bankAccount: 不得空白」，所以一定要填
+  // 銀行帳號為必填（前端與後端 @ValidBankAccount 皆檢查），須為 10～14 碼純數字
   await page.getByPlaceholder('例如：822').fill('700');
   await page.getByPlaceholder('輸入銀行帳號').fill('000123456789');
   await saveAndExpect200(page, '/api/teachers', page.getByRole('button', { name: '儲存' }).last());

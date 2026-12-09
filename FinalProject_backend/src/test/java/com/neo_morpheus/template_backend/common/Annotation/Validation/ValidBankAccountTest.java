@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import jakarta.validation.Validation;
@@ -37,8 +38,9 @@ class ValidBankAccountTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "000123456", "000123456789012", "00012345678A", "0001-234567"})
-    void rejectsBlankWrongLengthOrNonDigits(String value) {
+    @NullSource
+    @ValueSource(strings = {"", "   ", "000123456", "000123456789012", "00012345678A", "0001-234567"})
+    void rejectsMissingBlankWrongLengthOrNonDigits(String value) {
         assertFalse(validator.validate(new Holder(value)).isEmpty());
     }
 }
