@@ -197,7 +197,7 @@ const NARR = {
       ['研修日期', '日期', '◎非必填。', '`teacher.training_date`'],
       ['Email', '文字（255）', '◎非必填，須為 Email 格式。', '`teacher.email`（255）'],
       ['銀行代碼', '文字（50）', '◎非必填，例如 822。', '`teacher.bank_code`（50）'],
-      ['銀行帳號', '文字（100）', '◎非必填。', '`teacher.bank_account`（100）'],
+      ['銀行帳號', '文字（100）', '◎非必填；填寫時須為 10～14 碼純數字。', '`teacher.bank_account`（100）'],
       ['餐費', '數字', '◎非必填。', '`teacher.meal_fee`'],
       ['城市、區域、詳細地址', '文字', '◎非必填，三欄合併保存。', '`teacher.contact_address`（JSON）'],
       ['備註', '文字', '◎非必填。', '`teacher.comment`'],
