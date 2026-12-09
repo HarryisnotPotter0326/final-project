@@ -19,6 +19,10 @@ const MAT = fs.readFileSync(path.join(RESULT_DIR, '驗收測試矩陣.md'), 'utf
 const RERUN = fs
   .readFileSync(path.join(RESULT_DIR, '重跑結果-2026-12-08.md'), 'utf8')
   .split(/\r?\n/);
+// 2026-12-10 多使用者情境 2 重新錄影（scripts：e2e/specs/multi-user.e2e.ts）
+const MU10 = JSON.parse(
+  fs.readFileSync(path.join(RESULT_DIR, 'raw/multi-user-2026-12-10.json'), 'utf8'),
+);
 const LOAD = JSON.parse(
   fs.readFileSync(path.join(RESULT_DIR, 'raw/load/rerun-summary.json'), 'utf8'),
 );
@@ -55,7 +59,7 @@ const DEF09_SLA = DEF09_LEVELS.every(({ after }) => after.total.p95 <= 1000)
 const FRAMES = path.join(SHOT, 'video-frames'); // 影片結尾之結果畫面（以瀏覽器播放影片擷取）
 const VIDEO_DIR = 'docs/quality/test-results/videos';
 // 錄影檔之雲端資料夾（子資料夾與 VIDEO_DIR 相同）；空字串時文中改寫儲存庫之路徑
-const VIDEO_URL = '';
+const VIDEO_URL = 'https://drive.google.com/drive/folders/1wAw26VDdHyiaOQJiTZyf69-L_salav7Q';
 const videoAt = (sub) =>
   VIDEO_URL ? `雲端資料夾之 \`videos/${sub}/\`` : `\`${VIDEO_DIR}/${sub}/\``;
 const unlink = (t) => String(t).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -540,13 +544,13 @@ const DEF_SOURCE = {
 module.exports = function () {
   const meta = base('F', '專案測試報告', 'Project Test Report');
   meta.logo = path.join(REPO, 'src/assets/images/central-academy-logo.png');
-  meta.rocDate = '中華民國 115 年 12 月 9 日';
+  meta.rocDate = '中華民國 115 年 12 月 10 日';
   const d = new Doc(meta);
 
   // ───────────────────────── 第 1 章 單元測試計畫 ─────────────────────────
   d.h1('單元測試計畫');
   d.p(
-    '本文件為「中央補習班內部管理系統」之專案測試報告，依 E 測試計畫（以下簡稱 E 文件）第 1.3 節之測試方法，記錄單元（含回歸測試與持續整合）、整合（含復原與安全測試）、端對端與壓力測試之測試個案及結果，並於第 5 章總結整體之執行結果、缺陷與測試觀察。測試期間為 2026 年 12 月 2 日至 12 月 9 日，在本機測試環境與測試容器中執行，未連線任何遠端主機或正式資料（環境見第 5.1 節）。',
+    '本文件為「中央補習班內部管理系統」之專案測試報告，依 E 測試計畫（以下簡稱 E 文件）第 1.3 節之測試方法，記錄單元（含回歸測試與持續整合）、整合（含復原與安全測試）、端對端與壓力測試之測試個案及結果，並於第 5 章總結整體之執行結果、缺陷與測試觀察。測試期間為 2026 年 12 月 2 日至 12 月 10 日，在本機測試環境與測試容器中執行，未連線任何遠端主機或正式資料（環境見第 5.1 節）。',
   );
   d.p(
     `本文件之數字皆取自實際執行之輸出，原始輸出、截圖與完整之測試結果彙整存放於 \`docs/quality/test-results/\`，文中之 \`raw/\`、\`screenshots/\` 皆為該資料夾下之子資料夾；${VIDEO_URL ? `錄影檔存放於雲端資料夾 {{url:${VIDEO_URL}}}，文中之 \`videos/\` 即該雲端資料夾，其子資料夾與檔名皆與文中相同` : '錄影檔存放於同一資料夾下之 `videos/`'}。文中使用之編號如下：`,
@@ -836,7 +840,7 @@ module.exports = function () {
     ],
   });
   d.p(
-    '前端另有陳述式覆蓋 30.16%（2,738／9,076）、函式覆蓋 24.03%（481／2,001）。V8 只統計測試有載入之檔案，因此分母會隨新增之測試檔變多，前後兩次之百分比不能直接比較。',
+    '前端另有陳述式覆蓋 30.21%（2,744／9,083）、函式覆蓋 24.06%（482／2,003）。V8 只統計測試有載入之檔案，因此分母會隨新增之測試檔變多，前後兩次之百分比不能直接比較。',
   );
   d.p(
     '整合測試行覆蓋低於 30% 之模組為 Report、TutorDuty、HourlyWage、Template、TuitionFee、TutorCurriculum、Curriculum、TeacherLevel 與 Teacher（各模組之單元與整合覆蓋率見 `raw/jacoco-modules.csv`）。完全沒有被任何測試執行到之類別（排除 DTO、Mapper 與純資料實體）集中在收據與學費單匯出、退費及學費單價組合，這些功能不在業務規則內，建議先補規格再補測試。',
@@ -931,7 +935,7 @@ module.exports = function () {
 
   d.h3('測試執行結果');
   d.p(
-    '自動化單元測試在測試前後之執行數如{{ref:unitrun}}：後端由 80 個增加為 615 個，前端由 44 個增加為 116 個，皆通過，沒有略過；缺陷 DEF-01、DEF-04、DEF-06、DEF-07、DEF-10 之重現測試於修正後啟用並通過（第 1.2.5 節）。最終執行紀錄（2026-12-10）見 `raw/backend-test-2026-12-10.txt` 與 `raw/frontend-unit-2026-12-10.txt`。',
+    '自動化單元測試在測試前後之執行數如{{ref:unitrun}}：後端由 80 個增加為 615 個，前端由 44 個增加為 119 個，皆通過，沒有略過；缺陷 DEF-01、DEF-04、DEF-06、DEF-07、DEF-10 之重現測試於修正後啟用並通過（第 1.2.5 節）。最終執行紀錄（2026-12-10）見 `raw/backend-test-2026-12-10.txt` 與 `raw/frontend-unit-2026-12-10.txt`。',
   );
   addMd(d, 'unitrun', '單元測試執行總覽', mdTable(RES, '### 執行總覽'), {
     fontSize: 17,
@@ -1086,9 +1090,27 @@ module.exports = function () {
     ],
   });
   d.p(
-    '**多使用者同時操作**：2026-12-08 以 5 位使用者執行兩個情境。情境 1 為同時排最後一段額度：一位已繳 1 堂之學生，5 位使用者同時儲存 1.5 小時之課程（5 個請求在 57 毫秒內送出）。情境 2 為同時查詢學生、開單並查看繳費儀表板。結果如{{ref:mu}}；每一步之紀錄存於 `raw/multi-user-2026-12-08.json`。',
+    '**多使用者同時操作**：以 5 位使用者執行兩個情境。情境 1 為同時排最後一段額度（2026-12-08）：一位已繳 1 堂之學生，5 位使用者同時儲存 1.5 小時之課程（5 個請求在 57 毫秒內送出）。情境 2 為同時查詢學生、開單並查看繳費儀表板（2026-12-10）。結果如{{ref:mu}}；每一步之紀錄存於 `raw/multi-user-2026-12-08.json`（情境 1）與 `raw/multi-user-2026-12-10.json`（情境 2）。',
   );
-  addMd(d, 'mu', '多使用者同時操作之結果', mdTable(RERUN, '### B-2 多使用者同時操作'), {
+  const muTable = mdTable(RERUN, '### B-2 多使用者同時操作');
+  // 情境 2 取 2026-12-10 之執行紀錄；任一步驟失敗或金額不一致即中止整編
+  const mu2 = (step, result) => {
+    const s = MU10.steps.filter((x) => x.step === step);
+    if (s.length !== MU10.users || s.some((x) => !x.ok || x.status !== 200))
+      throw new Error(`multi-user 2026-12-10 ${step} 未全部成功`);
+    const ms = s.map((x) => x.responseMs);
+    return ['2', step, String(s.length), String(s.length), result, `${Math.min(...ms)}～${Math.max(...ms)}`];
+  };
+  const totals = [...new Set(MU10.scenario2.billTotals)];
+  if (totals.length !== 1 || MU10.scenario2.billTotals.length !== MU10.users)
+    throw new Error('multi-user 2026-12-10 繳費單金額不一致');
+  muTable.body = [
+    ...muTable.body.filter((r) => r[0] === '1'),
+    mu2('查詢學生', '全部 200'),
+    mu2('開立繳費單', `全部 200；每位學生 1 張 4 堂的未繳費繳費單；金額都是 ${totals[0].toLocaleString('en-US')} 元`),
+    mu2('查看繳費儀表板', '全部 200；畫面沒有錯誤訊息'),
+  ];
+  addMd(d, 'mu', '多使用者同時操作之結果', muTable, {
     fontSize: 17,
     cols: [
       { h: '情境', w: 0.8 },
@@ -1121,7 +1143,7 @@ module.exports = function () {
     { dir: FRAMES, maxHcm: 8.2 },
   );
   d.p(
-    `錄影檔存於 ${videoAt('ch2')}：每位使用者一支（情境 1 為 multi-user-s1-u1～u5.webm，情境 2 為 multi-user-s2-u1～u5.webm），另有把 5 位使用者之畫面同時播放之格狀影片 multi-user-grid-s1.webm 與 multi-user-grid-s2.webm。`,
+    `錄影檔存於${videoAt('ch2')}：每位使用者一支（情境 1 為 multi-user-s1-u1～u5.webm，情境 2 為 multi-user-s2-u1～u5.webm），另有把 5 位使用者之畫面同時播放之格狀影片 multi-user-grid-s1.webm 與 multi-user-grid-s2.webm。`,
   );
   d.p(
     '**服務復原**：只操作本次建立之測試容器與本機後端（停止前先確認行程與連接埠為本次啟動者）；探測用帳號為測試專用、密碼隨機，結束後已刪除還原用之資料庫與容器內之備份檔。依 NFR-16 演練「備份、還原到另一個資料庫、讓後端實際連上」，結果如{{ref:restore}}；本次在本機測試資料庫演練，沒有使用 NFR-16 規劃之 NAS。127 MB 之資料庫備份 1.2 秒、還原 2.8 秒。',
@@ -1246,15 +1268,15 @@ module.exports = function () {
     );
     if (n === 1) {
       d.p(
-        `錄影來源為 ${videoAt('ch3-scenarios')}。原 S1-01～S1-03 共用一支登入影片，帳號鎖定沿用原 S1-12 影片。`,
+        `錄影來源為${videoAt('ch3-scenarios')}。原 S1-01～S1-03 共用一支登入影片，帳號鎖定沿用原 S1-12 影片。`,
       );
     } else if (n === 2) {
       d.p(
-        `4 堂續費鏈引用 ${videoAt('ch2-swimlane')} 之 1-1、2-1～2-2、3-1～3-4、4-1～4-3。原情境錄影位於 ${videoAt('ch3-scenarios')}，使用 2 堂的首次繳費單，原 S2-10 為人工新增未繳單。兩批次分別引用。`,
+        `4 堂續費鏈引用${videoAt('ch2-swimlane')} 之 1-1、2-1～2-2、3-1～3-4、4-1～4-3。原情境錄影位於${videoAt('ch3-scenarios')}，使用 2 堂的首次繳費單，原 S2-10 為人工新增未繳單。兩批次分別引用。`,
       );
     } else {
       d.p(
-        `手動流程引用 ${videoAt('ch3-scenarios')} 之原 S2-16～18。自動流程引用 ${videoAt('ch2-swimlane')} 之 5-1～5-3。兩者使用不同之初始狀態，分別記錄完成依據。`,
+        `手動流程引用${videoAt('ch3-scenarios')} 之原 S2-16～18。自動流程引用${videoAt('ch2-swimlane')} 之 5-1～5-3。兩者使用不同之初始狀態，分別記錄完成依據。`,
       );
     }
   }
@@ -1262,8 +1284,8 @@ module.exports = function () {
   d.h2('測試執行結果與自動化測試對應');
   d.bullets([
     '既有回歸測試於 2026-12-10 在 Chromium 以全新之本機資料庫執行，E2E-01～E2E-10 共 21 個，21 通過、0 失敗、0 略過。執行紀錄見 `raw/e2e-2026-12-10.txt`。',
-    '原兩個錄影情境於 2026-12-09 執行，29 個測試中 28 通過、1 略過、0 失敗，約 8.9 分鐘，共 28 支影片。略過之原 S2-03 為 DEF-06，修正後 E2E-02 的對應回歸通過。此統計屬歷史批次。',
-    '另有泳道流程 19 段錄影（`videos/ch2-swimlane/`），作為各對應步驟的交叉佐證。錄影的原始步驟編號及判定沿用原紀錄。',
+    '原兩個錄影情境於 2026-12-10 在 Chromium 以全新之本機資料庫錄影，29 個測試全部通過、0 失敗、0 略過，約 8.8 分鐘，共 29 支影片（`videos/ch3-scenarios/`）。分部帳號使用種子資料之「分部行政人員」角色。',
+    '另有泳道流程 19 段錄影（`videos/ch2-swimlane/`），於 2026-12-10 以全新之本機資料庫錄影，19 段全部通過，約 7.7 分鐘，作為各對應步驟的交叉佐證。',
   ]);
   d.table(
     'e2emap',
@@ -1904,7 +1926,7 @@ module.exports = function () {
     ],
   });
   d.p(
-    '所有測試皆在同一台主機執行。12/10 依修正後之程式重新執行單元測試、自動化整合測試（Testcontainers）與端對端回歸 E2E-01～10（全新之本機測試資料庫）；其餘測試沿用 12/8～12/9 之執行結果，其受測之產品程式碼相同。12/8 之測試個案結果畫面、多使用者同時操作與混合負載測試使用全新之測試資料庫 app_rerun；12/9 之泳道流程錄影、端對端情境與失效點測試各使用一個全新之測試資料庫（app_sup_ch2、app_sup_ch3、app_sup_load）。12/8 起之工具版本為 Playwright 1.65.2（chromium）與 k6 2.4.0。',
+    '所有測試皆在同一台主機執行。12/10 依修正後之程式重新執行單元測試、自動化整合測試（Testcontainers）、端對端回歸 E2E-01～10、泳道流程錄影、原兩個端對端錄影情境與多使用者情境 2；其餘測試沿用 12/8～12/9 之執行結果。12/8 之測試個案結果畫面、多使用者情境 1 與混合負載測試使用全新之測試資料庫 app_rerun；12/9 之失效點測試使用全新之測試資料庫 app_sup_load；12/10 之泳道流程錄影與端對端錄影情境各使用一個全新之測試資料庫（app_sup_ch2、app_sup_ch3）。12/8 起之工具版本為 Playwright 1.65.2（chromium）與 k6 2.4.0。',
   );
   d.h3('執行結果總覽');
   d.p(
@@ -1944,8 +1966,8 @@ module.exports = function () {
       [
         '前端單元測試（Vitest）',
         '12/10',
-        '116',
-        '116',
+        '119',
+        '119',
         '0',
         '0',
         '33 個測試檔；DEF-06、DEF-07、DEF-10 之重現測試於修正後啟用並通過；既有基準為 44 個',
@@ -1970,24 +1992,24 @@ module.exports = function () {
       ],
       [
         '原端對端錄影情境',
-        '12/9',
+        '12/10',
         '29',
-        '28',
+        '29',
         '0',
-        '1',
-        '原兩個錄影情境之歷史批次；S2-03 略過，DEF-06 修正後回歸通過。新版三情境未合併重跑（第 3.5 節）',
+        '0',
+        '原兩個錄影情境，29 支影片（`videos/ch3-scenarios/`）；與新版三情境之對應見第 3.5 節',
       ],
       ['整合測試個案（IT-SW）', '—', '7', '—', '—', '—', '待執行（第 2.2 節）'],
       [
         '泳道流程錄影',
-        '12/9',
+        '12/10',
         '19',
         '19',
         '0',
         '0',
         '依泳道圖全部活動分段錄影（`videos/ch2-swimlane/`）',
       ],
-      ['多使用者同時操作', '12/8', '2', '2', '0', '0', '5 位使用者同時排課與開單（第 2.3.4 節）'],
+      ['多使用者同時操作', '12/8、12/10', '2', '2', '0', '0', '5 位使用者同時排課與開單（第 2.3.4 節）'],
       [
         '混合負載測試',
         '12/8',
@@ -2050,7 +2072,7 @@ module.exports = function () {
     [
       [
         '前端單元測試、壓測 CLI 測試',
-        'Vitest 116 通過、0 略過；壓測 CLI 在 Windows 為 3 通過 2 失敗（既有測試之路徑問題），在 Linux 容器 5 個全部通過',
+        'Vitest 119 通過、0 略過；壓測 CLI 在 Windows 為 3 通過 2 失敗（既有測試之路徑問題），在 Linux 容器 5 個全部通過',
         '通過（以 Linux 容器驗證）',
       ],
       ['前端建置', 'npm run build 成功', '通過'],
@@ -2135,7 +2157,7 @@ module.exports = function () {
   defects.body.push([
     'DEF-10',
     '中',
-    '分部帳號登入首頁，查看「分部待辦統計」之「堂課等待點名」與「個繳費單過期尚未繳」（2026-12-09 泳道流程錄影分段 0-4、原情境二 S2-01）',
+    '分部帳號登入首頁，查看「分部待辦統計」之「堂課等待點名」與「個繳費單過期尚未繳」（泳道流程錄影分段 0-4、原情境二 S2-01）',
     'FR-7.1、UC-18 主要流程第 4 步：分部版顯示待辦統計，數字反映該分部實際待點名之課程與過期未繳之繳費單',
     '`home-page.component.ts` 之 `branchMetrics` 把兩項固定為 `formatCount(0)`；統計 API（`GET /api/statistic`）之 summary 只有本月新增學生、本月收益、已繳費與尚未繳費 4 項，沒有這兩項之資料來源，前端 `normalizeDashboard` 也只保留這 4 項。不論實際情形，畫面一律顯示 0，分部人員可能誤以為沒有待辦事項（B 文件 UC-18 之補充說明已註明「目前固定顯示 0，尚未串接統計」）',
     '`home-page.component.spec.ts`「DEF-10…」；`StatisticIT.DEF10_UC18_branch_todo_counts_come_from_statistic_api`',
@@ -2198,8 +2220,8 @@ module.exports = function () {
     [
       'Q-25',
       '分部帳號之側邊選單',
-      '資料庫沒有該角色之前端路由規則（frontend_route_access_rule）時，非系統管理員之角色取得預設設定，側邊選單只有「首頁」，分部人員須由首頁之「常用功能」或網址進入各頁（2026-12-09 泳道流程錄影 0-4）',
-      '已處理：以 Liquibase 建立「分部行政人員」角色、其權限與前端路由規則，分部業務頁面顯示於側邊選單，總部專屬頁面不顯示',
+      '資料庫沒有該角色之前端路由規則（frontend_route_access_rule）時，非系統管理員之角色取得預設設定，側邊選單只有「首頁」，分部人員須由首頁之「常用功能」或網址進入各頁',
+      '已處理：以 Liquibase 建立「分部行政人員」角色、其權限與前端路由規則，分部業務頁面顯示於側邊選單，總部專屬頁面（助理、分部、學費工作底稿、加薪規則、學年轉換）不顯示，該角色也無法讀取分部資料（`GET /api/depts` 回 403）；頁首顯示登入帳號之角色名稱。2026-12-10 泳道流程錄影 0-4 與原情境二 S2-01 以此角色錄影確認',
     ],
     [
       'Q-26',

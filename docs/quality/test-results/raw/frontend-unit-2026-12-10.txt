@@ -3,7 +3,7 @@
 # 沒有略過之測試
 
  Test Files  33 passed (33)
-      Tests  116 passed (116)
-   Start at  01:59:35
-   Duration  2.99s (transform 2.30s, setup 4.39s, import 12.72s, tests 3.83s, environment 17.32s)
+      Tests  119 passed (119)
+   Start at  03:56:00
+   Duration  3.37s (transform 2.20s, setup 4.96s, import 13.48s, tests 4.67s, environment 20.21s)
 
