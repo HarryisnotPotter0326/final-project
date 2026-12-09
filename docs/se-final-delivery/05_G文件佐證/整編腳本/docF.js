@@ -167,181 +167,107 @@ for (const h of MAT.filter((l) => /^## UC-\d\d /.test(l))) {
 // 矩陣之結果欄：以開頭判定（「通過；同秒失敗」在矩陣統計為通過，但測試個案判為失敗，見第 1.1 節說明）
 const rowStatus = (res) =>
   /^(\*\*)?失敗/.test(res) ? '失敗' : /^(\*\*)?不符/.test(res) ? '不符' : '通過';
-// 未通過之情境：實際結果以文字說明（內容與第 5.2 節之缺陷、第 5.3 節之測試觀察相同）
-const ACTUAL = {
-  // 測試時發現之缺陷與規則疑義已修正，實際結果為修正後回歸測試之結果（第 5.2 節）
-  '1-5': '符合預期：顯示「購買堂數必須為周回數的倍數」，堂數保留 5、不試算學費，不能儲存（Q-19 已依 B 文件修正）',
-  '4-5': '符合預期：0.333 小時被接受，四捨五入存為 0.33（DEF-01 已修正）',
-  '6-5': '符合預期：Access Token 於簽發後 15 分鐘到期（DEF-03 已修正）',
-  '6-7':
-    '符合預期：刷新後輪替、舊 Token 回 401，Cookie 為 HttpOnly、SameSite=Strict；同一秒內刷新亦會輪替（DEF-05 已修正）',
-  '7-3':
-    '符合預期：未建立第二個同帳號使用者，畫面顯示「使用者建立失敗：資料完整性衝突。」（DEF-08 已修正）',
-  '12-6': '符合預期：以姓名查詢由後端過濾，列出位於其他頁之學生，分頁與總筆數隨查詢結果更新（DEF-06 已修正）',
-  '15-5': '符合預期：全新資料庫已有家長繳費訊息範本，回應之訊息含堂數、學費與繳費期限（DEF-02 已修正）',
-};
-const okText = (t) => String(t).replace(/^通過/, '符合預期');
-
-// ── 測試個案表單（TC_m.0、TC_m.0-n） ──
+// ── 測試個案表單（TC_m.0、TC_m.0-n），版面依學長姐範例 ──
+// 測試個案之結果依其涵蓋之驗收矩陣情境列判定；情境列不印在個案表單，改列於第 1.2 節之涵蓋表
 const H = (t, span) => ({ t, span, h: true });
 const C = (t, span, align) => ({ t, span, align });
-const USED = {};
-function caseSteps(c) {
-  return c.steps.map((s, i) => {
-    const no = String(i + 1);
-    if (s.ex) {
-      return {
-        no,
-        row: '',
-        proc: s.proc,
-        input: s.input,
-        expect: s.expect,
-        actual: okText(s.actual),
-        ev: s.ev,
-        fail: /失敗/.test(s.actual),
-        non: /不符/.test(s.actual),
-        text: [s.proc, s.expect, s.actual, s.ev].join(' '),
-      };
-    }
-    const m = ROWS[s.row];
-    if (!m) throw new Error(`${c.id}：驗收測試矩陣沒有情境列 ${s.row}`);
-    USED[s.row] = (USED[s.row] || 0) + 1;
-    const st = rowStatus(m.result);
-    return {
-      no,
-      row: s.row,
-      uc: m.uc,
-      proc: s.proc,
-      input: s.input,
-      expect: m.expect,
-      actual: ACTUAL[s.row] || (st === '通過' ? '符合預期' : m.result),
-      ev: m.cover,
-      status: st,
-      fail: /失敗/.test(m.result),
-      non: /不符/.test(m.result),
-      text: [m.scenario, m.expect, m.cover, m.result].join(' '),
-    };
-  });
-}
-const verdict = (steps) =>
-  steps.some((s) => s.fail) ? '失敗' : steps.some((s) => s.non) ? '不符合規格' : '成功';
-const box = (r) =>
-  ['成功', '失敗', '不符合規格'].map((k) => `${k === r ? '■' : '□'} ${k}`).join('　');
 const ids = (text, re) =>
   [...new Set(text.match(re) || [])].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-
-// 先算出全部測試個案之步驟與結果（模組總覽、缺陷對應亦使用）
+const USED = {};
 const CASES = [];
+const ROW_CASE = {};
 for (const m of MODULES) {
   m.done = m.cases.map((c) => {
-    const steps = caseSteps(c);
-    const text = [c.desc, ...steps.map((s) => s.text)].join(' ');
+    const rs = c.rows.map((r) => {
+      if (!ROWS[r]) throw new Error(`${c.id}：驗收測試矩陣沒有情境列 ${r}`);
+      USED[r] = (USED[r] || 0) + 1;
+      ROW_CASE[r] = c.id;
+      return ROWS[r];
+    });
+    const sts = rs.map((x) => rowStatus(x.result));
+    const result = sts.includes('失敗') ? '失敗' : sts.includes('不符') ? '不符合規格' : '成功';
+    const text = [...rs.map((x) => `${x.cover} ${x.result}`), ...(c.defs || [])].join(' ');
     const done = {
       ...c,
       module: m,
-      steps,
-      result: verdict(steps),
-      rows: steps.filter((s) => s.row).map((s) => s.row),
+      result,
+      reason: rs.filter((x) => rowStatus(x.result) !== '通過').map((x) => x.result).join('；'),
       defs: ids(text, /DEF-\d\d/g),
-      qs: ids(text, /Q-\d\d/g),
-      brs: ids(text, /BR-\d\d/g),
     };
     CASES.push(done);
     return done;
   });
 }
-const missing = Object.keys(ROWS).filter((r) => !USED[r]);
 const dup = Object.keys(USED).filter((r) => USED[r] > 1);
-if (Object.keys(ROWS).length !== 90 || missing.length || dup.length) {
-  throw new Error(
-    `驗收矩陣情境列對應錯誤：共 ${Object.keys(ROWS).length} 列；未對應 ${missing.join('、')}；重複 ${dup.join('、')}`,
-  );
+if (Object.keys(ROWS).length !== 90 || dup.length) {
+  throw new Error(`驗收矩陣情境列：共 ${Object.keys(ROWS).length} 列；重複對應 ${dup.join('、')}`);
 }
+const AUTO_ONLY = Object.keys(ROWS).filter((r) => !USED[r]);
 
+const METHOD =
+  '測試人員根據測試個案，以個人電腦瀏覽器操作，逐步驗證；測試畫面由 Playwright 腳本操作瀏覽器並截圖，各步驟之規則另有自動化測試驗證（第 1.2 節）。';
 function moduleForm(d, m) {
   const rows = [
     [H('測試系統名稱', 5), C('中央補習班內部管理系統', 19)],
     [H('測試功能編號', 5), C(m.code, 7), H('測試功能名稱', 5), C(m.name, 7)],
-    [H('對應功能需求', 5), C(m.fr, 7), H('對應使用案例', 5), C(m.uc, 7)],
     [H('測試目標', 5), C(m.goal, 19)],
-    [H('測試方式', 5), C(m.method, 19)],
-    [H('測試個案編號', 5), H('測試個案名稱', 7), H('驗收矩陣情境列', 7), H('測試結果', 5)],
-    ...m.done.map((c) => [
-      C(c.id, 5, 'center'),
-      C(c.name, 7),
-      C(c.rows.join('、') || '—（矩陣以外之驗證項目）', 7),
-      C(c.result === '成功' ? '成功' : `**${c.result}**`, 5, 'center'),
-    ]),
+    [H('測試方式', 5), C(METHOD, 19)],
+    [H('測試個案', 24)],
+    [H('測試個案編號', 7), H('測試個案名稱', 17)],
+    ...m.done.map((c) => [C(c.id, 7, 'center'), C(c.name, 17)]),
   ];
   d.form(rows, { fontSize: 19, together: true });
 }
+const box = (r) =>
+  ['成功', '失敗', '不符合規格'].map((k) => `${k === r ? '■' : '□'} ${k}`).join('　');
+// 截圖腳本（e2e/specs/tc-screenshots.e2e.ts）之清單：{ tc, step, file, content }，依個案分組、依步驟與檔名排序
+const STEP_SHOTS = {};
+for (const x of JSON.parse(fs.readFileSync(path.join(RESULT_DIR, 'raw/tc-screenshots.json'), 'utf8'))) {
+  if (!('step' in x) || !fs.existsSync(path.join(REPO, x.file))) continue;
+  (STEP_SHOTS[x.tc] = STEP_SHOTS[x.tc] || []).push(x);
+}
+for (const k of Object.keys(STEP_SHOTS))
+  STEP_SHOTS[k].sort((a, b) => a.step - b.step || a.file.localeCompare(b.file, 'en', { numeric: true }));
+const MISSING_SHOTS = [];
 const figKey = (s) => s.replace(/[^A-Za-z0-9]/g, '_');
 function caseForm(d, c) {
   const rows = [
     [H('測試個案編號', 4), C(c.id, 6), H('測試個案名稱', 4), C(c.name, 10)],
-    [H('對應功能需求', 4), C(c.fr, 6), H('對應使用案例', 4), C(c.uc, 10)],
     [H('測試個案說明', 4), C(c.desc, 20)],
-    [H('前置條件', 4), C(c.pre, 20)],
-    [H('步驟', 3), H('測試程序', 6), H('輸入資料', 4), H('預期結果', 6), H('實際結果', 5)],
-    ...c.steps.map((s) => [
-      C(s.row ? [s.no, `（${s.row}）`] : s.no, 3, 'center'),
-      C(s.proc, 6),
-      C(s.input, 4),
-      C(s.expect, 6),
-      C(s.actual, 5),
+    [H('測試步驟', 3), H('測試程序', 9), H('輸入資料', 5), H('預期結果', 7)],
+    ...c.steps.map((s, i) => [
+      C(String(i + 1), 3, 'center'),
+      C(s.proc, 9),
+      C(s.input || '', 5),
+      C(s.expect, 7),
     ]),
   ];
-  if (c.figs && c.figs.length) {
+  // 每個步驟之畫面：取自截圖腳本之清單（raw/tc-screenshots.json），依步驟順序放在步驟表之後
+  const shots = STEP_SHOTS[c.id] || [];
+  const noShot = c.steps.map((_, i) => i + 1).filter((n) => !shots.some((x) => x.step === n));
+  if (noShot.length) MISSING_SHOTS.push(`${c.id} 步驟 ${noShot.join('、')}`);
+  if (shots.length) {
     rows.push([H('測試畫面', 24)]);
-    c.figs.forEach((f, i) =>
+    shots.forEach((x, i) =>
       rows.push([
         {
           span: 24,
           img: {
             id: `fig_${figKey(c.id)}_${i + 1}`,
-            caption: f.caption,
-            file: f.file,
-            o: {
-              dir: { manual: path.join(SHOT, 'manual'), tc: path.join(SHOT, 'tc') }[f.dir] || SHOT,
-              maxWcm: 13.5,
-              maxHcm: 8.4,
-            },
+            caption: `步驟 ${x.step}：${x.content}`,
+            file: path.basename(x.file),
+            o: { dir: path.join(SHOT, 'tc'), maxWcm: 13.5, maxHcm: 8.4 },
           },
         },
       ]),
     );
   }
-  const bad = c.steps.filter((s) => s.fail || s.non);
+  const ok = c.result === '成功';
+  rows.push([H('測試結果', 24)]);
   rows.push([
-    H('測試結果', 4),
     C(
-      [
-        box(c.result),
-        ...(bad.length
-          ? bad.map((s) => `步驟 ${s.no}${s.row ? `（${s.row}）` : ''}：${s.actual}`)
-          : ['所有步驟之實際結果皆符合預期。']),
-      ],
-      20,
-    ),
-  ]);
-  rows.push([
-    H('測試證據', 4),
-    C(
-      c.steps.map((s) => `步驟 ${s.no}：${s.ev}`),
-      20,
-    ),
-  ]);
-  rows.push([
-    H('需求追溯', 4),
-    C(
-      [
-        `功能需求：${c.fr}；使用案例：${c.uc}`,
-        ...(c.brs.length ? [`業務規則：${c.brs.join('、')}`] : []),
-        `驗收矩陣情境列：${c.rows.join('、') || '—（矩陣以外之驗證項目）'}`,
-        ...(c.defs.length ? [`缺陷：${c.defs.join('、')}`] : []),
-        ...(c.qs.length ? [`測試觀察：${c.qs.join('、')}`] : []),
-      ],
-      20,
+      [`${ok ? '■' : '□'} 成功`, `${ok ? '□' : '■'} ${ok ? '失敗' : c.result}，原因：${ok ? '' : c.reason}`],
+      24,
     ),
   ]);
   d.form(rows, { fontSize: 18, together: true });
@@ -523,7 +449,7 @@ const SCEN = [
     heading: '### 情境二',
     title: '情境二：完整系統交互（多角色：總部、分部 A、分部 B）',
     flow: 'F02_e2e_s2_flow.png',
-    maxHcm: 20,
+    maxHcm: 23.5,
   },
 ].map((s) => {
   const t = mdTable(SUP, s.heading);
@@ -605,18 +531,18 @@ module.exports = function () {
   );
   d.bullets([
     '**TC_m.0、TC_m.0-n**：第 m 個功能模組之測試，以及該模組之第 n 個測試個案（第 1.1 節）。',
-    '**驗收矩陣情境列**（如 6-1）：由 B 文件 UC-06 之主要、替代與例外流程導出之第 1 個情境，共 18 個使用案例、90 列。',
+    '**驗收矩陣情境列**（如 6-1）：由 B 文件 UC-06 之主要、替代與例外流程導出之第 1 個情境，共 18 個使用案例、90 列；與測試個案、自動化測試之對應見第 1.2 節。',
     '**T-00～T-24**：《AI 測試執行任務書》之任務編號，用於標示自動化測試之來源，例如 T-01 為後端單元測試、T-04 為前端元件測試、T-10～T-14 為整合測試。',
     '**S1-01～S2-18**：端對端情境之步驟（第 3 章）；**E2E-01～E2E-10**：端對端測試旅程（第 3.3 節）；**IT-SW-01～IT-SW-03**：泳道流程整合測試（第 2 章）；**M-01～M-19**：畫面操作測試個案（由腳本操作瀏覽器並截圖）。',
-    '**DEF-01～DEF-10**：缺陷（第 5.2 節）；**Q-01～Q-30**：測試觀察（第 5.3 節）；**BR-01～BR-16**：業務規則（第 1.2.3 節）。',
+    '**DEF-01～DEF-10**：缺陷（第 5.2 節）；**Q-01～Q-31**：測試觀察（第 5.3 節）；**BR-01～BR-16**：業務規則（第 1.2.3 節）。',
   ]);
 
   d.h2('單元測試');
   d.p(
-    '本節依功能模組進行功能測試：每個模組一份測試功能表單（TC_m.0），列出測試目標、測試方式與測試個案；每個測試個案一份表單（TC_m.0-n），記錄前置條件、測試步驟、預期與實際結果、測試畫面及測試證據。程式層級之自動化單元測試（白箱測試、決策表、property-based testing、覆蓋率與 mutation testing）見第 1.2 節。',
+    '本節依功能模組進行功能測試，版面依測試功能表單與測試個案表單：每個模組一份測試功能表單（TC_m.0），列出測試目標、測試方式與測試個案；每個測試個案為使用者可以操作之一項業務功能，以一份表單（TC_m.0-n）記錄測試個案說明、測試程序、輸入資料、預期結果、測試畫面與測試結果。同一功能之成功操作與業務例外（如必填未填、資料重複、額度不足）分為不同之測試個案。',
   );
   d.p(
-    `測試個案之步驟對應驗收測試矩陣之情境列，預期結果依 B 文件之使用案例與業務規則訂定。驗收測試矩陣之 90 個情境列皆對應至一個測試步驟，其中 72 列有自動化測試涵蓋，18 列只以畫面操作測試個案執行；另有 ${CASES.reduce((a, c) => a + c.steps.filter((s) => !s.row).length, 0)} 個步驟為矩陣以外之驗證項目（頁面存取控管、共用之 API 權限檢查、背景排程與畫面標題）。各模組之測試結果如{{ref:tcmods}}，各使用案例之情境結果如{{ref:accuc}}。`,
+    `測試個案之預期結果依 B 文件之使用案例與業務規則訂定，測試結果依驗收測試矩陣之執行結果判定。${CASES.length} 個測試個案涵蓋驗收測試矩陣 90 個情境列中之 ${90 - AUTO_ONLY.length} 列；其餘 ${AUTO_ONLY.length} 列為使用者無法在畫面上直接操作之技術規則（如 Token 到期與輪替、密碼雜湊、API 權限、併發、快取、邊界值與背景排程），只以自動化測試驗證。每個情境列對應之測試個案與自動化測試見第 1.2 節之{{ref:rowcover}}。各模組之測試結果如{{ref:tcmods}}。`,
   );
   d.table(
     'tcmods',
@@ -625,10 +551,9 @@ module.exports = function () {
       { h: '測試功能編號', w: 1.6 },
       { h: '測試功能名稱', w: 2.4 },
       { h: '對應功能需求', w: 2 },
-      { h: '對應使用案例', w: 2.6 },
+      { h: '對應使用案例', w: 2.8 },
       { h: '測試個案', w: 1.2 },
-      { h: '矩陣情境列', w: 1.3 },
-      { h: '測試個案結果', w: 2.2 },
+      { h: '測試結果', w: 2.4 },
     ],
     MODULES.map((m) => {
       const cnt = (r) => m.done.filter((c) => c.result === r).length;
@@ -640,15 +565,7 @@ module.exports = function () {
         .filter(([, n]) => n)
         .map(([k, n]) => `${k} ${n}`)
         .join('、');
-      return [
-        m.code,
-        m.name,
-        m.fr,
-        m.uc,
-        String(m.done.length),
-        String(m.done.reduce((a, c) => a + c.rows.length, 0)),
-        res,
-      ];
+      return [m.code, m.name, m.fr, m.uc, String(m.done.length), res];
     }).concat([
       [
         '合計',
@@ -656,45 +573,25 @@ module.exports = function () {
         '',
         '',
         String(CASES.length),
-        String(CASES.reduce((a, c) => a + c.rows.length, 0)),
-        [
-          ['成功', '成功'],
-          ['失敗', '失敗'],
-          ['不符合規格', '不符合規格'],
-        ]
-          .map(([k, r]) => `${k} ${CASES.filter((c) => c.result === r).length}`)
+        ['成功', '失敗', '不符合規格']
+          .map((k) => `${k} ${CASES.filter((c) => c.result === k).length}`)
           .join('、'),
       ],
     ]),
     { fontSize: 18 },
   );
-  addMd(d, 'accuc', '各使用案例之驗收矩陣情境結果', mdTable(RES, '## 捌、驗收測試矩陣摘要', 1), {
-    fontSize: 16,
-    cols: [
-      { h: '使用案例', w: 3 },
-      { h: '列數', w: 0.8 },
-      { h: '通過', w: 0.8 },
-      { h: '失敗／不符', w: 1.7 },
-      { h: '使用案例', w: 3 },
-      { h: '列數', w: 0.8 },
-      { h: '通過', w: 0.8 },
-      { h: '失敗／不符', w: 1.7 },
-    ],
-  });
   d.p(
-    '90 個情境列全部通過。測試時發現之缺陷 DEF-01～DEF-08、DEF-10 與測試觀察 Q-15、Q-19 已修正，其回歸測試通過，因此以修正後之結果判定（第 5.2 節）。測試個案之結果判定：任一步驟失敗即為「失敗」；沒有失敗但有不符合規格之步驟為「不符合規格」；其餘為「成功」。',
+    '測試時發現之缺陷 DEF-01～DEF-08、DEF-10 與測試觀察 Q-15、Q-19 已修正，其回歸測試通過，測試個案以修正後之結果判定（第 5.2 節）。測試個案之結果判定：涵蓋之情境列有任一失敗即為「失敗」；結果與 B 文件之規格不同但功能可以運作者為「不符合規格」；其餘為「成功」。',
   );
   d.p(
-    '「不符合規格」表示功能本身可以運作，但結果與 B 文件之規格不同，屬於測試發現之問題，而不是測試程式出錯。',
-  );
-  d.p(
-    '測試個案之測試畫面來自兩次畫面操作測試，皆由 Playwright 腳本自動操作瀏覽器並截圖，不是由人員手動操作：',
+    '每個測試步驟都附有該步驟之測試畫面，放在測試步驟表之後，圖說以「步驟 n」開頭，對應步驟表之編號；一個步驟有兩個畫面（如操作中與儲存後）時依序放兩張圖。測試畫面由腳本操作瀏覽器並截圖，不是由人員手動操作：',
   );
   d.bullets([
-    '**2026-12-06 畫面操作測試個案**（M-01～M-19、M-16b，共 20 個）：帳號為測試專用之總部與分部帳號，截圖中之測試密碼已遮蔽。M-05、M-11、M-14、M-15、M-19 驗證後端規則，以 API 送出並記錄 HTTP 回應（`raw/manual-cases.json`），沒有結果畫面。第一次執行時有 7 個個案因腳本在訊息出現前即判定或選擇器錯誤而誤判，修正腳本後重新執行，產品程式沒有任何修改。',
-    '**2026-12-08 測試個案結果畫面**：以 `e2e/specs/tc-screenshots.e2e.ts` 拍攝 21 個測試個案之結果畫面（22 個測試、32 張截圖，存於 `screenshots/tc/`）；腳本在截圖前確認結果已出現，且畫面沒有「載入中」。',
-    '**圖上之標示**：結果畫面上方之深色字幕為腳本加上之說明（測試個案編號與此圖要看之結果），不是系統畫面；右下角紅色之「Invalid PrimeUI License」為系統本身之畫面（元件庫授權未設定，見 Q-22）。',
-    '**TC_6.0-1 之到期統計**：系統沒有修改繳費期限之功能，為讓「即將到期」「已到期」有數字，腳本在本機測試資料庫以 SQL 把 2 張測試繳費單之期限分別改為 2 天後與 1 天前。',
+    '**截圖腳本**：`e2e/specs/tc-screenshots.e2e.ts`，於 2026-12-09 在隔離之本機測試環境（測試容器之資料庫與快取、本機啟動之後端與前端）執行，46 個測試個案依步驟操作並截圖（存於 `screenshots/tc/`，清單為 `raw/tc-screenshots.json`）。腳本先以 API 建立該個案專用之測試資料，等到步驟之結果出現才截圖，並確認畫面沒有「載入中」。',
+    '**帳號與密碼**：帳號皆為測試時隨機建立之總部與分部帳號；登入畫面之密碼欄為遮蔽輸入，新增助理表單之密碼欄為明文輸入框（Q-20），截圖前以「密碼已遮蔽」之遮罩蓋住。',
+    '**圖上之標示**：畫面上方之深色字幕為腳本加上之說明（測試個案編號、步驟與此圖要看之結果），不是系統畫面；右下角紅色之「Invalid PrimeUI License」為系統本身之畫面（元件庫授權未設定，見 Q-22）。',
+    '**繳費期限之調整**：系統沒有修改繳費期限之功能，為讓 TC_6.0-1 之「即將到期」「已到期」與 TC_7.0-2 之「繳費單過期尚未繳」有數字，腳本在本機測試資料庫以 SQL 調整測試繳費單之期限。',
+    '**TC_6.0-7 之剪貼簿**：腳本在該瀏覽器工作階段中讓剪貼簿寫入失敗，以模擬瀏覽器拒絕複製之情況。',
   ]);
 
   for (const m of MODULES) {
@@ -705,6 +602,7 @@ module.exports = function () {
       caseForm(d, c);
     }
   }
+  if (MISSING_SHOTS.length) throw new Error(`下列步驟沒有測試畫面：${MISSING_SHOTS.join('；')}`);
 
   d.h2('自動化測試');
   d.h3('測試目標與策略');
@@ -971,6 +869,45 @@ module.exports = function () {
     'BillService（2,304 行）有 6 個方法上榜，其中 `calculateTuitionFee` 與 `calculateTuitionFeeFor` 為同一學費規則之兩份實作。本次只報告，不重構；完整前 20 名見 `raw/pmd-cyclomatic-top20.tsv`。',
   );
 
+  d.h3('驗收測試矩陣之涵蓋');
+  d.p(
+    `驗收測試矩陣由 B 文件 18 個使用案例之主要、替代與例外流程導出，共 90 個情境列，全部通過，各使用案例之結果如{{ref:accuc}}。每個情境列對應之測試個案（第 1.1 節）與涵蓋之自動化測試如{{ref:rowcover}}：${90 - AUTO_ONLY.length} 列由測試個案於畫面上操作，${AUTO_ONLY.length} 列為技術規則，標示「—（自動化測試）」，只以自動化測試驗證；每個情境列只對應一個測試個案。`,
+  );
+  addMd(d, 'accuc', '各使用案例之驗收矩陣情境結果', mdTable(RES, '## 捌、驗收測試矩陣摘要', 1), {
+    fontSize: 16,
+    cols: [
+      { h: '使用案例', w: 3 },
+      { h: '列數', w: 0.8 },
+      { h: '通過', w: 0.8 },
+      { h: '失敗／不符', w: 1.7 },
+      { h: '使用案例', w: 3 },
+      { h: '列數', w: 0.8 },
+      { h: '通過', w: 0.8 },
+      { h: '失敗／不符', w: 1.7 },
+    ],
+  });
+  d.table(
+    'rowcover',
+    '驗收測試矩陣情境列與測試個案、自動化測試之對應',
+    [
+      { h: '情境列', w: 1.1 },
+      { h: '使用案例', w: 1.3 },
+      { h: '情境', w: 4.2 },
+      { h: '測試個案', w: 1.9 },
+      { h: '涵蓋之自動化測試', w: 5.2 },
+      { h: '結果', w: 1.8 },
+    ],
+    Object.entries(ROWS).map(([r, x]) => [
+      r,
+      x.uc,
+      x.scenario,
+      ROW_CASE[r] || '—（自動化測試）',
+      x.cover,
+      x.result,
+    ]),
+    { fontSize: 14 },
+  );
+
   d.h3('測試執行結果');
   d.p(
     '自動化單元測試在測試前後之執行數如{{ref:unitrun}}：後端由 80 個增加為 591 個，前端由 44 個增加為 99 個，皆通過，沒有略過；缺陷 DEF-01、DEF-04、DEF-06、DEF-07、DEF-10 之重現測試於修正後啟用並通過（第 1.2.5 節）。最終執行紀錄見 `raw/backend-test-2026-12-09-fix.txt` 與 `raw/frontend-unit-2026-12-09-fix.txt`。',
@@ -990,7 +927,7 @@ module.exports = function () {
 
   d.h3('回歸測試');
   d.p(
-    '回歸測試之原則為「每個缺陷先寫重現測試再修正」：(1) 依規則寫出預期值，確認測試在目前之程式上失敗；(2) 以 `@Disabled("DEF-xx …")`（前端 `it.skip`、`test.skip`）標記並登錄於缺陷彙整（第 5.2 節）；(3) 修正程式時移除標記，測試通過後即成為永久之回歸測試。本次 10 個缺陷都依此留下重現測試；其中 DEF-01、DEF-03、DEF-05、DEF-07 已修正，其重現測試已移除標記並通過，成為回歸測試。',
+    '回歸測試之原則為「每個缺陷先寫重現測試再修正」：(1) 依規則寫出預期值，確認測試在目前之程式上失敗；(2) 以 `@Disabled("DEF-xx …")`（前端 `it.skip`、`test.skip`）標記並登錄於缺陷彙整（第 5.2 節）；(3) 修正程式時移除標記，測試通過後即成為永久之回歸測試。本次 10 個缺陷都依此留下重現測試；其中 DEF-09 以外之 9 個缺陷已修正，其重現測試已移除標記並通過，成為回歸測試；DEF-09 之重現測試維持略過。',
   );
   d.p(
     "確認重現測試會失敗之方式：後端不修改檔案，以 JUnit 參數 `-Djunit.jupiter.conditions.deactivate='org.junit.*DisabledCondition'` 暫時讓 `@Disabled` 失效後執行；前端暫時把 `it.skip` 改為 `it` 執行後還原。目前之回歸測試如{{ref:regress}}。",
@@ -1366,8 +1303,10 @@ module.exports = function () {
     d.h3(s.title);
     d.bullets(s.notes);
     d.p(`腳本流程如{{ref:flow_${s.key}}}，各步驟如{{ref:e2e_${s.key}}}。`);
+    if (s.key === 's2') d.pageBreak();
     d.fig(`flow_${s.key}`, `${s.title.replace(/（.*$/, '')}之腳本流程圖`, s.flow, {
       maxHcm: s.maxHcm,
+      alt: `單行箭頭流程與逐步驗證表，共 ${s.steps.length} 步`,
     });
     d.landscape();
     d.table(
@@ -2269,6 +2208,12 @@ module.exports = function () {
       '新增助理時，分部與角色預設帶入清單之第一筆，種子資料中為「總部」與「系統管理員」；未注意即儲存會建立總部之系統管理員帳號',
       '不預設，或預設權限最小之角色，由使用者自行選擇',
     ],
+    [
+      'Q-31',
+      '課表畫面之錯誤提示',
+      '課程查詢之課表畫面中，點名、課程儲存、分割與刪除失敗時，錯誤只寫入瀏覽器之 console，畫面沒有提示；例如 1.5 小時之課程點名時數輸入 2，後端回 400「點名時數不可超過課程長度」且不寫入，但點名對話框維持原狀，使用者看不出儲存失敗（TC_5.0-4）',
+      '失敗時於對話框顯示後端回傳之訊息',
+    ],
   );
   addMd(d, 'q', '測試觀察與建議', qt, {
     fontSize: 16,
@@ -2285,7 +2230,7 @@ module.exports = function () {
   d.h2('結論與建議');
   d.h3('結論');
   d.p(
-    `測試期間在不修改產品程式之前提下，後端單元測試由 80 個增加為 591 個、前端單元測試由 44 個增加為 99 個，並新增 41 個整合測試與 38 個端對端測試；另完成 10～4,000 並行之壓力測試（找出效能不合格點與失效點）、多使用者同時操作測試、安全與復原測試，並依泳道圖之全部活動與兩個端對端情境新增 48 個錄影測試，呈現流程操作與跨角色之交互，建立 CI 品質關卡之設定（以本機逐步執行相同指令驗證）。7 個功能模組之 ${CASES.length} 個測試個案涵蓋驗收測試矩陣之 90 個情境列，全部通過；業務規則 BR-01～BR-16 皆有依規則計算預期值之自動化測試。測試結束後修正 DEF-09 以外之 9 個缺陷，並處理測試觀察 Q-15、Q-19，後端與前端之單元、整合及端對端測試皆沒有失敗。`,
+    `測試期間在不修改產品程式之前提下，後端單元測試由 80 個增加為 591 個、前端單元測試由 44 個增加為 99 個，並新增 41 個整合測試與 38 個端對端測試；另完成 10～4,000 並行之壓力測試（找出效能不合格點與失效點）、多使用者同時操作測試、安全與復原測試，並依泳道圖之全部活動與兩個端對端情境新增 48 個錄影測試，呈現流程操作與跨角色之交互，建立 CI 品質關卡之設定（以本機逐步執行相同指令驗證）。7 個功能模組之 ${CASES.length} 個測試個案全部成功，驗收測試矩陣之 90 個情境列（其中 ${AUTO_ONLY.length} 列只以自動化測試驗證）全部通過；業務規則 BR-01～BR-16 皆有依規則計算預期值之自動化測試。測試結束後修正 DEF-09 以外之 9 個缺陷，並處理測試觀察 Q-15、Q-19，後端與前端之單元、整合及端對端測試皆沒有失敗。`,
   );
   d.p(
     '依 E 文件第 1.3.2 節之上線條件，高嚴重度缺陷 DEF-03（Token 實際上不會過期）已修正，高嚴重度缺陷為 0；但 NFR-01 只在繳費單筆數不多時於 100 並行以下達成，繳費單累積後會因 DEF-09 而下降，因此目前**尚未完全符合上線條件**。其餘完成準則皆已達成。',
