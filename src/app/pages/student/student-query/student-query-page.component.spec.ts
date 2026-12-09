@@ -46,7 +46,7 @@ describe('StudentQueryPage 查詢條件（UC-12）', () => {
     expect(api.list).toHaveBeenCalledWith(expect.objectContaining({ page: 0 }));
   });
 
-  it.skip('DEF-06 姓名條件要送到後端（目前只過濾當頁資料，學生不在第 1 頁時搜不到）', () => {
+  it('DEF-06 姓名條件要送到後端（學生不在第 1 頁時也搜得到）', () => {
     const { component, api } = setup();
     api.list.mockClear();
 

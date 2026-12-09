@@ -81,6 +81,27 @@ describe('StudentsApiService（T-04、UC-12、BR-12）', () => {
     http.verify();
   });
 
+  it('DEF-06 列表：篩選條件（姓名、年級、學校）送到後端，空白之條件不送', () => {
+    api
+      .list({
+        page: 0,
+        size: 10,
+        sortBy: 'createdAt',
+        direction: 'ASC',
+        name: ' 王 ',
+        gradeId: 'g-1',
+        schoolId: null,
+      })
+      .subscribe();
+
+    const req = http.expectOne((r) => r.url === '/api/students');
+    expect(req.request.params.get('name')).toBe('王');
+    expect(req.request.params.get('gradeId')).toBe('g-1');
+    expect(req.request.params.has('schoolId')).toBe(false);
+    req.flush({ status: true, data: { content: [] } });
+    http.verify();
+  });
+
   it('BR12 讀取其他分部學生得到 403：前端得到 ok=false，不丟出例外', async () => {
     const result = firstValueFrom(api.getStudent('other-dept-student'));
 
