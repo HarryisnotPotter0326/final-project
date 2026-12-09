@@ -1,0 +1,17 @@
+# 前端單元測試（2026-12-09，加入 DEF-10 重現測試後）
+# 指令：ng test --watch=false（本機 Node v24.13.0；Angular CLI 22.3.0 正式支援 ^24.15.0，以 node node_modules/@angular/cli/bin/bootstrap.js 略過版本檢查執行）
+# DEF-10 以啟用狀態（it）先單獨執行：1 failed — AssertionError: expected '0' to be '3'；之後改為 it.skip
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [2.493 seconds] - 2026-12-09T04:33:01.597Z
+
+
+ RUN  v4.1.12 <repo>
+
+
+ Test Files  28 passed (28)
+      Tests  90 passed | 3 skipped (93)
+   Start at  12:33:01
+   Duration  2.22s (transform 1.47s, setup 4.46s, import 9.30s, tests 2.01s, environment 14.90s)
+

@@ -344,6 +344,7 @@ module.exports = [
         steps: [
           { row: '18-1', proc: '總部帳號開啟首頁，比對四項本月統計與統計 API', input: '總部帳號' },
           { row: '18-2', proc: '分部帳號登入首頁', input: '分部帳號' },
+          { ex: true, proc: '分部帳號查看首頁「分部待辦統計」之「堂課等待點名」與「個繳費單過期尚未繳」', input: '分部帳號', expect: '依該分部實際待點名之課程與過期未繳之繳費單顯示數字（FR-7.1）', actual: '不符合規格：兩項固定顯示 0，沒有資料來源（DEF-10）', ev: '`home-page.component.spec.ts`「DEF-10…」；第 2.3 節分段 0-4' },
           { row: '18-3', proc: '以缺少 STATISTIC:READ 權限之帳號呼叫統計 API', input: '權限不足之帳號' },
         ],
         figs: [{ dir: 'manual', file: 'M-18.png', caption: '分部帳號之首頁（M-18）' }] },
