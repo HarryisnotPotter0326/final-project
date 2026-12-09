@@ -82,7 +82,7 @@ H3|AI 回覆
 P|AI 建議採用前後端分離（Frontend–Backend Separation），使 Angular 負責畫面與 API 請求，Spring Boot 處理驗證、權限、業務規則與資料存取，PostgreSQL 保存主要關聯式資料。Redis 適合作為部分短期資料及快取的輔助儲存；Liquibase 透過版本化檔案管理資料表結構的演進。
 TBL|程式層級相關項目對照
 R|程式層級¦實際技術／類別¦主要責任
-R|前端頁面¦Angular 21、PrimeNG¦表單、查詢、元件與畫面狀態
+R|前端頁面¦Angular 22、PrimeNG¦表單、查詢、元件與畫面狀態
 R|前端 API¦HttpClient、API Service¦封裝 HTTP 請求與回應
 R|後端安全¦Spring Security、JWT¦登入身分與受保護 API
 R|控制器¦Controller¦定義 REST API、接收請求

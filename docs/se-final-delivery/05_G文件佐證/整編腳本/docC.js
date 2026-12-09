@@ -134,7 +134,7 @@ d.table('adr', '主要設計決策與理由表', [{ h: '決策', w: 2.6 }, { h: 
 ], { fontSize: 18 });
 d.h2('技術選型');
 d.table('tech', '技術選型表', [{ h: '層級', w: 1.6 }, { h: '技術', w: 5.4 }, { h: '用途', w: 3.4 }], [
-  ['前端', 'Angular 21、TypeScript 5.9、PrimeNG 21、PrimeFlex、RxJS 7.8', '單頁應用程式與 UI 元件'],
+  ['前端', 'Angular 22、TypeScript 6.0、PrimeNG 22、PrimeFlex、RxJS 7.8', '單頁應用程式與 UI 元件'],
   ['前端測試', 'Vitest 4', '單元測試'],
   ['入口', 'Nginx（alpine）', '靜態檔案與 /api 反向代理'],
   ['後端', 'Java 17、Spring Boot 4.0.7（Web MVC、Security、Data JPA、Validation、Actuator）', 'REST API 與業務邏輯'],
