@@ -1,213 +1,529 @@
 [
   {
     "tc": "TC_1.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-1-1.png",
-    "content": "總部帳號登入後進入首頁：右上角顯示使用者名稱，使用者選單有「登出」",
-    "replaces": "login-1440.png",
-    "takenAt": "2026-12-07T16:50:26.537Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-1-s1.png",
+    "content": "總部帳號登入後進入首頁，右上角顯示使用者名稱（已展開使用者選單）",
+    "takenAt": "2026-12-09T12:39:34.420Z"
   },
   {
     "tc": "TC_1.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-1-2.png",
-    "content": "登出後回到登入畫面；再直接輸入學生頁網址（/students）仍被導回登入",
-    "replaces": "login-1440.png",
-    "takenAt": "2026-12-07T16:50:27.693Z"
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-1-s2.png",
+    "content": "按「登出」後回到登入畫面",
+    "takenAt": "2026-12-09T12:39:34.921Z"
+  },
+  {
+    "tc": "TC_1.0-1",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-1-s3.png",
+    "content": "登出後直接輸入學生查詢頁網址（/students），仍被導回登入畫面",
+    "takenAt": "2026-12-09T12:39:35.845Z"
   },
   {
     "tc": "TC_1.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-2-1.png",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-2-s1.png",
     "content": "輸入錯誤密碼：顯示「登入失敗，請確認帳號或密碼是否正確」，留在登入畫面",
-    "takenAt": "2026-12-07T16:50:29.349Z"
+    "takenAt": "2026-12-09T12:39:37.118Z"
   },
   {
     "tc": "TC_1.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-2-2.png",
-    "content": "連續錯誤 5 次後輸入正確密碼仍被拒（後端 401「登入失敗次數過多，請稍後再試。」）",
-    "note": "畫面只顯示一般的登入失敗訊息，沒有顯示後端的鎖定原因「登入失敗次數過多，請稍後再試。」",
-    "takenAt": "2026-12-07T16:50:30.619Z"
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-2-s2.png",
+    "content": "帳號與密碼皆未輸入即按「登入」：顯示「請輸入帳號與密碼」，沒有送出",
+    "takenAt": "2026-12-09T12:39:37.813Z"
+  },
+  {
+    "tc": "TC_1.0-3",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-3-s1.png",
+    "content": "連續輸入錯誤密碼 4 次後輸入正確密碼：登入成功，進入首頁",
+    "takenAt": "2026-12-09T12:39:39.474Z"
+  },
+  {
+    "tc": "TC_1.0-3",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-3-s2.png",
+    "content": "另一帳號連續輸入錯誤密碼 5 次：每次皆顯示登入失敗",
+    "takenAt": "2026-12-09T12:39:40.902Z"
+  },
+  {
+    "tc": "TC_1.0-3",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-3-s3.png",
+    "content": "第 6 次輸入正確密碼仍被拒，留在登入畫面（後端 401「登入失敗次數過多，請稍後再試。」）",
+    "note": "畫面只顯示一般之登入失敗訊息，沒有顯示鎖定原因（Q-24）",
+    "takenAt": "2026-12-09T12:39:41.203Z"
+  },
+  {
+    "tc": "TC_1.0-4",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s1.png",
+    "content": "於「助理查詢」按「新增」：顯示新增助理表單",
+    "takenAt": "2026-12-09T12:39:42.965Z"
+  },
+  {
+    "tc": "TC_1.0-4",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s2.png",
+    "content": "輸入姓名、帳號、密碼後儲存：助理列表出現「測試-助理cb157f」（帳號 e2e-asst-8b2aca）",
+    "takenAt": "2026-12-09T12:39:44.397Z"
+  },
+  {
+    "tc": "TC_1.0-4",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-4-s3.png",
+    "content": "登出後以新帳號 e2e-asst-8b2aca 登入：登入成功，進入首頁",
+    "takenAt": "2026-12-09T12:39:45.185Z"
+  },
+  {
+    "tc": "TC_1.0-5",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-5-s1.png",
+    "content": "不填任何欄位按「儲存」：顯示「請確認必填欄位是否完整」，沒有建立帳號",
+    "takenAt": "2026-12-09T12:39:46.583Z"
+  },
+  {
+    "tc": "TC_1.0-6",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-6-s1.png",
+    "content": "輸入已存在之帳號 e2e-tcdup-2546e1：顯示「使用者建立失敗：資料完整性衝突。」，沒有建立第二個同帳號使用者（密碼已遮蔽）",
+    "takenAt": "2026-12-09T12:39:48.089Z"
   },
   {
     "tc": "TC_1.0-7",
-    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-7-1.png",
-    "content": "分部帳號直接輸入 /semester-transfer，被導回首頁（目前網址 /），看不到學年轉換",
-    "takenAt": "2026-12-07T16:50:32.154Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-7-s1.png",
+    "content": "分部帳號直接輸入學年轉換設定頁之網址（/semester-transfer）：被導回首頁，不顯示總部資料",
+    "takenAt": "2026-12-09T12:39:49.241Z"
+  },
+  {
+    "tc": "TC_1.0-7",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-7-s2.png",
+    "content": "分部帳號直接輸入助理查詢頁之網址（/assistants）：被導回首頁，不顯示總部資料",
+    "takenAt": "2026-12-09T12:39:49.728Z"
+  },
+  {
+    "tc": "TC_1.0-7",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_1.0-7-s3.png",
+    "content": "分部帳號直接輸入分部查詢頁之網址（/departments）：被導回首頁，不顯示總部資料",
+    "takenAt": "2026-12-09T12:39:50.231Z"
+  },
+  {
+    "tc": "TC_2.0-1",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-1-s1.png",
+    "content": "新增學校「0測試學校e3a13a」後，學校列表出現該學校",
+    "takenAt": "2026-12-09T12:39:51.642Z"
+  },
+  {
+    "tc": "TC_2.0-1",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-1-s2.png",
+    "content": "新增科目「0測試科目e3a13a」後，科目列表出現該科目",
+    "takenAt": "2026-12-09T12:39:52.780Z"
+  },
+  {
+    "tc": "TC_2.0-1",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-1-s3.png",
+    "content": "新增年級「0測試年級e3a13a」後，新增學生之年級選單可選取該年級",
+    "takenAt": "2026-12-09T12:39:53.902Z"
   },
   {
     "tc": "TC_2.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-2-1.png",
-    "content": "新增年級時升級排序 5802 與既有年級重複：被拒並顯示錯誤訊息",
-    "takenAt": "2026-12-07T16:50:34.275Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-2-s1.png",
+    "content": "不填任何欄位按「儲存」：提示必填欄位，沒有建立；頁面標題為「主檔維護 - 新增學校」",
+    "takenAt": "2026-12-09T12:39:55.195Z"
   },
   {
     "tc": "TC_2.0-3",
-    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-3-1.png",
-    "content": "新增分部「測試-新分部9fa429」（上層＝總部）成功，分部列表出現這個分部",
-    "takenAt": "2026-12-07T16:50:36.754Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-3-s1.png",
+    "content": "升級排序輸入既有年級已使用之 8653：顯示「升級排序 8653 已被其他年級使用，請輸入其他數字。」，沒有建立",
+    "takenAt": "2026-12-09T12:39:56.955Z"
+  },
+  {
+    "tc": "TC_2.0-4",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-4-s1.png",
+    "content": "未選上層分部即儲存：提示上層分部為必填，沒有送出",
+    "takenAt": "2026-12-09T12:39:58.197Z"
+  },
+  {
+    "tc": "TC_2.0-4",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-4-s2.png",
+    "content": "選擇上層分部「總部」後儲存：分部列表出現「0測試分部126a18」",
+    "takenAt": "2026-12-09T12:39:59.151Z"
+  },
+  {
+    "tc": "TC_2.0-5",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-5-s1.png",
+    "content": "建立學費版本「測試-版本5d8498」（生效日 2030-12-19）後，帶入單價表",
+    "takenAt": "2026-12-09T12:40:00.435Z"
+  },
+  {
+    "tc": "TC_2.0-5",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-5-s2.png",
+    "content": "PS1 小一個別指導週一回價錢：週一回初始價錢改為 4400",
+    "takenAt": "2026-12-09T12:40:00.850Z"
+  },
+  {
+    "tc": "TC_2.0-5",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-5-s2b.png",
+    "content": "儲存後，單價表之週一回價錢更新為 4400，其他回數依規則重算",
+    "takenAt": "2026-12-09T12:40:01.803Z"
+  },
+  {
+    "tc": "TC_2.0-6",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_2.0-6-s1.png",
+    "content": "再建立生效日期同為 2033-11-17 之學費版本：被拒並顯示「學費版本生效日不可重複：2033-11-17」",
+    "takenAt": "2026-12-09T12:40:03.318Z"
+  },
+  {
+    "tc": "TC_3.0-1",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-1-s1.png",
+    "content": "身分證字號輸入與老師「E2E老師925c92」相同之字號：被拒並顯示「bankAccount: 不得空白」",
+    "takenAt": "2026-12-09T12:40:05.159Z"
   },
   {
     "tc": "TC_3.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-2-1.png",
-    "content": "時薪試算結果：基本費＋加薪（含本次設定的國文加薪 137 元）＝合計",
-    "takenAt": "2026-12-07T16:50:40.987Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-2-s1.png",
+    "content": "選擇老師「E2E老師943672」、科目國文、加薪 137 元後儲存：加薪規則列表出現該規則",
+    "takenAt": "2026-12-09T12:40:08.418Z"
+  },
+  {
+    "tc": "TC_3.0-3",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-3-s1.png",
+    "content": "選好老師與科目、未輸入加薪金額即儲存：顯示「請先完成必填欄位（加薪金額）。」，沒有建立",
+    "takenAt": "2026-12-09T12:40:10.740Z"
+  },
+  {
+    "tc": "TC_3.0-4",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_3.0-4-s1.png",
+    "content": "選擇國文與學生後試算：顯示基本費、適用之加薪（國文 +137）與合計",
+    "takenAt": "2026-12-09T12:40:14.470Z"
   },
   {
     "tc": "TC_4.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-1-1.png",
-    "content": "新增學生：已填好姓名、生日、年級、學校、電話與聯絡人，準備儲存",
-    "replaces": "student-new-1440.png",
-    "takenAt": "2026-12-07T16:50:44.024Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-1-s1.png",
+    "content": "填寫姓名、生日、年級、學校、電話與聯絡人後儲存：學生列表出現「測試-學生3ab006」",
+    "takenAt": "2026-12-09T12:40:17.921Z"
   },
   {
     "tc": "TC_4.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-1-2.png",
-    "content": "儲存成功後以檢視模式開啟：剛才輸入的資料都已存入",
-    "replaces": "student-new-1440.png",
-    "takenAt": "2026-12-07T16:50:44.877Z"
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-1-s2.png",
+    "content": "以檢視模式開啟：顯示輸入之資料，欄位不可編輯",
+    "takenAt": "2026-12-09T12:40:18.418Z"
+  },
+  {
+    "tc": "TC_4.0-1",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-1-s3.png",
+    "content": "以修改模式把電話改為 0922333444 後儲存：再開啟時顯示更新後之電話",
+    "takenAt": "2026-12-09T12:40:19.296Z"
   },
   {
     "tc": "TC_4.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-2-1.png",
-    "content": "學生查詢：以姓名「測試-查詢示範4dfba0」搜尋，列出 3 位學生（下方總筆數未隨姓名過濾，見 DEF-06）",
-    "replaces": "students-1440.png",
-    "note": "依建立時間（新→舊）排序後搜尋；姓名搜尋只過濾目前這一頁（DEF-06），因此目標學生需在第 1 頁",
-    "takenAt": "2026-12-07T16:50:47.811Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-2-s1.png",
+    "content": "不填必填欄位即儲存：列出缺少之必填欄位，沒有送出",
+    "takenAt": "2026-12-09T12:40:20.559Z"
   },
   {
     "tc": "TC_4.0-3",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-3-1.png",
-    "content": "國文、一對一、週一回、× 1、12 堂：系統試算學費與雜費（12 堂 ÷ 4 ＝ 3 個月，雜費 3 × 200 ＝ 600）",
-    "takenAt": "2026-12-07T16:52:03.288Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-3-s1.png",
+    "content": "以姓名「測試-查詢示範d14cf0」搜尋：列出 3 位學生（其後又建立 11 位，原不在第 1 頁），總筆數為 3",
+    "takenAt": "2026-12-09T12:40:22.462Z"
   },
   {
-    "tc": "TC_4.0-3",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-3-2.png",
-    "content": "儲存後繳費單列表出現一張「未繳費」的繳費單（含繳費期限）",
-    "takenAt": "2026-12-07T16:52:03.768Z"
+    "tc": "TC_4.0-4",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-4-s1.png",
+    "content": "分部帳號直接開啟其他分部學生之資料頁：系統拒絕（403），不顯示該學生資料",
+    "takenAt": "2026-12-09T12:40:23.769Z"
+  },
+  {
+    "tc": "TC_4.0-4",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-4-s2.png",
+    "content": "分部帳號為其他分部之學生開立繳費單：儲存時系統拒絕（403），沒有建立繳費單",
+    "takenAt": "2026-12-09T12:40:26.474Z"
+  },
+  {
+    "tc": "TC_4.0-5",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-5-s1.png",
+    "content": "國文、一對一、週一回、個別指導 × 1、12 堂：系統試算學費與教材補充費（3 個月 × 200 ＝ 600）",
+    "takenAt": "2026-12-09T12:40:30.454Z"
+  },
+  {
+    "tc": "TC_4.0-5",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-5-s2.png",
+    "content": "按「儲存」：繳費單列表出現一張「未繳費」之繳費單（含繳費期限）",
+    "takenAt": "2026-12-09T12:40:30.835Z"
   },
   {
     "tc": "TC_4.0-6",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-6-1.png",
-    "content": "繳費儀表板：未勾選任何繳費單時不顯示「批次列印」按鈕（UC-02 例外 4a 以此方式防止；第 1 列甲生、第 2 列乙生）",
-    "replaces": "manual/M-04.png",
-    "takenAt": "2026-12-07T16:56:26.508Z"
-  },
-  {
-    "tc": "TC_4.0-6",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-6-2.png",
-    "content": "甲生勾選後「批次列印→列印收據」改為已繳費；乙生「列印→列印繳費單」仍為未繳費（第 1 列甲生、第 2 列乙生；下載：收據-測試-列印debbba-甲-20261215-0056.xlsx、繳費單-測試-列印debbba-乙-20261215-0056.xlsm）",
-    "replaces": "manual/M-03.png",
-    "takenAt": "2026-12-07T16:56:30.606Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-6-s1.png",
+    "content": "只選科目、其餘欄位未選即儲存：顯示「請完整填寫第 1 筆…」，沒有送出",
+    "takenAt": "2026-12-09T12:40:32.894Z"
   },
   {
     "tc": "TC_4.0-7",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-7-1.png",
-    "content": "12 堂的繳費單由「未繳費」改為「已繳費」",
-    "takenAt": "2026-12-07T16:51:11.952Z"
-  },
-  {
-    "tc": "TC_4.0-7",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-7-2.png",
-    "content": "收款後學生「測試-收款151dfc」的剩餘課堂由 0 增為 18（12 堂 × 1.5 小時）",
-    "takenAt": "2026-12-07T16:51:13.420Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-7-s1.png",
+    "content": "週二回、購買堂數 5 後離開欄位：顯示「購買堂數必須為周回數的倍數」，堂數維持 5、不試算學費",
+    "takenAt": "2026-12-09T12:40:36.393Z"
   },
   {
     "tc": "TC_4.0-8",
-    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-8-1.png",
-    "content": "學生「測試-無課b5ebbf」沒有任何課程：課表列表檢視顯示「目前尚無課表資料」（UC-13 例外 2a）",
-    "replaces": "manual/M-13.png",
-    "takenAt": "2026-12-07T16:55:45.540Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-8-s1.png",
+    "content": "12 堂之繳費單改為「已繳費」後，學生「測試-收款e74945」之剩餘課堂由 0 增為 18（12 堂 × 1.5 小時）",
+    "takenAt": "2026-12-09T12:40:40.284Z"
+  },
+  {
+    "tc": "TC_4.0-8",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-8-s2.png",
+    "content": "再把繳費單改回「未繳費」後，學生「測試-收款e74945」之剩餘課堂扣回 0",
+    "takenAt": "2026-12-09T12:40:42.694Z"
+  },
+  {
+    "tc": "TC_4.0-9",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s1.png",
+    "content": "繳費儀表板未勾選任何繳費單：不顯示「批次列印」按鈕，無法列印",
+    "takenAt": "2026-12-09T12:40:44.496Z"
+  },
+  {
+    "tc": "TC_4.0-9",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s2.png",
+    "content": "勾選甲生之繳費單→「批次列印」→「列印收據」：下載 收據-測試-列印9a09e7-甲-20261216-2040.xlsx，甲生改為「已繳費」",
+    "takenAt": "2026-12-09T12:40:46.293Z"
+  },
+  {
+    "tc": "TC_4.0-9",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-9-s3.png",
+    "content": "乙生之繳費單按「列印」→「列印繳費單」：下載 繳費單-測試-列印9a09e7-乙-20261216-2040.xlsm，乙生仍為「未繳費」",
+    "takenAt": "2026-12-09T12:40:47.975Z"
+  },
+  {
+    "tc": "TC_4.0-10",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-10-s1.png",
+    "content": "學生「測試-課表98ba74」本週課表：列出 2026-12-09 16:00～17:30 國文課與老師 E2E老師bf76e0",
+    "takenAt": "2026-12-09T12:40:49.404Z"
+  },
+  {
+    "tc": "TC_4.0-10",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-10-s2.png",
+    "content": "切換至行事曆檢視、切換下一週再回本週後按「放大預覽」：顯示本週課表之完整預覽",
+    "takenAt": "2026-12-09T12:40:49.997Z"
+  },
+  {
+    "tc": "TC_4.0-10",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-10-s2b.png",
+    "content": "按 Esc：關閉預覽，回到行事曆檢視",
+    "takenAt": "2026-12-09T12:40:50.294Z"
+  },
+  {
+    "tc": "TC_4.0-10",
+    "step": 3,
+    "file": "docs/quality/test-results/screenshots/tc/TC_4.0-10-s3.png",
+    "content": "沒有課程之學生「測試-無課f0b373」：課表顯示「目前尚無課表資料」",
+    "takenAt": "2026-12-09T12:40:50.977Z"
   },
   {
     "tc": "TC_5.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-1-1.png",
-    "content": "課程查詢（列表檢視）：剛排的 2026-12-08 08:00～09:30 國文課（老師 E2E老師a134b1）",
-    "replaces": "courses-1440.png",
-    "takenAt": "2026-12-07T16:51:18.219Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-1-s1.png",
+    "content": "已購 1 堂（1.5 小時）之學生排 2026-12-09 08:00～09:30 國文課：建立成功，課程查詢列出該課程",
+    "takenAt": "2026-12-09T12:42:19.268Z"
   },
   {
-    "tc": "TC_5.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-1-2.png",
-    "content": "再排 2 小時的課（只剩 1.5 小時可排）：被拒並顯示「已付款課程額度不足」",
-    "replaces": "courses-1440.png",
-    "takenAt": "2026-12-07T16:51:21.219Z"
+    "tc": "TC_5.0-2",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-2-s1.png",
+    "content": "只剩 0.5 小時可排之學生再排 2 小時：顯示「已付款課程額度不足」，沒有建立",
+    "takenAt": "2026-12-09T12:42:22.838Z"
+  },
+  {
+    "tc": "TC_5.0-2",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-2-s2.png",
+    "content": "額度已用完之學生「測試-用完ebf67e」：新增課程之學生選單不列出該學生",
+    "takenAt": "2026-12-09T12:42:23.697Z"
+  },
+  {
+    "tc": "TC_5.0-3",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-3-s1.png",
+    "content": "開啟課程點名：學生出席狀況選「出席」、時數 1.5",
+    "takenAt": "2026-12-09T12:41:18.942Z"
+  },
+  {
+    "tc": "TC_5.0-3",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-3-s1b.png",
+    "content": "儲存後，學生「測試-點名dd7c55」之剩餘課堂由 3 扣為 1.5",
+    "takenAt": "2026-12-09T12:41:20.296Z"
   },
   {
     "tc": "TC_5.0-4",
-    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-4-1.png",
-    "content": "點名：出席狀況選「出席」、時數 1.5，準備儲存",
-    "takenAt": "2026-12-07T16:51:26.090Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-4-s1.png",
+    "content": "1.5 小時之課程時數輸入 2 後儲存：後端拒絕（400「點名時數不可超過課程長度」），剩餘課堂仍為 3；畫面沒有提示（Q-31）",
+    "takenAt": "2026-12-09T12:41:24.341Z"
   },
   {
-    "tc": "TC_5.0-4",
-    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-4-2.png",
-    "content": "點名儲存後，學生「測試-點名c6d348」的剩餘課堂由 3 扣為 1.5",
-    "takenAt": "2026-12-07T16:51:27.706Z"
+    "tc": "TC_5.0-5",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-5-s1.png",
+    "content": "課表模板「測試-模板082d06」：已安排學生「測試-模板501a2d」每週 18:00～19:30 國文課",
+    "takenAt": "2026-12-09T12:41:27.026Z"
+  },
+  {
+    "tc": "TC_5.0-5",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-5-s2.png",
+    "content": "選擇第 1 週按「建立」：學生課表出現 2026-12-09 18:00～19:30 之國文課",
+    "takenAt": "2026-12-09T12:41:28.514Z"
   },
   {
     "tc": "TC_5.0-6",
-    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-6-1.png",
-    "content": "由課表模板「測試-模板314efb」建立第 1 週後，學生課表出現 2026-12-08 18:00～19:30 的國文課",
-    "takenAt": "2026-12-07T16:51:32.370Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-6-s1.png",
+    "content": "已有 2026-12-10～2026-12-19 之模板，再建立 2026-12-14～2026-12-29：被拒並列出期間",
+    "takenAt": "2026-12-09T12:41:32.137Z"
+  },
+  {
+    "tc": "TC_5.0-7",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_5.0-7-s1.png",
+    "content": "複製模板「測試-模板ae0717」至 2026-12-23～2026-12-29：建立複本並開啟編輯",
+    "takenAt": "2026-12-09T12:41:36.863Z"
   },
   {
     "tc": "TC_6.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-1-1.png",
-    "content": "繳費儀表板：上方為尚未繳費／即將到期／已到期／已繳費統計，下方以學生「測試-儀表板8d9866」查詢列出 4 張繳費單",
-    "replaces": "payment-dashboard-1440.png",
-    "note": "第 2 張的繳費期限以 SQL 調整為 2 天後、第 3 張為 1 天前（系統沒有修改期限的 API），其餘為預設 7 天後與已繳費",
-    "takenAt": "2026-12-07T16:51:35.240Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-1-s1.png",
+    "content": "開啟「繳費狀況查詢」：上方為尚未繳費、即將到期、已到期、已繳費之統計，下方列出「測試-儀表板518996」之 4 張繳費單",
+    "note": "第 2 張之繳費期限以 SQL 調整為 2 天後、第 3 張為 1 天前（系統沒有修改期限之 API）",
+    "takenAt": "2026-12-09T12:41:38.982Z"
+  },
+  {
+    "tc": "TC_6.0-2",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-2-s1.png",
+    "content": "總部於繳費單按「通知分部」並確認：通知成功，「分部通知」為「已通知」",
+    "takenAt": "2026-12-09T12:41:41.578Z"
+  },
+  {
+    "tc": "TC_6.0-2",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-2-s2.png",
+    "content": "再查看同一張繳費單：「通知分部」按鈕停用",
+    "takenAt": "2026-12-09T12:41:42.653Z"
   },
   {
     "tc": "TC_6.0-3",
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-3-1.png",
-    "content": "全新分部帳號開啟「分部繳費通知」：顯示「目前沒有分部繳費通知」（UC-17 例外 2b）",
-    "replaces": "manual/M-17.png",
-    "takenAt": "2026-12-07T16:55:47.436Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-3-s1.png",
+    "content": "分部帳號開啟「分部繳費通知」：依時間由新到舊列出，包含總部剛通知之「測試-收件匣3e9553」",
+    "takenAt": "2026-12-09T12:41:43.936Z"
   },
   {
     "tc": "TC_6.0-4",
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-4-1.png",
-    "content": "總部已通知分部後，分部按「通知家長」：顯示含堂數、學費與期限的家長訊息",
-    "takenAt": "2026-12-07T16:51:38.132Z"
-  },
-  {
-    "tc": "TC_6.0-4",
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-4-2.png",
-    "content": "按「複製」後訊息已複製，該列「家長通知」改為「已通知」",
-    "takenAt": "2026-12-07T16:51:39.380Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-4-s1.png",
+    "content": "尚未收到通知之分部帳號開啟「分部繳費通知」：顯示「目前沒有分部繳費通知」",
+    "takenAt": "2026-12-09T12:41:45.274Z"
   },
   {
     "tc": "TC_6.0-5",
-    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-5-1.png",
-    "content": "總部帳號查看已通知分部的繳費單：該列只有「通知分部」、沒有「通知家長」（家長通知由分部操作；複製失敗見 M-16b）",
-    "replaces": "manual/M-16.png",
-    "takenAt": "2026-12-07T16:55:50.026Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-5-s1.png",
+    "content": "總部已通知分部後，分部按「通知家長」：顯示含堂數、學費與繳費期限之家長訊息",
+    "takenAt": "2026-12-09T12:41:47.572Z"
+  },
+  {
+    "tc": "TC_6.0-5",
+    "step": 2,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-5-s2.png",
+    "content": "按「複製」：訊息複製至剪貼簿，該列「家長通知」改為「已通知」",
+    "takenAt": "2026-12-09T12:41:48.676Z"
+  },
+  {
+    "tc": "TC_6.0-6",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-6-s1.png",
+    "content": "總部尚未通知分部之繳費單：「通知家長」按鈕停用，提示「總部尚未通知分部」",
+    "takenAt": "2026-12-09T12:41:50.444Z"
+  },
+  {
+    "tc": "TC_6.0-7",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_6.0-7-s1.png",
+    "content": "瀏覽器拒絕剪貼簿時按「複製」：顯示「複製失敗，請手動選取文字複製。」，不標記已通知家長",
+    "takenAt": "2026-12-09T12:41:52.958Z"
   },
   {
     "tc": "TC_7.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-1-1.png",
-    "content": "總部首頁：本月統計（學生新增、收益、已繳費、尚未繳費）與近 12 個月趨勢已載入",
-    "takenAt": "2026-12-07T16:51:40.735Z"
-  },
-  {
-    "tc": "TC_7.0-1",
-    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-1-2.png",
-    "content": "分部首頁：待辦統計與常用功能已載入（沒有「載入中…」）",
-    "replaces": "manual/M-18.png",
-    "takenAt": "2026-12-07T16:51:41.980Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-1-s1.png",
+    "content": "總部首頁：本月新增學生、本月收益、已繳費與尚未繳費 4 項統計及近 12 個月趨勢",
+    "takenAt": "2026-12-09T12:41:53.884Z"
   },
   {
     "tc": "TC_7.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-2-1.png",
-    "content": "總部按「立即執行轉換」→「確認執行」：顯示轉換完成與更新的學生人數",
-    "replaces": "semester-transfer-1440.png",
-    "takenAt": "2026-12-07T16:51:44.410Z"
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-2-s1.png",
+    "content": "分部首頁：待通知家長、堂課等待點名、繳費單過期尚未繳依實際資料顯示 1，並顯示常用功能",
+    "takenAt": "2026-12-09T12:41:55.194Z"
   },
   {
-    "tc": "TC_7.0-2",
-    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-2-2.png",
-    "content": "再執行一次：按鈕停用並提示已完成；直接呼叫 API 也被拒（HTTP 400「本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL」）",
-    "replaces": "semester-transfer-1440.png",
-    "takenAt": "2026-12-07T16:51:45.187Z"
+    "tc": "TC_7.0-3",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-3-s1.png",
+    "content": "按「立即執行轉換」→「確認執行」：顯示轉換完成與更新之學生人數",
+    "takenAt": "2026-12-09T12:41:57.138Z"
+  },
+  {
+    "tc": "TC_7.0-4",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-4-s1.png",
+    "content": "本年度已執行後再查看：「本年度已執行」按鈕停用並提示已完成（直接呼叫 API 亦回 400「本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL」）",
+    "takenAt": "2026-12-09T12:41:57.826Z"
+  },
+  {
+    "tc": "TC_7.0-5",
+    "step": 1,
+    "file": "docs/quality/test-results/screenshots/tc/TC_7.0-5-s1.png",
+    "content": "執行日期改為 09/01、時間 02:00 後按「儲存設定」：「下次自動執行」更新為 9 月 1 日 02:00",
+    "takenAt": "2026-12-09T12:44:14.416Z"
   }
 ]
