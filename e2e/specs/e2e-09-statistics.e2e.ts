@@ -12,7 +12,9 @@ test('E2E-09 首頁營運統計與 /api/statistic 一致', async ({ page }) => {
   const stats = page.getByRole('region', { name: '本月統計' });
   await expect(stats).toBeVisible();
 
-  const { summary } = await api.ok<{
+  const { summary, monthlyStudentCounts, monthlyRevenues } = await api.ok<{
+    monthlyStudentCounts: { label: string; count: number }[];
+    monthlyRevenues: { label: string; revenue: number }[];
     summary: {
       monthlyRevenue: number;
       monthlyNewStudentCount: number;
@@ -33,4 +35,37 @@ test('E2E-09 首頁營運統計與 /api/statistic 一致', async ({ page }) => {
   // 本次 E2E 已建立學生與繳費單：數字大於 0
   expect(summary.monthlyNewStudentCount).toBeGreaterThan(0);
   expect(summary.monthlyPaidBillCount + summary.monthlyUnpaidBillCount).toBeGreaterThan(0);
+
+  // 近 12 個月趨勢：兩張折線圖各 12 個月；滑到第一個與最後一個點，提示之月份與數值和 API 相同
+  const trend = page.getByRole('region', { name: '近 12 個月趨勢' });
+  await expect(trend).toBeVisible();
+  expect(monthlyStudentCounts).toHaveLength(12);
+  expect(monthlyRevenues).toHaveLength(12);
+  const label = (v: number, unit = '') =>
+    `${v.toLocaleString('zh-TW', { maximumFractionDigits: Math.abs(v) >= 10 ? 0 : 1, minimumFractionDigits: 0 })}${unit}`;
+  const charts = [
+    {
+      name: '每月學生人數',
+      tooltip: '.chart-tooltip--student',
+      points: monthlyStudentCounts.map((m) => ({ month: m.label, text: `當月學生 ${label(Number(m.count), '人')}` })),
+    },
+    {
+      name: '每月收益',
+      tooltip: '.chart-tooltip--revenue',
+      points: monthlyRevenues.map((m) => ({ month: m.label, text: `當月收益 ${label(Number(m.revenue) / 10000)} 萬` })),
+    },
+  ];
+  for (const chart of charts) {
+    const svg = trend.getByRole('img', { name: chart.name, exact: true });
+    const box = (await svg.boundingBox())!;
+    for (const [ratio, point] of [
+      [0.02, chart.points[0]],
+      [0.98, chart.points[11]],
+    ] as const) {
+      await svg.hover({ position: { x: box.width * ratio, y: box.height / 2 } });
+      const tip = page.locator(chart.tooltip);
+      await expect(tip).toContainText(point.month);
+      await expect(tip).toContainText(point.text);
+    }
+  }
 });

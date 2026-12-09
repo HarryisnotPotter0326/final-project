@@ -211,10 +211,13 @@ export async function saveAndExpect200(page: Page, pathname: string, button: Loc
 /** 列表頁的查詢條件：展開 → 輸入 → 搜尋。 */
 export async function filterList(page: Page, placeholder: string, text: string): Promise<void> {
   const expand = page.getByRole('button', { name: '展開', exact: true });
-  if (await expand.isVisible()) {
+  const input = page.getByPlaceholder(placeholder).first();
+  // 等查詢區塊出現後再判斷是否需要展開（頁面剛載入時兩者都還沒顯示）
+  await expect(expand.or(input).first()).toBeVisible();
+  if (!(await input.isVisible())) {
     await expand.click();
   }
-  await page.getByPlaceholder(placeholder).first().fill(text);
+  await input.fill(text);
   await page.getByRole('button', { name: '搜尋' }).click();
 }
 
@@ -365,7 +368,7 @@ export async function setUnitPriceViaUi(
   fee: number,
 ): Promise<number> {
   await page.goto('/tuition-drafts');
-  await filterList(page, '輸入版本名稱', versionName).catch(() => undefined);
+  await filterList(page, '請輸入版本名稱', versionName);
   await row(page, versionName).first().getByRole('button', { name: '查看工作底稿' }).click();
   await expect(page).toHaveURL(new RegExp(`/tuition-drafts/${versionId}/content`));
   await page.getByRole('button', { name: '國中', exact: true }).click();

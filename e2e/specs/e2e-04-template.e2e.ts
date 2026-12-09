@@ -1,15 +1,16 @@
 import { Page, expect, test } from '@playwright/test';
 import {
-  Api, createAccount, createBill, createDept, createRole, createStudent, createTeacher, login, randomSuffix, selectionId,
+  Api, createAccount, createBill, createDept, createRole, createStudent, createTeacher, login, randomSuffix,
 } from '../support/api';
 import { BRANCH_PERMISSIONS } from '../support/permissions';
+import { addTemplateCourseViaUi, plusMinutes, templateWeek } from '../support/scenario';
 import { apiAs, loginWith } from '../support/ui';
 
 /**
  * E2E-04（UC-14、UC-13）：建立課表模板 → 產生課程 → 在學生課表看到課程。
  * 每次測試建立專屬分部與分部帳號：模板落在該分部，不會與其他測試的模板期間重疊（同分部模板期間不可重疊）。
  * 模板期間＝今天～今天＋6 天；模板課程設在「今天的星期」，產生後今天會有一堂課，出現在學生課表的本週。
- * 模板課程以 API 建立（週課表格線編輯器操作複雜），模板建立、產生課程與查看學生課表都經由畫面。
+ * 模板建立、模板課程（格線編輯器）、產生課程與查看學生課表全部經由畫面操作。
  */
 test('E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程', async ({ page }) => {
   const hq = await apiAs('hq');
@@ -35,20 +36,15 @@ test('E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程
   await page.getByRole('button', { name: '儲存' }).click();
   expect((await saved).status()).toBe(200);
 
-  // UC-14 步驟 3：模板課程（今天的星期、18:00～19:30、本次老師、本位學生）
+  // UC-14 步驟 3：查看課表 → 在今天的星期之時段點空白格 → 國文、一對一、本次老師、本位學生 → 新增
+  // 時段：平日 18:30～20:00；週末沒有 18:30 時段，改用 15:10～16:40（每堂 1.5 小時）
+  const week = templateWeek(today);
+  const period = week >= 6 ? '15:10' : '18:30';
+  const periodEnd = plusMinutes(period, 90);
+  await addTemplateCourseViaUi(page, { template, week, periodStart: period, teacher: teacher.name, student });
   const templates = await branch.ok<{ content: { id: string; name: string }[] }>('GET',
     `/api/template?name=${encodeURIComponent(template)}&page=0&size=10`);
   const templateId = templates.content.find((t) => t.name === template)!.id;
-  await branch.ok('POST', '/api/template/curriculum', {
-    templateId,
-    subjectId: await selectionId(branch, '/api/subjects/selections', '國文'),
-    teachingMethodId: await selectionId(branch, '/api/teaching-methods/selections', '一對一'),
-    week: ((today.getDay() + 6) % 7) + 1,
-    startTime: '18:00',
-    endTime: '19:30',
-    teacherId: teacher.id,
-    studentIdList: [studentId],
-  });
 
   // UC-14 步驟 4～5：由模板建立課程 → 勾選第 1 週 → 建立
   await page.goto('/course-templates');
@@ -60,7 +56,7 @@ test('E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程
   await page.getByRole('button', { name: /建立選取的 1 週/ }).click();
   expect((await generated).status()).toBe(200);
 
-  // UC-13：學生課表（列表檢視）本週看到這堂課：今天、本次老師、國文、一對一、18:00～19:30
+  // UC-13：學生課表（列表檢視）本週看到這堂課：今天、本次老師、國文、一對一、模板所排之時段
   await page.goto(`/students/${studentId}/schedules`);
   const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const course = page.getByRole('row')
@@ -68,8 +64,8 @@ test('E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程
     .filter({ has: page.getByRole('cell', { name: teacher.name, exact: true }) });
   await expect(course).toHaveCount(1);
   await expect(course).toContainText('國文');
-  await expect(course).toContainText('18:00');
-  await expect(course).toContainText('19:30');
+  await expect(course).toContainText(period);
+  await expect(course).toContainText(periodEnd);
 });
 
 /** 唯讀的 PrimeNG 日期選擇器：開啟後切換到目標月份並點選日期。 */
