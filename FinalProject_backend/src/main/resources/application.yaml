@@ -38,6 +38,9 @@ spring:
     redis:
       host: localhost
       port: 6379
+      # Redis 故障時 2 秒內失敗並改查資料庫（Q-17），不等預設之 60 秒
+      timeout: ${REDIS_TIMEOUT:2s}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:2s}
   cache:
     type: redis
 
@@ -47,6 +50,7 @@ app:
     payment-deadline-days: 7
   cache:
     master-data-ttl-minutes: 360
+    redis-timeout: ${REDIS_TIMEOUT:2s}
   semester-transfer:
     schedule-cron: ${APP_SEMESTER_TRANSFER_SCHEDULE_CRON:0 * * * * *}
   mail:
