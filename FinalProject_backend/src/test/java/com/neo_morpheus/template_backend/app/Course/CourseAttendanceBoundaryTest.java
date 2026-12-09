@@ -26,7 +26,6 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -111,14 +110,15 @@ class CourseAttendanceBoundaryTest {
     }
 
     @Test
-    @Disabled("DEF-01 點名時數有 3 位小數（例如 0.333，仍在 1 小時課程內）時，setScale(2) 未指定進位方式而拋出 ArithmeticException，API 回 500")
-    void BR07_three_decimal_hours_within_duration_is_accepted() {
+    void BR07_DEF01_three_decimal_hours_within_duration_is_accepted() {
         // BR-07：0 ≤ 時數 ≤ 課程時長即有效；0.333 小時 = 1198.8 秒 < 3600 秒
+        // DEF-01 修正前 setScale(2) 未指定進位方式而拋出 ArithmeticException；修正後四捨五入至 2 位
         course("10:00:00", "11:00:00");
 
         var result = service.updateAttendance(request("0.333"));
 
         assertThat(result).hasSize(1);
+        assertThat(result.get(0).attendHours()).isEqualByComparingTo("0.33");
     }
 
     private void course(String start, String end) {

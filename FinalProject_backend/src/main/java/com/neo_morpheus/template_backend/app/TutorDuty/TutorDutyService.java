@@ -24,6 +24,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -155,7 +156,7 @@ public class TutorDutyService {
                 attend = createTutorDutyAttend(tutorDuty, normalizedRole, item.personId(), scopedStudent);
             }
             attend.setAttendStatus(item.status());
-            attend.setAttendHours(item.hours().setScale(2));
+            attend.setAttendHours(item.hours().setScale(2, RoundingMode.HALF_UP));
             toSave.add(attend);
         }
 

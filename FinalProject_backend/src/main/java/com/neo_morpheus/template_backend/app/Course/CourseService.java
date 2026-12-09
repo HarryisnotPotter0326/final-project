@@ -36,6 +36,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -490,9 +491,9 @@ public class CourseService {
             CourseAttendanceUpdateItemModal item = updates.get(index);
             CourseAttend attend = matchedAttends.get(index);
             attend.setAttendStatus(item.status());
-            attend.setAttendHours(item.hours().setScale(2));
+            attend.setAttendHours(item.hours().setScale(2, RoundingMode.HALF_UP));
             if (AttendanceType.Student == attend.getRole()) {
-                BigDecimal registeredHours = item.hours().setScale(2);
+                BigDecimal registeredHours = item.hours().setScale(2, RoundingMode.HALF_UP);
                 attend.setRegisteredHours(registeredHours);
                 attend.setIsRegistered(registeredHours.compareTo(BigDecimal.ZERO) > 0);
                 int sourceVersion = studentClassBalanceLedgerService.resolveNextSourceVersion(SourceType.COURSE_ATTEND, attend.getId());
