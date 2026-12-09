@@ -18,6 +18,9 @@ test.describe('E2E-08 主檔維護', () => {
     await page.getByPlaceholder('輸入姓名').fill(`測試-助理${randomSuffix()}`);
     await page.getByPlaceholder('輸入帳號').fill(account);
     await page.getByPlaceholder('輸入密碼').fill(password);
+    // 分部與角色不預設（Q-30），須自行選擇
+    await choose(page, field(page, '分部選擇'), '總部');
+    await choose(page, field(page, '角色'), '系統管理員');
     await saveAndWait(page, '/api/users');
     await expect(page).toHaveURL(/\/assistants(\?|$)/);
     // 以 BCrypt 雜湊保存，可用原密碼登入

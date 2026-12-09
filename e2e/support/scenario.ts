@@ -9,7 +9,7 @@ import { Recording, VideoEntry, caption, isoDate, loginMasked, startRecording, s
  * 《補充測試任務書》任務 B（泳道全流程）與任務 C（兩個 E2E 情境）共用的畫面操作與驗證。
  * - 只新增本檔，不改既有的 api.ts／ui.ts／video.ts（既有 spec 依賴它們）。
  * - 泳道與步驟表上的活動都在畫面上操作；API 只用來驗證（例外：分部行政人員角色，見 createBranchAdminRole）。
- * - 帳密只在記憶體；助理表單的密碼欄是 type="text"（Q-20），錄影時以 installPasswordMask 加上「密碼已遮蔽」。
+ * - 帳密只在記憶體；助理表單的密碼欄若為明文輸入框，錄影時以 installPasswordMask 加上「密碼已遮蔽」；Q-20 修正後為 type="password"，不需遮罩。
  */
 
 /** 「分部行政人員」角色：分部助理權限，再加上學校、科目、年級、老師的新增與修改（任務書 3.1）。 */
@@ -52,7 +52,7 @@ export async function createBranchAdminRole(admin: Api): Promise<{ id: string; n
 export type Actor = { role: string; account: string; password: string };
 
 /**
- * 助理表單密碼欄（placeholder「輸入密碼」、type="text"）的遮罩：
+ * 助理表單密碼欄（placeholder「輸入密碼」）為明文輸入框時的遮罩（Q-20 修正前）：
  * 測試端在每一個畫格前（requestAnimationFrame）把一個深灰色「密碼已遮蔽」方塊蓋在密碼欄上，並把該欄文字設為透明。
  * 只影響本次錄影的瀏覽器畫面，不改產品程式；type="password" 的欄位（登入頁）不處理。
  */
@@ -106,6 +106,11 @@ export async function expectPasswordMasked(page: Page): Promise<{ x: number; y: 
   const input = page.getByPlaceholder('輸入密碼');
   const mask = page.locator('#__xp_pwmask');
   await expect(input).toBeVisible();
+  if ((await input.getAttribute('type')) === 'password') {
+    // Q-20 修正後密碼欄本身即為遮蔽輸入，不需要遮罩
+    const a = (await input.boundingBox())!;
+    return { x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.width), h: Math.round(a.height) };
+  }
   await expect(mask).toBeVisible();
   await expect(mask).toHaveText('密碼已遮蔽');
   const [a, b] = [await input.boundingBox(), await mask.boundingBox()];

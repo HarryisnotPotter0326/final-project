@@ -64,14 +64,14 @@
 
     <div class="field">
       <label>密碼</label>
-      <input
-        pInputText
-        type="text"
+      <p-password
         formControlName="password"
+        [feedback]="false"
+        [toggleMask]="mode !== 'view'"
+        [fluid]="true"
         placeholder="輸入密碼"
-        [readonly]="mode === 'view'"
-        [disabled]="isLoading()"
-      />
+        autocomplete="new-password"
+      ></p-password>
     </div>
 
     @if (mode !== 'create') {

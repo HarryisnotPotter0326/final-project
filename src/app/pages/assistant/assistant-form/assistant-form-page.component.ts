@@ -17,6 +17,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { SelectModule } from 'primeng/select';
+import { PasswordModule } from 'primeng/password';
 
 type Mode = 'create' | 'view' | 'edit';
 type Option = { label: string; value: string };
@@ -34,6 +35,7 @@ type UserStatus = 'active' | 'locked';
     InputTextModule,
     TextareaModule,
     SelectModule,
+    PasswordModule,
   ],
   templateUrl: './assistant-form-page.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -101,16 +103,7 @@ export class AssistantFormPageComponent {
         this.deptOptions.set(this.toOptions(depts.items));
 
         if (this.mode === 'create') {
-          const roleFirst = this.roleOptions()[0]?.value ?? '';
-          const deptFirst = this.deptOptions()[0]?.value ?? '';
-
-          if (!this.form.get('roleId')?.value && roleFirst) {
-            this.form.patchValue({ roleId: roleFirst }, { emitEvent: false });
-          }
-          if (!this.form.get('deptId')?.value && deptFirst) {
-            this.form.patchValue({ deptId: deptFirst }, { emitEvent: false });
-          }
-
+          // 分部與角色不預設（Q-30）：清單第一筆為「總部」「系統管理員」，未注意即儲存會建立總部之系統管理員帳號
           this.form.enable({ emitEvent: false });
           this.form.patchValue({ status: 'active' }, { emitEvent: false });
           return;

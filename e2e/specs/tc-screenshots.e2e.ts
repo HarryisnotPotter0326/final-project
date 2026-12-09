@@ -184,7 +184,7 @@ async function saveBlocked(page: Page, path: string, hint: string | RegExp): Pro
   expect(posted).toHaveLength(0);
 }
 
-/** 助理表單之密碼欄為明文輸入框（Q-20）：截圖前以遮罩蓋住。 */
+/** 截圖前以遮罩蓋住助理表單之密碼欄（密碼欄已為遮蔽輸入，此遮罩再避免切換顯示時露出）。 */
 async function maskPassword(page: Page): Promise<void> {
   await page.getByPlaceholder('輸入密碼').evaluate((el) => {
     const r = el.getBoundingClientRect();
@@ -373,6 +373,8 @@ test('TC_1.0-4 新增助理帳號', async ({ page, browser }) => {
   await page.getByPlaceholder('輸入姓名').fill(name);
   await page.getByPlaceholder('輸入帳號').fill(account);
   await page.getByPlaceholder('輸入密碼').fill(password);
+  await choose(page, field(page, '分部選擇'), '總部');
+  await choose(page, field(page, '角色'), '系統管理員');
   const saved = page.waitForResponse(
     (r) => new URL(r.url()).pathname === '/api/users' && r.request().method() === 'POST',
   );
@@ -384,7 +386,7 @@ test('TC_1.0-4 新增助理帳號', async ({ page, browser }) => {
     page,
     'TC_1.0-4',
     2,
-    `輸入姓名、帳號、密碼後儲存：助理列表出現「${name}」（帳號 ${account}）`,
+    `輸入姓名、帳號、密碼並選擇分部與角色後儲存：助理列表出現「${name}」（帳號 ${account}）`,
   );
 
   const fresh = await pageFor(browser, { account, password });
@@ -414,6 +416,8 @@ test('TC_1.0-6 新增助理帳號重複', async ({ page }) => {
   await page.getByPlaceholder('輸入姓名').fill(`測試-助理${randomSuffix()}`);
   await page.getByPlaceholder('輸入帳號').fill(existing.account);
   await page.getByPlaceholder('輸入密碼').fill(randomPassword());
+  await choose(page, field(page, '分部選擇'), '總部');
+  await choose(page, field(page, '角色'), '系統管理員');
   const message = await saveRejected(page, /^\/api\/users$/, 'POST', 500);
   await maskPassword(page);
   await shot(
