@@ -42,9 +42,9 @@ export class SubjectFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增科目';
-    if (mode === 'edit') return '主黨維護 - 修改科目';
-    return '主黨維護 - 查看科目';
+    if (mode === 'create') return '主檔維護 - 新增科目';
+    if (mode === 'edit') return '主檔維護 - 修改科目';
+    return '主檔維護 - 查看科目';
   });
 
   protected readonly subtitleText = computed(() => '科目資料維護');

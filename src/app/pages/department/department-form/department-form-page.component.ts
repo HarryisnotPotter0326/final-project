@@ -44,9 +44,9 @@ export class DepartmentFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增分部';
-    if (mode === 'edit') return '主黨維護 - 修改分部';
-    return '主黨維護 - 查看分部';
+    if (mode === 'create') return '主檔維護 - 新增分部';
+    if (mode === 'edit') return '主檔維護 - 修改分部';
+    return '主檔維護 - 查看分部';
   });
 
   protected readonly subtitleText = computed(() => '分部資料維護');

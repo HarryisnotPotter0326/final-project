@@ -42,9 +42,9 @@ export class GradeFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增年級';
-    if (mode === 'edit') return '主黨維護 - 修改年級';
-    return '主黨維護 - 查看年級';
+    if (mode === 'create') return '主檔維護 - 新增年級';
+    if (mode === 'edit') return '主檔維護 - 修改年級';
+    return '主檔維護 - 查看年級';
   });
 
   protected readonly subtitleText = computed(() => '年級資料維護');

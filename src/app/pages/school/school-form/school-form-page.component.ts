@@ -42,9 +42,9 @@ export class SchoolFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增學校';
-    if (mode === 'edit') return '主黨維護 - 修改學校';
-    return '主黨維護 - 查看學校';
+    if (mode === 'create') return '主檔維護 - 新增學校';
+    if (mode === 'edit') return '主檔維護 - 修改學校';
+    return '主檔維護 - 查看學校';
   });
 
   protected readonly subtitleText = computed(() => '學校資料維護');

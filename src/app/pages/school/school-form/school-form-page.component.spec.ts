@@ -38,7 +38,9 @@ describe('SchoolFormPage 標題（UC-08）', () => {
     expect(setup('view')['titleText']()).toContain('查看學校');
   });
 
-  it.skip('DEF-07 標題的模組名稱是「主檔維護」（目前誤植為「主黨維護」，分部、年級、科目表單相同）', () => {
+  it('DEF-07 標題的模組名稱是「主檔維護」（分部、年級、科目表單相同）', () => {
     expect(setup('create')['titleText']()).toBe('主檔維護 - 新增學校');
+    expect(setup('edit')['titleText']()).toBe('主檔維護 - 修改學校');
+    expect(setup('view')['titleText']()).toBe('主檔維護 - 查看學校');
   });
 });
