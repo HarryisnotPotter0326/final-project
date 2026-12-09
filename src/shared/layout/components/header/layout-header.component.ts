@@ -17,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { buildUserMenuItems } from './factories/layout-header.factory';
 import { AuthSessionService } from '../../../security/auth-session.service';
 import { AuthApiService } from '../../../security/auth-api.service';
+import { FrontendAccessService } from '../../../security/frontend-access.service';
 
 type BreadcrumbItem = {
   label: string;
@@ -62,10 +63,13 @@ export class LayoutHeaderComponent implements AfterViewInit {
   private readonly router = inject(Router);
   private readonly authSession = inject(AuthSessionService);
   private readonly authApi = inject(AuthApiService);
+  private readonly frontendAccess = inject(FrontendAccessService);
 
   @ViewChild('userMenu') private userMenu?: Menu;
 
   protected readonly userName = computed(() => this.authSession.getUserName() || 'Anonymous');
+  /** 實際角色（例如「系統管理員」「分部行政人員」）；尚未載入時不顯示 */
+  protected readonly userRole = computed(() => this.frontendAccess.roleName());
   protected readonly userInitial = computed(() => this.userName().trim().charAt(0) || 'A');
   protected readonly userMenuItems = computed<MenuItem[]>(() =>
     buildUserMenuItems(this.userName(), {

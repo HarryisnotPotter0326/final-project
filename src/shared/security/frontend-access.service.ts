@@ -57,6 +57,8 @@ export class FrontendAccessService {
   private readonly accessState = signal<FrontendAccess | null>(null);
 
   readonly access = this.accessState.asReadonly();
+  /** 登入帳號之角色名稱（/api/frontend-route-access 之 context.roleName）；尚未載入時為空字串 */
+  readonly roleName = computed(() => this.accessState()?.context?.roleName?.trim() ?? '');
   readonly dashboardVariant = computed(() => {
     const access = this.accessState();
     const variant = access?.config?.pages?.['home']?.dashboard?.variant;

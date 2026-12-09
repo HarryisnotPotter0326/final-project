@@ -35,7 +35,9 @@
           (click)="userMenu.toggle($event)"
         >
           <div class="user-trigger__meta">
-            <span class="user-trigger__role">管理員</span>
+            @if (userRole()) {
+              <span class="user-trigger__role">{{ userRole() }}</span>
+            }
             <span class="user-trigger__name">{{ userName() }}</span>
           </div>
 
