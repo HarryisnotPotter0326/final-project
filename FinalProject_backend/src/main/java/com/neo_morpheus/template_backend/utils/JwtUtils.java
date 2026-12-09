@@ -58,13 +58,18 @@ public class JwtUtils {
         return refreshToken;
     }
 
-    private String createToken(Map<String, Object> claims, String subject, long expiration) {
+    /**
+     * @param expiresAt 到期時刻（epoch 毫秒），已含現在時間，不可再加一次現在時間（DEF-03）
+     */
+    private String createToken(Map<String, Object> claims, String subject, long expiresAt) {
         long now = System.currentTimeMillis();
         return Jwts.builder()
             .claims(claims)
+            // 每個 Token 都有唯一識別，同一秒內簽發之 Token 才不會相同（DEF-05）
+            .id(UUID.randomUUID().toString())
             .subject(subject)
             .issuedAt(new Date(now))
-            .expiration(new Date(now + expiration))
+            .expiration(new Date(expiresAt))
             .signWith(secretKey)
             .compact();
     }

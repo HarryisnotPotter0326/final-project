@@ -22,7 +22,6 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -60,7 +59,7 @@ class SecurityIT extends AbstractIntegrationIT {
         String cookie = refreshCookie(login);
         assertThat(cookie).contains("HttpOnly").containsIgnoringCase("SameSite=Strict").contains("Path=/");
         String oldToken = cookieValue(cookie);
-        // 正常情境：刷新發生在簽發之後的下一秒以後（同一秒內刷新見 DEF-05）
+        // 正常情境：刷新發生在簽發之後的下一秒以後（同一秒內刷新見 BR13_DEF05 測試）
         waitForNextSecond();
 
         var refreshed = refresh(oldToken);
@@ -75,8 +74,6 @@ class SecurityIT extends AbstractIntegrationIT {
     }
 
     @Test
-    @Disabled("DEF-05 Refresh Token 沒有唯一識別（jti），同一使用者在同一秒內簽發的 Token 完全相同；"
-        + "簽發後同一秒內刷新時「新」Token 等於舊 Token，舊 Token 仍然有效，違反 BR-13 每次刷新都輪替")
     void BR13_DEF05_refresh_within_same_second_still_rotates_token() {
         var account = data.createAccount(data.createBranchDept(), List.of("STUDENT:READ"));
         waitForNextSecond();
@@ -131,8 +128,6 @@ class SecurityIT extends AbstractIntegrationIT {
     }
 
     @Test
-    @Disabled("DEF-03 JwtUtils.createToken 把已含現在時間的到期時刻再加一次現在時間（now + (now + ttl)），"
-        + "Access Token 的 exp 約為西元 2080 年後，15 分鐘到期設定無效；Refresh Token 的 Redis TTL 與 Cookie Max-Age 也因此長達數十年")
     void BR12_DEF03_access_token_expires_15_minutes_after_issue() {
         Instant before = Instant.now();
         String token = adminToken();
