@@ -500,28 +500,6 @@ export class StudentBillFormPageComponent {
     return `周回數目前為每週 ${multiple} 堂，購買堂數請輸入其倍數`;
   }
 
-  protected onNumberOfClassesBlur(index: number): void {
-    const group = this.billItems.at(index);
-    if (!group) return;
-
-    const control = group.controls.numberOfClasses;
-    const rawValue = this.toSafeNumber(control.value);
-    const numbersOfWeekId = group.controls.numbersOfWeekId.value;
-    const multiple = this.getWeekMultiple(numbersOfWeekId);
-
-    if (rawValue <= 0 || multiple <= 0) {
-      return;
-    }
-
-    if (rawValue % multiple === 0) {
-      return;
-    }
-
-    const correctedValue = Math.ceil(rawValue / multiple) * multiple;
-
-    control.setValue(correctedValue);
-  }
-
   private prepareCreateMode(): void {
     this.form.reset(
       {
@@ -1053,6 +1031,15 @@ export class StudentBillFormPageComponent {
       multiple,
     });
 
+    if (numberOfClasses > 0 && multiple > 0 && numberOfClasses % multiple !== 0) {
+      // B 文件 UC-01 例外 3b：堂數不是周回數之倍數時提示、不試算、不能儲存；
+      // 不自動進位，並清除先前之試算結果，避免顯示與堂數不符之金額（Q-19）
+      if (group.controls.isAutoCalculated.value) {
+        this.resetFeeFields(group);
+      }
+      return;
+    }
+
     if (
       !studentId ||
       !teachingMethodId ||
@@ -1063,16 +1050,6 @@ export class StudentBillFormPageComponent {
       console.log('[tryCalculateFee:skip]', {
         rowIndex,
         reason: 'missing required fields',
-      });
-      return;
-    }
-
-    if (multiple > 0 && numberOfClasses % multiple !== 0) {
-      console.log('[tryCalculateFee:skip]', {
-        rowIndex,
-        reason: 'numberOfClasses is not multiple of numbersOfWeek',
-        multiple,
-        numberOfClasses,
       });
       return;
     }

@@ -112,7 +112,6 @@
                   [attr.step]="getNumberOfClassesStep($index)"
                   [pTooltip]="getNumberOfClassesHint($index)"
                   tooltipPosition="top"
-                  (blur)="onNumberOfClassesBlur($index)"
                 />
 
                 @if (canEdit() && getNumberOfClassesMultipleError(item, $index)) {
