@@ -1,0 +1,190 @@
+{
+  "users": 5,
+  "date": "2026-12-10",
+  "scenario2Accounts": 5,
+  "scenario2": {
+    "students": [
+      "測試-多人開單1-e13927",
+      "測試-多人開單2-e13927",
+      "測試-多人開單3-e13927",
+      "測試-多人開單4-e13927",
+      "測試-多人開單5-e13927"
+    ],
+    "billTotals": [
+      4900,
+      4900,
+      4900,
+      4900,
+      4900
+    ]
+  },
+  "steps": [
+    {
+      "user": 1,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 31,
+      "requestStartedAt": "2026-12-09T19:24:36.271Z",
+      "message": ""
+    },
+    {
+      "user": 2,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 23,
+      "requestStartedAt": "2026-12-09T19:24:36.282Z",
+      "message": ""
+    },
+    {
+      "user": 3,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 24,
+      "requestStartedAt": "2026-12-09T19:24:36.282Z",
+      "message": ""
+    },
+    {
+      "user": 5,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 32,
+      "requestStartedAt": "2026-12-09T19:24:36.323Z",
+      "message": ""
+    },
+    {
+      "user": 4,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 33,
+      "requestStartedAt": "2026-12-09T19:24:36.325Z",
+      "message": ""
+    },
+    {
+      "user": 1,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 97,
+      "requestStartedAt": "2026-12-09T19:24:42.524Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 3,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 75,
+      "requestStartedAt": "2026-12-09T19:24:42.545Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 2,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 42,
+      "requestStartedAt": "2026-12-09T19:24:42.578Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 4,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 52,
+      "requestStartedAt": "2026-12-09T19:24:42.870Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 5,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 34,
+      "requestStartedAt": "2026-12-09T19:24:42.888Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 3,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 62,
+      "requestStartedAt": "2026-12-09T19:24:43.356Z",
+      "message": ""
+    },
+    {
+      "user": 1,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 62,
+      "requestStartedAt": "2026-12-09T19:24:43.356Z",
+      "message": ""
+    },
+    {
+      "user": 2,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 53,
+      "requestStartedAt": "2026-12-09T19:24:43.895Z",
+      "message": ""
+    },
+    {
+      "user": 4,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 62,
+      "requestStartedAt": "2026-12-09T19:24:43.964Z",
+      "message": ""
+    },
+    {
+      "user": 5,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 62,
+      "requestStartedAt": "2026-12-09T19:24:43.966Z",
+      "message": ""
+    }
+  ],
+  "videos": [
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u1.webm",
+      "seconds": 16.3,
+      "segment": "多使用者情境 2",
+      "user": 1
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u2.webm",
+      "seconds": 17.2,
+      "segment": "多使用者情境 2",
+      "user": 2
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u3.webm",
+      "seconds": 18,
+      "segment": "多使用者情境 2",
+      "user": 3
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u4.webm",
+      "seconds": 18.7,
+      "segment": "多使用者情境 2",
+      "user": 4
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u5.webm",
+      "seconds": 19.5,
+      "segment": "多使用者情境 2",
+      "user": 5
+    }
+  ]
+}

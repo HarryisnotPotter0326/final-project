@@ -1,7 +1,7 @@
 [
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-01-03.webm",
-    "seconds": 18.1,
+    "seconds": 17.4,
     "title": "S1-01～03　總部　登入（UC-06）",
     "role": "總部",
     "result": "通過",
@@ -9,7 +9,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-04.webm",
-    "seconds": 16.2,
+    "seconds": 16.1,
     "title": "S1-04　總部　查看首頁營運統計（UC-18）",
     "role": "總部",
     "result": "通過",
@@ -17,7 +17,9 @@
       "monthlyRevenue": 0,
       "monthlyNewStudentCount": 1,
       "monthlyPaidBillCount": 0,
-      "monthlyUnpaidBillCount": 0
+      "monthlyUnpaidBillCount": 0,
+      "pendingAttendanceCount": 0,
+      "overdueUnpaidBillCount": 0
     },
     "lastStudent": {
       "year": 2026,
@@ -36,50 +38,50 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-05.webm",
-    "seconds": 18.8,
+    "seconds": 17.5,
     "title": "S1-05　總部　新增分部 A、分部 B（UC-09）",
     "role": "總部",
     "result": "通過",
-    "deptAId": "dafe9106-9aca-462f-a102-1468f3f558e2",
-    "deptBId": "d65040ec-253f-46f1-bd0f-5dc659404abc"
+    "deptAId": "90a642ee-f011-45c3-b0be-10f5d0e3af59",
+    "deptBId": "502f02a1-2190-4a54-a307-f08243d8921e"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-06.webm",
-    "seconds": 17.9,
+    "seconds": 16.9,
     "title": "S1-06　總部　新增學費版本並設定單價（UC-09）",
     "role": "總部",
     "result": "通過",
-    "versionId": "2fb8cd3c-d60d-4b2b-a065-6388e9fedc3f",
+    "versionId": "2ab58023-6612-4dd0-a97c-22362b0c4c2f",
     "unitBefore": 4700,
     "unit": 2600
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-07.webm",
-    "seconds": 27.6,
+    "seconds": 26.2,
     "title": "S1-07　總部　新增學校、科目、年級（UC-08）",
     "role": "總部",
     "result": "通過",
-    "gradeOrder": 8744,
+    "gradeOrder": 2618,
     "duplicateStatus": 400
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-08.webm",
-    "seconds": 16.8,
+    "seconds": 16.4,
     "title": "S1-08　總部　新增老師（UC-10）",
     "role": "總部",
     "result": "通過",
-    "teacherId": "0473a8b4-0624-4cce-8ac9-a5fc825ced04"
+    "teacherId": "3a3af6e7-01b2-4334-b99e-c7dfc7af18c2"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-09.webm",
-    "seconds": 16.6,
+    "seconds": 16.3,
     "title": "S1-09　總部　新增加薪規則（UC-11）",
     "role": "總部",
     "result": "通過"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-10.webm",
-    "seconds": 16.6,
+    "seconds": 16.3,
     "title": "S1-10　總部　老師時薪試算（UC-10、BR-15）",
     "role": "總部",
     "result": "通過",
@@ -93,65 +95,65 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-11.webm",
-    "seconds": 28.6,
+    "seconds": 26.4,
     "title": "S1-11　總部　建立分部 A、分部 B 與鎖定測試的助理帳號（UC-07）",
     "role": "總部",
     "result": "通過",
-    "masks": [
+    "passwordFields": [
       {
         "field": {
           "x": 1133,
-          "y": 311,
+          "y": 305,
           "w": 259,
-          "h": 43
+          "h": 44
         },
         "title": {
           "x": 308,
-          "y": 168,
-          "w": 158,
+          "y": 165,
+          "w": 163,
           "h": 23
         },
-        "from": 5.5,
-        "to": 11.3
+        "from": 5.3,
+        "to": 10.8
       },
       {
         "field": {
           "x": 1133,
-          "y": 311,
+          "y": 305,
           "w": 259,
-          "h": 43
+          "h": 44
         },
         "title": {
           "x": 308,
-          "y": 168,
-          "w": 158,
+          "y": 165,
+          "w": 163,
           "h": 23
         },
-        "from": 12.1,
-        "to": 17.8
+        "from": 11.6,
+        "to": 17.2
       },
       {
         "field": {
           "x": 1133,
-          "y": 311,
+          "y": 305,
           "w": 259,
-          "h": 43
+          "h": 44
         },
         "title": {
           "x": 308,
-          "y": 168,
-          "w": 158,
+          "y": 165,
+          "w": 163,
           "h": 23
         },
-        "from": 18.6,
-        "to": 24.4
+        "from": 17.9,
+        "to": 23.3
       }
     ],
-    "createdRole": "E2E-分部行政人員-a4342a"
+    "roleName": "分部行政人員"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-12.webm",
-    "seconds": 21.4,
+    "seconds": 20.2,
     "title": "S1-12　總部 → 鎖定測試帳號　連續登入失敗 5 次後鎖定（BR-10）",
     "role": "總部",
     "result": "通過",
@@ -167,7 +169,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S1-13.webm",
-    "seconds": 16.7,
+    "seconds": 16.3,
     "title": "S1-13　總部　重新登入 → 登出（UC-06）",
     "role": "總部",
     "result": "通過",
@@ -181,23 +183,36 @@
     "title": "S2-01　分部 A　用情境一建立的帳號登入（UC-06、UC-18）",
     "role": "分部 A",
     "result": "通過",
-    "monthlyUnpaidBillCount": 0
+    "notify": 0,
+    "attendance": 0,
+    "overdue": 0,
+    "roleName": "分部行政人員",
+    "routeAccessRule": "753e13d0-4eab-474f-baec-e4384f0ff6c1"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-02-分部A.webm",
-    "seconds": 16.7,
+    "seconds": 16.5,
     "title": "S2-02　分部 A　新增學生（UC-12）",
     "role": "分部 A",
     "result": "通過",
-    "studentId": "2140604b-013f-4bec-8355-20739edc82d4"
+    "studentId": "38bbde09-fd36-47b2-ba0d-e5a798f70100"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-03-總部.webm",
+    "seconds": 16.2,
+    "title": "S2-03　總部　依姓名搜尋不在第 1 頁的學生（UC-12）",
+    "role": "總部",
+    "result": "通過",
+    "totalBefore": 15,
+    "found": 1
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-04-分部A.webm",
-    "seconds": 20.3,
+    "seconds": 19.3,
     "title": "S2-04　分部 A　開立繳費單（UC-01）",
     "role": "分部 A",
     "result": "通過",
-    "billId": "79c7b270-2033-475b-972b-4ebc95699113",
+    "billId": "e8769f31-7115-4e59-8b37-e0648936c57f",
     "months": 0.5,
     "rate": 1,
     "tuition": 1300,
@@ -206,7 +221,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-05-分部A.webm",
-    "seconds": 16.5,
+    "seconds": 16.2,
     "title": "S2-05　分部 A　確認收款（UC-02）",
     "role": "分部 A",
     "result": "通過",
@@ -214,7 +229,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-06-分部A.webm",
-    "seconds": 24.4,
+    "seconds": 23.1,
     "title": "S2-06　分部 A　新增課程（UC-03）",
     "role": "分部 A",
     "result": "通過",
@@ -223,7 +238,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-07-分部A.webm",
-    "seconds": 30,
+    "seconds": 28.5,
     "title": "S2-07　分部 A　課表模板產生課程（UC-14、UC-03）",
     "role": "分部 A",
     "result": "通過",
@@ -232,7 +247,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-08-分部A.webm",
-    "seconds": 16.2,
+    "seconds": 16.1,
     "title": "S2-08　分部 A　查看學生課表（UC-13）",
     "role": "分部 A",
     "result": "通過",
@@ -243,7 +258,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-09-分部A.webm",
-    "seconds": 16.4,
+    "seconds": 16.1,
     "title": "S2-09　分部 A　點名（UC-04）",
     "role": "分部 A",
     "result": "通過",
@@ -251,28 +266,30 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-10-分部A.webm",
-    "seconds": 22.2,
+    "seconds": 21.1,
     "title": "S2-10　分部 A　新繳費單：總部尚未通知前不能通知家長（UC-15、BR-08）",
     "role": "分部 A",
     "result": "通過",
-    "secondBillId": "0186fcec-bb26-4163-8586-8cd73f45f99b"
+    "secondBillId": "04463e4f-d898-48c1-8c55-5d81de390b79"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-11-總部.webm",
-    "seconds": 16.6,
+    "seconds": 16.3,
     "title": "S2-11　總部　查詢未繳費 → 通知分部（UC-15、UC-16）",
     "role": "總部",
     "result": "通過",
     "summary": {
       "monthlyRevenue": 1400,
-      "monthlyNewStudentCount": 2,
+      "monthlyNewStudentCount": 14,
       "monthlyPaidBillCount": 1,
-      "monthlyUnpaidBillCount": 1
+      "monthlyUnpaidBillCount": 1,
+      "pendingAttendanceCount": 0,
+      "overdueUnpaidBillCount": 0
     }
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-12-分部A.webm",
-    "seconds": 16.5,
+    "seconds": 16.3,
     "title": "S2-12　分部 A　查看分部繳費通知 → 通知家長（UC-17、UC-15）",
     "role": "分部 A",
     "result": "通過",
@@ -280,18 +297,19 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-13-分部A.webm",
-    "seconds": 19.3,
+    "seconds": 18.9,
     "title": "S2-13　分部 A　直接輸入總部功能網址（BR-12）",
     "role": "分部 A",
     "result": "通過",
     "results": {
+      "/semester-transfer": 403,
       "/assistants": 403,
       "/departments": 403
     }
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-14-分部B.webm",
-    "seconds": 16.2,
+    "seconds": 16.1,
     "title": "S2-14　分部 B　資料隔離：看不到分部 A 的學生（BR-12）",
     "role": "分部 B",
     "result": "通過",
@@ -300,7 +318,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-15-總部.webm",
-    "seconds": 16.2,
+    "seconds": 16,
     "title": "S2-15　總部　讀取同一位學生（對照組）",
     "role": "總部",
     "result": "通過",
@@ -308,14 +326,14 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-16-總部.webm",
-    "seconds": 16.4,
+    "seconds": 16.1,
     "title": "S2-16　總部　手動執行學年轉換（UC-05）",
     "role": "總部",
     "result": "通過"
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-17-分部A.webm",
-    "seconds": 16.2,
+    "seconds": 16.1,
     "title": "S2-17　分部 A　確認學生升級（UC-05）",
     "role": "分部 A",
     "result": "通過",
@@ -323,7 +341,7 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-18-總部.webm",
-    "seconds": 16.2,
+    "seconds": 16.1,
     "title": "S2-18　總部　再執行一次學年轉換（UC-05 例外 5b）",
     "role": "總部",
     "result": "通過",
