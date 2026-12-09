@@ -193,10 +193,10 @@ class Doc {
   }
 }
 
-// 行內標記：**粗體**、`程式碼`、{{ref:id}}（同文件 REF 欄位）、{{xref:C:id}}（跨文件文字）
+// 行內標記：**粗體**、`程式碼`、{{ref:id}}（同文件 REF 欄位）、{{xref:C:id}}（跨文件文字）、{{url:https://…}}（外部連結）
 function inline(doc, text, base = {}) {
   const out = [];
-  const re = /(\*\*[^*]+\*\*|`[^`]+`|\{\{ref:[^}]+\}\}|\{\{xref:[^}]+\}\})/g;
+  const re = /(\*\*[^*]+\*\*|`[^`]+`|\{\{ref:[^}]+\}\}|\{\{xref:[^}]+\}\}|\{\{url:[^}]+\}\})/g;
   let last = 0,
     m;
   const push = (t, extra = {}) => {
@@ -218,6 +218,22 @@ function inline(doc, text, base = {}) {
       const r = REGISTRY[key];
       if (!r) throw new Error(`找不到跨文件引用：${key}`);
       push(`${r.doc} 文件${r.label}`);
+    } else if (tok.startsWith('{{url:')) {
+      const link = tok.slice(6, -2);
+      out.push(
+        new d.ExternalHyperlink({
+          link,
+          children: [
+            new TextRun({
+              text: link,
+              font: FONT,
+              ...base,
+              color: '0563C1',
+              underline: { type: 'single' },
+            }),
+          ],
+        }),
+      );
     }
     last = m.index + tok.length;
   }
