@@ -14,6 +14,32 @@ import org.springframework.data.repository.query.Param;
 
 public interface CourseRepository extends JpaRepository<Course, UUID> {
 
+    /**
+     * 堂課等待點名（UC-18 分部待辦統計）：可管理分部中已結束、有學生，但沒有任何學生登錄時數的課程數。
+     * 依 UC-04，時數大於 0 視為已點名（is_registered = true）。
+     */
+    @Query("""
+        select count(c) from Course c
+        where c.deptId in :deptIds
+          and (c.date < :today or (c.date = :today and c.endTime <= :nowTime))
+          and exists (
+              select 1 from CourseAttend a
+              where a.courseId = c.id
+                and a.role = com.neo_morpheus.template_backend.common.AttendanceType.Student
+          )
+          and not exists (
+              select 1 from CourseAttend a
+              where a.courseId = c.id
+                and a.role = com.neo_morpheus.template_backend.common.AttendanceType.Student
+                and a.isRegistered = true
+          )
+        """)
+    long countPendingAttendance(
+        @Param("deptIds") Collection<UUID> deptIds,
+        @Param("today") LocalDate today,
+        @Param("nowTime") java.time.LocalTime nowTime
+    );
+
     @Query(value = """
         select distinct c.*
         from course c

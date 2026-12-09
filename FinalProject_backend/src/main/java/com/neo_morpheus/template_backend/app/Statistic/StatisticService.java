@@ -2,6 +2,7 @@ package com.neo_morpheus.template_backend.app.Statistic;
 
 import com.neo_morpheus.template_backend.app.Bill.BillRepository;
 import com.neo_morpheus.template_backend.app.Bill.Domain.Bill;
+import com.neo_morpheus.template_backend.app.Course.CourseRepository;
 import com.neo_morpheus.template_backend.app.Statistic.Domain.Dto.StatisticMonthlyCountViewModal;
 import com.neo_morpheus.template_backend.app.Statistic.Domain.Dto.StatisticMonthlyRevenueViewModal;
 import com.neo_morpheus.template_backend.app.Statistic.Domain.Dto.StatisticSummaryViewModal;
@@ -30,13 +31,16 @@ public class StatisticService {
 
     private final BillRepository billRepository;
     private final StudentRepository studentRepository;
+    private final CourseRepository courseRepository;
 
     public StatisticService(
         BillRepository billRepository,
-        StudentRepository studentRepository
+        StudentRepository studentRepository,
+        CourseRepository courseRepository
     ) {
         this.billRepository = billRepository;
         this.studentRepository = studentRepository;
+        this.courseRepository = courseRepository;
     }
 
     @Transactional
@@ -70,12 +74,19 @@ public class StatisticService {
         );
         long monthlyPaidBillCount = countPaidBills(manageableDeptIds, monthStart, nextMonthStart);
         long monthlyUnpaidBillCount = countUnpaidBillsCreatedBetween(manageableDeptIds, monthStart, nextMonthStart);
+        // UC-18 分部待辦統計（DEF-10）
+        LocalDateTime now = LocalDateTime.now();
+        long pendingAttendanceCount = courseRepository.countPendingAttendance(
+            manageableDeptIds, now.toLocalDate(), now.toLocalTime());
+        long overdueUnpaidBillCount = countOverdueUnpaidBills(manageableDeptIds, now);
 
         return new StatisticSummaryViewModal(
             monthlyRevenue,
             monthlyNewStudentCount,
             monthlyPaidBillCount,
-            monthlyUnpaidBillCount
+            monthlyUnpaidBillCount,
+            pendingAttendanceCount,
+            overdueUnpaidBillCount
         );
     }
 
@@ -162,6 +173,14 @@ public class StatisticService {
         Specification<Bill> spec = Specification.where(billStudentDeptIn(manageableDeptIds))
             .and(billStatus(Bill.BillStatus.未繳費))
             .and(createdAtBetween(fromInclusive, toExclusive));
+        return billRepository.count(spec);
+    }
+
+    /** 過期尚未繳：未繳費且繳費期限已過，與繳費儀表板之「已過期」相同 */
+    private long countOverdueUnpaidBills(Set<UUID> manageableDeptIds, LocalDateTime now) {
+        Specification<Bill> spec = Specification.where(billStudentDeptIn(manageableDeptIds))
+            .and(billStatus(Bill.BillStatus.未繳費))
+            .and((root, query, cb) -> cb.lessThan(root.get("paymentDeadline"), now));
         return billRepository.count(spec);
     }
 

@@ -15,6 +15,12 @@ public record StatisticSummaryViewModal(
     long monthlyPaidBillCount,
 
     @Schema(description = "本月尚未繳費數量，建立時間落在本月且狀態為未繳費的帳單數", example = "8")
-    long monthlyUnpaidBillCount
+    long monthlyUnpaidBillCount,
+
+    @Schema(description = "堂課等待點名，已結束、有學生但尚未有任何學生登錄時數（時數大於 0 視為已點名）的課程數", example = "3")
+    long pendingAttendanceCount,
+
+    @Schema(description = "繳費單過期尚未繳，狀態為未繳費且繳費期限已過的帳單數", example = "2")
+    long overdueUnpaidBillCount
 ) {
 }

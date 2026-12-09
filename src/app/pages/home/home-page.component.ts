@@ -110,12 +110,12 @@ export class HomePageComponent {
       },
       {
         label: '堂課等待點名',
-        value: this.formatCount(0),
+        value: this.formatCount(summary?.pendingAttendanceCount ?? 0),
         tone: 'attendance',
       },
       {
         label: '個繳費單過期尚未繳',
-        value: this.formatCount(0),
+        value: this.formatCount(summary?.overdueUnpaidBillCount ?? 0),
         tone: 'overdue',
       },
     ];
@@ -261,6 +261,8 @@ export class HomePageComponent {
         monthlyNewStudentCount: Number(data.summary?.monthlyNewStudentCount ?? 0),
         monthlyPaidBillCount: Number(data.summary?.monthlyPaidBillCount ?? 0),
         monthlyUnpaidBillCount: Number(data.summary?.monthlyUnpaidBillCount ?? 0),
+        pendingAttendanceCount: Number(data.summary?.pendingAttendanceCount ?? 0),
+        overdueUnpaidBillCount: Number(data.summary?.overdueUnpaidBillCount ?? 0),
       },
       monthlyStudentCounts: this.ensureStudentMonths(data.monthlyStudentCounts ?? []),
       monthlyRevenues: this.ensureRevenueMonths(data.monthlyRevenues ?? []),

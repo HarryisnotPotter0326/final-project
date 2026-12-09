@@ -48,7 +48,7 @@ describe('HomePage 分部待辦統計（UC-18）', () => {
   });
 
   // 統計 API 目前沒有這兩項計數；欄位名稱為修正時之建議，修正後依實際名稱調整
-  it.skip('DEF-10 「堂課等待點名」「個繳費單過期尚未繳」依統計 API 顯示（目前固定顯示 0）', () => {
+  it('DEF-10 「堂課等待點名」「個繳費單過期尚未繳」依統計 API 顯示', () => {
     const card = setup({ ...base, pendingAttendanceCount: 3, overdueUnpaidBillCount: 2 });
     expect(card('堂課等待點名')).toBe('3');
     expect(card('個繳費單過期尚未繳')).toBe('2');
