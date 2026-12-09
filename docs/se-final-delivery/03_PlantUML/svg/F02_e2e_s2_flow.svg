@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1402" viewBox="0 0 960 1402">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2F3B4C"/></marker><marker id="ho" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#C8691C"/></marker></defs>
+<rect x="0" y="0" width="960" height="1402" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1.5"/>
+<rect x="0" y="0" width="960" height="44" fill="#D9E6F2" stroke="#2F3B4C"/>
+<text x="14.0" y="22.0" font-family="Microsoft JhengHei UI" font-size="16" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#2F3B4C" >情境二：完整系統交互</text>
+<text x="946.0" y="22.0" font-family="Microsoft JhengHei UI" font-size="11.5" font-weight="normal" text-anchor="end" dominant-baseline="central" fill="#2F3B4C" >框右上角為步驟編號；白底框為驗證重點；橘色箭頭為角色交接；虛線框為略過之步驟</text>
+<rect x="40" y="44" width="230" height="38" fill="#EAF1F8" stroke="#2F3B4C"/>
+<text x="155.0" y="63.0" font-family="Microsoft JhengHei UI" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部 A 行政人員</text>
+<line x1="40" y1="44" x2="40" y2="1402" stroke="#2F3B4C" stroke-width="1"/>
+<rect x="270" y="44" width="230" height="38" fill="#EAF1F8" stroke="#2F3B4C"/>
+<text x="385.0" y="63.0" font-family="Microsoft JhengHei UI" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >系統回應（驗證重點）</text>
+<line x1="270" y1="44" x2="270" y2="1402" stroke="#2F3B4C" stroke-width="1"/>
+<rect x="500" y="44" width="230" height="38" fill="#EAF1F8" stroke="#2F3B4C"/>
+<text x="615.0" y="63.0" font-family="Microsoft JhengHei UI" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >總部管理者</text>
+<line x1="500" y1="44" x2="500" y2="1402" stroke="#2F3B4C" stroke-width="1"/>
+<rect x="730" y="44" width="230" height="38" fill="#EAF1F8" stroke="#2F3B4C"/>
+<text x="845.0" y="63.0" font-family="Microsoft JhengHei UI" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部 B 行政人員</text>
+<line x1="730" y1="44" x2="730" y2="1402" stroke="#2F3B4C" stroke-width="1"/>
+<rect x="0" y="44" width="40" height="38" fill="#EAF1F8" stroke="#2F3B4C"/>
+<rect x="0" y="82" width="40" height="132" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="214" x2="960" y2="214" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="148.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 148.0)">交接</text>
+<rect x="0" y="214" width="40" height="132" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="346" x2="960" y2="346" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="280.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 280.0)">建檔</text>
+<rect x="0" y="346" width="40" height="132" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="478" x2="960" y2="478" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="412.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 412.0)">開單與收款</text>
+<rect x="0" y="478" width="40" height="264" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="742" x2="960" y2="742" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="610.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 610.0)">排課與點名</text>
+<rect x="0" y="742" width="40" height="198" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="940" x2="960" y2="940" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="841.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 841.0)">繳費通知</text>
+<rect x="0" y="940" width="40" height="198" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="1138" x2="960" y2="1138" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="1039.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 1039.0)">存取控制</text>
+<rect x="0" y="1138" width="40" height="264" fill="#F3F6FA" stroke="#2F3B4C"/>
+<line x1="0" y1="1402" x2="960" y2="1402" stroke="#2F3B4C" stroke-width="1"/>
+<text x="20.0" y="1270.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="bold" fill="#2F3B4C" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 20.0 1270.0)">學年轉換</text>
+<path d="M155.0,133.0 L155.0,159.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,203.0 L155.0,225.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,269.0 L155.0,291.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,335.0 L155.0,357.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,401.0 L155.0,423.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,467.0 L155.0,489.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,533.0 L155.0,555.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,599.0 L155.0,621.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,665.0 L155.0,687.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,731.0 L155.0,753.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,797.0 L155.0,808.0 L615.0,808.0 L615.0,819.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M615.0,863.0 L615.0,874.0 L155.0,874.0 L155.0,885.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M155.0,929.0 L155.0,951.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M155.0,995.0 L155.0,1006.0 L845.0,1006.0 L845.0,1017.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M845.0,1061.0 L845.0,1072.0 L615.0,1072.0 L615.0,1083.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M615.0,1127.0 L615.0,1149.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M615.0,1193.0 L615.0,1204.0 L155.0,1204.0 L155.0,1215.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M155.0,1259.0 L155.0,1270.0 L615.0,1270.0 L615.0,1281.0" fill="none" stroke="#C8691C" stroke-width="2.2" marker-end="url(#ho)"/>
+<path d="M615.0,1325.0 L615.0,1351.0" fill="none" stroke="#2F3B4C" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="290.0" y="159.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="173.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部版首頁</text>
+<text x="385.0" y="188.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >選單沒有系統設定</text>
+<line x1="250.0" y1="181.0" x2="290.0" y2="181.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="225.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="239.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >屬於分部 A</text>
+<text x="385.0" y="254.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >學費版本＝S1-06</text>
+<line x1="250.0" y1="247.0" x2="290.0" y2="247.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="357.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="371.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >學費 1,300、補充費 100</text>
+<text x="385.0" y="386.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >狀態「未繳費」</text>
+<line x1="250.0" y1="379.0" x2="290.0" y2="379.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="423.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="445.0" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >剩餘時數 0 → 3</text>
+<line x1="250.0" y1="445.0" x2="290.0" y2="445.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="489.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="503.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >第一筆成功</text>
+<text x="385.0" y="518.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >第二筆 400 額度不足</text>
+<line x1="250.0" y1="511.0" x2="290.0" y2="511.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="555.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="569.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >第 1 週已建立 1 堂</text>
+<text x="385.0" y="584.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >學生選單不再列出</text>
+<line x1="250.0" y1="577.0" x2="290.0" y2="577.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="621.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="635.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >08:00、18:30 兩堂</text>
+<text x="385.0" y="650.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >與課表 API 相符</text>
+<line x1="250.0" y1="643.0" x2="290.0" y2="643.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="687.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="709.0" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >剩餘時數 3 → 1.5</text>
+<line x1="250.0" y1="709.0" x2="290.0" y2="709.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="753.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="767.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >「通知家長」停用</text>
+<text x="385.0" y="782.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >總部尚未通知分部</text>
+<line x1="250.0" y1="775.0" x2="290.0" y2="775.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="819.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="833.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >通知分部 API 200</text>
+<text x="385.0" y="848.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >branchNotified＝true</text>
+<line x1="520.0" y1="841.0" x2="480.0" y2="841.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="885.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="899.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >通知家長 API 200</text>
+<text x="385.0" y="914.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >parentNotified＝true</text>
+<line x1="250.0" y1="907.0" x2="290.0" y2="907.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="951.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="965.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >導回首頁；</text>
+<text x="385.0" y="980.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >助理、分部 API 403</text>
+<line x1="250.0" y1="973.0" x2="290.0" y2="973.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="1017.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="1031.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >列表沒有此學生</text>
+<text x="385.0" y="1046.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >API 403（403001）</text>
+<line x1="750.0" y1="1039.0" x2="480.0" y2="1039.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="1083.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="1105.0" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >API 200，顯示姓名</text>
+<line x1="520.0" y1="1105.0" x2="480.0" y2="1105.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="1149.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="1163.2" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >轉換完成</text>
+<text x="385.0" y="1178.8" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >按鈕改為停用</text>
+<line x1="520.0" y1="1171.0" x2="480.0" y2="1171.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="1215.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="1237.0" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >年級：國一 → 國二</text>
+<line x1="250.0" y1="1237.0" x2="290.0" y2="1237.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="290.0" y="1281.0" width="190" height="44" rx="10" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2"/>
+<text x="385.0" y="1303.0" font-family="Microsoft JhengHei UI" font-size="12" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >400「本年度已執行過」</text>
+<line x1="520.0" y1="1303.0" x2="480.0" y2="1303.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="95.0" y="97.0" width="120" height="36" rx="18" fill="#FFF2B3" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="115.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >開始</text>
+<rect x="60.0" y="159.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="172.6" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >以情境一建立之</text>
+<text x="155.0" y="189.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部 A 帳號登入</text>
+<rect x="211.0" y="146.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="154.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-01</text>
+<rect x="60.0" y="225.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="247.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >新增國一學生</text>
+<rect x="211.0" y="212.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="220.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-02</text>
+<rect x="60.0" y="291.0" width="190" height="44" rx="4" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="155.0" y="304.6" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >依姓名搜尋學生</text>
+<text x="155.0" y="321.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >（略過，DEF-06）</text>
+<rect x="211.0" y="278.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="286.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-03</text>
+<rect x="60.0" y="357.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="379.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >開立 2 堂之繳費單</text>
+<rect x="211.0" y="344.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="352.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-04</text>
+<rect x="60.0" y="423.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="445.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >改為已繳費</text>
+<rect x="211.0" y="410.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="418.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-05</text>
+<rect x="60.0" y="489.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="502.6" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >排 1.5 小時之課程</text>
+<text x="155.0" y="519.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >再排 2 小時</text>
+<rect x="211.0" y="476.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="484.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-06</text>
+<rect x="60.0" y="555.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="568.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >由課表模板產生 1 堂</text>
+<text x="155.0" y="585.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >用完可排時數</text>
+<rect x="211.0" y="542.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="550.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-07</text>
+<rect x="60.0" y="621.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="643.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >查看學生課表</text>
+<rect x="211.0" y="608.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="616.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-08</text>
+<rect x="60.0" y="687.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="709.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >點名 1.5 小時</text>
+<rect x="211.0" y="674.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="682.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-09</text>
+<rect x="60.0" y="753.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="766.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >再開 4 堂未繳費單</text>
+<text x="155.0" y="783.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >查看「通知家長」</text>
+<rect x="211.0" y="740.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="748.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-10</text>
+<rect x="520.0" y="819.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="615.0" y="832.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >查到這張繳費單</text>
+<text x="615.0" y="849.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >→ 通知分部</text>
+<rect x="671.0" y="806.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="693.5" y="814.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-11</text>
+<rect x="60.0" y="885.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="898.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >收件匣看到通知</text>
+<text x="155.0" y="915.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >→ 通知家長</text>
+<rect x="211.0" y="872.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="880.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-12</text>
+<rect x="60.0" y="951.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="964.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >輸入學年轉換、</text>
+<text x="155.0" y="981.4" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >助理、分部之網址</text>
+<rect x="211.0" y="938.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="946.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-13</text>
+<rect x="750.0" y="1017.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="845.0" y="1039.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >讀取分部 A 之學生</text>
+<rect x="901.0" y="1004.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="923.5" y="1012.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-14</text>
+<rect x="520.0" y="1083.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="615.0" y="1096.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >讀取同一位學生</text>
+<text x="615.0" y="1113.5" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >（對照組）</text>
+<rect x="671.0" y="1070.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="693.5" y="1078.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-15</text>
+<rect x="520.0" y="1149.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="615.0" y="1171.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >手動執行學年轉換</text>
+<rect x="671.0" y="1136.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="693.5" y="1144.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-16</text>
+<rect x="60.0" y="1215.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="155.0" y="1237.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >查看學生資料</text>
+<rect x="211.0" y="1202.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="233.5" y="1210.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-17</text>
+<rect x="520.0" y="1281.0" width="190" height="44" rx="4" fill="#EAF1F8" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="615.0" y="1303.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >再執行一次學年轉換</text>
+<rect x="671.0" y="1268.0" width="45.0" height="17" rx="8" fill="#FFFFFF" stroke="#2F3B4C" stroke-width="1"/>
+<text x="693.5" y="1276.5" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >S2-18</text>
+<rect x="555.0" y="1351.0" width="120" height="36" rx="18" fill="#FFF2B3" stroke="#2F3B4C" stroke-width="1.3"/>
+<text x="615.0" y="1369.0" font-family="Microsoft JhengHei UI" font-size="13" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >結束</text>
+<ellipse cx="845.0" cy="841.0" rx="98" ry="27" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="845.0" y="825.0" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >註記</text>
+<text x="845.0" y="841.0" font-family="Microsoft JhengHei UI" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >總部通知分部後</text>
+<text x="845.0" y="856.0" font-family="Microsoft JhengHei UI" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部才能通知家長</text>
+<line x1="747.0" y1="841.0" x2="710.0" y2="841.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+<ellipse cx="845.0" cy="1171.0" rx="98" ry="27" fill="#FFFFFF" stroke="#6B7785" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="845.0" y="1155.0" font-family="Microsoft JhengHei UI" font-size="10.5" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >註記</text>
+<text x="845.0" y="1171.0" font-family="Microsoft JhengHei UI" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >總部執行後</text>
+<text x="845.0" y="1186.0" font-family="Microsoft JhengHei UI" font-size="11.5" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#2F3B4C" >分部才看得到升級</text>
+<line x1="747.0" y1="1171.0" x2="710.0" y2="1171.0" stroke="#6B7785" stroke-width="1" stroke-dasharray="4,3"/>
+</svg>
