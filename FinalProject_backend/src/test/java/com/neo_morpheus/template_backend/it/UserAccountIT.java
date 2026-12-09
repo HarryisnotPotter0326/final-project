@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -23,8 +22,6 @@ class UserAccountIT extends AbstractIntegrationIT {
     }
 
     @Test
-    @Disabled("DEF-08 帳號重複時，唯一鍵錯誤在交易提交時才拋出，繞過 UserService 的包裝，"
-        + "訊息不是 B 文件 UC-07 4b 的「使用者建立失敗：資料完整性衝突。」，而是 INSERT 語句、欄位清單與約束名稱原文")
     void DEF08_UC07_duplicate_account_returns_specified_message_without_sql_details() {
         // Given 已存在一個助理帳號
         var existing = data.createAccount(data.createBranchDept(), List.of("STUDENT:READ"));

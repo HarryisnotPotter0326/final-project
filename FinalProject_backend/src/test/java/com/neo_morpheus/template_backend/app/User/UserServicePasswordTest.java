@@ -68,12 +68,12 @@ class UserServicePasswordTest {
         mapped.setPassword(request.password());
         when(roleRepository.existsById(roleId)).thenReturn(true);
         when(userMapper.toEntity(request)).thenReturn(mapped);
-        when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         service.create(request);
 
         ArgumentCaptor<User> saved = ArgumentCaptor.forClass(User.class);
-        verify(userRepository).save(saved.capture());
+        verify(userRepository).saveAndFlush(saved.capture());
         assertTrue(passwordHasher.isHashed(saved.getValue().getPassword()));
         assertTrue(passwordHasher.matches("secret-1", saved.getValue().getPassword()));
     }
@@ -131,7 +131,7 @@ class UserServicePasswordTest {
             target.setPassword(request.password());
             return null;
         }).when(userMapper).updateEntity(any(UserUpdateModal.class), any(User.class));
-        when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         return existing;
     }
 

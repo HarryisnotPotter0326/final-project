@@ -93,9 +93,10 @@ public class UserService {
                 user.setPassword(passwordHasher.hash(request.password()));
                 user.setCurrentRoleId(request.roleId());
 
-                // 綁定角色與部門
-                User saved = userRepository.save(user);
-                userRoleDeptRepository.saveAll(request.deptIds().stream()
+                // 綁定角色與部門；立即 flush，帳號重複之唯一鍵錯誤才會在此拋出並換成規格之訊息，
+                // 而不是在交易提交時以原始 SQL 錯誤回給畫面（DEF-08）
+                User saved = userRepository.saveAndFlush(user);
+                userRoleDeptRepository.saveAllAndFlush(request.deptIds().stream()
                     .map(deptId -> new UserRoleDept(new UserRoleDeptId(id, request.roleId(), deptId)))
                     .toList()
                 );
@@ -178,9 +179,9 @@ public class UserService {
             userMapper.updateEntity(request, user);
             user.setPassword(resolveUpdatedPassword(request.password(), storedPassword));
             user.setCurrentRoleId(request.roleId());
-            User saved = userRepository.save(user);
+            User saved = userRepository.saveAndFlush(user);
             userRoleDeptRepository.deleteByIdUserId(id);
-            userRoleDeptRepository.saveAll(request.deptIds().stream()
+            userRoleDeptRepository.saveAllAndFlush(request.deptIds().stream()
                 .map(deptId -> new UserRoleDept(new UserRoleDeptId(id, request.roleId(), deptId)))
                 .toList()
             );
