@@ -352,8 +352,6 @@ class ControllerAccessApiTest {
     // ------------------------------------------------------------------ 400：不合法的查詢參數
 
     @Test
-    @org.junit.jupiter.api.Disabled("DEF-04 缺少必要查詢參數或參數型別錯誤時，GlobalExceptionHandler 沒有對應處理，"
-        + "落到 Exception → 500 INTERNAL_ERROR（應為 400 INVALID_PARAMETER，與 @Valid 錯誤一致）")
     void DEF04_missing_or_mistyped_query_parameter_returns_400_not_500() throws Exception {
         grant("TEACHER:READ");
         var missing = mvc.perform(request(HttpMethod.GET, "/api/teachers/course/selection")

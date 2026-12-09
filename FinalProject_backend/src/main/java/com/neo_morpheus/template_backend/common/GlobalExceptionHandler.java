@@ -122,6 +122,37 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(ErrorCode.INVALID_PARAMETER, resolveMessage(ex.getMessage(), ErrorCode.INVALID_PARAMETER)));
     }
 
+    /**
+     * 缺少必要之查詢參數、或參數型別錯誤（例如時間格式不對）：屬於用戶端輸入錯誤，回 400，
+     * 不落到 {@link #handleUnknown} 而回 500（DEF-04）。訊息只說明參數名稱，不回傳轉換例外之原文。
+     */
+    @ExceptionHandler({
+        org.springframework.web.bind.MissingServletRequestParameterException.class,
+        org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class
+    })
+    public ResponseEntity<ApiResponse<Void>> handleInvalidRequestParameter(
+            Exception ex,
+            HttpServletRequest req
+    ) {
+        String prevEvent = MDC.get("event");
+        MDC.put("event", "EXCEPTION");
+        MDC.put("errorCode", String.valueOf(ErrorCode.INVALID_PARAMETER.code()));
+
+        String detail;
+        if (ex instanceof org.springframework.web.bind.MissingServletRequestParameterException missing) {
+            detail = "缺少必要參數：" + missing.getParameterName();
+        } else {
+            detail = "參數格式錯誤：" + ((org.springframework.web.method.annotation.MethodArgumentTypeMismatchException) ex).getName();
+        }
+        log.warn("[InvalidRequestParameter] path={}, msg={}", req.getRequestURI(), ex.getMessage());
+
+        restoreEvent(prevEvent);
+
+        return ResponseEntity
+                .status(400)
+                .body(ApiResponse.error(ErrorCode.INVALID_PARAMETER, resolveMessage(detail, ErrorCode.INVALID_PARAMETER)));
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccessDenied(
             AccessDeniedException ex,
