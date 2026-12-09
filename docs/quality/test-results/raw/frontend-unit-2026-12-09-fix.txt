@@ -1,0 +1,17 @@
+# 前端單元測試（2026-12-09，修正 DEF-07 後之回歸）
+# 指令：ng test --watch=false（本機 Node v24.13.0；以 node node_modules/@angular/cli/bin/bootstrap.js 略過版本檢查執行）
+# DEF-07 重現測試已改為啟用（it）並通過；略過 2 個為 DEF-06、DEF-10 之重現測試
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [2.789 seconds] - 2026-12-09T08:09:24.186Z
+
+
+ RUN  v4.1.12 <repo>
+
+
+ Test Files  28 passed (28)
+      Tests  91 passed | 2 skipped (93)
+   Start at  16:09:24
+   Duration  2.42s (transform 1.95s, setup 4.98s, import 9.98s, tests 2.44s, environment 17.29s)
+

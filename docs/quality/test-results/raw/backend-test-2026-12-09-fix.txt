@@ -1,0 +1,54 @@
+# 後端單元與整合測試（2026-12-09，修正 DEF-01、DEF-03、DEF-05 後之回歸）
+# 指令：./mvnw -B -Dtest='*Test,!TemplateBackendApplicationTests' verify（整合測試以 Testcontainers 啟動 PostgreSQL 16、Redis 7、Mailpit）
+# 重現測試改為啟用：CourseAttendanceBoundaryTest.BR07_DEF01_*、SecurityIT.BR12_DEF03_*、SecurityIT.BR13_DEF05_*
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.neo_morpheus.template_backend.app.TutorDuty.TutorDutyServiceScopeTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.553 s -- in com.neo_morpheus.template_backend.app.Course.CourseAttendanceDurationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.neo_morpheus.template_backend.app.Course.CourseAttendanceBalanceSyncTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.139 s -- in com.neo_morpheus.template_backend.app.Course.CourseSchedulingQuotaTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.neo_morpheus.template_backend.app.Course.CourseAttendanceBoundaryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in com.neo_morpheus.template_backend.app.Course.CourseServiceQuotaEntryPointTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.neo_morpheus.template_backend.app.TuitionFeeVersion.TuitionFeeVersionServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in com.neo_morpheus.template_backend.app.Bill.BillNotificationDecisionTableTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.neo_morpheus.template_backend.app.Bill.BillUpdateBalanceSyncTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.neo_morpheus.template_backend.app.Bill.BillPaymentDeadlineDefaultTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.neo_morpheus.template_backend.app.Bill.BillServiceNotificationRuleTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in com.neo_morpheus.template_backend.app.Bill.BillTuitionFeeBoundaryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.neo_morpheus.template_backend.app.Bill.BillDepartmentNotificationViewTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.845 s -- in com.neo_morpheus.template_backend.app.Auth.AuthPasswordChangeLengthTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.581 s -- in com.neo_morpheus.template_backend.app.Auth.AuthServicePasswordTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.neo_morpheus.template_backend.app.Auth.AuthLoginLockoutTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.neo_morpheus.template_backend.app.Student.StudentServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.neo_morpheus.template_backend.app.Template.TemplateCourseGenerationServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s -- in com.neo_morpheus.template_backend.app.User.UserServicePasswordTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.neo_morpheus.template_backend.app.StudentClassBalanceLedger.StudentClassBalanceLedgerServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.neo_morpheus.template_backend.app.Grade.GradeCacheTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.neo_morpheus.template_backend.app.Grade.GradeServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in com.neo_morpheus.template_backend.app.HourlyWage.HourlyWageDetailTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.neo_morpheus.template_backend.app.Dept.DeptServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.neo_morpheus.template_backend.app.SemesterTransfer.SemesterTransferDecisionTableTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.neo_morpheus.template_backend.app.SemesterTransfer.SemesterTransferServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.403 s -- in com.neo_morpheus.template_backend.config.SecurityConfigAuthenticationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in com.neo_morpheus.template_backend.utils.PasswordHasherTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.neo_morpheus.template_backend.common.Annotation.Permission.PermissionAspectTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.141 s -- in com.neo_morpheus.template_backend.architecture.LayeredArchitectureTest
+[WARNING] Tests run: 427, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.418 s -- in com.neo_morpheus.template_backend.api.ControllerAccessApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.neo_morpheus.template_backend.app.Bill.BillTuitionFeePropertyTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 s -- in com.neo_morpheus.template_backend.app.StudentCourseBalance.CourseBalancePropertyTest
+[INFO] Tests run: 591, Failures: 0, Errors: 0, Skipped: 1
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.69 s -- in com.neo_morpheus.template_backend.it.PaymentTransactionIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.339 s -- in com.neo_morpheus.template_backend.it.SemesterTransferIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.668 s -- in com.neo_morpheus.template_backend.it.SecurityIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.656 s -- in com.neo_morpheus.template_backend.it.BillRulesIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.704 s -- in com.neo_morpheus.template_backend.it.OpenApiContractIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.neo_morpheus.template_backend.it.MasterDataCacheIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.569 s -- in com.neo_morpheus.template_backend.it.SchedulingConcurrencyIT
+[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.758 s -- in com.neo_morpheus.template_backend.it.SwimlaneFlowIT
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.242 s -- in com.neo_morpheus.template_backend.it.UserAccountIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.neo_morpheus.template_backend.it.LiquibaseMigrationIT
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.233 s -- in com.neo_morpheus.template_backend.it.BillListPagingIT
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 3
+[INFO] BUILD SUCCESS
+[INFO] Total time:  34.831 s
+[INFO] Finished at: 2026-12-09T16:10:23+08:00
