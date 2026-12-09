@@ -625,7 +625,7 @@ test('TC_2.0-6 學費版本生效日期重複', async ({ page }) => {
 
 // ───────────────────────── TC_3.0 老師管理 ─────────────────────────
 
-/** 於新增老師表單填入必填欄位與銀行資料（銀行帳號 12 碼，系統規則為 12～16 碼純數字）。 */
+/** 於新增老師表單填入必填欄位與銀行資料（銀行帳號 12 碼，系統規則為 10～14 碼純數字）。 */
 async function fillTeacher(page: Page, name: string, nationalId: string): Promise<void> {
   await page.goto('/teachers/new');
   await page.getByPlaceholder('輸入姓名').fill(name);

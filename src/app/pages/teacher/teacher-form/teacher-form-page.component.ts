@@ -119,7 +119,7 @@ export class TeacherFormPageComponent {
     const value = String(control.value ?? '').trim();
     if (!value) return null;
 
-    const numericPattern = /^\d{12,16}$/;
+    const numericPattern = /^\d{10,14}$/;
     return numericPattern.test(value) ? null : { bankAccount: true };
   }
 
@@ -346,7 +346,7 @@ export class TeacherFormPageComponent {
     }
 
     if (bankAccount.hasError('bankAccount')) {
-      messages.push('銀行帳號需為 12 到 16 碼純數字');
+      messages.push('銀行帳號需為 10 到 14 碼純數字');
     }
 
     if (email.hasError('email')) {

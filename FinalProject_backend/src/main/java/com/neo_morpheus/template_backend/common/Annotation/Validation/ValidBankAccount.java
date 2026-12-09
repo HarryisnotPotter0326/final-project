@@ -20,10 +20,10 @@ import java.lang.annotation.RetentionPolicy;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.PARAMETER})
 @Pattern(
-    regexp = "^\\d{12,16}$", 
-    message = "銀行帳號應在 12 至 16 字元內。")
+    regexp = "^\\d{10,14}$", 
+    message = "銀行帳號須為 10 至 14 碼數字。")
 public @interface ValidBankAccount {
-    String message() default "銀行帳號應在 12 至 16 字元內。";
+    String message() default "銀行帳號須為 10 至 14 碼數字。";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }
