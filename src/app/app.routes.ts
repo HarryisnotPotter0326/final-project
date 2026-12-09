@@ -5,6 +5,7 @@ import { LoginPageComponent } from '../shared/login/login.component';
 import { ForgotPasswordComponent } from '../shared/forgot-password/forgot-password.component';
 import { authGuard } from '../shared/security/auth.guard';
 import { headquartersGuard } from '../shared/security/headquarters.guard';
+import { pageAccessGuard } from '../shared/security/page-access.guard';
 import { ErrorPageComponent } from '../shared/error/error-page.component';
 
 export const routes: Routes = [
@@ -22,7 +23,8 @@ export const routes: Routes = [
     path: '',
     component: LayoutComponent,
     canActivate: [authGuard],
-    canActivateChild: [authGuard],
+    // 直接輸入網址時，套用與側欄選單相同之頁面存取規則（FR-1.3）
+    canActivateChild: [authGuard, pageAccessGuard],
     children: [
       {
         path: '',
