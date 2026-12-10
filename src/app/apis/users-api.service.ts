@@ -71,6 +71,12 @@ export type UsersListQuery = {
   size: number;
   sortBy: string;
   direction: 'ASC' | 'DESC';
+  /** 後端模糊比對；空值不送出 */
+  name?: string;
+  /** 後端模糊比對；空值不送出 */
+  account?: string;
+  /** 後端完全比對（active／locked／disabled）；空值不送出 */
+  status?: string | null;
 };
 
 export type DepartmentsListQuery = UsersListQuery;
@@ -109,11 +115,15 @@ export class UsersApiService {
   list(
     query: UsersListQuery,
   ): Observable<{ ok: boolean; message: string; page: Page<UserItem> | null }> {
-    const params = new HttpParams()
+    let params = new HttpParams()
       .set('page', String(query.page))
       .set('size', String(query.size))
       .set('sortBy', query.sortBy)
       .set('direction', query.direction);
+    for (const key of ['name', 'account', 'status'] as const) {
+      const value = query[key]?.trim();
+      if (value) params = params.set(key, value);
+    }
 
     return this.http.get<ApiEnvelope<Page<UserItem>>>(this.listUrl, { params }).pipe(
       map((res) => ({

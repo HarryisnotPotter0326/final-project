@@ -180,9 +180,11 @@ export class AssistantQueryPageComponent {
     const { sortBy, direction } = this.parseSort(this.sortValue());
     const page = this.pageIndex();
     const size = this.pageSize();
+    const { name, account, status } = this.filters();
 
+    // 篩選交給後端，總筆數與分頁才會對應篩選後的結果
     this.api
-      .list({ page, size, sortBy, direction })
+      .list({ page, size, sortBy, direction, name, account, status })
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe((res) => {
         if (!res.ok || !res.page) {
@@ -195,7 +197,7 @@ export class AssistantQueryPageComponent {
 
         const pageData = res.page;
 
-        let mapped = pageData.content.map((u: UserItem) => ({
+        const mapped = pageData.content.map((u: UserItem) => ({
           id: u.id,
           name: u.name ?? '-',
           account: u.account ?? '-',
@@ -206,25 +208,10 @@ export class AssistantQueryPageComponent {
           lastLoginAt: this.formatDateTime(u.lastLoginAt),
         }));
 
-        mapped = this.applyClientFilter(mapped, this.filters());
-
         this.rows.set(mapped);
         this.totalElements.set(pageData.totalElements ?? 0);
         this.totalPages.set(pageData.totalPages ?? 0);
       });
-  }
-
-  private applyClientFilter(rows: AssistantRow[], f: FilterState): AssistantRow[] {
-    const name = (f.name ?? '').toLowerCase();
-    const account = (f.account ?? '').toLowerCase();
-    const status = f.status ?? null;
-
-    return rows.filter((r) => {
-      if (name && !r.name.toLowerCase().includes(name)) return false;
-      if (account && !r.account.toLowerCase().includes(account)) return false;
-      if (status && String(r.status).toLowerCase() !== String(status).toLowerCase()) return false;
-      return true;
-    });
   }
 
   private parseSort(v: string): { sortBy: string; direction: 'ASC' | 'DESC' } {
