@@ -1,0 +1,92 @@
+[
+ {
+  "at": "2026-12-10T15:14:00.294Z",
+  "phase": "1-before",
+  "label": "login",
+  "status": 200,
+  "ms": 91,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:00.346Z",
+  "phase": "1-before",
+  "label": "students（DB）",
+  "status": 200,
+  "ms": 52,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:00.390Z",
+  "phase": "1-before",
+  "label": "grades/selections（Redis 快取）",
+  "status": 200,
+  "ms": 43,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:00.645Z",
+  "phase": "2-stop",
+  "label": "docker stop xp-test-redis",
+  "ms": 255
+ },
+ {
+  "at": "2026-12-10T15:14:02.712Z",
+  "phase": "3-redis-down",
+  "label": "login",
+  "status": 500,
+  "ms": 2066,
+  "message": "Redis command timed out"
+ },
+ {
+  "at": "2026-12-10T15:14:04.761Z",
+  "phase": "3-redis-down",
+  "label": "students（DB）",
+  "status": 200,
+  "ms": 2049,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:08.819Z",
+  "phase": "3-redis-down",
+  "label": "grades/selections（Redis 快取）",
+  "status": 200,
+  "ms": 4057,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:08.913Z",
+  "phase": "4-start",
+  "label": "docker start xp-test-redis",
+  "ms": 94
+ },
+ {
+  "at": "2026-12-10T15:14:09.711Z",
+  "phase": "5-recovered",
+  "label": "login＋快取查詢恢復 200（後端未重啟）",
+  "ms": 798
+ },
+ {
+  "at": "2026-12-10T15:14:09.783Z",
+  "phase": "6-after",
+  "label": "login",
+  "status": 200,
+  "ms": 72,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:09.808Z",
+  "phase": "6-after",
+  "label": "students（DB）",
+  "status": 200,
+  "ms": 24,
+  "message": "SUCCESS"
+ },
+ {
+  "at": "2026-12-10T15:14:09.825Z",
+  "phase": "6-after",
+  "label": "grades/selections（Redis 快取）",
+  "status": 200,
+  "ms": 17,
+  "message": "SUCCESS"
+ }
+]
