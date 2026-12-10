@@ -1,5 +1,4 @@
 // 錄影檔之 YouTube（不公開）網址對照：檔名 → 影片 ID（youtu.be/ 之後那段）。
-// 未填 ID 之影片，文件改以雲端資料夾路徑引用。
 const YT = {
   'E2E-S1-系統後台管理流程.webm': '1g9AoX7pb5Y',
   'E2E-S2-完整補習班營運循環.webm': 'e3vNx5WVlVU',
@@ -11,7 +10,7 @@ const YT = {
   'IT-SW-05-排課課表與點名.webm': 'BGHOjQbQRNs',
   'IT-SW-06-學年轉換.webm': 'rIdOlDhNr3I',
   'IT-SW-07-繳費單分部與家長通知.webm': 'uUo2rh7CGKA',
-  'IT-SW-補習班營運主流程-階段0至5.webm': '',
+  'IT-SW-補習班營運主流程-階段0至5.webm': 'nzvHA_aDJBE',
 };
 
 const SCENE_FILE = {
