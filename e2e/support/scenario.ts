@@ -128,19 +128,174 @@ export type SegmentOptions = {
 
 export type SegmentNotes = Record<string, unknown>;
 
-/**
- * 錄一段影片：新 context（一個角色）→ 登入頁先顯示字幕 → 登入（斷言密碼欄 type=password）→ 執行內容
- * → 停在結果畫面 2 秒 → 關閉並存檔。結果與 body 寫入的 notes 一起記到 log（之後寫成 manifest）。
- */
-/** 每段影片最短長度（毫秒）：任務書要求 15～60 秒，留 0.5 秒餘裕。 */
+/** 每段影片最短長度（毫秒）：任務書要求 15～60 秒，留 0.5 秒餘裕（只用於單段錄影）。 */
 const MIN_SEGMENT_MS = 15_500;
 
+/**
+ * 流程錄影：一個測試流程只錄一支影片。同一個瀏覽器視窗從頭錄到尾，
+ * 流程中的每個 recordSegment 變成影片中的一個段落；換角色時在畫面上登出（清除登入資訊）再登入。
+ */
+type Flow = {
+  rec: Recording;
+  file: string;
+  title: string;
+  log: VideoEntry[];
+  segments: Record<string, unknown>[];
+  roles: string[];
+  account: string | null;
+  failed: boolean;
+};
+let activeFlow: Flow | null = null;
+
+export type FlowOptions = { file: string; title: string; permissions?: string[] };
+
+const flowSeconds = (flow: Flow) => Math.round((Date.now() - flow.rec.started) / 100) / 10;
+
+/** 開始一支流程影片（若上一支還沒結束，先結束它）。 */
+export async function beginFlow(
+  browser: Browser,
+  log: VideoEntry[],
+  opts: FlowOptions,
+): Promise<void> {
+  await endFlow();
+  // 流程中可能有「複製訊息」等步驟，預設開放剪貼簿
+  const rec = await startRecording(
+    browser,
+    opts.permissions ?? ['clipboard-read', 'clipboard-write'],
+  );
+  await installPasswordMask(rec.context);
+  activeFlow = {
+    rec,
+    file: opts.file,
+    title: opts.title,
+    log,
+    segments: [],
+    roles: [],
+    account: null,
+    failed: false,
+  };
+  await rec.page.goto('/login');
+  await caption(rec.page, opts.title);
+  await rec.page.waitForTimeout(2500);
+}
+
+/** 結束目前的流程影片並寫入清單；沒有進行中的流程時不做事。 */
+export async function endFlow(): Promise<void> {
+  const flow = activeFlow;
+  if (!flow) return;
+  activeFlow = null;
+  if (!flow.failed) {
+    await flow.rec.page.waitForTimeout(1000).catch(() => undefined);
+  }
+  const saved = await stopRecording(flow.rec, flow.file);
+  flow.log.push({
+    ...saved,
+    title: flow.title,
+    role: flow.roles.join('、'),
+    result: flow.failed || flow.segments.some((s) => s['result'] !== '通過') ? '失敗' : '通過',
+    segments: flow.segments,
+  });
+}
+
+/** 一個測試一支影片：body 內的 recordSegment 都錄進同一支影片。 */
+export async function recordFlow(
+  browser: Browser,
+  log: VideoEntry[],
+  opts: FlowOptions,
+  body: () => Promise<void>,
+): Promise<void> {
+  await beginFlow(browser, log, opts);
+  try {
+    await body();
+  } catch (e) {
+    if (activeFlow) activeFlow.failed = true;
+    throw e;
+  } finally {
+    await endFlow();
+  }
+}
+
+/** 目前流程影片的頁面（沒有進行中的流程時為 null），用來在段落之間更新字幕。 */
+export function flowPage(): Page | null {
+  return activeFlow?.rec.page ?? null;
+}
+
+/** 後端換了資料庫後，下一段要重新登入（即使是同一個帳號）。 */
+export function forgetFlowLogin(): void {
+  if (activeFlow) activeFlow.account = null;
+}
+
+/** 流程中換角色：清除登入資訊（保留字幕）→ 登入頁 → 以新帳號登入。 */
+async function switchActor(page: Page, actor: Actor): Promise<void> {
+  await page.context().clearCookies();
+  await page.evaluate(() => {
+    const keep = sessionStorage.getItem('__xp_caption');
+    localStorage.clear();
+    sessionStorage.clear();
+    if (keep !== null) sessionStorage.setItem('__xp_caption', keep);
+  });
+  await page.goto('/login');
+  await expect(page.getByLabel('帳號')).toBeVisible();
+  await page.waitForTimeout(800);
+  await loginMasked(page, actor.account, actor.password);
+}
+
+async function recordFlowSegment(
+  flow: Flow,
+  opts: SegmentOptions,
+  body: (page: Page, notes: SegmentNotes, rec: Recording) => Promise<void>,
+): Promise<void> {
+  const page = flow.rec.page;
+  const notes: SegmentNotes = {};
+  const role = opts.roleLabel ?? opts.actor?.role ?? '';
+  if (role && !flow.roles.includes(role)) flow.roles.push(role);
+  const from = flowSeconds(flow);
+  let result = '失敗';
+  let error = '';
+  try {
+    await caption(page, opts.title);
+    await page.waitForTimeout(1500);
+    if (opts.actor && opts.actor.account !== flow.account) {
+      await switchActor(page, opts.actor);
+      flow.account = opts.actor.account;
+    }
+    await body(page, notes, flow.rec);
+    await page.waitForTimeout(2000); // 停在結果畫面
+    result = '通過';
+  } catch (e) {
+    flow.failed = true;
+    error = String((e as Error)?.message ?? e)
+      .split('\n')[0]
+      .slice(0, 300);
+    throw e;
+  } finally {
+    flow.segments.push({
+      part: opts.file,
+      title: opts.title,
+      role,
+      from,
+      to: flowSeconds(flow),
+      result,
+      ...(error ? { error } : {}),
+      ...notes,
+    });
+  }
+}
+
+/**
+ * 錄一段影片。在 recordFlow／beginFlow 之內時，這一段錄進目前的流程影片（opts.file 只當段落代號）；
+ * 否則開新 context（一個角色）→ 登入頁先顯示字幕 → 登入（斷言密碼欄 type=password）→ 執行內容
+ * → 停在結果畫面 2 秒 → 關閉並存檔。結果與 body 寫入的 notes 一起記到 log（之後寫成 manifest）。
+ */
 export async function recordSegment(
   browser: Browser,
   log: VideoEntry[],
   opts: SegmentOptions,
   body: (page: Page, notes: SegmentNotes, rec: Recording) => Promise<void>,
 ): Promise<void> {
+  if (activeFlow) {
+    return recordFlowSegment(activeFlow, opts, body);
+  }
   const rec = await startRecording(browser, opts.permissions ?? []);
   await installPasswordMask(rec.context);
   const notes: SegmentNotes = {};
