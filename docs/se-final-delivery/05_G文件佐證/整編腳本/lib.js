@@ -576,8 +576,8 @@ function figure(doc, b, orient) {
       spacing: { before: 0, after: 0, line: 320 },
       keepNext: true,
       keepLines: true,
-      children: b.o.textLines.map((text, i) =>
-        new TextRun({ text, font: FONT, size: 22, ...(i ? { break: 1 } : {}) }),
+      children: b.o.textLines.map(
+        (text, i) => new TextRun({ text, font: FONT, size: 22, ...(i ? { break: 1 } : {}) }),
       ),
     });
     return [flow, captionPara(b)];

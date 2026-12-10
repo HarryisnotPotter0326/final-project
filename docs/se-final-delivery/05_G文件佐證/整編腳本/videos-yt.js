@@ -41,8 +41,10 @@ function ytLink(file, text, mmss) {
 
 // 「E2E-Sx 情境影片 m:ss 起」中之每個時間點改成跳到該時間之連結
 function linkSceneTimes(text) {
-  return text.replace(/(E2E-S[123]) 情境影片 ((?:(?!E2E-S|；).)*)/g, (_, scene, rest) =>
-    `${scene} 情境影片 ${rest.replace(/(\d+:\d\d) 起/g, (m, t) => ytLink(SCENE_FILE[scene], `${t} 起`, t))}`,
+  return text.replace(
+    /(E2E-S[123]) 情境影片 ((?:(?!E2E-S|；).)*)/g,
+    (_, scene, rest) =>
+      `${scene} 情境影片 ${rest.replace(/(\d+:\d\d) 起/g, (m, t) => ytLink(SCENE_FILE[scene], `${t} 起`, t))}`,
   );
 }
 
