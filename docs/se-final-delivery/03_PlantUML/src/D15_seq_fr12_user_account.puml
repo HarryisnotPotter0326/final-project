@@ -24,6 +24,12 @@ alt 新增助理
   C -> S : create(request)
   activate S
   S -> S : ensureRoleExists(roleId)、ensureDeptsExist(deptIds)
+  S -> UR : existsByAccount(account)
+  UR --> S : exists
+  opt 帳號已存在
+    S --> C : 409「帳號已存在。」
+    note right of S : 同時建立者由帳號唯一限制擋下，同樣回 409
+  end
   S -> M : toEntity(request)
   activate M
   create U
@@ -55,7 +61,7 @@ else 修改助理
   U --> S : storedPassword
   S -> M : updateEntity(request, user)
   S -> S : resolveUpdatedPassword(password, storedPassword)
-  alt 表單送回之密碼與原值相同
+  alt 「新密碼」留空
     note right of S : 保留原雜湊
   else 輸入新密碼
     S -> PH : hash(password)
@@ -77,5 +83,5 @@ API --> P : 結果
 deactivate API
 P --> A : <<回到助理列表>>
 deactivate P
-note over S : 系統不開放自行註冊；帳號一律由此建立
+note over S : 系統不開放自行註冊；帳號一律由此建立；\n查看與修改之回應不含密碼雜湊
 @enduml

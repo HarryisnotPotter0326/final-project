@@ -255,7 +255,7 @@ d.h2('各模組設計要點');
 d.bullets([
   `**${MODULES[1]}**：登入時系統依序檢查帳號是否因連續失敗而暫時鎖定、比對以雜湊保存之密碼，成功後簽發存取憑證；帳號一律由總部建立。前端依角色與分部之設定只顯示可用之選單與頁面，真正之授權則由後端於每支 API 檢查權限代碼與分部範圍，設定缺漏時預設拒絕。`,
   `**${MODULES[2]}**：分部以階層方式保存上下層關係，新增分部時一併寫入階層，供查詢可管理分部範圍；學校、科目、年級為一般主檔，科目與年級另行快取並於異動時清除；建立新學費版本時複製最新之單價表，單價依年級、授課方式與教師等級維護。`,
-  `**${MODULES[3]}**：老師以身分證字號檢查不重複；加薪規則以條件欄位描述，條件留空表示不限；單堂時薪試算依學生人數決定授課方式、查詢基本輔導費並逐條比對加薪規則，只讀取資料，不寫入資料庫。`,
+  `**${MODULES[3]}**：老師以身分證字號檢查不重複，銀行帳號必填且須為 10〜14 碼純數字；加薪規則以條件欄位描述，條件留空表示不限；單堂時薪試算依學生人數決定授課方式、查詢基本輔導費並逐條比對加薪規則，只讀取資料，不寫入資料庫。`,
   `**${MODULES[4]}**：學生之所屬分部與學費版本於建立時決定，並檢查在可管理範圍內；學生課表只列出該生有出席紀錄之課程，從學生課表新增課程時沿用 UC-03 之排課額度檢查；匯入歷史繳費單只預先帶入開單表單之明細；列印繳費單只產生 Excel，不改變繳費狀態。`,
   `**${MODULES[5]}**：課表模板屬於單一分部，同分部之期間不得重疊；模板課程與值班以星期與時段描述；由模板建立課程時逐日產生課程，已建立者略過、可重複執行，並與手動排課共用排課額度檢查；拆課須維持總時數不變且尚未登錄點名時數，先沖銷原課程，再依拆分後之課程重新建立。`,
   `**${MODULES[6]}**：繳費儀表板依篩選條件組合查詢，並限於可管理分部；家長通知文字由系統依範本產生，由行政人員於系統外傳送，標記已通知前須已通知分部；通知分部僅限總部投遞，整批在同一交易內處理，失敗時記錄並回滾；分部於收件匣查詢投遞給所屬分部之通知。`,
@@ -297,11 +297,11 @@ d.h2('非功能需求之細部設計');
 d.p('A 文件表 2-8 之非功能需求中，與細部設計相關者之落實方式如{{ref:nfrd}}；NFR-02（壓力測試）、NFR-07（部署環境）、NFR-15（網路存取控制）與 NFR-16（資料備份）屬於測試與部署，見 C 文件第 2 章。');
 const NFR_DESIGN = {
   'NFR-01': '查詢方法接收 Pageable 並回傳 Page，例如 BillService.list、StudentService.list；前端以分頁元件顯示。',
-  'NFR-03': 'GradeService、SubjectService、TeachingMethodService、TeacherLevelService、NumbersOfWeekService 以 @Cacheable、@CacheEvict 經 RedisCacheConfig 快取於 Redis。',
+  'NFR-03': 'GradeService、SubjectService、TeachingMethodService、TeacherLevelService、NumbersOfWeekService 以 @Cacheable、@CacheEvict 經 RedisCacheConfig 快取於 Redis；Redis 無法連線時由 ResilientCacheErrorHandler 與 ReactiveJsonCache 於 2 秒逾時後改由資料庫讀取。',
   'NFR-04': 'BillService.create、update 與 CourseService.updateAttendance 標示 @Transactional，於同一交易內呼叫 StudentCourseBalanceService 與 StudentClassBalanceLedgerService。',
   'NFR-05': 'CourseService.requireSchedulingHours 依學生 ID 排序後，逐一以 StudentRepository.lockById（PESSIMISTIC_WRITE）鎖定再檢查額度。',
   'NFR-06': '表單頁於送出期間停用按鈕（isLoading、isSaving）；authInterceptor 於 401 時以同一個刷新請求更新 Token 後重送。',
-  'NFR-08': 'PasswordHasher 以 BCrypt 雜湊與比對密碼；AuthService.isLoginLocked 與 incrementLoginFailAndRecordFailedTime 於 Redis 記錄失敗次數；AuthController.buildRefreshCookie 以 HttpOnly Cookie 傳遞 Refresh Token。',
+  'NFR-08': 'PasswordHasher 以 BCrypt 雜湊與比對密碼；AuthService.isLoginLocked 與 incrementLoginFailAndRecordFailedTime 於 Redis 記錄失敗次數；AuthController.buildRefreshCookie 以 HttpOnly Cookie 傳遞 Refresh Token；前端之 Nginx 另加安全標頭與內容安全政策（見 C 文件第 2 章）。',
   'NFR-09': 'OperationLogFilter（OncePerRequestFilter）於每個 /api/ 請求寫入 operation_log，並遮蔽密碼與 Token 欄位。',
   'NFR-10': 'PermissionAspect.checkPermission（@Before）比對權限代碼，DeptScopeAspect.applyDeptScope（@Around）設定可管理分部；缺少角色或分部時拋出 SecurityException。',
   'NFR-11': '每個功能以查詢頁與表單頁呈現，表單頁依路由 data.mode 切換新增、檢視與修改。',

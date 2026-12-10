@@ -26,9 +26,9 @@ const base = (code, title, titleEn, extraInfo = [], rev = '') => ({
 // 功能需求（FR）：A 功能清單、B 需求規格與追溯矩陣共用
 const FR = [
   // 1 帳號與權限
-  { id: 'FR-1.1', m: 1, name: '登入與登出', actor: '行政人員', desc: '帳號密碼登入取得 Access Token（15 分鐘）與 Refresh Token（7 天，HttpOnly Cookie）；Access Token 過期時前端自動刷新並重送；15 分鐘內失敗 5 次即暫時鎖定。', fe: '/login', be: 'POST /api/auth/login、/refresh、/logout', impl: 'AuthController、AuthService、JwtUtils；auth.interceptor.ts、AuthSessionService', tests: 'auth-api.service.spec、auth-session.service.spec、auth.interceptor.spec（已執行）', uc: 'UC-06' },
+  { id: 'FR-1.1', m: 1, name: '登入與登出', actor: '行政人員', desc: '帳號密碼登入取得 Access Token（15 分鐘）與 Refresh Token（7 天，HttpOnly Cookie）；Access Token 過期時前端自動刷新並重送；15 分鐘內失敗 5 次即暫時鎖定（自第一次失敗起 15 分鐘後解除）。', fe: '/login', be: 'POST /api/auth/login、/refresh、/logout', impl: 'AuthController、AuthService、JwtUtils；auth.interceptor.ts、AuthSessionService', tests: 'auth-api.service.spec、auth-session.service.spec、auth.interceptor.spec（已執行）', uc: 'UC-06' },
   { id: 'FR-1.2', m: 1, name: '帳號建立與管理', actor: '總部管理者（業務分工）', desc: '系統不開放自行註冊；帳號由「助理管理」新增，設定姓名、帳號、密碼、角色、所屬分部與狀態；可修改助理資料，停用帳號時修改狀態。', fe: '/assistants/new、/assistants/:id/edit', be: 'POST /api/users、PUT /api/users/{id}', impl: 'UserController、UserService', tests: '無對應自動化測試', uc: 'UC-07' },
-  { id: 'FR-1.3', m: 1, name: '頁面存取控管', actor: '行政人員', desc: '「系統管理員」角色開放全部頁面；其他角色依 frontend_route_access_rule 之分部與角色設定開放，未設定者僅見首頁；學年轉換頁以 headquartersGuard 限總部。', fe: 'authGuard、headquartersGuard', be: 'GET /api/frontend-route-access', impl: 'FrontendRouteAccessService；FrontendAccessService', tests: 'frontend-access.service.spec（已執行）', uc: '' },
+  { id: 'FR-1.3', m: 1, name: '頁面存取控管', actor: '行政人員', desc: '「系統管理員」角色開放全部頁面；其他角色依 frontend_route_access_rule 之分部與角色設定開放，未設定者僅見首頁；直接輸入網址時由 pageAccessGuard 套用與側欄選單相同之規則，不開放之頁面導回首頁；限總部之頁面（助理、分部、學費工作底稿、加薪規則、學年轉換）非總部一律不可進入，學年轉換頁另以 headquartersGuard 限總部。', fe: 'authGuard、pageAccessGuard、headquartersGuard', be: 'GET /api/frontend-route-access', impl: 'FrontendRouteAccessService；FrontendAccessService', tests: 'frontend-access.service.spec（已執行）', uc: '' },
   { id: 'FR-1.4', m: 1, name: 'API 權限與分部範圍', actor: '總部管理者', desc: '每支業務 API 以 @RequirePermission 檢查權限代碼；持有分部資料者以 @DeptRequire 解析可管理分部（含 dept_closure 下層），權限缺失時預設拒絕。', fe: '—', be: '全部業務 Controller', impl: 'PermissionAspect、DeptScopeAspect、DeptScopeService', tests: 'PermissionAspectTest、TutorDutyServiceScopeTest（已執行）', uc: '' },
   // 2 主檔維護
   { id: 'FR-2.1', m: 2, name: '分部管理', actor: '總部管理者（業務分工）', desc: '分部查詢、新增、檢視、修改、刪除；新增時須選擇上層分部並寫入分部階層。', fe: '/departments', be: '/api/depts', impl: 'DeptController、DeptService', tests: 'DeptServiceTest、department-form-page.spec（已執行）', uc: 'UC-09' },
@@ -92,7 +92,7 @@ const NFR = [
   ['NFR-05', '一致性', '排課前以悲觀鎖（SELECT … FOR UPDATE）依學生 ID 排序鎖定學生資料列，避免並發超額與死結。', '已實作；真實資料庫並發驗證未執行'],
   ['NFR-06', '一致性', '前端表單送出期間鎖定，避免重複送出；Token 刷新以單一請求共用。', '已實作（前端測試涵蓋刷新）'],
   ['NFR-07', '可用性', '以 Docker 映像部署前端（Nginx）與後端（JRE 17），Docker Compose 提供 PostgreSQL 16 與 Redis 7；Actuator 監控。', '設定檔存在（compose 目前僅含 PostgreSQL、Redis）；部署時補入前後端服務，部署於總部機房伺服器（NFR-15、NFR-16）'],
-  ['NFR-08', '安全', '密碼以 BCrypt 雜湊；登入失敗 5 次鎖定 15 分鐘；Refresh Token 以 HttpOnly、SameSite=Strict Cookie 傳遞並於刷新時輪替。', '已實作；Cookie Secure 旗標目前為 false，部署啟用 HTTPS 後改為開啟'],
+  ['NFR-08', '安全', '密碼以 BCrypt 雜湊；15 分鐘內失敗 5 次即暫時鎖定（自第一次失敗起 15 分鐘後解除）；Refresh Token 以 HttpOnly、SameSite=Strict Cookie 傳遞並於刷新時輪替。', '已實作；Cookie Secure 旗標目前為 false，部署啟用 HTTPS 後改為開啟'],
   ['NFR-09', '安全', '所有 /api/ 請求寫入 operation_log（遮蔽密碼與 Token 欄位）；登入失敗另記錄。', '已實作'],
   ['NFR-10', '安全', 'API 權限與分部範圍以切面集中檢查，缺少角色或分部時預設拒絕（fail closed）。', '已實作（31 個 Controller 存取矩陣，見 docs/security）'],
   ['NFR-11', '使用性', '採 PrimeNG 與共用 UI 元件；功能皆以查詢頁＋表單頁呈現，表單頁以路由 mode 切換新增／檢視／修改。', '已實作'],

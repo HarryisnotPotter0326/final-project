@@ -70,7 +70,7 @@ P|`UserRoleDept` 以 `userId`、`roleId`、`deptId` 組成複合識別碼，讓�
 P|分部階層使用 `DeptClosure` 保存祖先、後代與階層距離；`DeptScopeService` 可以根據目前角色被指派的分部，查詢其下層分部集合。這比在各功能中固定寫死「總部可看哪些分部」更容易隨組織調整。
 LBL|功能權限與資料範圍的程式分工
 P|後端透過 `@RequirePermission` 自訂註記及 `PermissionAspect` 集中檢查操作權限；透過 `@DeptRequire`、`DeptScopeAspect` 與 `DeptScopeContext` 取得本次操作可管理的分部集合。各個業務 Service 則須把集合實際加入資料查詢及修改條件，不能只依靠前端路由守衛。
-P|前端使用 `FrontendAccessService` 取得介面存取設定，配合 `authGuard` 與 `headquartersGuard` 控制頁面入口及功能顯示。前端隱藏選單不等於已完成資料授權，最終仍由 Spring Security 及後端業務服務檢查。
+P|前端使用 `FrontendAccessService` 取得介面存取設定，配合 `authGuard`、`pageAccessGuard` 與 `headquartersGuard` 控制頁面入口及功能顯示；`pageAccessGuard` 讓直接輸入網址時也套用與側欄選單相同之規則。前端隱藏選單不等於已完成資料授權，最終仍由 Spring Security 及後端業務服務檢查。
 LBL|階段成果
 P|團隊將 AI 協助討論的角色與分部概念，落實為「功能權限代碼＋角色權限群組＋可管理分部集合」的架構，使跨分部管理與個別業務 API 可以使用一致的安全元件。
 H2|邏輯設計：系統整體架構與前後端分層
