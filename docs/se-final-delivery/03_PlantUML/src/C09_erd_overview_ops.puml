@@ -1,0 +1,77 @@
+@startuml C09_erd_overview_ops
+!include _style.iuml
+hide circle
+hide empty members
+skinparam nodesep 35
+skinparam ranksep 55
+left to right direction
+package "課表與課程" {
+  entity "template\n課表模板" as e_template
+  entity "curriculum\n模板課程" as e_curriculum
+  entity "curriculum_member\n模板課程成員" as e_curriculum_member
+  entity "tutor_curriculum\n模板值班" as e_tutor_curriculum
+  entity "course\n課程" as e_course
+  entity "course_attend\n課程出席" as e_course_attend
+  entity "tutor_duty\n值班" as e_tutor_duty
+  entity "tutor_duty_attend\n值班出席" as e_tutor_duty_attend
+}
+package "學費與繳費" {
+  entity "tuition_fee_version\n學費版本" as e_tuition_fee_version
+  entity "tuition_fee\n學費單價" as e_tuition_fee
+  entity "bill\n繳費單" as e_bill
+  entity "bill_item\n繳費單明細" as e_bill_item
+  entity "bill_history\n繳費單版本" as e_bill_history
+  entity "bill_history_item\n版本明細" as e_bill_history_item
+  entity "bill_refund\n退費" as e_bill_refund
+  entity "bill_refund_item\n退費明細" as e_bill_refund_item
+  entity "bill_department_notification\n分部繳費通知" as e_bill_department_notification
+}
+package "課程額度" {
+  entity "student_course_balance\n學生課程額度" as e_student_course_balance
+  entity "student_class_balance_ledger\n額度流水帳" as e_student_class_balance_ledger
+}
+entity "dept\n分部" as e_dept #E7E6E6
+entity "student\n學生" as e_student #E7E6E6
+entity "teacher\n老師" as e_teacher #E7E6E6
+e_student ||--o{ e_bill
+e_tuition_fee_version ||--o{ e_bill
+e_bill ||--o{ e_bill_history
+e_student ||--o{ e_bill_history
+e_tuition_fee_version ||--o{ e_bill_history
+e_bill_history ||--o{ e_bill_history_item
+e_bill ||--o{ e_bill_item
+e_bill ||--o{ e_bill_refund
+e_student ||--o{ e_bill_refund
+e_bill_item ||--o{ e_bill_refund_item
+e_bill_refund ||--o{ e_bill_refund_item
+e_curriculum ||--o{ e_course
+e_dept ||--o{ e_course
+e_template ||--o{ e_course
+e_course ||--o{ e_course_attend
+e_template ||--o{ e_curriculum
+e_curriculum ||--o{ e_curriculum_member
+e_tuition_fee_version ||--o{ e_student
+e_student ||--o{ e_student_class_balance_ledger
+e_student ||--o{ e_student_course_balance
+e_dept ||--o{ e_template
+e_tuition_fee_version ||--o{ e_tuition_fee
+e_teacher ||--o{ e_tutor_curriculum
+e_template ||--o{ e_tutor_curriculum
+e_teacher ||--o{ e_tutor_duty
+e_template ||--o{ e_tutor_duty
+e_tutor_curriculum ||--o{ e_tutor_duty
+e_tutor_duty ||--o{ e_tutor_duty_attend
+e_bill ||..o{ e_bill_department_notification
+e_dept ||..o{ e_bill_department_notification
+e_bill ||..o{ e_student_class_balance_ledger
+e_student ||..o{ e_course_attend
+e_teacher ||..o{ e_course_attend
+e_student ||..o{ e_curriculum_member
+e_student ||..o{ e_tutor_duty_attend
+e_teacher ||..o{ e_tutor_duty_attend
+legend bottom right
+  實線：外鍵約束　虛線：邏輯參照（無外鍵約束）
+  灰底為另一張圖之實體，僅標示關聯。
+  本圖各表對主檔（年級、科目、授課方式、週堂數等）之外鍵不繪出。
+endlegend
+@enduml
