@@ -9,6 +9,7 @@ const { Doc } = require('./lib');
 const { base } = require('./common');
 const MODULES = require('./fcases');
 const E2E_SCENARIOS = require('./e2e-scenarios');
+const { YT, hasYt, ytLink, linkSceneTimes } = require('./videos-yt');
 
 const REPO = path.resolve(__dirname, '../../../..');
 const RESULT_DIR = path.join(REPO, 'docs/quality/test-results');
@@ -62,6 +63,10 @@ const VIDEO_DIR = 'docs/quality/test-results/videos';
 const VIDEO_URL = 'https://drive.google.com/drive/folders/1wAw26VDdHyiaOQJiTZyf69-L_salav7Q';
 const videoAt = (sub) =>
   VIDEO_URL ? `雲端資料夾之 \`videos/${sub}/\`` : `\`${VIDEO_DIR}/${sub}/\``;
+// 有 YouTube 網址時以影片名稱作為連結，否則寫雲端資料夾之路徑
+const videoRef = (sub, file) =>
+  hasYt(file) ? `YouTube 影片「${ytLink(file, file.replace(/\.webm$/, ''))}」` : `${videoAt(sub)}之 ${file}`;
+const anyYt = Object.values(YT).some(Boolean);
 const unlink = (t) => String(t).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
 // ── Markdown 解析 ──
@@ -473,7 +478,7 @@ function itForm(d, t) {
   const rows = [
     [H('測試編號', 5), C(`${t.id}（${t.name}整合測試）`, 19)],
     [H('測試目標', 5), C(t.goal, 19)],
-    [H('說明影片', 5), C(t.videos ? `${videoAt('ch2-itsw')}之 ${t.videos.join('、')}` : '待補充', 19)],
+    [H('說明影片', 5), C(t.videos ? t.videos.map((f) => videoRef('ch2-itsw', f)).join('、') : '待補充', 19)],
     [
       H('測試步驟', 5),
       C(
@@ -567,7 +572,7 @@ module.exports = function () {
     '本文件為「中央補習班內部管理系統」之專案測試報告，依 E 測試計畫（以下簡稱 E 文件）第 1.3 節之測試方法，記錄單元（含回歸測試與持續整合）、整合（含復原與安全測試）、端對端與壓力測試之測試個案及結果，並於第 5 章總結整體之執行結果、缺陷與測試觀察。測試期間為 2026 年 12 月 2 日至 12 月 10 日，在本機測試環境與測試容器中執行，未連線任何遠端主機或正式資料（環境見第 5.1 節）。',
   );
   d.p(
-    `本文件之數字皆取自實際執行之輸出，原始輸出、截圖與完整之測試結果彙整存放於 \`docs/quality/test-results/\`，文中之 \`raw/\`、\`screenshots/\` 皆為該資料夾下之子資料夾；${VIDEO_URL ? `錄影檔存放於雲端資料夾 {{url:${VIDEO_URL}}}，文中之 \`videos/\` 即該雲端資料夾，其子資料夾與檔名皆與文中相同` : '錄影檔存放於同一資料夾下之 `videos/`'}。文中使用之編號如下：`,
+    `本文件之數字皆取自實際執行之輸出，原始輸出、截圖與完整之測試結果彙整存放於 \`docs/quality/test-results/\`，文中之 \`raw/\`、\`screenshots/\` 皆為該資料夾下之子資料夾；${anyYt ? '錄影檔以 YouTube 不公開影片發布，文中之影片名稱即為連結，端對端情境證據欄之時間點可直接跳到該步驟；' : ''}${VIDEO_URL ? `${anyYt ? '其餘' : ''}錄影檔存放於雲端資料夾 {{url:${VIDEO_URL}}}，文中之 \`videos/\` 即該雲端資料夾，其子資料夾與檔名皆與文中相同` : '錄影檔存放於同一資料夾下之 `videos/`'}。文中使用之編號如下：`,
   );
   d.bullets([
     '**TC_m.0、TC_m.0-n**：第 m 個功能模組之測試，以及該模組之第 n 個測試個案（第 1.1 節）。',
@@ -1277,19 +1282,19 @@ module.exports = function () {
       `e2e_evidence_${n}`,
       `${caption}之實際結果與證據`,
       evidenceCols,
-      scene.steps.map((s) => [s.id, s.actual, s.verdict, s.evidence]),
+      scene.steps.map((s) => [s.id, s.actual, s.verdict, linkSceneTimes(s.evidence)]),
       { fontSize: 19, split: true },
     );
     d.p(
-      `錄影：${videoAt('ch3-scenarios')}之 ${['E2E-S1-系統後台管理流程', 'E2E-S2-完整補習班營運循環', 'E2E-S3-學年轉換流程'][n - 1]}.webm。整個情境錄成一支影片，畫面分為四格：每個角色一個瀏覽器視窗（${['總部管理者、分部 A 行政人員（新帳號）、鎖定測試帳號', '分部 A 行政人員、總部管理者、分部 B 行政人員', '總部管理者、分部 A 行政人員、分部 B 行政人員'][n - 1]}），正在操作之視窗加框，第四格列出步驟表並標示目前步驟；證據欄之時間為該步驟在影片中之開始時間。${n === 3 ? '步驟 8 在同一支影片中將後端切換至另一份本年度尚未轉換之測試資料並開啟學年轉換排程，各視窗重新登入。' : ''}`,
+      `錄影：${videoRef('ch3-scenarios', `${['E2E-S1-系統後台管理流程', 'E2E-S2-完整補習班營運循環', 'E2E-S3-學年轉換流程'][n - 1]}.webm`)}。整個情境錄成一支影片，畫面分為四格：每個角色一個瀏覽器視窗（${['總部管理者、分部 A 行政人員（新帳號）、鎖定測試帳號', '分部 A 行政人員、總部管理者、分部 B 行政人員', '總部管理者、分部 A 行政人員、分部 B 行政人員'][n - 1]}），正在操作之視窗加框，第四格列出步驟表並標示目前步驟；證據欄之時間為該步驟在影片中之開始時間。${n === 3 ? '步驟 8 在同一支影片中將後端切換至另一份本年度尚未轉換之測試資料並開啟學年轉換排程，各視窗重新登入。' : ''}`,
     );
   }
 
   d.h2('測試執行結果與自動化測試對應');
   d.bullets([
     '既有回歸測試於 2026-12-10 在 Chromium 以全新之本機資料庫執行，E2E-01～E2E-10 共 21 個，21 通過、0 失敗、0 略過。執行紀錄見 `raw/e2e-2026-12-10.txt`。',
-    '三個情境於 2026-12-10 在 Chromium 以全新之本機資料庫錄影，3 個測試全部通過、0 失敗、0 略過，共 3 支影片（`videos/ch3-scenarios/`）：E2E-S1 13 列約 3.1 分鐘、E2E-S2 15 列約 5.2 分鐘、E2E-S3 8 列約 4.6 分鐘。分部帳號使用種子資料之「分部行政人員」角色。',
-    '另有泳道流程錄影 1 支（`videos/ch2-swimlane/IT-SW-補習班營運主流程-階段0至5.webm`），依泳道圖全部 19 項活動從階段 0 連續錄到階段 5，總部與分部 A 各一個視窗，作為各對應步驟的交叉佐證。',
+    '三個情境於 2026-12-10 在 Chromium 以全新之本機資料庫錄影，3 個測試全部通過、0 失敗、0 略過，共 3 支影片（連結見各情境之錄影說明）：E2E-S1 13 列約 3.1 分鐘、E2E-S2 15 列約 5.2 分鐘、E2E-S3 8 列約 4.6 分鐘。分部帳號使用種子資料之「分部行政人員」角色。',
+    `另有泳道流程錄影 1 支（${videoRef('ch2-swimlane', 'IT-SW-補習班營運主流程-階段0至5.webm')}），依泳道圖全部 19 項活動從階段 0 連續錄到階段 5，總部與分部 A 各一個視窗，作為各對應步驟的交叉佐證。`,
   ]);
   d.table(
     'e2emap',
@@ -1998,9 +2003,9 @@ module.exports = function () {
         '3',
         '0',
         '0',
-        '三個情境各錄成一支多視窗影片，共 3 支（`videos/ch3-scenarios/`；第 3 章）',
+        '三個情境各錄成一支多視窗影片，共 3 支（第 3 章）',
       ],
-      ['整合測試個案（IT-SW）', '12/10', '7', '7', '0', '0', '7 支說明影片，每個個案一支完整流程；多角色個案（IT-SW-01～03、07）每個角色一個視窗（`videos/ch2-itsw/`；第 2.2 節）'],
+      ['整合測試個案（IT-SW）', '12/10', '7', '7', '0', '0', '7 支說明影片，每個個案一支完整流程；多角色個案（IT-SW-01～03、07）每個角色一個視窗（第 2.2 節）'],
       [
         '泳道流程錄影',
         '12/10',
@@ -2008,7 +2013,7 @@ module.exports = function () {
         '19',
         '0',
         '0',
-        '依泳道圖全部 19 項活動錄成一支完整流程影片，總部與分部 A 各一個視窗（`videos/ch2-swimlane/`）',
+        '依泳道圖全部 19 項活動錄成一支完整流程影片，總部與分部 A 各一個視窗（第 3 章）',
       ],
       ['多使用者同時操作', '12/8、12/10', '2', '2', '0', '0', '5 位使用者同時排課與開單（第 2.3.4 節）'],
       [
@@ -2158,7 +2163,7 @@ module.exports = function () {
   defects.body.push([
     'DEF-10',
     '中',
-    '分部帳號登入首頁，查看「分部待辦統計」之「堂課等待點名」與「個繳費單過期尚未繳」（E2E-S1 情境影片 2:21 起、E2E-S2 情境影片 0:04 起）',
+    linkSceneTimes('分部帳號登入首頁，查看「分部待辦統計」之「堂課等待點名」與「個繳費單過期尚未繳」（E2E-S1 情境影片 2:21 起、E2E-S2 情境影片 0:04 起）'),
     'FR-7.1、UC-18 主要流程第 4 步：分部版顯示待辦統計，數字反映該分部實際待點名之課程與過期未繳之繳費單',
     '`home-page.component.ts` 之 `branchMetrics` 把兩項固定為 `formatCount(0)`；統計 API（`GET /api/statistic`）之 summary 只有本月新增學生、本月收益、已繳費與尚未繳費 4 項，沒有這兩項之資料來源，前端 `normalizeDashboard` 也只保留這 4 項。不論實際情形，畫面一律顯示 0，分部人員可能誤以為沒有待辦事項（B 文件 UC-18 之補充說明已註明「目前固定顯示 0，尚未串接統計」）',
     '`home-page.component.spec.ts`「DEF-10…」；`StatisticIT.DEF10_UC18_branch_todo_counts_come_from_statistic_api`',

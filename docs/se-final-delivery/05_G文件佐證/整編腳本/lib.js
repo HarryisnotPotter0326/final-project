@@ -219,13 +219,14 @@ function inline(doc, text, base = {}) {
       if (!r) throw new Error(`找不到跨文件引用：${key}`);
       push(`${r.doc} 文件${r.label}`);
     } else if (tok.startsWith('{{url:')) {
-      const link = tok.slice(6, -2);
+      // {{url:LINK}} 顯示網址本身；{{url:LINK|文字}} 顯示指定文字
+      const [link, label] = tok.slice(6, -2).split('|');
       out.push(
         new d.ExternalHyperlink({
           link,
           children: [
             new TextRun({
-              text: link,
+              text: label || link,
               font: FONT,
               ...base,
               color: '0563C1',
