@@ -1,7 +1,7 @@
 @startgantt A01_gantt_schedule
 !include _style.iuml
 skinparam dpi 200
-title 專案時程甘特圖（2026-10-01 至 2026-11-18）
+title 專案時程甘特圖（2026-10-01 至 2026-12-15）
 Project starts 2026-10-01
 printscale daily zoom 1
 -- 1 專案啟動與需求分析 --
@@ -60,6 +60,13 @@ printscale daily zoom 1
 [5.3 缺陷處理] as [W5_3] starts 2026-11-10 and ends 2026-11-14
 [W5_3] is colored in #7030A0
 [M7 測試完成] happens 2026-11-14
+[5.4 測試規劃] as [W5_4] starts 2026-11-19 and ends 2026-11-27
+[W5_4] is colored in #7030A0
+[5.5 完整測試執行] as [W5_5] starts 2026-11-25 and ends 2026-12-08
+[W5_5] is colored in #7030A0
+[5.6 缺陷處理（第二輪）] as [W5_6] starts 2026-12-01 and ends 2026-12-09
+[W5_6] is colored in #7030A0
+[M10 測試完成（達成 E 之完成準則）] happens 2026-12-09
 -- 6 系統驗收與文件整理 --
 [6.2 文件整理] as [W6_2] starts 2026-11-10 and ends 2026-11-17
 [W6_2] is colored in #2E75B6
@@ -67,8 +74,11 @@ printscale daily zoom 1
 [W6_1] is colored in #2E75B6
 [6.3 成果展示] as [W6_3] starts 2026-11-15 and ends 2026-11-17
 [W6_3] is colored in #2E75B6
-[M8 最終驗收完成] happens 2026-11-17
-[M9 文件定稿繳交] happens 2026-11-18
+[M8 第一階段驗收完成] happens 2026-11-17
+[M9 A～D、G 文件繳交] happens 2026-11-18
+[6.4 測試報告與期末定稿] as [W6_4] starts 2026-12-03 and ends 2026-12-14
+[W6_4] is colored in #2E75B6
+[M11 期末繳交（E、F 與全部文件定稿）] happens 2026-12-15
 legend bottom left
   <color:#4472C4>■</color> 階段 1：專案啟動與需求分析
   <color:#70AD47>■</color> 階段 2：開發環境與基礎建置
