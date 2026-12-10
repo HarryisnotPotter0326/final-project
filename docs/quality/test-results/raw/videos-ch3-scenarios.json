@@ -288,6 +288,19 @@
     }
   },
   {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-11-續費收款-分部A.webm",
+    "seconds": 23.6,
+    "title": "E2E-S2　分部 A　續費收款：同一張自動續費單確認收款 → 查看課程額度",
+    "role": "分部 A",
+    "result": "通過",
+    "autoBillId": "d00af4d1-646f-44df-a231-fc0cb2935636",
+    "comment": "AUTO_ADD_BILL",
+    "classes": 4,
+    "download": "收據-測試-續費生c62257-20261217-1337.xlsx",
+    "purchased": 12,
+    "remaining": 7.5
+  },
+  {
     "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S2-12-分部A.webm",
     "seconds": 16.3,
     "title": "S2-12　分部 A　查看分部繳費通知 → 通知家長（UC-17、UC-15）",
@@ -347,5 +360,82 @@
     "result": "通過",
     "status": 400,
     "message": "本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-01-轉換前-分部A.webm",
+    "seconds": 16.1,
+    "title": "S3-01　分部 A　轉換前：查詢所屬學生的年級與分部",
+    "role": "分部 A",
+    "result": "通過",
+    "grade": "國一",
+    "deptId": "2e0d2dc9-09e9-4694-b8e2-31acf94dab83",
+    "deptName": "測試-S3分部A-f9ba8e"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-01-轉換前-分部B.webm",
+    "seconds": 16,
+    "title": "S3-01　分部 B　轉換前：查詢所屬學生的年級與分部",
+    "role": "分部 B",
+    "result": "通過",
+    "grade": "國二",
+    "deptId": "8523ef12-15e2-4d41-8276-3569236a1d1b",
+    "deptName": "測試-S3分部B-f9ba8e"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-02-預覽-總部.webm",
+    "seconds": 16.1,
+    "title": "S3-02　總部　登入並查看學年轉換預覽",
+    "role": "總部管理者",
+    "result": "通過",
+    "total": 4,
+    "g7": 3,
+    "g8": 1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-03-執行-總部.webm",
+    "seconds": 16.1,
+    "title": "S3-03　總部　確認手動執行學年轉換並查看結果",
+    "role": "總部管理者",
+    "result": "通過",
+    "total": 4,
+    "history": "2026 年 手動執行 4 人 2026年12月10日週四 13:31"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-04-結果-分部A.webm",
+    "seconds": 16,
+    "title": "S3-04　分部 A　開啟學生資料核對轉換後年級與分部",
+    "role": "分部 A",
+    "result": "通過",
+    "grade": "國二",
+    "deptId": "2e0d2dc9-09e9-4694-b8e2-31acf94dab83",
+    "deptName": "測試-S3分部A-f9ba8e"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-05-結果-分部B.webm",
+    "seconds": 16.1,
+    "title": "S3-05　分部 B　開啟學生資料核對轉換後年級與分部",
+    "role": "分部 B",
+    "result": "通過",
+    "grade": "國三",
+    "deptId": "8523ef12-15e2-4d41-8276-3569236a1d1b",
+    "deptName": "測試-S3分部B-f9ba8e"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-06-重複執行-總部.webm",
+    "seconds": 16.1,
+    "title": "S3-06　總部　同一年度再次執行",
+    "role": "總部管理者",
+    "result": "通過",
+    "status": 400,
+    "message": "本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch3-scenarios/E2E-S3-07-權限例外-分部A.webm",
+    "seconds": 16,
+    "title": "S3-07　分部 A　直接進入學年轉換頁",
+    "role": "分部 A",
+    "result": "通過",
+    "view": 403,
+    "trigger": 403
   }
 ]

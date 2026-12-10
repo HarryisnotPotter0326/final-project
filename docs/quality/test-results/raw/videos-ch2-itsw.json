@@ -1,0 +1,267 @@
+[
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-01-1-總部建分部與助理.webm",
+    "seconds": 22.6,
+    "title": "IT-SW-01　總部　新增分部 A → 新增助理帳號",
+    "role": "總部管理者",
+    "result": "通過",
+    "deptAId": "8409e645-8f2c-460b-a7bb-c82b4ff160e1",
+    "account": "itsw01-7729eb",
+    "roleName": "分部行政人員",
+    "deptName": "測試-01分部A-7729eb",
+    "passwordField": {
+      "field": {
+        "x": 1133,
+        "y": 305,
+        "w": 259,
+        "h": 44
+      },
+      "title": {
+        "x": 308,
+        "y": 165,
+        "w": 163,
+        "h": 23
+      },
+      "from": 11.8,
+      "to": 17.3
+    }
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-01-2-助理登入與存取範圍.webm",
+    "seconds": 36.8,
+    "title": "IT-SW-01　分部 A 助理　登入 → 學生查詢與開單 → 越權存取",
+    "role": "分部 A 助理",
+    "result": "通過",
+    "menus": {
+      "home": true,
+      "grades": true,
+      "courses": true,
+      "schools": true,
+      "students": true,
+      "subjects": true,
+      "teachers": true,
+      "assistants": false,
+      "raiseRules": false,
+      "departments": false,
+      "tuitionDrafts": false,
+      "courseTemplates": true,
+      "paymentDashboard": true,
+      "semesterTransfer": false
+    },
+    "studentList": 1,
+    "billId": "5dd13f59-a1ae-4876-b3d2-e6376e8e87b6",
+    "studentBStatus": 403,
+    "semesterApi": 403
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-02-1-總部學校與學費版本.webm",
+    "seconds": 27.7,
+    "title": "IT-SW-02　總部　新增學校甲 → 學費版本 V2 與單價",
+    "role": "總部管理者",
+    "result": "通過",
+    "v1Id": "11111111-1111-4111-8111-111111111111",
+    "v1Name": "預設計費版本",
+    "v2Id": "618948c6-095b-4ed2-a93e-8baff502c0b1",
+    "unitV1": 4700,
+    "unitV2": 5000,
+    "rows": 48,
+    "changedRows": 1
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-02-2-行政建檔與試算.webm",
+    "seconds": 46.3,
+    "title": "IT-SW-02　行政人員　新增 S1、S2 → 相同條件開單試算",
+    "role": "02分部 行政人員",
+    "result": "通過",
+    "s1Version": "618948c6-095b-4ed2-a93e-8baff502c0b1",
+    "s2Version": "11111111-1111-4111-8111-111111111111",
+    "tuitionS1": 5000,
+    "tuitionS2": 4700,
+    "deadlines": [
+      "2026-12-17T13:12:55.441914",
+      "2026-12-17T13:13:04.872177"
+    ]
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-1-行政新增老師.webm",
+    "seconds": 16.3,
+    "title": "IT-SW-03　行政人員　新增老師甲並選擇老師級別",
+    "role": "03分部 行政人員",
+    "result": "通過",
+    "teacherId": "849bf2ed-800d-47eb-bf32-9c82c4f19642",
+    "levelId": "2d3dbf60-419d-4052-95b5-53232c77a6d2"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-2-總部新增加薪規則.webm",
+    "seconds": 17.9,
+    "title": "IT-SW-03　總部　新增規則一（國文 +50）與規則二（數學 +30）",
+    "role": "總部管理者",
+    "result": "通過",
+    "rules": [
+      "國文|50.00|true|true|true",
+      "數學|30.00|true|true|true"
+    ]
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-3-行政時薪試算.webm",
+    "seconds": 16.3,
+    "title": "IT-SW-03　行政人員　老師甲時薪試算（正式、國文）",
+    "role": "03分部 行政人員",
+    "result": "通過",
+    "base": 240,
+    "raises": [
+      50
+    ],
+    "total": 290
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-4-總部修改規則.webm",
+    "seconds": 16.2,
+    "title": "IT-SW-03　總部　規則一加薪金額改為 80 元",
+    "role": "總部管理者",
+    "result": "通過",
+    "rule1Amount": 80
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-5-行政重新試算.webm",
+    "seconds": 16.2,
+    "title": "IT-SW-03　行政人員　相同條件再次試算",
+    "role": "03分部 行政人員",
+    "result": "通過",
+    "base": 240,
+    "raises": [
+      80
+    ],
+    "total": 320
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-04-1-開單收款與回沖.webm",
+    "seconds": 44.7,
+    "title": "IT-SW-04　行政人員　開單 → 列印收據 → 再列印 → 改回未繳費",
+    "role": "04分部 行政人員",
+    "result": "通過",
+    "billId": "c99fd9e5-d210-468e-8436-b7fe8dc6d97f",
+    "paymentTime": "2026-12-10T13:16:22.131198",
+    "receipts": [
+      "收據-測試-04生7afda3-20261217-1316.xlsx",
+      "收據-測試-04生7afda3-20261217-1316.xlsx"
+    ],
+    "ledger": [
+      {
+        "source": "BILL",
+        "delta": 6
+      },
+      {
+        "source": "BILL",
+        "delta": -6
+      }
+    ]
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-05-1-手動與模板排課.webm",
+    "seconds": 31,
+    "title": "IT-SW-05　行政人員　手動排課 → 模板排課",
+    "role": "05分部 行政人員",
+    "result": "通過",
+    "afterStep1": 1.5,
+    "afterStep2": 0,
+    "period": "15:10"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-05-2-課表點名與額度不足.webm",
+    "seconds": 48.8,
+    "title": "IT-SW-05　行政人員　學生課表 → 點名 → 額度不足 → 開單收款再排課",
+    "role": "05分部 行政人員",
+    "result": "通過",
+    "courses": [
+      "08:00-09:30",
+      "15:10-16:40"
+    ],
+    "periodCell": "1510-1640",
+    "rejectedStatus": 400,
+    "rejectedMessage": "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。",
+    "purchasedAfter": 6,
+    "schedulableAfter": 3
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-06-1-總部手動學年轉換.webm",
+    "seconds": 41.6,
+    "title": "IT-SW-06　總部　年級升級排序 → 預覽 → 手動執行學年轉換",
+    "role": "總部管理者",
+    "result": "通過",
+    "orders": [
+      "國一:7",
+      "國二:8",
+      "國三:9",
+      "高一:10",
+      "高二:11",
+      "高三:12"
+    ],
+    "preview": {
+      "n1": 9,
+      "n2": 4,
+      "highThree": 4,
+      "total": 13
+    },
+    "history": "2026 年 手動執行 13 人 2026年12月10日週四 13:03"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-06-2-轉換結果與再次執行.webm",
+    "seconds": 22.3,
+    "title": "IT-SW-06　總部　學生甲乙丙轉換結果 → 再執行一次被拒",
+    "role": "總部管理者",
+    "result": "通過",
+    "before": "測試-丙8f5957|e021044b-a620-4d40-b40e-7e8a69c316ea|高三\n測試-乙8f5957|e021044b-a620-4d40-b40e-7e8a69c316ea|國二\n測試-甲8f5957|2985e5d2-c8e0-4e78-8620-144d2896d7e9|國一",
+    "after": "測試-丙8f5957|e021044b-a620-4d40-b40e-7e8a69c316ea|高三\n測試-乙8f5957|e021044b-a620-4d40-b40e-7e8a69c316ea|國三\n測試-甲8f5957|2985e5d2-c8e0-4e78-8620-144d2896d7e9|國二",
+    "againStatus": 400,
+    "againMessage": "本年度已執行過學生升級轉換。year=2026, triggerType=MANUAL"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-06-3-自動學年轉換.webm",
+    "seconds": 195.1,
+    "title": "IT-SW-06　總部　步驟 4：自動轉換設定 → 系統排程自動執行",
+    "role": "總部管理者",
+    "result": "通過",
+    "target": "12/10 13:35",
+    "total": 4,
+    "history": "2026 年 系統自動 4 人 2026年12月10日週四 13:35",
+    "waitedSeconds": 110
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-07-1-分部A開單與通知前置.webm",
+    "seconds": 26.9,
+    "title": "IT-SW-07　分部 A　開單 → 總部通知前不能通知家長",
+    "role": "07分部A 行政人員",
+    "result": "通過",
+    "billId": "c66ad23f-c644-46fc-a884-8283a6c32d19",
+    "rejectStatus": 400,
+    "rejectMessage": "繳費單尚未通知分部，無法通知家長。id=c66ad23f-c644-46fc-a884-8283a6c32d19"
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-07-2-總部通知分部.webm",
+    "seconds": 16.2,
+    "title": "IT-SW-07　總部　通知分部",
+    "role": "總部管理者",
+    "result": "通過",
+    "branchNotified": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-07-3-分部A收件匣與家長通知.webm",
+    "seconds": 23.5,
+    "title": "IT-SW-07　分部 A　收件匣 → 查看繳費單 → 通知家長 → 複製",
+    "role": "07分部A 行政人員",
+    "result": "通過",
+    "operator": "測試-e2e-hq",
+    "message": "家長您好，貴子弟本期共 4 堂課，學費 5200 元，請於 12月17日 前完成繳費，謝謝。",
+    "parentNotified": true
+  },
+  {
+    "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-07-4-分部B收件匣.webm",
+    "seconds": 16.1,
+    "title": "IT-SW-07　分部 B　收件匣沒有分部 A 的通知",
+    "role": "07分部B 行政人員",
+    "result": "通過",
+    "visibleToB": false,
+    "inboxApi": "/api/bills/message/department/inbox"
+  }
+]

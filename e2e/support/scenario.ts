@@ -2,7 +2,15 @@ import { Browser, BrowserContext, Locator, Page, expect } from '@playwright/test
 import { execFileSync } from 'node:child_process';
 import { Api, HQ_DEPT_ID, login, randomSuffix, selectionId } from './api';
 import { choose, field } from './ui';
-import { Recording, VideoEntry, caption, isoDate, loginMasked, startRecording, stopRecording } from './video';
+import {
+  Recording,
+  VideoEntry,
+  caption,
+  isoDate,
+  loginMasked,
+  startRecording,
+  stopRecording,
+} from './video';
 
 /**
  * 《補充測試任務書》任務 B（泳道全流程）與任務 C（兩個 E2E 情境）共用的畫面操作與驗證。
@@ -76,14 +84,21 @@ export async function installPasswordMask(context: BrowserContext): Promise<void
 }
 
 /** 填密碼前確認遮罩已蓋住密碼欄，回傳密碼欄位置（給逐格檢查用）。 */
-export async function expectPasswordMasked(page: Page): Promise<{ x: number; y: number; w: number; h: number }> {
+export async function expectPasswordMasked(
+  page: Page,
+): Promise<{ x: number; y: number; w: number; h: number }> {
   const input = page.getByPlaceholder('輸入密碼');
   const mask = page.locator('#__xp_pwmask');
   await expect(input).toBeVisible();
   if ((await input.getAttribute('type')) === 'password') {
     // Q-20 修正後密碼欄本身即為遮蔽輸入，不需要遮罩
     const a = (await input.boundingBox())!;
-    return { x: Math.round(a.x), y: Math.round(a.y), w: Math.round(a.width), h: Math.round(a.height) };
+    return {
+      x: Math.round(a.x),
+      y: Math.round(a.y),
+      w: Math.round(a.width),
+      h: Math.round(a.height),
+    };
   }
   await expect(mask).toBeVisible();
   await expect(mask).toHaveText('密碼已遮蔽');
@@ -92,7 +107,12 @@ export async function expectPasswordMasked(page: Page): Promise<{ x: number; y: 
   for (const k of ['x', 'y', 'width', 'height'] as const) {
     expect(Math.abs(a![k] - b![k]), `遮罩 ${k} 要與密碼欄一致`).toBeLessThanOrEqual(1);
   }
-  return { x: Math.round(a!.x), y: Math.round(a!.y), w: Math.round(a!.width), h: Math.round(a!.height) };
+  return {
+    x: Math.round(a!.x),
+    y: Math.round(a!.y),
+    w: Math.round(a!.width),
+    h: Math.round(a!.height),
+  };
 }
 
 export type SegmentOptions = {
@@ -139,7 +159,9 @@ export async function recordSegment(
     await rec.page.waitForTimeout(Math.max(2000, MIN_SEGMENT_MS - elapsed));
     result = '通過';
   } catch (e) {
-    error = String((e as Error)?.message ?? e).split('\n')[0].slice(0, 300);
+    error = String((e as Error)?.message ?? e)
+      .split('\n')[0]
+      .slice(0, 300);
     throw e;
   } finally {
     const saved = await stopRecording(rec, opts.file);
@@ -171,10 +193,16 @@ export function row(page: Page, text: string | RegExp): Locator {
 
 /** 依 POST 路徑等待回應並回傳（狀態碼由呼叫端斷言）。 */
 export function waitPost(page: Page, pathname: string) {
-  return page.waitForResponse((r) => new URL(r.url()).pathname === pathname && r.request().method() === 'POST');
+  return page.waitForResponse(
+    (r) => new URL(r.url()).pathname === pathname && r.request().method() === 'POST',
+  );
 }
 
-export async function saveAndExpect200(page: Page, pathname: string, button: Locator): Promise<any> {
+export async function saveAndExpect200(
+  page: Page,
+  pathname: string,
+  button: Locator,
+): Promise<any> {
   const saved = waitPost(page, pathname);
   await button.click();
   const response = await saved;
@@ -206,7 +234,9 @@ export async function cellByHeader(page: Page, rowText: string, header: string):
 /** 學生列表改為新→舊，取該生「剩餘課堂」儲存格（姓名搜尋只過濾當頁，見 DEF-06）。 */
 export async function remainingCell(page: Page, name: string): Promise<Locator> {
   await page.goto('/students');
-  const listed = page.waitForResponse((r) => r.url().includes('/api/students?') && r.url().includes('direction=DESC'));
+  const listed = page.waitForResponse(
+    (r) => r.url().includes('/api/students?') && r.url().includes('direction=DESC'),
+  );
   await page.getByRole('combobox', { name: '建立時間（舊→新）' }).click();
   await page.getByRole('option', { name: '建立時間（新→舊）' }).click();
   await listed;
@@ -215,7 +245,10 @@ export async function remainingCell(page: Page, name: string): Promise<Locator> 
 }
 
 export async function remainingHours(api: Api, studentId: string): Promise<number> {
-  const student = await api.ok<{ remainingClasses: number | null }>('GET', `/api/students/${studentId}`);
+  const student = await api.ok<{ remainingClasses: number | null }>(
+    'GET',
+    `/api/students/${studentId}`,
+  );
   return Number(student.remainingClasses ?? 0);
 }
 
@@ -256,13 +289,32 @@ export function fakeNationalId(): string {
 
 /** 唯讀的 PrimeNG 日期選擇器：開啟後切換到目標月份並點選日期（同 E2E-04）。 */
 export async function pickDate(page: Page, placeholder: string, date: Date): Promise<void> {
-  const months = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+  const months = [
+    '一月',
+    '二月',
+    '三月',
+    '四月',
+    '五月',
+    '六月',
+    '七月',
+    '八月',
+    '九月',
+    '十月',
+    '十一月',
+    '十二月',
+  ];
   const month = months[date.getMonth()];
   await page.getByRole('combobox', { name: placeholder }).click();
   const picker = page.getByRole('dialog', { name: '選擇日期' }).last();
   await expect(picker.getByRole('button', { name: String(date.getFullYear()) })).toBeVisible();
-  const cell = picker.getByRole('gridcell', { name: new RegExp(`, ${month} ${date.getDate()}, ${date.getFullYear()}$`) });
-  for (let i = 0; i < 2 && (await picker.getByRole('button', { name: month, exact: true }).count()) === 0; i++) {
+  const cell = picker.getByRole('gridcell', {
+    name: new RegExp(`, ${month} ${date.getDate()}, ${date.getFullYear()}$`),
+  });
+  for (
+    let i = 0;
+    i < 2 && (await picker.getByRole('button', { name: month, exact: true }).count()) === 0;
+    i++
+  ) {
     await picker.getByRole('button', { name: '下一個月' }).click();
   }
   await cell.click();
@@ -282,16 +334,22 @@ export function dbQuery(sql: string): string {
   if (!/^\s*select\b/i.test(sql)) {
     throw new Error('只允許 select');
   }
-  return execFileSync('docker', ['exec', 'xp-test-postgres', 'psql', '-U', 'xp_test', '-d', db, '-Atc', sql], {
-    encoding: 'utf8',
-    env: { ...process.env, MSYS_NO_PATHCONV: '1' },
-  }).trim();
+  return execFileSync(
+    'docker',
+    ['exec', 'xp-test-postgres', 'psql', '-U', 'xp_test', '-d', db, '-Atc', sql],
+    {
+      encoding: 'utf8',
+      env: { ...process.env, MSYS_NO_PATHCONV: '1' },
+    },
+  ).trim();
 }
 
 /** 分部的直屬上層（dept_closure depth = 1 的 ancestor）。 */
 export function parentDeptId(deptId: string): string {
   if (!/^[0-9a-f-]{36}$/.test(deptId)) throw new Error('不合法的分部 ID');
-  return dbQuery(`select ancestor_id from dept_closure where descendant_id = '${deptId}' and depth = 1`);
+  return dbQuery(
+    `select ancestor_id from dept_closure where descendant_id = '${deptId}' and depth = 1`,
+  );
 }
 
 /** UC-09 新增分部（上層＝總部），回傳分部 ID 與畫面送出的 parentId。 */
@@ -301,11 +359,16 @@ export async function createDeptViaUi(page: Page, api: Api, name: string): Promi
   await expect(page).toHaveURL(/\/departments\/new/);
   await page.getByPlaceholder('輸入分部名稱').fill(name);
   await choose(page, page.getByRole('combobox', { name: '請選擇可管理的上層分部' }), '總部');
-  const request = page.waitForRequest((r) => new URL(r.url()).pathname === '/api/depts' && r.method() === 'POST');
+  const request = page.waitForRequest(
+    (r) => new URL(r.url()).pathname === '/api/depts' && r.method() === 'POST',
+  );
   await saveAndExpect200(page, '/api/depts', page.getByRole('button', { name: '儲存' }).last());
   expect((await request).postDataJSON().parentId, '畫面送出的上層分部＝總部').toBe(HQ_DEPT_ID);
   await expect(page).toHaveURL(/\/departments(\?|$)/);
-  const depts = await api.ok<{ content: { id: string; name: string }[] }>('GET', '/api/depts?page=0&size=500');
+  const depts = await api.ok<{ content: { id: string; name: string }[] }>(
+    'GET',
+    '/api/depts?page=0&size=500',
+  );
   const found = depts.content.find((d) => d.name === name);
   expect(found, '畫面新增的分部要存在於後端').toBeTruthy();
   expect(parentDeptId(found!.id), '資料庫 dept_closure：直屬上層＝總部').toBe(HQ_DEPT_ID);
@@ -313,13 +376,21 @@ export async function createDeptViaUi(page: Page, api: Api, name: string): Promi
 }
 
 /** UC-09 新增學費版本（生效日＝今天），回傳版本 ID。 */
-export async function createTuitionVersionViaUi(page: Page, api: Api, name: string): Promise<string> {
+export async function createTuitionVersionViaUi(
+  page: Page,
+  api: Api,
+  name: string,
+): Promise<string> {
   await page.goto('/tuition-drafts');
   await page.getByRole('button', { name: /新增/ }).first().click();
   await expect(page).toHaveURL(/\/tuition-drafts\/new/);
   await page.getByPlaceholder('例如：預設計費版本、2027 學年度版本').fill(name);
   await field(page, '生效日期').fill(todayIso());
-  await saveAndExpect200(page, '/api/tuition-fee-versions', page.getByRole('button', { name: '儲存' }).last());
+  await saveAndExpect200(
+    page,
+    '/api/tuition-fee-versions',
+    page.getByRole('button', { name: '儲存' }).last(),
+  );
   const versions = await api.ok<{ content: { id: string; name: string; effectiveDate: string }[] }>(
     'GET',
     '/api/tuition-fee-versions?page=0&size=500',
@@ -353,7 +424,9 @@ export async function setUnitPriceViaUi(
   await expect(input).toBeEnabled();
   await input.fill(String(fee));
   const saved = page.waitForResponse(
-    (r) => /\/api\/tuition-fees\/[0-9a-f-]{36}$/.test(new URL(r.url()).pathname) && r.request().method() === 'PUT',
+    (r) =>
+      /\/api\/tuition-fees\/[0-9a-f-]{36}$/.test(new URL(r.url()).pathname) &&
+      r.request().method() === 'PUT',
   );
   await dialog.getByRole('button', { name: '儲存' }).click();
   expect((await saved).status()).toBe(200);
@@ -374,10 +447,16 @@ export async function unitPrice(api: Api, versionId: string, grade: string): Pro
  * 觀察：種子資料有兩個同名的「個別指導」師資別（只有較早建立的那個有學費資料），
  * 所以師資別 ID 一律取自學費表本身，不用名稱反查。
  */
-export async function feeRow(api: Api, versionId: string, grade: string): Promise<{ fee: number; levelId: string }> {
+export async function feeRow(
+  api: Api,
+  versionId: string,
+  grade: string,
+): Promise<{ fee: number; levelId: string }> {
   const gradeId = await selectionId(api, '/api/grades/selections', grade);
   const methodId = await selectionId(api, '/api/teaching-methods/selections', '一對一');
-  const fees = await api.ok<{ content: { fee: number; teacherLevelId: string; teacherLevelName: string }[] }>(
+  const fees = await api.ok<{
+    content: { fee: number; teacherLevelId: string; teacherLevelName: string }[];
+  }>(
     'GET',
     `/api/tuition-fees?versionId=${versionId}&gradeId=${gradeId}&teachingMethodId=${methodId}&size=50`,
   );
@@ -419,6 +498,15 @@ export async function createAssistantViaUi(
   await saveAndExpect200(page, '/api/users', page.getByRole('button', { name: '儲存' }).last());
   await expect(page).toHaveURL(/\/assistants(\?|$)/);
   const to = at() + 1;
+  // 帳號多於一頁時新帳號不一定在第 1 頁：改為建立時間新→舊（帳號查詢只過濾目前這一頁，同 DEF-06）
+  if ((await row(page, input.account).count()) === 0) {
+    const listed = page.waitForResponse(
+      (r) => r.url().includes('/api/users?') && r.url().includes('direction=DESC'),
+    );
+    await page.getByRole('combobox', { name: '建立時間（舊→新）' }).click();
+    await page.getByRole('option', { name: '建立時間（新→舊）' }).click();
+    await listed;
+  }
   await expect(row(page, input.account)).toHaveCount(1);
   return {
     field: rect,
@@ -450,13 +538,16 @@ export async function verifyAssistant(
   expect(user, '畫面新增的帳號要存在於後端').toBeTruthy();
   const token = await login(account, password);
   expect(token).toBeTruthy();
-  const access = await new Api(token).ok<{ context: { deptId: string; deptName: string; roleId: string; roleName: string } }>(
-    'GET',
-    '/api/frontend-route-access',
-  );
+  const access = await new Api(token).ok<{
+    context: { deptId: string; deptName: string; roleId: string; roleName: string };
+  }>('GET', '/api/frontend-route-access');
   expect(access.context.deptId).toBe(deptId);
   expect(access.context.roleId).toBe(roleId);
-  return { deptName: access.context.deptName, roleName: access.context.roleName, status: String(user!.status) };
+  return {
+    deptName: access.context.deptName,
+    roleName: access.context.roleName,
+    status: String(user!.status),
+  };
 }
 
 /** UC-11 新增加薪規則（老師可為「不限」）。 */
@@ -470,7 +561,11 @@ export async function createRaiseRuleViaUi(
   }
   await choose(page, field(page, '科目'), input.subject);
   await page.getByRole('spinbutton', { name: '輸入加薪金額' }).fill(String(input.amount));
-  await saveAndExpect200(page, '/api/raise-rules', page.getByRole('button', { name: '儲存' }).last());
+  await saveAndExpect200(
+    page,
+    '/api/raise-rules',
+    page.getByRole('button', { name: '儲存' }).last(),
+  );
 }
 
 // ───────────────────────────── 主檔（學校、科目、年級、老師） ─────────────────────────────
@@ -512,7 +607,12 @@ export async function duplicateGradeRejected(page: Page, order: number): Promise
 }
 
 /** 列表查詢後看得到新資料。 */
-export async function expectListed(page: Page, url: string, placeholder: string, name: string): Promise<void> {
+export async function expectListed(
+  page: Page,
+  url: string,
+  placeholder: string,
+  name: string,
+): Promise<void> {
   await page.goto(url);
   await filterList(page, placeholder, name);
   await expect(row(page, name)).toHaveCount(1);
@@ -575,23 +675,35 @@ export async function createStudentViaUi(
  * UC-01 開立繳費單：國文、一對一、週一回、個別指導 × 1、classes 堂 → 系統試算 → 儲存為未繳費。
  * 回傳畫面試算的學費與補充費（字串）與試算請求。
  */
-export async function createBillViaUi(page: Page, studentId: string, classes: number, levelId: string) {
+export async function createBillViaUi(
+  page: Page,
+  studentId: string,
+  classes: number,
+  levelId: string,
+) {
   await page.goto(`/students/${studentId}/bills`);
   await page.getByRole('button', { name: '新增繳費單' }).click();
   await choose(page, page.getByRole('combobox', { name: '請選擇科目' }), '國文');
   await choose(page, page.getByRole('combobox', { name: '請選擇教學方式' }), '一對一');
-  const selections = page.waitForResponse((r) => r.url().includes('/api/teacher-levels/number_of_weeks/'));
+  const selections = page.waitForResponse((r) =>
+    r.url().includes('/api/teacher-levels/number_of_weeks/'),
+  );
   await choose(page, page.getByRole('combobox', { name: '請選擇周回數' }), '週一回');
   // 師資別選項的文字只列出次數 > 0 的級別，可能有兩個都顯示「個別指導 x 1」；
   // 依後端回傳的選項找出「只有個別指導 × 1」的那一個（選項順序與回傳順序相同）
-  const items = ((await (await selections).json()).data ?? []) as { key: string; value: Record<string, number> }[];
+  const items = ((await (await selections).json()).data ?? []) as {
+    key: string;
+    value: Record<string, number>;
+  }[];
   const index = items.findIndex((item) => sameLevels(item.value, { [levelId]: 1 }));
   expect(index, '週一回要有「個別指導 × 1」的師資別選項').toBeGreaterThanOrEqual(0);
   await page.getByRole('combobox', { name: '請選擇師資別' }).click();
   const option = page.getByRole('option').nth(index);
   await expect(option).toHaveText(items[index].key);
   await option.click();
-  const calcRequest = page.waitForRequest((r) => r.url().endsWith('/api/bills/fee/tuition') && r.method() === 'POST');
+  const calcRequest = page.waitForRequest(
+    (r) => r.url().endsWith('/api/bills/fee/tuition') && r.method() === 'POST',
+  );
   const calcResponse = page.waitForResponse((r) => r.url().endsWith('/api/bills/fee/tuition'));
   await page.getByPlaceholder('輸入堂數').fill(String(classes));
   await page.getByPlaceholder('輸入堂數').blur();
@@ -603,13 +715,22 @@ export async function createBillViaUi(page: Page, studentId: string, classes: nu
 /** 師資別次數表是否相同（只比較次數 > 0 的級別；後端的組合會把其他級別列為 0）。 */
 export function sameLevels(a: Record<string, number>, b: Record<string, number>): boolean {
   const positive = (m: Record<string, number>) =>
-    JSON.stringify(Object.entries(m).filter(([, n]) => Number(n) > 0).map(([k, n]) => [k, Number(n)]).sort());
+    JSON.stringify(
+      Object.entries(m)
+        .filter(([, n]) => Number(n) > 0)
+        .map(([k, n]) => [k, Number(n)])
+        .sort(),
+    );
   return positive(a) === positive(b);
 }
 
 /** 儲存繳費單並確認列表出現一張未繳費單，回傳新單 ID（由儲存回應取得）。 */
 export async function saveBill(page: Page, studentId: string): Promise<string> {
-  const data = await saveAndExpect200(page, '/api/bills', page.getByRole('button', { name: '儲存' }).last());
+  const data = await saveAndExpect200(
+    page,
+    '/api/bills',
+    page.getByRole('button', { name: '儲存' }).last(),
+  );
   await expect(page).toHaveURL(new RegExp(`/students/${studentId}/bills(\\?|$)`));
   return String(data?.id ?? '');
 }
@@ -653,7 +774,12 @@ export async function expectStudentNotSchedulable(page: Page, student: string): 
 }
 
 /** 課程查詢行事曆：點選「含此學生與時段儲存格」的課程格 → 點名 → 全部出席、時數 hours → 儲存。 */
-export async function attendViaCalendar(page: Page, student: string, period: string, hours: string): Promise<void> {
+export async function attendViaCalendar(
+  page: Page,
+  student: string,
+  period: string,
+  hours: string,
+): Promise<void> {
   await page.goto('/courses');
   await page
     .getByRole('button')
@@ -673,7 +799,12 @@ export async function attendViaCalendar(page: Page, student: string, period: str
 }
 
 /** UC-14 建立課表模板（名稱、期間＝今天～今天＋6 天）。 */
-export async function createTemplateViaUi(page: Page, name: string, start: Date, end: Date): Promise<void> {
+export async function createTemplateViaUi(
+  page: Page,
+  name: string,
+  start: Date,
+  end: Date,
+): Promise<void> {
   await page.goto('/course-templates/new');
   await page.getByPlaceholder('請輸入模板名稱').fill(name);
   await pickDate(page, '請選擇開始日期', start);
@@ -728,12 +859,22 @@ export async function addTemplateCourseViaUi(
 }
 
 /** UC-14 由模板建立課程：勾選第 1 週（預計建立 n 堂）→ 建立。 */
-export async function generateFromTemplateViaUi(page: Page, template: string, expected: number): Promise<number> {
+export async function generateFromTemplateViaUi(
+  page: Page,
+  template: string,
+  expected: number,
+): Promise<number> {
   await page.goto('/course-templates');
   await row(page, template).getByRole('button', { name: '建立課程' }).click();
   const weeks = page.getByRole('list', { name: '可建立課程的週次' });
-  await weeks.getByRole('button').filter({ hasText: `預計建立 ${expected} 堂` }).first().click();
-  const generated = page.waitForResponse((r) => /\/api\/template\/[0-9a-f-]{36}\/generate$/.test(r.url()));
+  await weeks
+    .getByRole('button')
+    .filter({ hasText: `預計建立 ${expected} 堂` })
+    .first()
+    .click();
+  const generated = page.waitForResponse((r) =>
+    /\/api\/template\/[0-9a-f-]{36}\/generate$/.test(r.url()),
+  );
   await page.getByRole('button', { name: /建立選取的 1 週/ }).click();
   const response = await generated;
   expect(response.status()).toBe(200);
@@ -747,10 +888,16 @@ export async function generateFromTemplateViaUi(page: Page, template: string, ex
 export async function expectWeekGenerated(page: Page, template: string, count: number) {
   const weeks = page.getByRole('list', { name: '可建立課程的週次' });
   await expect(weeks).toBeHidden();
-  const preview = page.waitForResponse((r) => /\/api\/template\/[0-9a-f-]{36}\/generation-preview$/.test(r.url()));
+  const preview = page.waitForResponse((r) =>
+    /\/api\/template\/[0-9a-f-]{36}\/generation-preview$/.test(r.url()),
+  );
   await row(page, template).getByRole('button', { name: '建立課程' }).click();
   const week1 = (
-    ((await (await preview).json()).data ?? []) as { weekNumber: number; status: string; generatedCourseCount: number }[]
+    ((await (await preview).json()).data ?? []) as {
+      weekNumber: number;
+      status: string;
+      generatedCourseCount: number;
+    }[]
   ).find((w) => w.weekNumber === 1);
   expect(week1?.status).toBe('COMPLETED');
   expect(week1?.generatedCourseCount).toBe(count);
@@ -800,13 +947,29 @@ export async function gradeName(api: Api, studentId: string): Promise<string> {
 /**
  * 後端：學生某一天的課（GET /api/course/schedule，學生課表頁用的同一支 API），回傳排序後的「開始-結束」清單。
  */
-export async function studentCourseTimes(api: Api, studentId: string, student: string, date: string): Promise<string[]> {
+export async function studentCourseTimes(
+  api: Api,
+  studentId: string,
+  student: string,
+  date: string,
+): Promise<string[]> {
   const schedule = await api.ok<{
-    courses: { date: string; course: Record<string, Record<string, { student_name: string; start_time: string; end_time: string; subject_name: string }[]>> }[];
+    courses: {
+      date: string;
+      course: Record<
+        string,
+        Record<
+          string,
+          { student_name: string; start_time: string; end_time: string; subject_name: string }[]
+        >
+      >;
+    }[];
   }>('GET', `/api/course/schedule?start_date=${date}&end_date=${date}&student_id=${studentId}`);
   return schedule.courses
     .filter((day) => day.date === date)
-    .flatMap((day) => Object.values(day.course ?? {}).flatMap((byColumn) => Object.values(byColumn).flat()))
+    .flatMap((day) =>
+      Object.values(day.course ?? {}).flatMap((byColumn) => Object.values(byColumn).flat()),
+    )
     .filter((item) => item.student_name === student && item.subject_name === '國文')
     .map((item) => `${item.start_time.slice(0, 5)}-${item.end_time.slice(0, 5)}`)
     .sort();
@@ -816,7 +979,9 @@ export async function studentCourseTimes(api: Api, studentId: string, student: s
  * UC-06 登出（畫面）＋後端驗證：POST /api/auth/logout 回 200；登出前的 refresh_token（httpOnly cookie）
  * 在登出後送到 POST /api/auth/refresh 會被拒（後端已刪除）。cookie 值只放在本函式的變數裡，不輸出。
  */
-export async function logoutAndVerify(page: Page): Promise<{ logoutStatus: number; refreshAfterLogoutStatus: number }> {
+export async function logoutAndVerify(
+  page: Page,
+): Promise<{ logoutStatus: number; refreshAfterLogoutStatus: number }> {
   const refresh = (await page.context().cookies()).find((c) => c.name === 'refresh_token');
   expect(refresh, '登入後瀏覽器要有 refresh_token cookie').toBeTruthy();
   const loggedOut = page.waitForResponse((r) => r.url().endsWith('/api/auth/logout'));
@@ -835,7 +1000,9 @@ export async function logoutAndVerify(page: Page): Promise<{ logoutStatus: numbe
 
 export async function hasStoredToken(page: Page): Promise<boolean> {
   return page.evaluate(() =>
-    ['access-token', 'refresh-token'].some((k) => Boolean(localStorage.getItem(k) || sessionStorage.getItem(k))),
+    ['access-token', 'refresh-token'].some((k) =>
+      Boolean(localStorage.getItem(k) || sessionStorage.getItem(k)),
+    ),
   );
 }
 
@@ -845,7 +1012,17 @@ export { isoDate };
 
 /** 內建「分部行政人員」角色的路由規則應開放與關閉的選單（Liquibase 種子資料）。 */
 export const BRANCH_MENU = {
-  shown: ['學校查詢', '科目查詢', '年級查詢', '老師查詢', '學生查詢', '課表模板查詢', '課程查詢', '繳費狀況查詢', '分部繳費通知'],
+  shown: [
+    '學校查詢',
+    '科目查詢',
+    '年級查詢',
+    '老師查詢',
+    '學生查詢',
+    '課表模板查詢',
+    '課程查詢',
+    '繳費狀況查詢',
+    '分部繳費通知',
+  ],
   hidden: ['助理查詢', '分部查詢', '學費工作底稿查詢', '加薪規則查詢', '學年轉換設定'],
 };
 
@@ -869,7 +1046,11 @@ export async function expectBranchHome(
   await expect(page.getByRole('region', { name: '常用功能' })).toBeVisible();
   await expect(page.getByRole('region', { name: '本月統計' })).toHaveCount(0);
   const { summary } = await api.ok<{
-    summary: { monthlyUnpaidBillCount: number; pendingAttendanceCount: number; overdueUnpaidBillCount: number };
+    summary: {
+      monthlyUnpaidBillCount: number;
+      pendingAttendanceCount: number;
+      overdueUnpaidBillCount: number;
+    };
   }>('GET', '/api/statistic');
   const count = (n: number) => Math.round(Number(n ?? 0)).toLocaleString('zh-TW');
   const card = (label: string) => todo.getByRole('article').filter({ hasText: label });
@@ -921,7 +1102,11 @@ export async function expectBranchHome(
   expect(access.config.menus['students']).toBe(true);
   expect(access.config.menus['semesterTransfer']).toBe(false);
   expect(access.config.menus['assistants']).toBe(false);
-  await say(page, '右上角角色＝分部行政人員；側邊選單：分部業務頁面都在；助理、分部、學費工作底稿、加薪規則與學年轉換等總部功能不顯示', 2500);
+  await say(
+    page,
+    '右上角角色＝分部行政人員；側邊選單：分部業務頁面都在；助理、分部、學費工作底稿、加薪規則與學年轉換等總部功能不顯示',
+    2500,
+  );
   return {
     todo: {
       notify: Number(summary.monthlyUnpaidBillCount ?? 0),
