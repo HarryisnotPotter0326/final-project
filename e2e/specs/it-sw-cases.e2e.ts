@@ -553,7 +553,11 @@ test.describe.serial('F 第 2.2 節 整合測試個案 IT-SW-01～07', () => {
     await recordFlow(
       browser,
       log,
-      { file: `${DIR}/IT-SW-01-分部與帳號權限.webm`, title: 'IT-SW-01　分部管理 × 帳號與權限管理' },
+      {
+        file: `${DIR}/IT-SW-01-分部與帳號權限.webm`,
+        title: 'IT-SW-01　分部管理 × 帳號與權限管理',
+        windows: [{ key: '總部管理者' }, { key: '分部 A 助理' }],
+      },
       async () => {
         await recordSegment(
           browser,
@@ -677,6 +681,7 @@ test.describe.serial('F 第 2.2 節 整合測試個案 IT-SW-01～07', () => {
       {
         file: `${DIR}/IT-SW-02-主檔學生與學費試算.webm`,
         title: 'IT-SW-02　主檔維護 × 學生管理 × 學費試算',
+        windows: [{ key: '總部管理者' }, { key: br.actor.role }],
       },
       async () => {
         await recordSegment(
@@ -884,6 +889,7 @@ test.describe.serial('F 第 2.2 節 整合測試個案 IT-SW-01～07', () => {
       {
         file: `${DIR}/IT-SW-03-老師加薪與時薪試算.webm`,
         title: 'IT-SW-03　老師管理 × 加薪規則 × 時薪試算',
+        windows: [{ key: br.actor.role }, { key: '總部管理者' }],
       },
       async () => {
         await recordSegment(
@@ -1334,6 +1340,7 @@ test.describe.serial('F 第 2.2 節 整合測試個案 IT-SW-01～07', () => {
       {
         file: `${DIR}/IT-SW-07-繳費單分部與家長通知.webm`,
         title: 'IT-SW-07　繳費單管理 × 分部通知 × 家長通知',
+        windows: [{ key: A.actor.role }, { key: '總部管理者' }, { key: B.actor.role }],
       },
       async () => {
         await recordSegment(

@@ -13,6 +13,10 @@
 //          選用 from,to（秒）只檢查這段時間（例如表單開啟到儲存之間）
 //   node scripts/video/video-tool.mjs grid <out.webm> <cols> <a.webm> [b.webm ...]
 //        → 同時播放多支影片排成格狀畫面並錄成一支影片（沒有 ffmpeg 時代替 xstack）
+//   node scripts/video/video-tool.mjs stage <stage.json> [fps]
+//        → 多視窗流程合成（e2e/support/scenario.ts 的多視窗 recordFlow 寫出 stage.json）：1920×1200 的 2×2 格狀畫面，
+//          每個角色一格（操作中的視窗加框、其他視窗略暗）、第 4 格（兩個角色時為下半部）為步驟清單並標示目前步驟；
+//          逐格繪製後交給 Playwright 內附的 ffmpeg（VP9）編成 webm，輸出到 stage.json 的 output
 //
 // 需以專案根目錄為工作目錄執行（載入專案的 playwright 套件）。
 import http from 'node:http';
@@ -98,6 +102,20 @@ async function load(page, base, i = 0, rects = []) {
     },
     { i, rects, W, H },
   );
+}
+
+/** Playwright 內附的 ffmpeg（錄影用，支援 mjpeg 輸入與 VP9 輸出）。 */
+function findFfmpeg() {
+  const os = process.platform;
+  const home = process.env.HOME ?? '';
+  const root =
+    process.env.PLAYWRIGHT_BROWSERS_PATH ??
+    (os === 'darwin' ? path.join(home, 'Library/Caches/ms-playwright') : os === 'win32' ? path.join(process.env.LOCALAPPDATA ?? '', 'ms-playwright') : path.join(home, '.cache/ms-playwright'));
+  for (const d of fs.readdirSync(root).filter((d) => d.startsWith('ffmpeg-')).sort().reverse()) {
+    const f = fs.readdirSync(path.join(root, d)).find((f) => f.startsWith('ffmpeg'));
+    if (f) return path.join(root, d, f);
+  }
+  throw new Error('找不到 Playwright 內附的 ffmpeg（npx playwright install ffmpeg）');
 }
 
 const round = (s) => Math.round(s * 10) / 10;
@@ -242,6 +260,147 @@ try {
     fs.rmSync(tmp, { recursive: true, force: true });
     server.close();
     console.log(JSON.stringify({ output, inputs: inputs.length, cols, longestSourceSeconds: round(seconds) }));
+  } else if (cmd === 'stage') {
+    // 多視窗流程合成：讀 stage.json（scenario.ts 的 endFlow 寫出），逐格在畫布上排出各角色視窗與步驟清單，
+    // 以 JPEG 串流交給 Playwright 內附的 ffmpeg 編成 VP9 webm（逐格對時，不受即時播放掉格影響）。
+    const [stageFile, fpsArg] = args;
+    const st = JSON.parse(fs.readFileSync(stageFile, 'utf8'));
+    const fps = Number(fpsArg ?? 10);
+    const output = st.output;
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    const { server, base } = await serve(st.windows.map((w) => w.video));
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
+    await page.goto(`${base}/`);
+    await page.evaluate(
+      async ({ st }) => {
+        const OW = 1920;
+        const OH = 1200;
+        const PW = 960;
+        const PH = 600;
+        const n = st.windows.length;
+        const COLORS = ['#2563eb', '#16a34a', '#ea580c'];
+        const cells = [
+          [0, 0],
+          [PW, 0],
+          [0, PH],
+        ];
+        const info = n === 2 ? [0, PH, OW, PH] : [PW, PH, PW, PH];
+        const canvas = document.createElement('canvas');
+        canvas.width = OW;
+        canvas.height = OH;
+        document.body.appendChild(canvas);
+        const g = canvas.getContext('2d');
+        const vids = [];
+        for (let i = 0; i < n; i++) {
+          const v = document.createElement('video');
+          v.src = `/v${i}.webm`;
+          v.muted = true;
+          v.preload = 'auto';
+          if (v.readyState < 1) await new Promise((r) => v.addEventListener('loadedmetadata', r, { once: true }));
+          let d = v.duration;
+          if (!Number.isFinite(d)) {
+            v.currentTime = 1e7;
+            await new Promise((r) => v.addEventListener('seeked', r, { once: true }));
+            d = v.duration;
+          }
+          vids.push({ v, d, offset: st.windows[i].offset ?? 0 });
+        }
+        const segs = st.segments;
+        const winIndex = (key) => Math.max(0, st.windows.findIndex((w) => w.key === key));
+        const FONT = '"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif';
+        const fit = (text, max) => {
+          if (g.measureText(text).width <= max) return text;
+          let t = text;
+          while (t.length > 1 && g.measureText(t + '…').width > max) t = t.slice(0, -1);
+          return t + '…';
+        };
+        const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        window.renderFrame = async (T) => {
+          let cur = -1;
+          for (let k = 0; k < segs.length; k++) if (segs[k].from <= T) cur = k;
+          const activeWin = cur >= 0 ? winIndex(segs[cur].window) : -1;
+          g.fillStyle = '#0b1220';
+          g.fillRect(0, 0, OW, OH);
+          for (let i = 0; i < n; i++) {
+            const { v, d, offset } = vids[i];
+            const t = Math.min(Math.max(T - offset, 0), Math.max(d - 0.05, 0));
+            if (Math.abs(v.currentTime - t) > 0.001) {
+              v.currentTime = t;
+              await new Promise((r) => v.addEventListener('seeked', r, { once: true }));
+            }
+            const [x, y] = cells[i];
+            g.drawImage(v, x, y, PW, PH);
+            const on = i === activeWin;
+            if (!on) {
+              g.fillStyle = 'rgba(15,23,42,0.28)';
+              g.fillRect(x, y, PW, PH);
+            }
+            // 角色標籤（左下角，避開畫面上方的字幕）
+            g.font = `700 22px ${FONT}`;
+            const label = `${st.windows[i].label}${on ? '　● 操作中' : ''}`;
+            const lw = g.measureText(label).width + 28;
+            g.fillStyle = COLORS[i];
+            g.fillRect(x + 8, y + PH - 48, lw, 40);
+            g.fillStyle = '#fff';
+            g.fillText(label, x + 22, y + PH - 20);
+            g.strokeStyle = on ? COLORS[i] : '#334155';
+            g.lineWidth = on ? 8 : 2;
+            g.strokeRect(x + g.lineWidth / 2, y + g.lineWidth / 2, PW - g.lineWidth, PH - g.lineWidth);
+          }
+          // 步驟清單
+          const [ix, iy, iw, ih] = info;
+          g.fillStyle = '#0f172a';
+          g.fillRect(ix, iy, iw, ih);
+          g.fillStyle = '#f8fafc';
+          g.font = `700 24px ${FONT}`;
+          g.fillText(fit(st.title, iw - 150), ix + 24, iy + 40);
+          g.fillStyle = '#94a3b8';
+          g.font = `600 20px ${FONT}`;
+          g.fillText(`${mmss(T)} / ${mmss(st.seconds)}`, ix + iw - 120, iy + 40);
+          const top = iy + 64;
+          const lh = Math.min(36, (ih - 76) / Math.max(segs.length, 1));
+          const fs = Math.max(13, Math.min(20, Math.floor(lh * 0.62)));
+          g.font = `600 ${fs}px ${FONT}`;
+          segs.forEach((s, k) => {
+            const y = top + k * lh;
+            const c = COLORS[winIndex(s.window)];
+            if (k === cur) {
+              g.fillStyle = c;
+              g.fillRect(ix + 14, y, iw - 28, lh - 3);
+            }
+            g.fillStyle = c;
+            g.fillRect(ix + 22, y + lh / 2 - 6, 10, 10);
+            const mark = k < cur ? '✓' : k === cur ? '▶' : '　';
+            g.fillStyle = k === cur ? '#fff' : k < cur ? '#94a3b8' : '#e2e8f0';
+            g.fillText(fit(`${mark} ${s.title}`, iw - 80), ix + 42, y + lh / 2 + fs * 0.36);
+          });
+          return canvas.toDataURL('image/jpeg', 0.88).slice('data:image/jpeg;base64,'.length);
+        };
+      },
+      { st },
+    );
+    const ffmpeg = findFfmpeg();
+    const { spawn } = await import('node:child_process');
+    const proc = spawn(
+      ffmpeg,
+      ['-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', 'pipe:0',
+        '-an', '-c:v', 'libvpx-vp9', '-crf', '32', '-b:v', '0', '-deadline', 'realtime', '-cpu-used', '8', '-row-mt', '1',
+        '-y', output],
+      { stdio: ['pipe', 'inherit', 'inherit'] },
+    );
+    proc.stdin.on('error', () => undefined); // ffmpeg 失敗時由 exit code 回報
+    const done = new Promise((ok, fail) => proc.on('exit', (c) => (c === 0 ? ok() : fail(new Error(`ffmpeg ${c}`)))));
+    const frames = Math.ceil(st.seconds * fps);
+    const t0 = Date.now();
+    for (let k = 0; k <= frames; k++) {
+      const b64 = await page.evaluate((T) => window.renderFrame(T), k / fps);
+      if (!proc.stdin.write(Buffer.from(b64, 'base64'))) await new Promise((r) => proc.stdin.once('drain', r));
+      if (k % (fps * 30) === 0) console.error(`… ${Math.round(k / fps)}s / ${Math.round(st.seconds)}s（${Math.round((Date.now() - t0) / 1000)}s）`);
+    }
+    proc.stdin.end();
+    await done;
+    server.close();
+    console.log(JSON.stringify({ output, seconds: st.seconds, fps, windows: st.windows.length, segments: st.segments.length }));
   } else {
     throw new Error(`未知的指令：${cmd}`);
   }

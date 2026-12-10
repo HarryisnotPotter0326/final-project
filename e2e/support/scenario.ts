@@ -1,9 +1,12 @@
 import { Browser, BrowserContext, Locator, Page, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { Api, HQ_DEPT_ID, login, randomSuffix, selectionId } from './api';
 import { choose, field } from './ui';
 import {
   Recording,
+  VIDEO_ROOT,
   VideoEntry,
   caption,
   isoDate,
@@ -124,6 +127,8 @@ export type SegmentOptions = {
   actor?: Actor;
   roleLabel?: string;
   permissions?: string[];
+  /** 多視窗流程中要使用的視窗 key（預設為 actor.role） */
+  window?: string;
 };
 
 export type SegmentNotes = Record<string, unknown>;
@@ -132,24 +137,38 @@ export type SegmentNotes = Record<string, unknown>;
 const MIN_SEGMENT_MS = 15_500;
 
 /**
- * 流程錄影：一個測試流程只錄一支影片。同一個瀏覽器視窗從頭錄到尾，
- * 流程中的每個 recordSegment 變成影片中的一個段落；換角色時在畫面上登出（清除登入資訊）再登入。
+ * 流程錄影：一個測試流程（一個情境或一個整合測試個案）只產生一支影片。
+ * - 單一視窗（不給 windows）：同一個瀏覽器視窗從頭錄到尾，換角色時在畫面上清除登入資訊再登入。
+ * - 多視窗（windows 給 2～3 個角色）：一開始就為每個角色各開一個瀏覽器視窗並各自錄影；
+ *   每一段在該角色的視窗操作，其他視窗顯示「等待中」。結束時把各視窗的原始影片與時間軸寫到
+ *   e2e/.artifacts/stages/<名稱>/，再以 `node scripts/video/video-tool.mjs stage <stage.json>`
+ *   合成一支 2×2 格狀影片（各角色一格、操作中的視窗加框、第 4 格為步驟清單並標示目前步驟）。
  */
+export type FlowWindow = { key: string; label?: string };
+export type FlowOptions = {
+  file: string;
+  title: string;
+  permissions?: string[];
+  /** 多角色情境：每個角色一個視窗；key 對應 recordSegment 的 window 或 actor.role */
+  windows?: FlowWindow[];
+};
+
+type FlowWin = { key: string; label: string; rec: Recording; account: string | null };
 type Flow = {
-  rec: Recording;
   file: string;
   title: string;
   log: VideoEntry[];
+  started: number;
+  wins: FlowWin[];
+  active: FlowWin;
   segments: Record<string, unknown>[];
   roles: string[];
-  account: string | null;
   failed: boolean;
 };
 let activeFlow: Flow | null = null;
 
-export type FlowOptions = { file: string; title: string; permissions?: string[] };
-
-const flowSeconds = (flow: Flow) => Math.round((Date.now() - flow.rec.started) / 100) / 10;
+const STAGE_ROOT = 'e2e/.artifacts/stages';
+const flowSeconds = (flow: Flow) => Math.round((Date.now() - flow.started) / 100) / 10;
 
 /** 開始一支流程影片（若上一支還沒結束，先結束它）。 */
 export async function beginFlow(
@@ -158,25 +177,35 @@ export async function beginFlow(
   opts: FlowOptions,
 ): Promise<void> {
   await endFlow();
-  // 流程中可能有「複製訊息」等步驟，預設開放剪貼簿
-  const rec = await startRecording(
-    browser,
-    opts.permissions ?? ['clipboard-read', 'clipboard-write'],
-  );
-  await installPasswordMask(rec.context);
+  const defs = opts.windows?.length ? opts.windows : [{ key: '', label: '' }];
+  if (defs.length > 3) throw new Error('多視窗錄影最多 3 個角色（第 4 格為步驟清單）');
+  const started = Date.now();
+  const wins: FlowWin[] = [];
+  for (const d of defs) {
+    // 流程中可能有「複製訊息」等步驟，預設開放剪貼簿
+    const rec = await startRecording(
+      browser,
+      opts.permissions ?? ['clipboard-read', 'clipboard-write'],
+    );
+    await installPasswordMask(rec.context);
+    wins.push({ key: d.key, label: d.label ?? d.key, rec, account: null });
+  }
   activeFlow = {
-    rec,
     file: opts.file,
     title: opts.title,
     log,
+    started: defs.length > 1 ? started : wins[0].rec.started,
+    wins,
+    active: wins[0],
     segments: [],
     roles: [],
-    account: null,
     failed: false,
   };
-  await rec.page.goto('/login');
-  await caption(rec.page, opts.title);
-  await rec.page.waitForTimeout(2500);
+  for (const w of wins) {
+    await w.rec.page.goto('/login');
+    await caption(w.rec.page, wins.length > 1 ? `${w.label}　尚未登入` : opts.title);
+  }
+  await wins[0].rec.page.waitForTimeout(2500);
 }
 
 /** 結束目前的流程影片並寫入清單；沒有進行中的流程時不做事。 */
@@ -185,15 +214,53 @@ export async function endFlow(): Promise<void> {
   if (!flow) return;
   activeFlow = null;
   if (!flow.failed) {
-    await flow.rec.page.waitForTimeout(1000).catch(() => undefined);
+    await flow.active.rec.page.waitForTimeout(1000).catch(() => undefined);
   }
-  const saved = await stopRecording(flow.rec, flow.file);
-  flow.log.push({
-    ...saved,
+  const result =
+    flow.failed || flow.segments.some((s) => s['result'] !== '通過') ? '失敗' : '通過';
+  const summary = {
     title: flow.title,
     role: flow.roles.join('、'),
-    result: flow.failed || flow.segments.some((s) => s['result'] !== '通過') ? '失敗' : '通過',
+    result,
     segments: flow.segments,
+  };
+  if (flow.wins.length === 1) {
+    const saved = await stopRecording(flow.wins[0].rec, flow.file);
+    flow.log.push({ ...saved, ...summary });
+    return;
+  }
+  // 多視窗：各視窗的原始影片＋時間軸，之後以 video-tool.mjs stage 合成
+  const seconds = flowSeconds(flow);
+  const dir = path.posix.join(STAGE_ROOT, path.posix.basename(flow.file, '.webm'));
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const windows: Record<string, unknown>[] = [];
+  for (const [i, w] of flow.wins.entries()) {
+    const video = w.rec.page.video();
+    await w.rec.context.close();
+    const raw = path.posix.join(dir, `w${i}.webm`);
+    if (video) {
+      await video.saveAs(raw);
+      await video.delete();
+    }
+    windows.push({
+      key: w.key,
+      label: w.label,
+      video: raw,
+      offset: Math.round((w.rec.started - flow.started) / 100) / 10,
+    });
+  }
+  const output = path.posix.join(VIDEO_ROOT, flow.file);
+  writeFileSync(
+    path.posix.join(dir, 'stage.json'),
+    JSON.stringify({ output, seconds, windows, ...summary }, null, 2),
+  );
+  flow.log.push({
+    file: output,
+    seconds,
+    windows: flow.wins.map((w) => w.label),
+    stage: path.posix.join(dir, 'stage.json'),
+    ...summary,
   });
 }
 
@@ -215,14 +282,16 @@ export async function recordFlow(
   }
 }
 
-/** 目前流程影片的頁面（沒有進行中的流程時為 null），用來在段落之間更新字幕。 */
+/** 目前流程影片中操作中的視窗頁面（沒有進行中的流程時為 null），用來在段落之間更新字幕。 */
 export function flowPage(): Page | null {
-  return activeFlow?.rec.page ?? null;
+  return activeFlow?.active.rec.page ?? null;
 }
 
-/** 後端換了資料庫後，下一段要重新登入（即使是同一個帳號）。 */
-export function forgetFlowLogin(): void {
-  if (activeFlow) activeFlow.account = null;
+/** 後端換了資料庫，或在畫面上登出後，下一段要重新登入（即使是同一個帳號）；不給 key 時套用所有視窗。 */
+export function forgetFlowLogin(key?: string): void {
+  for (const w of activeFlow?.wins ?? []) {
+    if (key === undefined || w.key === key) w.account = null;
+  }
 }
 
 /** 流程中換角色：清除登入資訊（保留字幕）→ 登入頁 → 以新帳號登入。 */
@@ -240,26 +309,39 @@ async function switchActor(page: Page, actor: Actor): Promise<void> {
   await loginMasked(page, actor.account, actor.password);
 }
 
+function pickWindow(flow: Flow, opts: SegmentOptions): FlowWin {
+  if (flow.wins.length === 1) return flow.wins[0];
+  const key = opts.window ?? opts.actor?.role;
+  const win = flow.wins.find((w) => w.key === key);
+  if (!win) throw new Error(`這一段（${opts.title}）沒有對應的視窗：${key ?? '（未指定）'}`);
+  return win;
+}
+
 async function recordFlowSegment(
   flow: Flow,
   opts: SegmentOptions,
   body: (page: Page, notes: SegmentNotes, rec: Recording) => Promise<void>,
 ): Promise<void> {
-  const page = flow.rec.page;
+  const win = pickWindow(flow, opts);
+  const page = win.rec.page;
   const notes: SegmentNotes = {};
   const role = opts.roleLabel ?? opts.actor?.role ?? '';
   if (role && !flow.roles.includes(role)) flow.roles.push(role);
+  if (win !== flow.active) {
+    await caption(flow.active.rec.page, '等待中').catch(() => undefined);
+    flow.active = win;
+  }
   const from = flowSeconds(flow);
   let result = '失敗';
   let error = '';
   try {
     await caption(page, opts.title);
     await page.waitForTimeout(1500);
-    if (opts.actor && opts.actor.account !== flow.account) {
+    if (opts.actor && opts.actor.account !== win.account) {
       await switchActor(page, opts.actor);
-      flow.account = opts.actor.account;
+      win.account = opts.actor.account;
     }
-    await body(page, notes, flow.rec);
+    await body(page, notes, win.rec);
     await page.waitForTimeout(2000); // 停在結果畫面
     result = '通過';
   } catch (e) {
@@ -273,6 +355,7 @@ async function recordFlowSegment(
       part: opts.file,
       title: opts.title,
       role,
+      ...(flow.wins.length > 1 ? { window: win.key } : {}),
       from,
       to: flowSeconds(flow),
       result,

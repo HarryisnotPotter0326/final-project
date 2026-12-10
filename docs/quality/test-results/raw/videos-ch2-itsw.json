@@ -1,7 +1,12 @@
 [
   {
     "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-01-分部與帳號權限.webm",
-    "seconds": 64.4,
+    "seconds": 63.8,
+    "windows": [
+      "總部管理者",
+      "分部 A 助理"
+    ],
+    "stage": "e2e/.artifacts/stages/IT-SW-01-分部與帳號權限/stage.json",
     "title": "IT-SW-01　分部管理 × 帳號與權限管理",
     "role": "總部管理者、分部 A 助理",
     "result": "通過",
@@ -10,13 +15,14 @@
         "part": "ch2-itsw/IT-SW-01-1-總部建分部與助理.webm",
         "title": "IT-SW-01　總部　新增分部 A → 新增助理帳號",
         "role": "總部管理者",
-        "from": 3.2,
-        "to": 24.7,
+        "window": "總部管理者",
+        "from": 4,
+        "to": 25.9,
         "result": "通過",
-        "deptAId": "05aa1bc3-444c-43b4-9694-a9300ef95308",
-        "account": "itsw01-5e1f68",
+        "deptAId": "09164e00-9722-48c2-89c9-b0cf63c70693",
+        "account": "itsw01-718500",
         "roleName": "分部行政人員",
-        "deptName": "測試-01分部A-5e1f68",
+        "deptName": "測試-01分部A-718500",
         "passwordField": {
           "field": {
             "x": 1133,
@@ -30,16 +36,17 @@
             "w": 163,
             "h": 23
           },
-          "from": 16.1,
-          "to": 21.5
+          "from": 17.2,
+          "to": 22.7
         }
       },
       {
         "part": "ch2-itsw/IT-SW-01-2-助理登入與存取範圍.webm",
         "title": "IT-SW-01　分部 A 助理　登入 → 學生查詢與開單 → 越權存取",
         "role": "分部 A 助理",
-        "from": 24.8,
-        "to": 61.5,
+        "window": "分部 A 助理",
+        "from": 26,
+        "to": 62.8,
         "result": "通過",
         "menus": {
           "home": true,
@@ -58,7 +65,7 @@
           "semesterTransfer": false
         },
         "studentList": 1,
-        "billId": "87491da5-15f7-4a48-a1a4-82a0c430d203",
+        "billId": "b4726d42-a340-4717-a97b-64eb0df2bca3",
         "studentBStatus": 403,
         "semesterApi": 403
       }
@@ -66,7 +73,12 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-02-主檔學生與學費試算.webm",
-    "seconds": 79.4,
+    "seconds": 77.3,
+    "windows": [
+      "總部管理者",
+      "02分部 行政人員"
+    ],
+    "stage": "e2e/.artifacts/stages/IT-SW-02-主檔學生與學費試算/stage.json",
     "title": "IT-SW-02　主檔維護 × 學生管理 × 學費試算",
     "role": "總部管理者、02分部 行政人員",
     "result": "通過",
@@ -75,12 +87,13 @@
         "part": "ch2-itsw/IT-SW-02-1-總部學校與學費版本.webm",
         "title": "IT-SW-02　總部　新增學校甲 → 學費版本 V2 與單價",
         "role": "總部管理者",
-        "from": 3.2,
-        "to": 30.3,
+        "window": "總部管理者",
+        "from": 4,
+        "to": 31.3,
         "result": "通過",
         "v1Id": "11111111-1111-4111-8111-111111111111",
         "v1Name": "預設計費版本",
-        "v2Id": "3ebcf953-c6c9-4123-a509-91efff228a23",
+        "v2Id": "08d5cb69-9c7a-4cf8-91b9-5ddeadacef4d",
         "unitV1": 4700,
         "unitV2": 5000,
         "rows": 48,
@@ -90,23 +103,29 @@
         "part": "ch2-itsw/IT-SW-02-2-行政建檔與試算.webm",
         "title": "IT-SW-02　行政人員　新增 S1、S2 → 相同條件開單試算",
         "role": "02分部 行政人員",
-        "from": 30.3,
-        "to": 75.3,
+        "window": "02分部 行政人員",
+        "from": 31.3,
+        "to": 76.3,
         "result": "通過",
-        "s1Version": "3ebcf953-c6c9-4123-a509-91efff228a23",
+        "s1Version": "08d5cb69-9c7a-4cf8-91b9-5ddeadacef4d",
         "s2Version": "11111111-1111-4111-8111-111111111111",
         "tuitionS1": 5000,
         "tuitionS2": 4700,
         "deadlines": [
-          "2026-12-17T17:16:44.974068",
-          "2026-12-17T17:16:54.414672"
+          "2026-12-17T18:22:29.546209",
+          "2026-12-17T18:22:38.976197"
         ]
       }
     ]
   },
   {
     "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-03-老師加薪與時薪試算.webm",
-    "seconds": 80.7,
+    "seconds": 68.9,
+    "windows": [
+      "03分部 行政人員",
+      "總部管理者"
+    ],
+    "stage": "e2e/.artifacts/stages/IT-SW-03-老師加薪與時薪試算/stage.json",
     "title": "IT-SW-03　老師管理 × 加薪規則 × 時薪試算",
     "role": "03分部 行政人員、總部管理者",
     "result": "通過",
@@ -115,18 +134,20 @@
         "part": "ch2-itsw/IT-SW-03-1-行政新增老師.webm",
         "title": "IT-SW-03　行政人員　新增老師甲並選擇老師級別",
         "role": "03分部 行政人員",
-        "from": 3.2,
-        "to": 18,
+        "window": "03分部 行政人員",
+        "from": 4,
+        "to": 18.8,
         "result": "通過",
-        "teacherId": "5d0d6829-1c76-4674-955a-f91f70a2c808",
+        "teacherId": "299df1ec-4fad-4d81-b686-e38879f39520",
         "levelId": "2d3dbf60-419d-4052-95b5-53232c77a6d2"
       },
       {
         "part": "ch2-itsw/IT-SW-03-2-總部新增加薪規則.webm",
         "title": "IT-SW-03　總部　新增規則一（國文 +50）與規則二（數學 +30）",
         "role": "總部管理者",
-        "from": 18,
-        "to": 36,
+        "window": "總部管理者",
+        "from": 18.8,
+        "to": 36.8,
         "result": "通過",
         "rules": [
           "國文|50.00|true|true|true",
@@ -137,8 +158,9 @@
         "part": "ch2-itsw/IT-SW-03-3-行政時薪試算.webm",
         "title": "IT-SW-03　行政人員　老師甲時薪試算（正式、國文）",
         "role": "03分部 行政人員",
-        "from": 36,
-        "to": 51,
+        "window": "03分部 行政人員",
+        "from": 36.8,
+        "to": 48.5,
         "result": "通過",
         "base": 240,
         "raises": [
@@ -150,8 +172,9 @@
         "part": "ch2-itsw/IT-SW-03-4-總部修改規則.webm",
         "title": "IT-SW-03　總部　規則一加薪金額改為 80 元",
         "role": "總部管理者",
-        "from": 51,
-        "to": 62.4,
+        "window": "總部管理者",
+        "from": 48.5,
+        "to": 56.6,
         "result": "通過",
         "rule1Amount": 80
       },
@@ -159,8 +182,9 @@
         "part": "ch2-itsw/IT-SW-03-5-行政重新試算.webm",
         "title": "IT-SW-03　行政人員　相同條件再次試算",
         "role": "03分部 行政人員",
-        "from": 62.4,
-        "to": 76.9,
+        "window": "03分部 行政人員",
+        "from": 56.6,
+        "to": 67.9,
         "result": "通過",
         "base": 240,
         "raises": [
@@ -298,7 +322,13 @@
   },
   {
     "file": "docs/quality/test-results/videos/ch2-itsw/IT-SW-07-繳費單分部與家長通知.webm",
-    "seconds": 81.7,
+    "seconds": 77.4,
+    "windows": [
+      "07分部A 行政人員",
+      "總部管理者",
+      "07分部B 行政人員"
+    ],
+    "stage": "e2e/.artifacts/stages/IT-SW-07-繳費單分部與家長通知/stage.json",
     "title": "IT-SW-07　繳費單管理 × 分部通知 × 家長通知",
     "role": "07分部A 行政人員、總部管理者、07分部B 行政人員",
     "result": "通過",
@@ -307,19 +337,21 @@
         "part": "ch2-itsw/IT-SW-07-1-分部A開單與通知前置.webm",
         "title": "IT-SW-07　分部 A　開單 → 總部通知前不能通知家長",
         "role": "07分部A 行政人員",
-        "from": 3.2,
-        "to": 29.8,
+        "window": "07分部A 行政人員",
+        "from": 4.7,
+        "to": 31.4,
         "result": "通過",
-        "billId": "f0996596-c13e-46f3-ad05-aeffa82df03b",
+        "billId": "efc35300-0a00-46c0-8966-ff9699c4bbdd",
         "rejectStatus": 400,
-        "rejectMessage": "繳費單尚未通知分部，無法通知家長。id=f0996596-c13e-46f3-ad05-aeffa82df03b"
+        "rejectMessage": "繳費單尚未通知分部，無法通知家長。id=efc35300-0a00-46c0-8966-ff9699c4bbdd"
       },
       {
         "part": "ch2-itsw/IT-SW-07-2-總部通知分部.webm",
         "title": "IT-SW-07　總部　通知分部",
         "role": "總部管理者",
-        "from": 29.8,
-        "to": 43.4,
+        "window": "總部管理者",
+        "from": 31.4,
+        "to": 45,
         "result": "通過",
         "branchNotified": true
       },
@@ -327,8 +359,9 @@
         "part": "ch2-itsw/IT-SW-07-3-分部A收件匣與家長通知.webm",
         "title": "IT-SW-07　分部 A　收件匣 → 查看繳費單 → 通知家長 → 複製",
         "role": "07分部A 行政人員",
-        "from": 43.4,
-        "to": 67.1,
+        "window": "07分部A 行政人員",
+        "from": 45,
+        "to": 65.3,
         "result": "通過",
         "operator": "測試-e2e-hq",
         "message": "家長您好，貴子弟本期共 4 堂課，學費 5200 元，請於 12月17日 前完成繳費，謝謝。",
@@ -338,8 +371,9 @@
         "part": "ch2-itsw/IT-SW-07-4-分部B收件匣.webm",
         "title": "IT-SW-07　分部 B　收件匣沒有分部 A 的通知",
         "role": "07分部B 行政人員",
-        "from": 67.1,
-        "to": 78.1,
+        "window": "07分部B 行政人員",
+        "from": 65.3,
+        "to": 76.3,
         "result": "通過",
         "visibleToB": false,
         "inboxApi": "/api/bills/message/department/inbox"

@@ -52,8 +52,8 @@ import {
 
 /**
  * 《補充測試任務書》任務 B：依泳道圖 B04「補習班營運主流程」重錄第 2 章整合測試 demo。
- * - 同一位學生從階段 0 走到階段 5；每一段是一個 test，整個流程在同一個瀏覽器視窗錄成一支影片
- *   （換角色時在畫面上重新登入），存到 docs/quality/test-results/videos/ch2-swimlane/。
+ * - 同一位學生從階段 0 走到階段 5；每一段是一個 test，整個流程錄成一支影片：總部與分部 A 各一個視窗同時錄影，
+ *   結束後以 video-tool.mjs stage 合成格狀影片，存到 docs/quality/test-results/videos/ch2-swimlane/。
  * - 泳道上的活動都在畫面上操作；API 只用來驗證，以及兩件前置作業（結果檔有說明）：
  *   1. 4-1 前把主檔 AUTO_ADD_BILL 改成 true（前端沒有主檔參數頁面）
  *   2. 後端啟動前以一行 SQL 把學年轉換自動執行時間預設為 12-31 23:59（避免排程在 0 階段就先執行）
@@ -116,6 +116,10 @@ test.describe.serial('IT-SW 補習班營運主流程（B04 泳道，階段 0～5
       file: `${DIR}/IT-SW-補習班營運主流程-階段0至5.webm`,
       title: 'IT-SW　補習班營運主流程（B04 泳道，階段 0～5）',
       permissions: ['clipboard-read', 'clipboard-write'],
+      windows: [
+        { key: '總部', label: '總部管理者' },
+        { key: '分部 A', label: '分部 A 行政人員' },
+      ],
     });
   });
 
