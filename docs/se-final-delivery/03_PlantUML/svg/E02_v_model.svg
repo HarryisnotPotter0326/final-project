@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="PingFang TC, Microsoft JhengHei, Noto Sans CJK TC, sans-serif">
+<title>中央補習班內部管理系統 V-Model</title>
+<desc>依 E 測試計畫第 1.3 節，將 B 使用案例、A 與 B 系統需求、C 架構設計及 D 物件設計分別連到需求驗收、系統、整合及單元測試。底部為前後端實作。</desc>
+<defs>
+<marker id="direction" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="21" refY="12" orient="auto"><path d="M1 2 L22 12 L1 22Z" fill="#305C81"/></marker>
+<marker id="check" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="17" refY="10" orient="auto"><path d="M2 3 L17 10 L2 17" fill="none" stroke="#7895AF" stroke-width="3"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="white"/>
+<text x="960" y="68" text-anchor="middle" font-size="48" font-weight="600" fill="#0E2841">中央補習班內部管理系統的 V-Model</text>
+<text x="960" y="114" text-anchor="middle" font-size="26" font-weight="400" fill="#47647D">E 測試計畫將各階段的需求與設計，對應到 F 專案測試報告的驗證結果</text>
+<g id="level-1">
+<rect x="40" y="158" width="500" height="126" rx="12" fill="#E8F0FA" stroke="#9BB7D5" stroke-width="2"/>
+<rect x="1380" y="158" width="500" height="126" rx="12" fill="#104B6C" stroke="none" stroke-width="2"/>
+<text x="290" y="210" text-anchor="middle" font-size="34" font-weight="600" fill="#102D47">B　使用者需求</text>
+<text x="290" y="255" text-anchor="middle" font-size="25" font-weight="400" fill="#254763">18 個使用案例的主要、替代與例外流程</text>
+<text x="1630" y="210" text-anchor="middle" font-size="35" font-weight="600" fill="#FFFFFF">需求驗收</text>
+<text x="1630" y="255" text-anchor="middle" font-size="25" font-weight="400" fill="#F0F8FF">90 個驗收情境全數通過</text>
+<path d="M555 221 H1365" fill="none" stroke="#7895AF" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#check)"/>
+<text x="960" y="206" text-anchor="middle" font-size="25" font-weight="500" fill="#365E7F">使用者能否完成預期工作？</text>
+<path d="M310 289 L397 339" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+<path d="M1523 339 L1610 289" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+</g>
+<g id="level-2">
+<rect x="170" y="345" width="500" height="126" rx="12" fill="#E8F0FA" stroke="#9BB7D5" stroke-width="2"/>
+<rect x="1250" y="345" width="500" height="126" rx="12" fill="#104B6C" stroke="none" stroke-width="2"/>
+<text x="420" y="397" text-anchor="middle" font-size="34" font-weight="600" fill="#102D47">A、B　系統需求</text>
+<text x="420" y="442" text-anchor="middle" font-size="25" font-weight="400" fill="#254763">營運流程、效能與權限要求</text>
+<text x="1500" y="397" text-anchor="middle" font-size="35" font-weight="600" fill="#FFFFFF">系統測試</text>
+<text x="1500" y="442" text-anchor="middle" font-size="25" font-weight="400" fill="#F0F8FF">3 個端對端情境，另測效能與安全</text>
+<path d="M685 408 H1235" fill="none" stroke="#7895AF" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#check)"/>
+<text x="960" y="393" text-anchor="middle" font-size="25" font-weight="500" fill="#365E7F">整體操作與效能是否符合需求？</text>
+<path d="M440 476 L527 526" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+<path d="M1393 526 L1480 476" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+</g>
+<g id="level-3">
+<rect x="300" y="532" width="500" height="126" rx="12" fill="#E8F0FA" stroke="#9BB7D5" stroke-width="2"/>
+<rect x="1120" y="532" width="500" height="126" rx="12" fill="#104B6C" stroke="none" stroke-width="2"/>
+<text x="550" y="584" text-anchor="middle" font-size="34" font-weight="600" fill="#102D47">C　系統架構與介面</text>
+<text x="550" y="629" text-anchor="middle" font-size="25" font-weight="400" fill="#254763">主檔、學生與繳費模組間的資料傳遞</text>
+<text x="1370" y="584" text-anchor="middle" font-size="35" font-weight="600" fill="#FFFFFF">整合測試</text>
+<text x="1370" y="629" text-anchor="middle" font-size="25" font-weight="400" fill="#F0F8FF">7 個跨模組情境、45 個後端整合案例</text>
+<path d="M815 595 H1105" fill="none" stroke="#7895AF" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#check)"/>
+<text x="960" y="580" text-anchor="middle" font-size="25" font-weight="500" fill="#365E7F">資料能否正確交接？</text>
+<path d="M570 663 L657 713" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+<path d="M1263 713 L1350 663" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+</g>
+<g id="level-4">
+<rect x="430" y="719" width="500" height="126" rx="12" fill="#E8F0FA" stroke="#9BB7D5" stroke-width="2"/>
+<rect x="990" y="719" width="500" height="126" rx="12" fill="#104B6C" stroke="none" stroke-width="2"/>
+<text x="680" y="771" text-anchor="middle" font-size="34" font-weight="600" fill="#102D47">D　物件與方法設計</text>
+<text x="680" y="816" text-anchor="middle" font-size="25" font-weight="400" fill="#254763">學費版本選用與試算規則</text>
+<text x="1240" y="771" text-anchor="middle" font-size="35" font-weight="600" fill="#FFFFFF">單元測試</text>
+<text x="1240" y="816" text-anchor="middle" font-size="25" font-weight="400" fill="#F0F8FF">後端 615 個、前端 121 個測試通過</text>
+<path d="M945 782 H975" fill="none" stroke="#7895AF" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#check)"/>
+</g>
+<path d="M714 851 L804 906" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+<path d="M1116 906 L1206 851" fill="none" stroke="#305C81" stroke-width="5" stroke-linecap="round" marker-end="url(#direction)"/>
+<rect x="688" y="912" width="544" height="119" rx="12" fill="#0E2841" stroke="none" stroke-width="2"/>
+<text x="960" y="962" text-anchor="middle" font-size="34" font-weight="600" fill="#FFFFFF">程式實作</text>
+<text x="960" y="1005" text-anchor="middle" font-size="26" font-weight="400" fill="#E3EFFA">Angular 前端與 Spring Boot 後端</text>
+</svg>
