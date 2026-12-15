@@ -1,0 +1,44 @@
+@startuml D40_seq_fr74_semester_auto
+!include _style.iuml
+!include _seq_style.iuml
+boundary ":SemesterTransferScheduler\n(SemesterTransferScheduler.java)" as SC
+control ":SemesterTransferService\n(SemesterTransferService.java)" as S
+participant ":SemesterTransferHistory\nRepository\n(SemesterTransferHistoryRepository.java)" as HR
+participant ":AuditorContext\n(AuditorContext.java)" as AC
+participant ":MasterDataRepository\n(MasterDataRepository.java)" as MD
+entity ":MasterData\n(MasterData.java)" as MDE
+entity ":SemesterTransfer\nHistory\n(SemesterTransfer\nHistory.java)" as TH
+[-> SC : @Scheduled（預設每分鐘）
+activate SC
+SC -> SC : triggerIfDue()
+SC -> S : triggerAutomaticallyIfDue()
+activate S
+S -> S : resolveAutoTriggerConfig(now)
+S -> MD : findByName(學年轉換自動執行時間)
+S -> MDE : getValue()
+MDE --> S : 總部於 FR-7.2 設定之自動執行時間
+alt 未設定自動執行，或尚未到設定時間
+  S --> SC : Optional.empty()
+else 已到時間
+  S -> HR : existsByTransferYear(transferYear)
+  alt 本年度已轉換（每年度僅能成功一次）
+    S --> SC : Optional.empty()
+  else 尚未轉換
+    S -> AC : runAs(系統管理員, …)
+    activate AC
+    AC -> S : executeTransfer(transferYear, now, AUTOMATIC)
+    create TH
+    S -> TH : new SemesterTransferHistory()
+    S -> TH : setTransferYear(transferYear)、setTriggerType(AUTOMATIC)、\nsetTransferredStudentCount(轉換人數)
+    note right of S : 依年級排序將學生升至下一年級並寫入轉換紀錄；\n步驟與手動執行相同（見 UC-05）
+    S --> AC : SemesterTransferTriggerViewModal
+    AC --> S
+    deactivate AC
+    S --> SC : Optional.of(result)
+  end
+end
+deactivate S
+SC -> SC : log.info(…)（轉換年度與人數）
+deactivate SC
+note over S : 以 synchronized(transferLock) 與年度紀錄避免重複執行
+@enduml

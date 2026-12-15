@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T-09 循環複雜度報告用規則集：只產生報告，不讓建置失敗 -->
+<ruleset name="xp-test-complexity"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>只量測方法層級的循環複雜度；門檻設為 1，讓每個方法都出現在報告中以便排序。</description>
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <properties>
+            <property name="methodReportLevel" value="1"/>
+            <property name="classReportLevel" value="9999"/>
+        </properties>
+    </rule>
+</ruleset>

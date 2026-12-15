@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260304-2255-00-add-bill-and-history" author="ting">
+        <createTable tableName="bill">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="proxy_payment" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deposit_paid" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="addtional_take_off" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_time" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_deadline" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="branch_notified" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <createTable tableName="bill_item">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="bill_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="numbers_of_week" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teacher_level" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="number_of_classes" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tuition_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="supplement_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="bill_history">
+            <column name="bill_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="student" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="proxy_payment" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deposit_paid" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="addtional_take_off" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey tableName="bill_history"
+                       columnNames="bill_id, version"
+                       constraintName="pk_bill_history"/>
+
+        <createTable tableName="bill_history_item">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="bill_history_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="numbers_of_week" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teacher_level" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="number_of_classes" type="integer">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tuition_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="supplement_fee" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="bill"
+                baseColumnNames="student"
+                referencedTableName="student"
+                referencedColumnNames="id"
+                constraintName="fk_bill_student"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_item"
+                baseColumnNames="bill_id"
+                referencedTableName="bill"
+                referencedColumnNames="id"
+                constraintName="fk_bill_item_bill"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_item"
+                baseColumnNames="subject"
+                referencedTableName="subject"
+                referencedColumnNames="id"
+                constraintName="fk_bill_item_subject"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_item"
+                baseColumnNames="teaching_method"
+                referencedTableName="teaching_method"
+                referencedColumnNames="id"
+                constraintName="fk_bill_item_teaching_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_item"
+                baseColumnNames="numbers_of_week"
+                referencedTableName="numbers_of_week"
+                referencedColumnNames="id"
+                constraintName="fk_bill_item_numbers_of_week"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_item"
+                baseColumnNames="teacher_level"
+                referencedTableName="teacher_level"
+                referencedColumnNames="id"
+                constraintName="fk_bill_item_teacher_level"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history"
+                baseColumnNames="bill_id"
+                referencedTableName="bill"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_bill"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history"
+                baseColumnNames="student"
+                referencedTableName="student"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_student"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history_item"
+                baseColumnNames="subject"
+                referencedTableName="subject"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_item_subject"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history_item"
+                baseColumnNames="teaching_method"
+                referencedTableName="teaching_method"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_item_teaching_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history_item"
+                baseColumnNames="numbers_of_week"
+                referencedTableName="numbers_of_week"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_item_numbers_of_week"/>
+
+        <addForeignKeyConstraint
+                baseTableName="bill_history_item"
+                baseColumnNames="teacher_level"
+                referencedTableName="teacher_level"
+                referencedColumnNames="id"
+                constraintName="fk_bill_history_item_teacher_level"/>
+
+        <createIndex tableName="bill" indexName="idx_bill_student">
+            <column name="student"/>
+        </createIndex>
+
+        <createIndex tableName="bill_item" indexName="idx_bill_item_bill_id">
+            <column name="bill_id"/>
+        </createIndex>
+
+        <createIndex tableName="bill_item" indexName="idx_bill_item_subject">
+            <column name="subject"/>
+        </createIndex>
+
+        <createIndex tableName="bill_item" indexName="idx_bill_item_teaching_method">
+            <column name="teaching_method"/>
+        </createIndex>
+
+        <createIndex tableName="bill_item" indexName="idx_bill_item_numbers_of_week">
+            <column name="numbers_of_week"/>
+        </createIndex>
+
+        <createIndex tableName="bill_item" indexName="idx_bill_item_teacher_level">
+            <column name="teacher_level"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history" indexName="idx_bill_history_student">
+            <column name="student"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_bill_history_id">
+            <column name="bill_history_id"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_subject">
+            <column name="subject"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_teaching_method">
+            <column name="teaching_method"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_numbers_of_week">
+            <column name="numbers_of_week"/>
+        </createIndex>
+
+        <createIndex tableName="bill_history_item" indexName="idx_bill_history_item_teacher_level">
+            <column name="teacher_level"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="bill_history_item"/>
+            <dropTable tableName="bill_history"/>
+            <dropTable tableName="bill_item"/>
+            <dropTable tableName="bill"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

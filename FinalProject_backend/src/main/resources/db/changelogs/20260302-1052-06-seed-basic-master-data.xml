@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260302-1052-06-seed-basic-master-data" author="yizhen">
+        <!-- Teacher level: 預設等級 -->
+        <insert tableName="teacher_level">
+            <column name="id" value="f58f87f7-45ca-4f5a-9046-7b7f6fd19651"/>
+            <column name="name" value="預設等級"/>
+            <column name="comment" value="系統預設教師級別"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- Numbers of week: 週一回 ~ 週五回 -->
+        <insert tableName="numbers_of_week">
+            <column name="id" value="5002df07-efdf-46f0-8ad4-f63d17f7f20f"/>
+            <column name="name" value="週一回"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="numbers_of_week">
+            <column name="id" value="949ea953-240f-4a85-9aff-d558b8bb9f47"/>
+            <column name="name" value="週二回"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="numbers_of_week">
+            <column name="id" value="1f9aa425-3bde-4f4a-af45-034805a1f257"/>
+            <column name="name" value="週三回"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="numbers_of_week">
+            <column name="id" value="8ed38557-a4b4-484f-8f3b-f74ed420ec52"/>
+            <column name="name" value="週四回"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="numbers_of_week">
+            <column name="id" value="14f07356-8e78-4330-8af6-c84e79fe65c6"/>
+            <column name="name" value="週五回"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- Subject -->
+        <insert tableName="subject">
+            <column name="id" value="4065e57a-6756-44cf-9fdb-b9668d34f5d0"/>
+            <column name="name" value="國文"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="subject">
+            <column name="id" value="a6186d8c-e531-4221-886c-7dd9a133e3f5"/>
+            <column name="name" value="數學"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="subject">
+            <column name="id" value="95f3c3e7-58f4-4b85-a10b-ad55d5d1036c"/>
+            <column name="name" value="英文"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="subject">
+            <column name="id" value="6b4db902-de8e-4c6b-9a44-b6f2f7f0f937"/>
+            <column name="name" value="自然"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="subject">
+            <column name="id" value="e8385d9d-c0ef-4b36-a19a-5eaa4d4f2975"/>
+            <column name="name" value="社會"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- Grade -->
+        <insert tableName="grade">
+            <column name="id" value="2f297be4-2de1-4a45-8576-bf82da56de48"/><column name="name" value="小一"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="dc333d95-c0c4-4f9d-b8f8-564e291ca13d"/><column name="name" value="小二"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="f5b17bbf-8b8c-45f7-8abc-eacbbf4b58c5"/><column name="name" value="小三"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="a4c3764e-f527-41f5-8c95-cdf6a81212da"/><column name="name" value="小四"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="00f5b8f7-0096-4bde-9844-8228ca8c14cc"/><column name="name" value="小五"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="b1bce8bf-5f4a-49db-90dd-b0e2e4dc0eb8"/><column name="name" value="小六"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="91e72e46-441d-43d4-9085-00f8f75c5833"/><column name="name" value="國一"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="a7ae1d73-97c5-4d8d-af27-acd42d7a6c8e"/><column name="name" value="國二"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="55fd24ad-905f-4fae-9f59-8e4630abf943"/><column name="name" value="國三"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="7a29ebf9-3676-4f83-a67c-090f09580fdd"/><column name="name" value="高一"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="e3631068-8df3-4961-99ff-c3f30bb127c9"/><column name="name" value="高二"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+        <insert tableName="grade">
+            <column name="id" value="d8cf0240-e58b-4e16-98af-baa5a46ac741"/><column name="name" value="高三"/>
+            <column name="created_at" valueDate="2026-03-02T23:20:00"/><column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-02T23:20:00"/><column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/><column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="grade">
+                <where>id IN ('2f297be4-2de1-4a45-8576-bf82da56de48','dc333d95-c0c4-4f9d-b8f8-564e291ca13d','f5b17bbf-8b8c-45f7-8abc-eacbbf4b58c5','a4c3764e-f527-41f5-8c95-cdf6a81212da','00f5b8f7-0096-4bde-9844-8228ca8c14cc','b1bce8bf-5f4a-49db-90dd-b0e2e4dc0eb8','91e72e46-441d-43d4-9085-00f8f75c5833','a7ae1d73-97c5-4d8d-af27-acd42d7a6c8e','55fd24ad-905f-4fae-9f59-8e4630abf943','7a29ebf9-3676-4f83-a67c-090f09580fdd','e3631068-8df3-4961-99ff-c3f30bb127c9','d8cf0240-e58b-4e16-98af-baa5a46ac741')</where>
+            </delete>
+            <delete tableName="subject">
+                <where>id IN ('4065e57a-6756-44cf-9fdb-b9668d34f5d0','a6186d8c-e531-4221-886c-7dd9a133e3f5','95f3c3e7-58f4-4b85-a10b-ad55d5d1036c','6b4db902-de8e-4c6b-9a44-b6f2f7f0f937','e8385d9d-c0ef-4b36-a19a-5eaa4d4f2975')</where>
+            </delete>
+            <delete tableName="numbers_of_week">
+                <where>id IN ('5002df07-efdf-46f0-8ad4-f63d17f7f20f','949ea953-240f-4a85-9aff-d558b8bb9f47','1f9aa425-3bde-4f4a-af45-034805a1f257','8ed38557-a4b4-484f-8f3b-f74ed420ec52','14f07356-8e78-4330-8af6-c84e79fe65c6')</where>
+            </delete>
+            <delete tableName="teacher_level">
+                <where>id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

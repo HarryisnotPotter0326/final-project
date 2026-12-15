@@ -1,0 +1,54 @@
+@startuml D06_class_wage
+!include _style.iuml
+!include _class_style.iuml
+class RaiseRuleController {
+  +create(request)
+  +get(id)
+  +list(...)
+  +update(id, request)
+  +delete(id)
+}
+class RaiseRuleService {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+}
+class HourlyWageController {
+  +calculate(request)
+}
+class HourlyWageService {
+  +calculate(request) : BigDecimal
+  +calculateDetail(request) : WageDetail
+}
+interface RaiseRuleRepository
+interface BasicGuidanceFeeRepository
+interface TeacherRepository
+interface TeachingMethodRepository
+class RaiseRule <<Entity>> {
+  teacherId : UUID
+  studentId : UUID
+  formal : String
+  teacherLevelId : UUID
+  subjectId : UUID
+  amount : BigDecimal
+}
+class BasicGuidanceFee <<Entity>> {
+  formal : String
+  teacherLevelId : UUID
+  teachingMethodId : UUID
+  grades : List<UUID>
+  fee : BigDecimal
+}
+RaiseRuleController --> RaiseRuleService
+RaiseRuleService --> RaiseRuleRepository
+RaiseRuleRepository ..> RaiseRule : 對應
+HourlyWageController --> HourlyWageService
+HourlyWageService --> TeacherRepository : 老師之教師等級
+HourlyWageService --> TeachingMethodRepository
+HourlyWageService --> BasicGuidanceFeeRepository : 基本費
+HourlyWageService --> RaiseRuleRepository : 適用加薪
+BasicGuidanceFeeRepository ..> BasicGuidanceFee : 對應
+note bottom of HourlyWageService
+  試算結果僅回傳畫面，不寫入資料庫，不代表歷史結薪。
+end note
+@enduml

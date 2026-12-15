@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -47,6 +47,7 @@ type InitialFeeEditDraft = {
   standalone: true,
   imports: [CommonModule, FormsModule, ButtonModule, DialogModule, InputTextModule],
   templateUrl: './tuition-draft-content-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tuition-draft-content-page.component.scss',
 })
 export class TuitionDraftContentPageComponent {
@@ -338,7 +339,7 @@ export class TuitionDraftContentPageComponent {
 <head>
   <meta charset="utf-8" />
   <title>${title}</title>
-  <link rel="icon" type="image/png" href="/assets/images/xiangpin-logo.jpg" />
+  <link rel="icon" type="image/png" href="/assets/images/central-academy-logo.png" />
   <style>
     @page { size: A4 portrait; margin: 8mm; }
     * { box-sizing: border-box; }

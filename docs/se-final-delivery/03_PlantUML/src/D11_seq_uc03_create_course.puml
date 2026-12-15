@@ -1,0 +1,74 @@
+@startuml D11_seq_uc03_create_course
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":CourseSchedule\nExcelCalendarComponent\n(course-schedule-excel-\ncalendar.component.ts)" as P
+participant ":CourseQuery\nApiService\n(course-query-\napi.service.ts)" as API
+boundary ":CourseController\n(CourseController.java)" as C
+control ":CourseService\n(CourseService.java)" as S
+participant ":StudentRepository" as SR
+control ":StudentCourse\nBalanceService" as CB
+entity ":Course\n(Course.java)" as CO
+participant ":CourseRepository" as CR
+entity ":CourseAttend\n(CourseAttend.java)" as AT
+participant ":CourseAttend\nRepository" as AR
+note over C : @RequirePermission：COURSE:CREATE\n@DeptRequire
+A -> P : <<日期、時段、科目、授課方式、老師、學生>>\nsaveCourse(value)
+activate P
+P -> API : createCourse(payload)
+activate API
+API -> C : POST /api/course
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : validateRequest(...)
+alt 日期為空或開始時間不早於結束時間
+  S --> C : IllegalArgumentException（400）
+else 老師不存在／學生不在可管理分部
+  S --> C : EntityNotFoundException（404）／SecurityException（403）
+else 驗證通過
+  S -> S : requireSchedulingHours(students, …)
+  loop 依學生 ID 排序，逐一處理
+    S -> SR : lockById(studentId)
+    activate SR
+    note right of SR : SELECT ... FOR UPDATE\n（PESSIMISTIC_WRITE）
+    SR --> S : student
+    deactivate SR
+    S -> CB : requireSchedulingHours(studentId, subjectId,\nteachingMethodId, start, end, null)
+    activate CB
+    alt 可排分鐘 < 本堂課分鐘
+      CB --> S : IllegalArgumentException\n「已付款課程額度不足：\n可排 X 小時，需 Y 小時。」
+    else 足夠
+      CB --> S
+    end
+    deactivate CB
+  end
+  S -> S : deptId := resolveCourseDeptId(…)
+  create CO
+  S -> CO : courseMapper.toEntity(request)
+  S -> CO : setId(id)、setDeptId(deptId)
+  S -> CR : save(course)
+  activate CR
+  CR --> S : saved
+  deactivate CR
+  S -> S : replaceAttends(saved, teacherId, students)
+  loop 老師與每位學生
+    create AT
+    S -> AT : new CourseAttend()〔於 createAttend 中〕
+    S -> AT : setRole(role)、setPersonId(personId)、\nsetAttendStatus(未點名)、setAttendHours(0)
+    S -> AR : save(attend)
+    activate AR
+    AR --> S
+    deactivate AR
+  end
+  S --> C : CourseViewModal（交易提交，釋放列鎖）
+end
+deactivate S
+C --> API : 200 ApiResponse／錯誤 ApiResponse
+deactivate C
+API --> P : 課程或錯誤訊息
+deactivate API
+P --> A : <<行事曆更新或顯示錯誤>>
+deactivate P
+@enduml

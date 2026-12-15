@@ -1,0 +1,80 @@
+@startuml B51_ssd_uc04_attendance
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«course-schedule-excel-\ncalendar.component.ts»" as UI
+participant "HTTP 客戶端\n«course-query-\napi.service.ts»" as HC
+participant "API 路由\n«CourseController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«CourseService、\nStudentClassBalanceLedgerService、\nStudentCourseBalanceService»" as SVC
+database "資料庫\n«course、\ncourse_attend、\nstudent_class_balance_ledger、\nstudent_course_balance»" as DB
+== 開啟課程 ==
+A -> UI : 2. 於行事曆點選課程
+activate UI
+UI -> HC : 2. GET /api/course/{id}
+activate HC
+HC -> API : 查詢課程（COURSE:READ）
+activate API
+API -> SVC : get(id)
+activate SVC
+SVC -> DB : SELECT course、course_attend（限可管理分部）
+DB --> SVC : 課程與出席紀錄
+SVC --> API : CourseViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 課程
+deactivate HC
+UI --> A : 顯示「查看課程」視窗
+A -> UI : 3. 點選「點名」
+UI --> A : 開啟「課程點名」視窗
+== 點名 ==
+A -> UI : 4. 選擇各人出席狀況並填寫時數，點選「儲存」
+UI -> HC : PUT /api/course/attendance\n{courseId, items[type, personId, status, hours]}
+activate HC
+HC -> API : 點名請求（Authorization: Bearer）
+activate API
+API -> AUTH : 檢查 COURSE_ATTENDANCE:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : updateAttendance(request)
+activate SVC
+SVC -> DB : SELECT course、course_attend WHERE course_id
+DB --> SVC : 課程與出席紀錄
+loop 5. 逐筆驗證（全部通過才套用）
+  alt 時數為負或超過課程長度
+    SVC --> API : 400「點名時數不可超過課程長度」
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 同一人重複
+    SVC --> API : 400「簽到名單不可重複」
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 查無該人出席紀錄
+    SVC --> API : 404 Not Found
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  end
+end
+loop 5. 套用每筆點名
+  alt 學生
+    SVC -> SVC : 已登錄時數＝點名時數；時數 > 0 視為已點名
+    SVC -> DB : INSERT student_class_balance_ledger（COURSE_ATTEND）
+  else 老師
+    SVC -> SVC : 已登錄時數＝0
+  end
+end
+SVC -> DB : 6. UPDATE course_attend
+SVC -> DB : 重算 student_course_balance（每位學生一次，已消耗時數）
+SVC -> SVC : 交易提交（任一驗證失敗則不寫入任何資料）
+SVC --> API : List<CourseAttendViewModal>
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 點名結果
+deactivate HC
+UI --> A : 6. 回到「查看課程」視窗
+deactivate UI
+@enduml

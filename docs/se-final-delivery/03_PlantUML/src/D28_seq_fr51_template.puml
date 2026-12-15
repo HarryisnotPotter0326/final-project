@@ -1,0 +1,46 @@
+@startuml D28_seq_fr51_template
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":CourseTemplateFormPageComponent\n(course-template-form-page.component.ts)" as P
+participant ":TemplatesApiService\n(templates-api.service.ts)" as API
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateService\n(TemplateService.java)" as S
+participant ":TemplateMapper\n(TemplateMapper.java)" as M
+entity ":Template\n(Template.java)" as TP
+participant ":TemplateRepository\n(TemplateRepository.java)" as R
+note over C : @RequirePermission：TEMPLATE:CREATE\n類別層級 @DeptRequire
+A -> P : <<課表名稱、起訖日期（yyyy-MM-dd）、備註>>\nonSave()
+activate P
+P -> API : createTemplate(payload)
+activate API
+API -> C : POST /api/template
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : resolveCreateDeptId(manageableDeptIds)\n（預設分部可管理時用之；否則用唯一之直屬分部，\n有多個直屬分部時丟出 SecurityException）
+S -> S : normalize(request)
+S -> S : ensureChronologicalRange(startDate, endDate)
+S -> S : ensureNoOverlap(deptId, startDate, endDate)
+alt 同分部之課表期間重疊
+  S -> S : buildOverlapMessage(startDate, endDate, sameDeptTemplates)
+  S --> C : IllegalArgumentException\n（列出申請期間、現有課表與本年度未涵蓋期間，400）
+end
+S -> M : toEntity(request)
+create TP
+M -> TP : <<create>>
+M --> S : template
+S -> TP : setId(id)、setDeptId(deptId)
+S -> R : save(template)
+R --> S : saved
+S --> C : TemplateViewModal
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<回到課表模板列表>>
+deactivate P
+note over S : 修改時沿用原分部，不可在分部之間移動課表
+@enduml

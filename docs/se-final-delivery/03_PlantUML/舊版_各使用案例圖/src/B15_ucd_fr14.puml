@@ -1,0 +1,20 @@
+@startuml B15_ucd_fr14
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "1.0 帳號與權限模組" {
+    usecase "FR-1.4 API 權限與分部範圍" as U14 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-1.1 登入與登出" as U11
+  }
+}
+A0 --> U11
+U11 ..> U14 : <<include>>
+note bottom of U14
+  每支業務 API 由系統自動檢查，無使用者直接操作。
+  每支業務 API 以 @RequirePermission 檢查權限代碼；
+  持有分部資料者以 @DeptRequire 解析可管理分部（含 dept_closur
+  e 下層），權限缺失時預設拒絕。
+end note
+@enduml

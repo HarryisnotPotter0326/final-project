@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -24,6 +24,7 @@ type HistoryRow = {
   standalone: true,
   imports: [CommonModule, PageTitleComponent, DataListComponent, StudentTabsComponent],
   templateUrl: './student-bill-history-import-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-bill-history-import-page.component.scss',
 })
 export class StudentBillHistoryImportPageComponent {

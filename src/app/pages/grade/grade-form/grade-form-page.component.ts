@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, of } from 'rxjs';
@@ -25,6 +25,7 @@ type Mode = 'create' | 'view' | 'edit';
     TextareaModule,
   ],
   templateUrl: './grade-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './grade-form-page.component.scss',
 })
 export class GradeFormPageComponent {
@@ -41,9 +42,9 @@ export class GradeFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增年級';
-    if (mode === 'edit') return '主黨維護 - 修改年級';
-    return '主黨維護 - 查看年級';
+    if (mode === 'create') return '主檔維護 - 新增年級';
+    if (mode === 'edit') return '主檔維護 - 修改年級';
+    return '主檔維護 - 查看年級';
   });
 
   protected readonly subtitleText = computed(() => '年級資料維護');
@@ -52,6 +53,12 @@ export class GradeFormPageComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required]],
+    order: this.fb.control<number | null>(null, [
+      Validators.required,
+      Validators.min(1),
+      Validators.max(2147483647),
+      Validators.pattern(/^\d+$/),
+    ]),
     comment: [''],
   });
 
@@ -75,13 +82,13 @@ export class GradeFormPageComponent {
   }
 
   protected submit(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isLoading()) return;
 
     this.errorMessage.set('');
     this.form.markAllAsTouched();
 
     if (this.form.invalid) {
-      this.errorMessage.set('請先完成必填欄位（年級名稱）。');
+      this.errorMessage.set('請填寫年級名稱與升級排序（1 至 2147483647 的正整數）。');
       return;
     }
 
@@ -182,6 +189,7 @@ export class GradeFormPageComponent {
     this.form.patchValue(
       {
         name: grade.name ?? '',
+        order: grade.order ?? null,
         comment: grade.comment ?? '',
       },
       { emitEvent: false },
@@ -193,6 +201,7 @@ export class GradeFormPageComponent {
 
     return {
       name: String(value.name ?? '').trim(),
+      order: value.order!,
       comment: String(value.comment ?? '').trim() || undefined,
     };
   }

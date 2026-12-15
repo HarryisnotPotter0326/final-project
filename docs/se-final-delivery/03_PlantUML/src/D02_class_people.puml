@@ -1,0 +1,83 @@
+@startuml D02_class_people
+!include _style.iuml
+!include _class_style.iuml
+class StudentController {
+  +create(request)
+  +get(id)
+  +list(...)
+  +update(id, request)
+  +delete(id)
+  +listCourseSelections(subjectId, teachingMethodId)
+}
+class StudentService {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+  +listCourseSelections(subjectId, teachingMethodId)
+}
+interface StudentRepository {
+  +findByIdAndDeptIdIn(id, deptIds)
+  +findByGradeIdIn(gradeIds)
+  +lockById(id) «PESSIMISTIC_WRITE»
+  +findSelectionsByDeptIds(deptIds)
+}
+class Student <<Entity>> {
+  id : UUID
+  name : String
+  birthDate : LocalDate
+  schoolId : UUID
+  gradeId : UUID
+  deptId : UUID
+  tuitionFeeVersionId : UUID
+  continuing : Boolean
+  phoneNumber : String
+  contactPersonInfos : List
+}
+class TeacherController {
+  +create(request)
+  +get(id)
+  +list(...)
+  +update(id, request)
+  +delete(id)
+  +listCourseSelections(date, startTime, endTime)
+}
+class TeacherService {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+  +listCourseSelections(date, startTime, endTime)
+}
+interface TeacherRepository {
+  +existsByNationalId(nationalId)
+  +search(...)
+}
+class Teacher <<Entity>> {
+  id : UUID
+  name : String
+  formal : String
+  teacherLevelId : UUID
+  nationalId : String
+  bankCode : String
+  bankAccount : String
+  hireDate : LocalDate
+  mealFee : BigDecimal
+}
+class TuitionFeeVersionService {
+  +resolveVersionForNewStudent() : UUID
+}
+class StudentCourseBalanceService {
+  +listAvailableStudentSelections(deptIds, subjectId, teachingMethodId)
+}
+interface CourseAttendRepository {
+  +findOccupiedTeacherIdsByCourseTime(date, start, end)
+}
+StudentController --> StudentService
+StudentService --> StudentRepository
+StudentService --> TuitionFeeVersionService : 新生帶入學費版本
+StudentService --> StudentCourseBalanceService : 有剩餘時數的學生
+StudentRepository ..> Student : 對應
+TeacherController --> TeacherService
+TeacherService --> TeacherRepository
+TeacherService --> CourseAttendRepository : 排除該時段已有課的老師
+TeacherRepository ..> Teacher : 對應
+@enduml

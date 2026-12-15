@@ -1,0 +1,18 @@
+@startuml B36_ucd_fr59
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "5.0 課程管理模組" {
+    usecase "FR-5.9 拆課" as U59 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-5.6 課程查詢與行事曆" as U56
+  }
+}
+A0 --> U56
+U59 .> U56 : <<extend>>
+note bottom of U59
+  將一堂課拆成多堂並保留原占用總時數；已登錄點名時數的課程不可
+  拆課。
+end note
+@enduml

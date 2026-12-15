@@ -1,0 +1,20 @@
+@startuml B23_ucd_fr42
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "4.0 學生與繳費模組" {
+    usecase "FR-4.2 學生課表" as U42 #FFE7B0;line:B07A1E;line.bold
+  }
+  package "5.0 課程管理模組" {
+    usecase "FR-5.7 排課額度檢查" as U57
+  }
+}
+A0 --> U42
+U42 ..> U57 : <<include>>
+note bottom of U42
+  以行事曆檢視單一學生課程並新增、修改、刪除、
+  拆課；排課選單僅列該組合尚有剩餘時數之學生。
+end note
+@enduml

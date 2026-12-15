@@ -9,22 +9,18 @@
         pButton
         type="button"
         class="btn"
-        label="重新整理"
         severity="secondary"
-        icon="pi pi-refresh"
         [disabled]="isLoading()"
         (click)="reload()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-refresh" aria-hidden="true"></span>
+        <span pButtonLabel>重新整理</span>
+      </button>
 
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="新增版本"
-        severity="success"
-        icon="pi pi-plus"
-        (click)="onCreate()"
-      ></button>
+      <button pButton type="button" class="btn" severity="success" (click)="onCreate()">
+        <span pButtonIcon class="pi pi-plus" aria-hidden="true"></span>
+        <span pButtonLabel>新增版本</span>
+      </button>
     </div>
   </section>
 

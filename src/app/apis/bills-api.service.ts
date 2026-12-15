@@ -34,6 +34,18 @@ export type BillHistorySummary = {
   comment?: string;
 };
 
+export type DepartmentNotification = {
+  id: string;
+  billId: string;
+  studentId: string;
+  deptId: string;
+  sentAt: string;
+  sentBy: string;
+  sentByName: string;
+  status: string;
+  content: string;
+};
+
 export type BillHistoryDetail = {
   id: string;
   version: number;
@@ -449,6 +461,22 @@ export class BillsApiService {
         })),
         catchError((err: unknown) => of({ ok: false, message: this.extractErrorMessage(err) })),
       );
+  }
+
+  getDepartmentNotifications(id: string): Observable<DepartmentNotification[]> {
+    return this.http
+      .get<
+        ApiEnvelope<DepartmentNotification[]>
+      >(buildApiUrl(`/api/bills/${encodeURIComponent(id)}/message/department`))
+      .pipe(map((response) => response.data ?? []));
+  }
+
+  getDepartmentInbox(): Observable<DepartmentNotification[]> {
+    return this.http
+      .get<
+        ApiEnvelope<DepartmentNotification[]>
+      >(buildApiUrl('/api/bills/message/department/inbox'))
+      .pipe(map((response) => response.data ?? []));
   }
 
   getTeacherLevelSelections(): Observable<{

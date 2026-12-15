@@ -1,5 +1,5 @@
-<p-toolbar styleClass="layout-topbar">
-  <ng-template pTemplate="start">
+<p-toolbar class="layout-topbar">
+  <ng-template #start>
     <div class="topbar-start">
       <nav class="system-breadcrumb" aria-label="頁面路徑">
         @for (item of breadcrumbs(); track $index) {
@@ -24,7 +24,7 @@
     </div>
   </ng-template>
 
-  <ng-template pTemplate="end">
+  <ng-template #end>
     <div class="topbar-actions">
       <div class="user-badge">
         <button
@@ -35,7 +35,9 @@
           (click)="userMenu.toggle($event)"
         >
           <div class="user-trigger__meta">
-            <span class="user-trigger__role">管理員</span>
+            @if (userRole()) {
+              <span class="user-trigger__role">{{ userRole() }}</span>
+            }
             <span class="user-trigger__name">{{ userName() }}</span>
           </div>
 

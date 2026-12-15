@@ -234,6 +234,10 @@
   background: #22c55e;
 }
 
+.status-dot--partial {
+  background: #f59e0b;
+}
+
 .generation-week-list {
   max-height: min(52vh, 480px);
   display: grid;
@@ -267,6 +271,11 @@
   background: color-mix(in srgb, var(--color-text) 3%, var(--color-surface));
   opacity: 0.68;
   cursor: default;
+}
+
+.generation-week.is-partial:not(.is-selected) {
+  border-color: color-mix(in srgb, #f59e0b 48%, transparent);
+  background: color-mix(in srgb, #f59e0b 6%, var(--color-surface));
 }
 
 .generation-week__check {

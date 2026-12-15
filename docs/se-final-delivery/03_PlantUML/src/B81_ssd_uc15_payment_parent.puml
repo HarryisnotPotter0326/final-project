@@ -1,0 +1,78 @@
+@startuml B81_ssd_uc15_payment_parent
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«payment-dashboard-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«bills-api.service.ts»" as HC
+participant "API 路由\n«BillController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«BillService»" as SVC
+database "資料庫\n«bill、bill_item、\nmaster_data»" as DB
+A -> UI : 1. 點選「通知與警訊」→「繳費狀況查詢」
+activate UI
+A -> UI : 2. 點選統計卡片或輸入篩選條件
+UI -> HC : GET /api/bills?…&page&size
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 BILL:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : list(…, pageable)
+activate SVC
+SVC -> DB : 3. SELECT bill（條件與分部範圍）
+SVC --> API : Page<BillListViewModal>
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 分頁結果
+deactivate HC
+UI --> A : 顯示繳費儀表板
+A -> UI : 4. 於已通知分部之繳費單點選「通知家長」
+alt 總部尚未通知分部
+  UI --> A : 按鈕停用，提示「總部尚未通知分部」
+else 已通知分部
+  UI -> HC : GET /api/bills/{id}/message/parents
+  activate HC
+  HC -> API : 取得通知文字（BILL:READ）
+  activate API
+  API -> SVC : getParentPaymentMessage(id)
+  activate SVC
+  SVC -> DB : 讀取範本（master_data）與繳費單
+  SVC --> API : 家長通知文字
+  deactivate SVC
+  API --> HC : 200 OK
+  deactivate API
+  HC --> UI : message
+  deactivate HC
+  UI --> A : 顯示「家長通知」視窗
+  A -> UI : 5. 點選「複製」
+  UI -> UI : 複製到剪貼簿
+  UI -> HC : POST /api/bills/message/parents
+  activate HC
+  HC -> API : 標記請求
+  activate API
+  API -> AUTH : 檢查 BILL:UPDATE
+  AUTH --> API : 通過
+  API -> SVC : markParentMessageSent(idList)
+  activate SVC
+  alt 繳費單尚未通知分部
+    SVC --> API : 400
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 已通知分部
+    SVC -> DB : UPDATE bill SET parent_notified＝true
+    SVC --> API : 完成
+    API --> HC : 200 OK
+    HC --> UI : 結果
+    UI --> A : 重新載入列表（已通知家長）
+  end
+  deactivate SVC
+  deactivate API
+  deactivate HC
+end
+A -> A : 6. 於系統外傳送通知給家長
+deactivate UI
+@enduml

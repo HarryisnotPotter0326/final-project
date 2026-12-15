@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260202-0900-02-add-user-current-role" author="ting">
+        <addColumn tableName="user">
+            <column name="current_role_id" type="uuid"/>
+        </addColumn>
+
+        <addForeignKeyConstraint baseTableName="user" baseColumnNames="current_role_id"
+                                 referencedTableName="role" referencedColumnNames="id"
+                                 constraintName="fk_user_current_role"/>
+
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="user" constraintName="fk_user_current_role"/>
+            <dropColumn tableName="user" columnName="current_role_id"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

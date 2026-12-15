@@ -1,0 +1,67 @@
+@startuml D09b_seq_uc01_create_bill
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":StudentBillForm\nPageComponent\n(student-bill-form-\npage.component.ts)" as P
+participant ":BillsApiService\n(bills-api.\nservice.ts)" as API
+boundary ":BillController\n(BillController.java)" as C
+control ":BillService\n(BillService.java)" as S
+control ":TuitionFeeVersion\nService" as V
+entity ":Bill\n(Bill.java)" as BL
+entity ":BillHistory\n(BillHistory.java)" as BH
+participant ":BillRepository" as BR
+participant ":BillHistory\nRepository" as HR
+control ":StudentCourse\nBalanceService" as CB
+control ":StudentClassBalance\nLedgerService" as LG
+note over C : @RequirePermission：BILL:CREATE\n@DeptRequire
+A -> P : <<代收款、訂金、額外折扣、備註>> onSave()
+activate P
+P -> API : createBill(payload)
+activate API
+API -> C : POST /api/bills
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+create BL
+S -> BL : billMapper.toEntity(request)
+S -> S : student := findStudentOrThrowInScope(…)
+S -> BL : setStudent(student)、setGrade(student.getGradeId())
+S -> V : resolveBillVersion(student)
+activate V
+V --> S : versionId
+deactivate V
+S -> BL : setTuitionFeeVersionId(versionId)
+S -> BL : replaceItems(billItems)
+S -> S : total := calculateTotalFee(bill)\n＝Σ(學費＋補充費)＋代收款−訂金−額外折扣
+S -> BL : setTotalFee(total)
+S -> BR : save(bill)
+activate BR
+BR -> BL : prePersistBillDefaults()〔JPA @PrePersist〕
+note right of BL : status＝未繳費\npaymentDeadline＝建立時間＋7 天
+BR --> S : savedBill
+deactivate BR
+S -> S : version := snapshotHistory(savedBill)
+create BH
+S -> BH : billMapper.toHistory(savedBill, version, …)
+S -> HR : save(history)
+activate HR
+HR --> S : version＝1
+deactivate HR
+S -> CB : syncForBill(null, savedBill)
+activate CB
+CB --> S : 未繳費者不計入已購時數
+deactivate CB
+S -> LG : syncBillBalance(savedBill, version)
+activate LG
+LG --> S : 時數差為 0，不新增流水帳
+deactivate LG
+S --> C : BillViewModal
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 繳費單
+deactivate API
+P --> A : <<建立成功>>
+deactivate P
+@enduml

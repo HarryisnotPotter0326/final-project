@@ -48,6 +48,10 @@ export type StudentsListQuery = {
   size: number;
   sortBy: string;
   direction: Direction;
+  /** 篩選條件由後端查詢全部資料，不在前端只過濾目前頁面（DEF-06） */
+  name?: string;
+  gradeId?: string | null;
+  schoolId?: string | null;
 };
 
 export type StudentAddress = {
@@ -145,11 +149,14 @@ export class StudentsApiService {
   list(
     query: StudentsListQuery,
   ): Observable<{ ok: boolean; message: string; page: Page<StudentItem> | null }> {
-    const params = new HttpParams()
+    let params = new HttpParams()
       .set('page', String(query.page ?? 0))
       .set('size', String(query.size ?? 10))
       .set('sortBy', query.sortBy ?? 'createdAt')
       .set('direction', query.direction ?? 'ASC');
+    if (query.name?.trim()) params = params.set('name', query.name.trim());
+    if (query.gradeId) params = params.set('gradeId', query.gradeId);
+    if (query.schoolId) params = params.set('schoolId', query.schoolId);
 
     return this.http.get<ApiEnvelope<Page<StudentItem>>>(this.studentsListUrl, { params }).pipe(
       map((res) => ({

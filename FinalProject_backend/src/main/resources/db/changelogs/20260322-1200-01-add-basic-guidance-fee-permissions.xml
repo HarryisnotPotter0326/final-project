@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260322-1200-01-add-basic-guidance-fee-permissions" author="yizhen">
+        <insert tableName="permission">
+            <column name="id" value="bead65e2-c30a-46c5-aeef-ee7d5d0f51aa"/>
+            <column name="code" value="BASIC_GUIDANCE_FEE:CREATE"/>
+            <column name="name" value="BASIC_GUIDANCE_FEE:CREATE"/>
+            <column name="description" value="Basic guidance fee create permission"/>
+            <column name="module" value="BASIC_GUIDANCE_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="03cc5d9f-1712-461a-85e8-6622f8965996"/>
+            <column name="code" value="BASIC_GUIDANCE_FEE:READ"/>
+            <column name="name" value="BASIC_GUIDANCE_FEE:READ"/>
+            <column name="description" value="Basic guidance fee read permission"/>
+            <column name="module" value="BASIC_GUIDANCE_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="7c124b6e-0a4d-4c81-855c-20545c2de7ad"/>
+            <column name="code" value="BASIC_GUIDANCE_FEE:UPDATE"/>
+            <column name="name" value="BASIC_GUIDANCE_FEE:UPDATE"/>
+            <column name="description" value="Basic guidance fee update permission"/>
+            <column name="module" value="BASIC_GUIDANCE_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="14678edd-568a-4868-8e44-0e8d643c3193"/>
+            <column name="code" value="BASIC_GUIDANCE_FEE:DELETE"/>
+            <column name="name" value="BASIC_GUIDANCE_FEE:DELETE"/>
+            <column name="description" value="Basic guidance fee delete permission"/>
+            <column name="module" value="BASIC_GUIDANCE_FEE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-22T12:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="bead65e2-c30a-46c5-aeef-ee7d5d0f51aa"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="03cc5d9f-1712-461a-85e8-6622f8965996"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="7c124b6e-0a4d-4c81-855c-20545c2de7ad"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="14678edd-568a-4868-8e44-0e8d643c3193"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'bead65e2-c30a-46c5-aeef-ee7d5d0f51aa',
+                    '03cc5d9f-1712-461a-85e8-6622f8965996',
+                    '7c124b6e-0a4d-4c81-855c-20545c2de7ad',
+                    '14678edd-568a-4868-8e44-0e8d643c3193'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'bead65e2-c30a-46c5-aeef-ee7d5d0f51aa',
+                    '03cc5d9f-1712-461a-85e8-6622f8965996',
+                    '7c124b6e-0a4d-4c81-855c-20545c2de7ad',
+                    '14678edd-568a-4868-8e44-0e8d643c3193'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

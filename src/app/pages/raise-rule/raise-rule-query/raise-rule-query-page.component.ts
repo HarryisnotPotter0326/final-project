@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
 
@@ -51,6 +51,7 @@ type FilterState = {
     PaginatorModule,
   ],
   templateUrl: './raise-rule-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './raise-rule-query-page.component.scss',
 })
 export class RaiseRuleQueryPageComponent {

@@ -65,6 +65,8 @@ export class CourseScheduleExcelCalendarComponent {
   private readonly scheduleDaysState = signal<ExcelCalendarSourceDay[]>([]);
   private readonly courseTutors = signal<CourseTutorDto[]>([]);
   private readonly extraRows = signal<Record<string, number>>({});
+  /** 課程對話框內之操作失敗訊息（Q-31：點名、拆課、儲存與刪除失敗時顯示於對話框，不只寫入 console） */
+  protected readonly dialogError = signal('');
 
   private studentSelectionRequest = 0;
   private teacherSelectionRequest = 0;
@@ -146,6 +148,7 @@ export class CourseScheduleExcelCalendarComponent {
   }
 
   protected saveAttendance(rows: AttendanceRow[]): void {
+    this.dialogError.set('');
     const current = this.draft();
     if (!current?.id) return;
 
@@ -166,11 +169,13 @@ export class CourseScheduleExcelCalendarComponent {
         },
         error: (error: unknown) => {
           console.error('[Attendance Save Failed]', error);
+          this.dialogError.set(this.toErrorMessage(error, '點名儲存失敗'));
         },
       });
   }
 
   protected onSplitCourse(rows: SplitCourseRow[]): void {
+    this.dialogError.set('');
     const current = this.draft();
     if (!current?.id) return;
 
@@ -199,6 +204,7 @@ export class CourseScheduleExcelCalendarComponent {
         },
         error: (error: unknown) => {
           console.error('[Course Split Failed]', error);
+          this.dialogError.set(this.toErrorMessage(error, '拆課失敗'));
         },
       });
   }
@@ -262,6 +268,7 @@ export class CourseScheduleExcelCalendarComponent {
   }
 
   protected onDialogModeChange(mode: ScheduleDialogMode): void {
+    this.dialogError.set('');
     this.dialogMode.set(mode);
 
     if (mode === 'course-edit' && this.draft()) {
@@ -284,12 +291,14 @@ export class CourseScheduleExcelCalendarComponent {
   }
 
   protected closeDialog(): void {
+    this.dialogError.set('');
     this.dialogMode.set(null);
     this.draft.set(null);
     this.teacherDraft.set(null);
   }
 
   protected saveCourse(value: ScheduleDraft): void {
+    this.dialogError.set('');
     const payload = this.toMutationRequest(value);
 
     const request$ = value.id
@@ -303,6 +312,7 @@ export class CourseScheduleExcelCalendarComponent {
       },
       error: (error: unknown) => {
         console.error('[Course Save Failed]', error);
+        this.dialogError.set(this.toErrorMessage(error, '課程儲存失敗'));
       },
     });
   }
@@ -338,6 +348,7 @@ export class CourseScheduleExcelCalendarComponent {
   }
 
   protected deleteCourse(id: string): void {
+    this.dialogError.set('');
     if (!id) return;
 
     this.courseQueryApi.deleteCourse(id).subscribe({
@@ -349,6 +360,7 @@ export class CourseScheduleExcelCalendarComponent {
       },
       error: (error: unknown) => {
         console.error('[Course Delete Failed]', error);
+        this.dialogError.set(this.toErrorMessage(error, '課程刪除失敗'));
       },
     });
   }
@@ -594,5 +606,12 @@ export class CourseScheduleExcelCalendarComponent {
     const minute = minutes % 60;
 
     return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+  }
+
+  /** 取出後端回傳之錯誤訊息（ApiResponse.message），沒有時使用預設文字 */
+  private toErrorMessage(error: unknown, fallback: string): string {
+    const body = (error as { error?: { message?: unknown } } | null)?.error;
+    const message = typeof body?.message === 'string' ? body.message.trim() : '';
+    return message ? `${fallback}：${message}` : `${fallback}，請稍後再試`;
   }
 }

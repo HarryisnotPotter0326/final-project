@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260703-1115-00-add-tuition-fee-id" author="codex">
+        <dropPrimaryKey tableName="tuition_fee" constraintName="pk_tuition_fee"/>
+
+        <addColumn tableName="tuition_fee">
+            <column name="id" type="uuid"/>
+        </addColumn>
+
+        <sql>
+            UPDATE tuition_fee
+            SET id = (
+                substr(md5(version_id::text || ':' || grade_id::text || ':' || teaching_method_id::text || ':' || teacher_level_id::text), 1, 8)
+                || '-' || substr(md5(version_id::text || ':' || grade_id::text || ':' || teaching_method_id::text || ':' || teacher_level_id::text), 9, 4)
+                || '-' || substr(md5(version_id::text || ':' || grade_id::text || ':' || teaching_method_id::text || ':' || teacher_level_id::text), 13, 4)
+                || '-' || substr(md5(version_id::text || ':' || grade_id::text || ':' || teaching_method_id::text || ':' || teacher_level_id::text), 17, 4)
+                || '-' || substr(md5(version_id::text || ':' || grade_id::text || ':' || teaching_method_id::text || ':' || teacher_level_id::text), 21, 12)
+            )::uuid
+            WHERE id IS NULL;
+        </sql>
+
+        <addNotNullConstraint tableName="tuition_fee" columnName="id" columnDataType="uuid"/>
+
+        <addPrimaryKey
+            tableName="tuition_fee"
+            columnNames="id"
+            constraintName="pk_tuition_fee"/>
+
+        <addUniqueConstraint
+            tableName="tuition_fee"
+            columnNames="version_id, grade_id, teaching_method_id, teacher_level_id"
+            constraintName="uk_tuition_fee_version_grade_method_level"/>
+
+        <createIndex tableName="tuition_fee" indexName="idx_tuition_fee_grade_method">
+            <column name="grade_id"/>
+            <column name="teaching_method_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropIndex tableName="tuition_fee" indexName="idx_tuition_fee_grade_method"/>
+            <dropUniqueConstraint tableName="tuition_fee" constraintName="uk_tuition_fee_version_grade_method_level"/>
+            <dropPrimaryKey tableName="tuition_fee" constraintName="pk_tuition_fee"/>
+            <dropColumn tableName="tuition_fee" columnName="id"/>
+            <addPrimaryKey
+                tableName="tuition_fee"
+                columnNames="version_id, grade_id, teaching_method_id, teacher_level_id"
+                constraintName="pk_tuition_fee"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

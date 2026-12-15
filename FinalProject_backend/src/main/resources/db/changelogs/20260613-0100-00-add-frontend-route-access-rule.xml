@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260613-0100-00-add-frontend-route-access-rule" author="codex">
+        <createTable tableName="frontend_route_access_rule">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="dept_id" type="uuid"/>
+            <column name="role_id" type="uuid"/>
+            <column name="config" type="jsonb">
+                <constraints nullable="false"/>
+            </column>
+            <column name="priority" type="integer" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="status_active_inactive" defaultValue="active">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="frontend_route_access_rule"
+            baseColumnNames="dept_id"
+            constraintName="fk_frontend_route_access_rule_dept"
+            referencedTableName="dept"
+            referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+            baseTableName="frontend_route_access_rule"
+            baseColumnNames="role_id"
+            constraintName="fk_frontend_route_access_rule_role"
+            referencedTableName="role"
+            referencedColumnNames="id"/>
+
+        <createIndex tableName="frontend_route_access_rule" indexName="idx_frontend_route_access_rule_dept_id">
+            <column name="dept_id"/>
+        </createIndex>
+
+        <createIndex tableName="frontend_route_access_rule" indexName="idx_frontend_route_access_rule_role_id">
+            <column name="role_id"/>
+        </createIndex>
+
+        <createIndex tableName="frontend_route_access_rule" indexName="idx_frontend_route_access_rule_status">
+            <column name="status"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="frontend_route_access_rule"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

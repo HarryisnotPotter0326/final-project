@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260516-1300-01-add-raise-rule-permissions" author="yizhen">
+        <insert tableName="permission">
+            <column name="id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a01"/>
+            <column name="code" value="RAISE_RULE:CREATE"/>
+            <column name="name" value="RAISE_RULE:CREATE"/>
+            <column name="description" value="Raise rule create permission"/>
+            <column name="module" value="RAISE_RULE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a02"/>
+            <column name="code" value="RAISE_RULE:READ"/>
+            <column name="name" value="RAISE_RULE:READ"/>
+            <column name="description" value="Raise rule read permission"/>
+            <column name="module" value="RAISE_RULE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a03"/>
+            <column name="code" value="RAISE_RULE:UPDATE"/>
+            <column name="name" value="RAISE_RULE:UPDATE"/>
+            <column name="description" value="Raise rule update permission"/>
+            <column name="module" value="RAISE_RULE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a04"/>
+            <column name="code" value="RAISE_RULE:DELETE"/>
+            <column name="name" value="RAISE_RULE:DELETE"/>
+            <column name="description" value="Raise rule delete permission"/>
+            <column name="module" value="RAISE_RULE"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a01"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a02"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a03"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a04"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a01',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a02',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a03',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a04'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a01',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a02',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a03',
+                    'b1d3c401-1f7a-4ed3-9d0c-b9b6f9c11a04'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -42,3 +42,10 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 .env
+.worktrees/
+
+# 本機 E2E／測試用帳密（不可提交）
+.env.*.local
+
+# Playwright E2E 產物（T-15，AI 測試任務書）
+/e2e/.artifacts/

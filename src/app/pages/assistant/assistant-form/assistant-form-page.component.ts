@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -17,6 +17,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { SelectModule } from 'primeng/select';
+import { PasswordModule } from 'primeng/password';
 
 type Mode = 'create' | 'view' | 'edit';
 type Option = { label: string; value: string };
@@ -34,8 +35,10 @@ type UserStatus = 'active' | 'locked';
     InputTextModule,
     TextareaModule,
     SelectModule,
+    PasswordModule,
   ],
   templateUrl: './assistant-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './assistant-form-page.component.scss',
 })
 export class AssistantFormPageComponent {
@@ -69,7 +72,8 @@ export class AssistantFormPageComponent {
   protected readonly form = this.fb.group({
     name: ['', [Validators.required]],
     account: ['', [Validators.required]],
-    password: ['', [Validators.required]],
+    // 只有新增時必填；修改時留空代表不變更（後端不回傳密碼雜湊）
+    password: ['', this.mode === 'create' ? [Validators.required] : []],
     roleId: ['', [Validators.required]],
     deptId: ['', [Validators.required]],
     status: ['active' as UserStatus],
@@ -100,16 +104,7 @@ export class AssistantFormPageComponent {
         this.deptOptions.set(this.toOptions(depts.items));
 
         if (this.mode === 'create') {
-          const roleFirst = this.roleOptions()[0]?.value ?? '';
-          const deptFirst = this.deptOptions()[0]?.value ?? '';
-
-          if (!this.form.get('roleId')?.value && roleFirst) {
-            this.form.patchValue({ roleId: roleFirst }, { emitEvent: false });
-          }
-          if (!this.form.get('deptId')?.value && deptFirst) {
-            this.form.patchValue({ deptId: deptFirst }, { emitEvent: false });
-          }
-
+          // 分部與角色不預設（Q-30）：清單第一筆為「總部」「系統管理員」，未注意即儲存會建立總部之系統管理員帳號
           this.form.enable({ emitEvent: false });
           this.form.patchValue({ status: 'active' }, { emitEvent: false });
           return;
@@ -210,7 +205,6 @@ export class AssistantFormPageComponent {
           {
             name: u.name ?? '',
             account: u.account ?? '',
-            password: u.password ?? '',
             roleId: u.roleId ?? u.currentRoleId ?? '',
             deptId: Array.isArray(u.deptIds) && u.deptIds.length ? u.deptIds[0] : '',
             status: this.normalizeStatus(u.status),
@@ -268,8 +262,9 @@ export class AssistantFormPageComponent {
       roleId: String(v.roleId ?? '').trim(),
       deptIds: [String(v.deptId ?? '').trim()],
       comment: this.toNullableComment(v.comment),
-      password: String(v.password ?? '').trim(),
     };
+    const password = String(v.password ?? '').trim();
+    if (password) body.password = password;
 
     this.isLoading.set(true);
     this.api

@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest, forkJoin, of } from 'rxjs';
-import { startWith, switchMap } from 'rxjs/operators';
+import { catchError, startWith, switchMap, tap } from 'rxjs/operators';
 
 import {
   CourseMutationRequestDto,
@@ -33,6 +33,7 @@ type Mode = 'create' | 'view' | 'edit';
     TextareaModule,
   ],
   templateUrl: './course-schedule-course-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-schedule-course-form-page.component.scss',
 })
 export class CourseScheduleCourseFormPageComponent {
@@ -84,6 +85,12 @@ export class CourseScheduleCourseFormPageComponent {
   });
 
   protected readonly selectedStudentIds = signal<string[]>([]);
+
+  protected studentSelectionEmptyMessage(): string {
+    return this.form.controls.subjectId.value && this.form.controls.teachingMethodId.value
+      ? '目前沒有該科目與教學方式尚有剩餘堂數的學生'
+      : '請先選擇教學科目與教學方式';
+  }
 
   protected readonly selectedStudents = computed(() => {
     const selectedIds = this.selectedStudentIds();
@@ -220,11 +227,21 @@ export class CourseScheduleCourseFormPageComponent {
       .pipe(
         switchMap(([subjectId, teachingMethodId]) =>
           subjectId && teachingMethodId
-            ? this.courseQueryApi.getStudentSelections(subjectId, teachingMethodId)
+            ? this.courseQueryApi.getStudentSelections(subjectId, teachingMethodId).pipe(
+                tap(() => {
+                  if (this.errorMessage() === '學生選項載入失敗，請稍後再試。') {
+                    this.errorMessage.set('');
+                  }
+                }),
+                catchError(() => {
+                  this.errorMessage.set('學生選項載入失敗，請稍後再試。');
+                  return of(this.students());
+                }),
+              )
             : of([]),
         ),
       )
-      .subscribe((students) => this.students.set(this.keepSelectedOptions(students, 'student')));
+      .subscribe((students) => this.applyAvailableStudentSelections(students));
 
     combineLatest([
       this.form.controls.classDate.valueChanges.pipe(startWith(this.form.controls.classDate.value)),
@@ -257,6 +274,19 @@ export class CourseScheduleCourseFormPageComponent {
     const keys = new Set(options.map((option) => option.key));
 
     return [...existing.filter((option) => !keys.has(option.key)), ...options];
+  }
+
+  private applyAvailableStudentSelections(students: SelectionOptionDto[]): void {
+    if (this.mode() !== 'create') {
+      this.students.set(this.keepSelectedOptions(students, 'student'));
+      return;
+    }
+
+    const eligibleIds = new Set(students.map((student) => student.key));
+    const selectedIds = this.selectedStudentIds().filter((id) => eligibleIds.has(id));
+    this.students.set(students);
+    this.selectedStudentIds.set(selectedIds);
+    this.form.controls.studentIdList.setValue(selectedIds);
   }
 
   private loadCourse(): void {

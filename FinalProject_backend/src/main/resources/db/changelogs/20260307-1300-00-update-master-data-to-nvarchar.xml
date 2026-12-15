@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260307-1300-00-update-master-data-to-nvarchar" author="ting">
+        <modifyDataType tableName="master_data" columnName="name" newDataType="nvarchar(255)"/>
+        <modifyDataType tableName="master_data" columnName="value" newDataType="nvarchar(255)"/>
+
+        <rollback>
+            <modifyDataType tableName="master_data" columnName="name" newDataType="varchar(255)"/>
+            <modifyDataType tableName="master_data" columnName="value" newDataType="varchar(255)"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize, forkJoin, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -59,6 +66,7 @@ type FilterState = {
     PaginatorModule,
   ],
   templateUrl: './student-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-query-page.component.scss',
 })
 export class StudentQueryPageComponent {
@@ -230,9 +238,18 @@ export class StudentQueryPageComponent {
     const page = this.pageIndex();
     const size = this.pageSize();
     const { sortBy, direction } = this.parseSort(this.sortValue());
+    const f = this.filters();
 
     this.api
-      .list({ page, size, sortBy, direction })
+      .list({
+        page,
+        size,
+        sortBy,
+        direction,
+        name: f?.name,
+        gradeId: f?.gradeId,
+        schoolId: f?.schoolId,
+      })
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe((res) => {
         if (!res.ok || !res.page) {
@@ -250,18 +267,8 @@ export class StudentQueryPageComponent {
         this.totalElements.set(pageData.totalElements ?? 0);
         this.totalPages.set(pageData.totalPages ?? 0);
 
-        let mapped = (pageData.content ?? []).map((s) => this.mapToRow(s));
-
-        const f = this.filters();
-
-        if (f?.name) {
-          const kw = f.name.toLowerCase();
-          mapped = mapped.filter((r) => r.name.toLowerCase().includes(kw));
-        }
-        if (f?.gradeId) mapped = mapped.filter((r) => r.gradeId === f.gradeId);
-        if (f?.schoolId) mapped = mapped.filter((r) => r.schoolId === f.schoolId);
-
-        this.rows.set(mapped);
+        // 篩選已由後端處理，分頁筆數與列表一致（DEF-06）
+        this.rows.set((pageData.content ?? []).map((s) => this.mapToRow(s)));
 
         this.prefetchLookupsForPage(pageData.content ?? []);
       });

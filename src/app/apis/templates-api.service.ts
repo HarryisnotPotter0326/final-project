@@ -31,7 +31,7 @@ export interface TemplateMutationRequestDto {
   comment: string | null;
 }
 
-export type TemplateGenerationWeekStatus = 'NOT_GENERATED' | 'COMPLETED';
+export type TemplateGenerationWeekStatus = 'NOT_GENERATED' | 'PARTIAL' | 'COMPLETED';
 
 export interface TemplateGenerationWeekDto {
   weekNumber: number;

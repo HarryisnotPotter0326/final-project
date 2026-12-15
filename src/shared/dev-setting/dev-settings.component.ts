@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 
@@ -10,6 +10,7 @@ import { ThemeToggleComponent } from './components/theme/theme-toggle.component'
   standalone: true,
   imports: [ThemeToggleComponent, MockToggleComponent, ButtonModule, DialogModule],
   templateUrl: './dev-setting.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dev-settings.component.scss',
 })
 export class DevSettingsPanelComponent {

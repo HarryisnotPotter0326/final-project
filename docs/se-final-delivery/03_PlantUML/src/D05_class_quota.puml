@@ -1,0 +1,68 @@
+@startuml D05_class_quota
+!include _style.iuml
+!include _class_style.iuml
+class StudentCourseBalanceService {
+  +requireSchedulingHours(studentId, subjectId, teachingMethodId, startTime, endTime, excludedCourseId)
+  +syncForBill(previousBill, currentBill)
+  +reverseForBill(bill)
+  +syncForCourseAttend(studentId, subjectId, teachingMethodId)
+  +listAvailableStudentSelections(deptIds, subjectId, teachingMethodId)
+  -calculateSnapshot(key, classHours)
+  -availableSchedulingMinutes(...)
+}
+class StudentClassBalanceLedgerService {
+  +syncBillBalance(bill, sourceVersion)
+  +reverseBillBalance(bill, sourceVersion)
+  +syncCourseAttendBalance(attend, studentId, sourceVersion)
+  +syncRefundBalance(refund)
+  +resolveNextSourceVersion(sourceType, sourceId)
+  -calculateBillHours(bill)
+}
+interface StudentCourseBalanceRepository {
+  +findByStudentIdAndSubjectIdAndTeachingMethodId(...)
+  +findAutoBillCandidates(zero, thresholdRate)
+  +findPositiveBalancesByDeptIds(deptIds)
+}
+interface StudentClassBalanceLedgerRepository {
+  +findBySourceTypeAndSourceId(...)
+  +sumDeltaHoursByStudentId(studentId)
+}
+class StudentCourseBalance <<Entity>> {
+  studentId : UUID
+  subjectId : UUID
+  teachingMethodId : UUID
+  latestNumbersOfWeekId : UUID
+  purchasedHours : BigDecimal
+  consumedHours : BigDecimal
+  remainingHours : BigDecimal
+}
+class StudentClassBalanceLedger <<Entity>> {
+  studentId : UUID
+  sourceType : SourceType
+  sourceId : UUID
+  sourceVersion : Integer
+  deltaHours : BigDecimal
+  remark : String
+}
+enum SourceType <<enumeration>> {
+  BILL
+  COURSE_ATTEND
+  REFUND
+}
+class BillService
+class CourseService
+BillService --> StudentCourseBalanceService : 開單／修改／收款／刪除
+BillService --> StudentClassBalanceLedgerService : 寫入流水帳
+CourseService --> StudentCourseBalanceService : 排課檢查／點名同步
+CourseService --> StudentClassBalanceLedgerService : 點名流水帳
+StudentCourseBalanceService --> StudentCourseBalanceRepository
+StudentClassBalanceLedgerService --> StudentClassBalanceLedgerRepository
+StudentCourseBalanceRepository ..> StudentCourseBalance : 對應
+StudentClassBalanceLedgerRepository ..> StudentClassBalanceLedger : 對應
+StudentClassBalanceLedger --> SourceType
+note bottom of StudentCourseBalanceService
+  calculateSnapshot：已購時數只計「已繳費」繳費單明細（堂數 × CLASS_HOURS）並扣除退費時數；
+  已消耗時數為已點名出席之 registered_hours。
+  可排分鐘 =（已購 − 已消耗）× 60 − 已預約未點名分鐘。
+end note
+@enduml

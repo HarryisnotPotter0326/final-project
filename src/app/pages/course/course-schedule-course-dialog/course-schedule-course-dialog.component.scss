@@ -409,3 +409,14 @@
     flex: 1 1 120px;
   }
 }
+
+.schedule-dialog__error {
+  margin: 0 1.25rem 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.92rem;
+  font-weight: 700;
+}

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   ReactiveFormsModule,
@@ -40,6 +40,7 @@ type Option = { label: string; value: string };
     SelectModule,
   ],
   templateUrl: './teacher-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './teacher-form-page.component.scss',
 })
 export class TeacherFormPageComponent {
@@ -114,11 +115,12 @@ export class TeacherFormPageComponent {
     return mobilePattern.test(value) ? null : { phone: true };
   }
 
+  /** 銀行帳號必填（空白也視為未填），須為 10～14 碼純數字；與後端 @ValidBankAccount 一致 */
   private bankAccountValidator(control: AbstractControl): ValidationErrors | null {
     const value = String(control.value ?? '').trim();
-    if (!value) return null;
+    if (!value) return { required: true };
 
-    const numericPattern = /^\d{12,16}$/;
+    const numericPattern = /^\d{10,14}$/;
     return numericPattern.test(value) ? null : { bankAccount: true };
   }
 
@@ -243,7 +245,7 @@ export class TeacherFormPageComponent {
   }
 
   protected submit(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isLoading()) return;
 
     this.errorMessage.set('');
     this.form.markAllAsTouched();
@@ -344,8 +346,10 @@ export class TeacherFormPageComponent {
       messages.push('身分證字號格式不正確');
     }
 
-    if (bankAccount.hasError('bankAccount')) {
-      messages.push('銀行帳號需為 12 到 16 碼純數字');
+    if (bankAccount.hasError('required')) {
+      messages.push('銀行帳號為必填');
+    } else if (bankAccount.hasError('bankAccount')) {
+      messages.push('銀行帳號需為 10 到 14 碼純數字');
     }
 
     if (email.hasError('email')) {

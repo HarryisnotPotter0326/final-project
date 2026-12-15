@@ -1,0 +1,16 @@
+@startuml B22_ucd_fr41
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "4.0 學生與繳費模組" {
+    usecase "FR-4.1 學生管理" as U41 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U41
+note bottom of U41
+  學生查詢、新增、檢視、修改、刪除；新生自動帶入目前生效學費版
+  本並設為續讀。
+end note
+@enduml

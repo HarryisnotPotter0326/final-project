@@ -1,0 +1,59 @@
+@startuml C07_subsystem_ots
+!include _style.iuml
+skinparam componentStyle rectangle
+skinparam ComponentBackgroundColor<<OTS>> #FFF4E0
+skinparam ComponentBorderColor<<OTS>> #B07A1E
+skinparam ComponentStereotypeFontColor #8A5A10
+actor "行政人員／總部管理者" as user
+package "展示層：前端（Angular 22 單頁應用程式）" as FE {
+  [查詢頁與表單頁（7 個功能）\nsrc/app/pages/*] as pages
+  [API 服務與安全模組\nsrc/app/apis、src/shared/security] as fapi
+  [PrimeNG 22\nUI 元件] <<OTS>> as prime
+}
+package "網路與入口" as GW {
+  [Tailscale\n只允許受信任裝置連線] <<OTS>> as ts
+  [Nginx\n靜態檔、/api 反向代理] <<OTS>> as nginx
+}
+package "應用層：後端（Spring Boot 4）" as BE {
+  [共用機制\nPermissionAspect、DeptScopeAspect、\nGlobalExceptionHandler] as CM
+  [Spring Security＋jjwt\n認證、JWT] <<OTS>> as sec
+  package "業務子系統（依 B 文件之 7 個功能模組切割）" as SUBS {
+  [2.0 主檔維護\nDept、School、Subject、Grade、\nTeachingMethod、NumbersOfWeek、\nTuitionFeeVersion、TuitionFee、MasterData] as S2
+  [3.0 老師管理\nTeacher、TeacherLevel、\nRaiseRule、HourlyWage、\nBasicGuidanceFee] as S3
+  [4.0 學生與繳費\nStudent、Bill、\nStudentCourseBalance、\nStudentClassBalanceLedger] as S4
+  [5.0 課程管理\nTemplate、Curriculum、\nTutorCurriculum、TutorDuty、\nCourse] as S5
+  [6.0 通知與警訊\nBillDepartmentNotification、\n家長通知（BillService）] as S6
+  [7.0 首頁與系統設定\nStatistic、SemesterTransfer、\n排程器] as S7
+  [1.0 帳號與權限\nAuth、User、Role、Group、\nPermission、FrontendRouteAccess、\nOperationLog] as S1
+  }
+  [Apache POI\n繳費單與收據 Excel] <<OTS>> as poi
+  [Spring Data JPA／Hibernate\n資料存取] <<OTS>> as jpa
+}
+package "資料層" as DATA {
+  [PostgreSQL 16＋Liquibase\n交易資料、Schema 版本] <<OTS>> as pg
+  [Redis 7\n主檔快取、Refresh Token] <<OTS>> as redis
+  [NAS × 2\n每日備份] <<OTS>> as nas
+}
+user --> pages
+pages --> fapi
+pages ..> prime
+fapi -right-> ts : HTTPS
+ts -right-> nginx
+nginx --> CM : /api/
+CM --> S1 : 權限與分部範圍
+CM ..> sec
+S5 --> S4 : 排課額度
+S6 --> S4 : 繳費單
+S7 --> S4 : 統計、自動開單
+S3 --> S4 : 學生
+S4 --> S2 : 學費版本、年級
+S4 ..> poi
+SUBS --> jpa : 各子系統之 Repository
+jpa -right-> pg
+SUBS ..> redis : 主檔與權限快取、Token
+pg ..> nas : 備份
+legend right
+  淡藍：自行開發
+  淡黃 <<OTS>>：現成軟體（off-the-shelf）
+endlegend
+@enduml

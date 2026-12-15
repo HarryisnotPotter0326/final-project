@@ -5,6 +5,7 @@ import { LoginPageComponent } from '../shared/login/login.component';
 import { ForgotPasswordComponent } from '../shared/forgot-password/forgot-password.component';
 import { authGuard } from '../shared/security/auth.guard';
 import { headquartersGuard } from '../shared/security/headquarters.guard';
+import { pageAccessGuard } from '../shared/security/page-access.guard';
 import { ErrorPageComponent } from '../shared/error/error-page.component';
 
 export const routes: Routes = [
@@ -22,7 +23,8 @@ export const routes: Routes = [
     path: '',
     component: LayoutComponent,
     canActivate: [authGuard],
-    canActivateChild: [authGuard],
+    // 直接輸入網址時，套用與側欄選單相同之頁面存取規則（FR-1.3）
+    canActivateChild: [authGuard, pageAccessGuard],
     children: [
       {
         path: '',
@@ -100,6 +102,22 @@ export const routes: Routes = [
         path: 'teachers/:id/teaching-records',
         component: PlaceholderPageComponent,
         data: { title: '授課紀錄' },
+      },
+      {
+        path: 'teachers/:id/wage',
+        loadComponent: () =>
+          import('./pages/teacher/teacher-wage/teacher-wage-page.component').then(
+            (m) => m.TeacherWagePageComponent,
+          ),
+        data: { title: '單堂時薪試算' },
+      },
+      {
+        path: 'department-notifications',
+        loadComponent: () =>
+          import('./pages/dashboard/department-notification-inbox/department-notification-inbox-page.component').then(
+            (m) => m.DepartmentNotificationInboxPageComponent,
+          ),
+        data: { title: '分部繳費通知' },
       },
       {
         path: 'raise-rules',

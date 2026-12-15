@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <!--
+        Q-25：系統只有「系統管理員」角色，分部帳號沒有可用之角色與頁面規則，側邊選單只剩首頁。
+        依 B 文件之功能分工建立「分部行政人員」：
+        - 權限：學生、老師、學校、科目、年級、課表模板、課程、點名、繳費單之完整操作；
+          學費工作底稿、加薪規則、分部、時薪與統計只讀（開立繳費單與試算時需讀取）。
+        - 不給：分部管理、學費工作底稿維護、加薪規則維護、助理管理（USER）、學年轉換、角色與權限管理、操作紀錄。
+        - 頁面規則：開放上述業務頁面之選單，總部專屬頁面關閉（前端另以 headquartersOnly 擋下）。
+        已有資料庫若已手動建立同名角色則略過。
+    -->
+    <changeSet id="20261210-0000-00-seed-branch-staff-role" author="claude">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from role where name = '分部行政人員' and is_deleted = false</sqlCheck>
+        </preConditions>
+
+        <insert tableName="group">
+            <column name="id" value="da3500e5-38fa-4c40-b449-e0a6ec008f34"/>
+            <column name="name" value="分部行政人員"/>
+            <column name="comment" value="分部日常行政作業"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <insert tableName="role">
+            <column name="id" value="62c4a684-ff09-467e-b2c4-172bf845a493"/>
+            <column name="group_id" value="da3500e5-38fa-4c40-b449-e0a6ec008f34"/>
+            <column name="name" value="分部行政人員"/>
+            <column name="comment" value="分部日常行政作業"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <sql>
+            insert into group_permission (group_id, perm_id)
+            select 'da3500e5-38fa-4c40-b449-e0a6ec008f34', id
+            from permission
+            where code in (
+                'STUDENT:READ', 'STUDENT:CREATE', 'STUDENT:UPDATE', 'STUDENT:DELETE',
+                'TEACHER:READ', 'TEACHER:CREATE', 'TEACHER:UPDATE', 'TEACHER:DELETE',
+                'SCHOOL:READ', 'SCHOOL:CREATE', 'SCHOOL:UPDATE', 'SCHOOL:DELETE',
+                'SUBJECT:READ', 'SUBJECT:CREATE', 'SUBJECT:UPDATE', 'SUBJECT:DELETE',
+                'GRADE:READ', 'GRADE:CREATE', 'GRADE:UPDATE', 'GRADE:DELETE',
+                'TEMPLATE:READ', 'TEMPLATE:CREATE', 'TEMPLATE:UPDATE', 'TEMPLATE:DELETE',
+                'TEMPLATE_CURRICULUM:READ', 'TEMPLATE_CURRICULUM:CREATE', 'TEMPLATE_CURRICULUM:UPDATE', 'TEMPLATE_CURRICULUM:DELETE',
+                'TEMPLATE_TUTOR:READ', 'TEMPLATE_TUTOR:CREATE', 'TEMPLATE_TUTOR:UPDATE', 'TEMPLATE_TUTOR:DELETE',
+                'COURSE:READ', 'COURSE:CREATE', 'COURSE:UPDATE', 'COURSE:DELETE',
+                'COURSE_TUTOR:READ', 'COURSE_TUTOR:CREATE', 'COURSE_TUTOR:UPDATE', 'COURSE_TUTOR:DELETE',
+                'COURSE_ATTENDANCE:UPDATE',
+                'BILL:READ', 'BILL:CREATE', 'BILL:UPDATE', 'BILL:DELETE',
+                'TUITION_FEE:READ', 'TEACHER_LEVEL:READ', 'TEACHING_METHOD:READ', 'NUMBERS_OF_WEEK:READ',
+                'BASIC_GUIDANCE_FEE:READ', 'RAISE_RULE:READ', 'HOURLY_WAGE:READ', 'MASTER_DATA:READ',
+                'DEPT:READ', 'STATISTIC:READ'
+            )
+        </sql>
+
+        <insert tableName="frontend_route_access_rule">
+            <column name="id" value="753e13d0-4eab-474f-baec-e4384f0ff6c1"/>
+            <column name="role_id" value="62c4a684-ff09-467e-b2c4-172bf845a493"/>
+            <column name="config" valueComputed="'{&quot;menus&quot;:{&quot;home&quot;:true,&quot;assistants&quot;:false,&quot;departments&quot;:false,&quot;schools&quot;:true,&quot;subjects&quot;:true,&quot;grades&quot;:true,&quot;tuitionDrafts&quot;:false,&quot;teachers&quot;:true,&quot;raiseRules&quot;:false,&quot;students&quot;:true,&quot;courseTemplates&quot;:true,&quot;courses&quot;:true,&quot;paymentDashboard&quot;:true,&quot;semesterTransfer&quot;:false},&quot;pages&quot;:{&quot;home&quot;:{&quot;visible&quot;:true}}}'::jsonb"/>
+            <column name="priority" valueNumeric="0"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-12-10T00:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="frontend_route_access_rule">
+                <where>id = '753e13d0-4eab-474f-baec-e4384f0ff6c1'</where>
+            </delete>
+            <delete tableName="group_permission">
+                <where>group_id = 'da3500e5-38fa-4c40-b449-e0a6ec008f34'</where>
+            </delete>
+            <delete tableName="role">
+                <where>id = '62c4a684-ff09-467e-b2c4-172bf845a493'</where>
+            </delete>
+            <delete tableName="group">
+                <where>id = 'da3500e5-38fa-4c40-b449-e0a6ec008f34'</where>
+            </delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

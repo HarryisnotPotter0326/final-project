@@ -1,0 +1,39 @@
+services:
+  backend:
+    image: maven:3.9.9-eclipse-temurin-17
+    working_dir: /app
+    command: ["sh", "./mvnw", "spring-boot:run"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/app
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+      - "127.0.0.1:${BACKEND_ACTUATOR_PORT:-8081}:8081"
+    volumes:
+      - ./pom.xml:/app/pom.xml:ro
+      - ./mvnw:/app/mvnw:ro
+      - ./.mvn:/app/.mvn:ro
+      - ./src:/app/src:ro
+      - maven-cache:/root/.m2
+
+  postgres:
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "app", "-d", "app"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  maven-cache:

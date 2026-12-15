@@ -1,0 +1,18 @@
+@startuml B29_ucd_fr52
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "5.0 課程管理模組" {
+    usecase "FR-5.2 模板內容設定" as U52 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-5.1 課表模板" as U51
+  }
+}
+A0 --> U51
+U52 .> U51 : <<extend>>
+note bottom of U52
+  於模板預覽頁安排學生課程（星期、時段、科目、
+  授課方式、老師、學生）與老師值班時段。
+end note
+@enduml

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -29,6 +29,7 @@ type FormMode = 'create' | 'edit';
     TextareaModule,
   ],
   templateUrl: './course-template-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-template-form-page.component.scss',
 })
 export class CourseTemplateFormPageComponent {

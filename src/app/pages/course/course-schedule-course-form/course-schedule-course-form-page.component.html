@@ -40,6 +40,7 @@
 
           <div class="field field--full">
             <label>學生</label>
+            <small class="field-hint">僅顯示所選科目與教學方式尚有剩餘堂數的學生</small>
 
             @if (mode() !== 'view') {
               <div class="student-picker-row">
@@ -49,6 +50,7 @@
                   optionLabel="value"
                   optionValue="key"
                   placeholder="請選擇學生"
+                  [emptyMessage]="studentSelectionEmptyMessage()"
                   appendTo="body"
                 ></p-select>
               </div>
@@ -118,58 +120,39 @@
 
   <div shell-footer-right>
     @if (mode() === 'view') {
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="返回"
-        severity="info"
-        icon="pi pi-arrow-left"
-        (click)="onBack()"
-      ></button>
+      <button pButton type="button" class="btn" severity="info" (click)="onBack()">
+        <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+        <span pButtonLabel>返回</span>
+      </button>
 
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="修改"
-        severity="success"
-        icon="pi pi-pencil"
-        (click)="onEdit()"
-      ></button>
+      <button pButton type="button" class="btn" severity="success" (click)="onEdit()">
+        <span pButtonIcon class="pi pi-pencil" aria-hidden="true"></span>
+        <span pButtonLabel>修改</span>
+      </button>
     } @else {
       @if (mode() === 'edit') {
-        <button
-          pButton
-          type="button"
-          class="btn"
-          label="刪除"
-          severity="danger"
-          icon="pi pi-trash"
-          (click)="onDelete()"
-        ></button>
+        <button pButton type="button" class="btn" severity="danger" (click)="onDelete()">
+          <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+          <span pButtonLabel>刪除</span>
+        </button>
       }
 
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="返回"
-        severity="info"
-        icon="pi pi-arrow-left"
-        (click)="onBack()"
-      ></button>
+      <button pButton type="button" class="btn" severity="info" (click)="onBack()">
+        <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+        <span pButtonLabel>返回</span>
+      </button>
 
       <button
         pButton
         type="button"
         class="btn"
-        [label]="isSaving() ? '儲存中' : '儲存'"
         severity="success"
-        icon="pi pi-save"
         [disabled]="isSaving()"
         (click)="onSave()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+        <span pButtonLabel>{{ isSaving() ? '儲存中' : '儲存' }}</span>
+      </button>
     }
   </div>
 </app-form-page-shell>

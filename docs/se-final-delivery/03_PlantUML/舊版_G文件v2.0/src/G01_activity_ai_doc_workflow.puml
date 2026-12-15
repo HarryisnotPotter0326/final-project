@@ -1,0 +1,38 @@
+@startuml G01_activity_ai_doc_workflow
+!include _style.iuml
+|使用者|
+start
+:提供整編要求、學長姐範本、\n老師細部設計簡報（2026-11-04）;
+|生成式 AI（Claude Code）|
+:盤點 A–D 初稿、範本與簡報\n（簡報同時檢視文字與投影片圖像）;
+:閱讀前後端程式碼、Liquibase 與提交紀錄，\n追蹤核心流程「介面 → API → Service → Repository」;
+|程式碼與工具|
+:執行既有唯讀測試\n前端 Vitest、壓測 CLI、後端單元測試;
+|生成式 AI（Claude Code）|
+:逐項比對初稿敘述與程式證據，\n建立修訂與驗證清單;
+:依程式反畫 PlantUML 圖形\n（循序圖標示「類別（檔名）」）;
+repeat
+  |程式碼與工具|
+  :PlantUML 渲染（PNG、SVG）;
+  |生成式 AI（Claude Code）|
+  :檢視渲染圖像：語法錯誤、裁切、\n標籤重疊、字級過小;
+repeat while (需修正？) is (是) not (否)
+:以 docx-js 產生 Word：標題樣式、多層編號、\n題注、交互參照、三線表、目錄欄位;
+|程式碼與工具|
+:Microsoft Word 更新目錄與欄位，\n匯出 PDF 供逐頁檢視;
+:一致性檢核腳本：方法名稱、資料表、\n識別碼與跨文件引用;
+|生成式 AI（Claude Code）|
+if (檢核或版面發現問題？) then (是)
+  :修正來源資料並重新建置;
+else (否)
+endif
+|使用者|
+:回覆待確認事項（P9）：繳交日、AI 工具、\n分工、審查方式、三條繳費單規則;
+|生成式 AI（Claude Code）|
+:修正繳費單規則並補單元測試，\n同步更新 A–D、G;
+|程式碼與工具|
+:後端單元測試（59 項）;
+|使用者|
+:文件提交人審查\n（狀態：待人工確認）;
+stop
+@enduml

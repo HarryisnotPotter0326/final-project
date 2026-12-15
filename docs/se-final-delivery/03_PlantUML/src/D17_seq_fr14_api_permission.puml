@@ -1,0 +1,65 @@
+@startuml D17_seq_fr14_api_permission
+!include _style.iuml
+!include _seq_style.iuml
+participant ":StudentsApiService\n(students-api.service.ts)" as API
+boundary ":JwtAuthenticationFilter\n(JwtAuthenticationFilter.java)" as J
+boundary ":StudentController\n(StudentController.java)" as C
+control ":PermissionAspect\n(PermissionAspect.java)" as PA
+control ":PermissionService\n(PermissionService.java)" as PS
+entity ":Permission\n(Permission.java)" as PM
+control ":DeptScopeAspect\n(DeptScopeAspect.java)" as DA
+control ":DeptScopeService\n(DeptScopeService.java)" as DS
+participant ":DeptClosureRepository\n(DeptClosureRepository.java)" as DC
+control ":StudentService\n(StudentService.java)" as S
+boundary ":GlobalExceptionHandler\n(GlobalExceptionHandler.java)" as G
+API -> J : GET /api/students\nAuthorization: Bearer <access token>
+activate J
+J -> J : doFilterInternal(request, response, filterChain)\n驗證 Token，設定 SecurityContext（userId、roleId）
+J -> C : list(…)
+deactivate J
+activate C
+C -> PA : checkPermission(requirePermission)\n（@RequirePermission：STUDENT:READ）
+activate PA
+PA -> PS : fetchPermissionsByUserIdAndRoleId(userId, roleId)
+activate PS
+PS --> PA : Set<Permission>（Redis 快取 1 小時）
+deactivate PS
+loop 逐一比對權限代碼
+  PA -> PM : getCode()
+  PM --> PA : 權限代碼
+end
+alt 缺少所需權限
+  PA --> G : SecurityException
+  G -> G : handleSecurityException(ex, req)
+  G --> API : 403 ApiResponse(FORBIDDEN)
+end
+deactivate PA
+C -> DA : applyDeptScope(joinPoint)（@DeptRequire）
+activate DA
+DA -> DS : resolveDeptIdsForCurrentUserRole()
+activate DS
+DS -> DS : resolveAssignedDeptIdsForCurrentUserRole()
+DS -> DC : findDescendantIdsByAncestorIds(assignedDeptIds)
+activate DC
+DC --> DS : 下層分部
+deactivate DC
+DS --> DA : 可管理分部範圍
+deactivate DS
+alt 範圍為空
+  DA --> G : SecurityException
+  G --> API : 403 ApiResponse(FORBIDDEN)
+else 有可管理分部
+  DA -> DA : DeptScopeContext.setDeptIds(ids)
+  DA -> S : joinPoint.proceed() → list(…)
+  activate S
+  S -> S : requireManageableDeptIds()\n只查詢範圍內分部之學生
+  S --> DA : Page<StudentViewModal>
+  deactivate S
+  DA -> DA : DeptScopeContext.clear()（finally）
+  DA --> C : 結果
+end
+deactivate DA
+C --> API : 200 ApiResponse
+deactivate C
+note over C : 以學生查詢為例；其餘業務 Controller 皆以相同註記檢查，缺少角色或分部時預設拒絕（fail closed）
+@enduml

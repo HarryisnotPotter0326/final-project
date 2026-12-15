@@ -1,5 +1,6 @@
 export type RuntimeConfig = {
   apiBaseUrl: string;
+  primeUiLicense?: string;
 };
 
 const DEFAULT_CONFIG: RuntimeConfig = {
@@ -8,7 +9,7 @@ const DEFAULT_CONFIG: RuntimeConfig = {
 
 let runtimeConfig: RuntimeConfig = { ...DEFAULT_CONFIG };
 
-function normalizeApiBaseUrl(value: unknown): string {
+function normalizeString(value: unknown): string {
   if (typeof value !== 'string') return '';
   return value.trim();
 }
@@ -22,8 +23,10 @@ export async function loadRuntimeConfig(): Promise<void> {
     }
 
     const payload = (await response.json()) as Partial<RuntimeConfig>;
+    const primeUiLicense = normalizeString(payload.primeUiLicense);
     runtimeConfig = {
-      apiBaseUrl: normalizeApiBaseUrl(payload.apiBaseUrl),
+      apiBaseUrl: normalizeString(payload.apiBaseUrl),
+      ...(primeUiLicense ? { primeUiLicense } : {}),
     };
   } catch {
     runtimeConfig = { ...DEFAULT_CONFIG };

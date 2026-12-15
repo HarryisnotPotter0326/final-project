@@ -1,0 +1,63 @@
+@startuml B72_ssd_uc06_login
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«login.component.ts、\nlayout-header.component.ts»" as UI
+participant "HTTP 客戶端\n«auth-api.service.ts»" as HC
+participant "API 路由\n«AuthController.java»" as API
+participant "不檢查權限\n«/api/auth/** 開放»" as AUTH
+participant "服務層\n«AuthService、\nPasswordHasher、JwtUtils»" as SVC
+database "資料庫\n«user、\nRedis（失敗次數、\nRefresh Token）»" as DB
+== 登入 ==
+A -> UI : 1. 開啟系統
+activate UI
+UI --> A : 顯示登入畫面
+A -> UI : 2. 輸入帳號與密碼，點選「登入」
+alt 帳號或密碼未輸入
+  UI --> A : 顯示「請輸入帳號與密碼」
+else 已輸入
+  UI -> HC : POST /api/auth/login
+  activate HC
+  HC -> API : 登入請求
+  activate API
+  API -> SVC : login(request)
+  activate SVC
+  SVC -> DB : 3. 讀取失敗次數，確認未鎖定
+  SVC -> DB : SELECT user WHERE account
+  SVC -> SVC : 比對密碼雜湊（BCrypt）
+  alt 鎖定中、帳號未啟用或密碼錯誤
+    SVC -> DB : 累計失敗次數
+    SVC --> API : 401
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示「登入失敗，請確認帳號或密碼是否正確」
+  else 通過
+    SVC -> DB : 4. 清除失敗次數、記錄最後登入時間、保存 Refresh Token
+    SVC --> API : AuthTokenPair
+    deactivate SVC
+    API --> HC : 200 Access Token\nSet-Cookie: refresh_token（HttpOnly）
+    deactivate API
+    HC --> UI : 保存 Token
+    deactivate HC
+    UI --> A : 進入首頁
+  end
+end
+== 登出 ==
+A -> UI : 5. 點選使用者選單之「登出」
+UI -> HC : POST /api/auth/logout
+activate HC
+HC -> API : 登出請求（附 refresh_token Cookie）
+activate API
+API -> SVC : logout(refreshToken)
+activate SVC
+SVC -> DB : 6. 刪除 Refresh Token
+deactivate SVC
+API --> HC : 200（清除 Cookie）
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> A : 清除 Token，回到登入畫面
+deactivate UI
+@enduml

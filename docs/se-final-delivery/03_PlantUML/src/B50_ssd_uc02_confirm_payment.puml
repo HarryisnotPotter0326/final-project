@@ -1,0 +1,85 @@
+@startuml B50_ssd_uc02_confirm_payment
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«payment-dashboard-\npage.component.ts»" as UI
+participant "前端頁面\n«student-bill-form-\npage.component.ts»" as UI2
+participant "HTTP 客戶端\n«bills-api.service.ts»" as HC
+participant "API 路由\n«BillController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«BillService.java»" as SVC
+participant "資料存取\n«BillRepository、\nBillHistoryRepository»" as REPO
+database "資料庫\n«bill、\nbill_history、\nstudent_course_balance、\nstudent_class_balance_ledger»" as DB
+== 列印收據（主要流程） ==
+A -> UI : 4. 勾選已收款之繳費單，點選「批次列印」
+UI --> A : 開啟「列印檔案」視窗
+A -> UI : 5. 點選「列印收據」
+activate UI
+UI -> HC : POST /api/bills/file/reciepts {idList}
+activate HC
+HC -> API : 收據請求（Authorization: Bearer）
+activate API
+API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+alt 無 BILL:UPDATE 權限
+  AUTH --> API : 403 Forbidden
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 通過
+  API -> SVC : exportReceiptFile(idList)
+  activate SVC
+  alt 繳費單 ID 清單為空
+    SVC --> API : 400 Bad Request
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 有選取繳費單
+    loop 每張繳費單
+      SVC -> REPO : 6. findByIdAndStudentDeptIdIn(id, deptIds)
+      REPO -> DB : SELECT bill（限可管理分部）
+      DB --> REPO : 繳費單
+      REPO --> SVC : bill（不在範圍內則拒絕存取）
+    end
+    SVC -> SVC : 依收據範本產生 Excel（Apache POI）
+    SVC -> SVC : 6. markBillsPaidAfterReceiptExport(bills)
+    loop 每張狀態非「已繳費」之繳費單
+      SVC -> REPO : save(bill)
+      REPO -> DB : UPDATE bill SET status＝已繳費、payment_time＝現在
+      SVC -> REPO : save(history)
+      REPO -> DB : INSERT bill_history（新版本快照）
+      SVC -> DB : 重算 student_course_balance（已購時數增加）\nINSERT student_class_balance_ledger（BILL）
+    end
+    SVC -> SVC : 交易提交（產檔失敗則回滾，不標記已繳費）
+    SVC --> API : byte[]（收據 Excel）
+    deactivate SVC
+    API --> HC : 200 OK（Excel 附件）
+    HC --> UI : Blob
+    UI --> A : 7. 下載收據，關閉「列印檔案」視窗並清除選取
+  end
+end
+deactivate API
+deactivate HC
+deactivate UI
+== 修改繳費狀態（替代流程 3） ==
+A -> UI2 : 替代 3. 於修改繳費單頁將「繳費狀態」改為「已繳費」並點選「儲存」
+activate UI2
+UI2 -> HC : PUT /api/bills/{id}
+activate HC
+HC -> API : 修改請求
+activate API
+API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : update(id, request)
+activate SVC
+SVC -> SVC : applyBillStatusUpdate(bill, 已繳費)
+SVC -> DB : UPDATE bill、INSERT bill_history、\n重算 student_course_balance 並寫入流水帳（同主要流程）
+SVC --> API : BillViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI2 : 繳費單
+deactivate HC
+UI2 --> A : 顯示「已繳費」
+deactivate UI2
+@enduml

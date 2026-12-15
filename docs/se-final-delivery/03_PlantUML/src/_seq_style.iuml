@@ -1,0 +1,10 @@
+hide footbox
+skinparam ParticipantFontSize 11
+skinparam ArrowFontSize 11
+skinparam SequenceMessageAlignment left
+skinparam BoundaryBackgroundColor #FFFFFF
+skinparam BoundaryBorderColor #2F3B4C
+skinparam ControlBackgroundColor #FFFFFF
+skinparam ControlBorderColor #2F3B4C
+skinparam EntityBackgroundColor #FFF4D6
+skinparam EntityBorderColor #2F3B4C

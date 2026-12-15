@@ -6,6 +6,7 @@ import {
   OnChanges,
   SimpleChanges,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -29,6 +30,7 @@ import { QueryFilterField } from './query-filter.model';
     InputTextModule,
   ],
   templateUrl: './query-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./query-filter.component.scss'],
 })
 export class QueryFilterComponent implements OnChanges {

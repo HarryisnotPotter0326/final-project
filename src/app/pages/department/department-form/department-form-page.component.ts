@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, of } from 'rxjs';
@@ -10,6 +10,7 @@ import { DepartmentItem, DepartmentUpsert, UsersApiService } from '../../../apis
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
+import { SelectModule } from 'primeng/select';
 type Mode = 'create' | 'view' | 'edit';
 
 @Component({
@@ -22,8 +23,10 @@ type Mode = 'create' | 'view' | 'edit';
     ButtonModule,
     InputTextModule,
     TextareaModule,
+    SelectModule,
   ],
   templateUrl: './department-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './department-form-page.component.scss',
 })
 export class DepartmentFormPageComponent {
@@ -37,12 +40,13 @@ export class DepartmentFormPageComponent {
 
   protected readonly mode = signal<Mode>('view');
   protected readonly departmentId = signal<string | null>(null);
+  protected readonly parentDepartments = signal<DepartmentItem[]>([]);
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增分部';
-    if (mode === 'edit') return '主黨維護 - 修改分部';
-    return '主黨維護 - 查看分部';
+    if (mode === 'create') return '主檔維護 - 新增分部';
+    if (mode === 'edit') return '主檔維護 - 修改分部';
+    return '主檔維護 - 查看分部';
   });
 
   protected readonly subtitleText = computed(() => '分部資料維護');
@@ -51,6 +55,7 @@ export class DepartmentFormPageComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required]],
+    parentId: [''],
     comment: [''],
   });
 
@@ -74,13 +79,13 @@ export class DepartmentFormPageComponent {
   }
 
   protected submit(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isLoading() || this.form.disabled) return;
 
     this.errorMessage.set('');
     this.form.markAllAsTouched();
 
     if (this.form.invalid) {
-      this.errorMessage.set('請先完成必填欄位（分部名稱）。');
+      this.errorMessage.set('請先完成必填欄位（分部名稱、新增時需選擇上層分部）。');
       return;
     }
 
@@ -140,7 +145,8 @@ export class DepartmentFormPageComponent {
     this.errorMessage.set('');
 
     if (this.mode() === 'create') {
-      this.form.enable({ emitEvent: false });
+      this.form.controls.parentId.setValidators(Validators.required);
+      this.loadParentDepartments();
       return;
     }
 
@@ -151,6 +157,32 @@ export class DepartmentFormPageComponent {
     }
 
     this.loadDepartment(id);
+  }
+
+  private loadParentDepartments(page = 0): void {
+    this.isLoading.set(true);
+    this.api
+      .listDepartments({ page, size: 100, sortBy: 'id', direction: 'ASC' })
+      .subscribe((res) => {
+        if (!res.ok || !res.page) {
+          this.isLoading.set(false);
+          this.errorMessage.set('上層分部載入失敗，請重新載入頁面。');
+          return;
+        }
+
+        this.parentDepartments.update((items) => [...items, ...res.page!.content]);
+        if (page + 1 < res.page.totalPages) {
+          this.loadParentDepartments(page + 1);
+          return;
+        }
+
+        this.isLoading.set(false);
+        if (!this.parentDepartments().length) {
+          this.errorMessage.set('目前沒有可管理的上層分部，請聯繫管理員設定分部權限。');
+          return;
+        }
+        this.form.enable({ emitEvent: false });
+      });
   }
 
   private loadDepartment(id: string): void {
@@ -192,6 +224,7 @@ export class DepartmentFormPageComponent {
 
     return {
       name: String(value.name ?? '').trim(),
+      ...(this.mode() === 'create' ? { parentId: value.parentId } : {}),
       comment: String(value.comment ?? '').trim() || undefined,
     };
   }

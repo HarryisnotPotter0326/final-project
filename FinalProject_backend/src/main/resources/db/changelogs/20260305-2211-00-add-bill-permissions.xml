@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260305-2211-00-add-bill-permissions" author="ting">
+        <insert tableName="permission">
+            <column name="id" value="ce628bfc-f1eb-42eb-85c6-a6efad317baf"/>
+            <column name="code" value="BILL:CREATE"/>
+            <column name="name" value="BILL:CREATE"/>
+            <column name="description" value="Bill create permission"/>
+            <column name="module" value="BILL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="67156e86-52c0-4a6b-86f6-1e67c13e22e8"/>
+            <column name="code" value="BILL:READ"/>
+            <column name="name" value="BILL:READ"/>
+            <column name="description" value="Bill read permission"/>
+            <column name="module" value="BILL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="4ef9a4a6-6c46-49a9-8a07-e43a82a49bcb"/>
+            <column name="code" value="BILL:UPDATE"/>
+            <column name="name" value="BILL:UPDATE"/>
+            <column name="description" value="Bill update permission"/>
+            <column name="module" value="BILL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="permission">
+            <column name="id" value="7052202c-da50-4b70-80a0-1cf5476a8bd7"/>
+            <column name="code" value="BILL:DELETE"/>
+            <column name="name" value="BILL:DELETE"/>
+            <column name="description" value="Bill delete permission"/>
+            <column name="module" value="BILL"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-05T22:11:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+
+        <!-- Bind BILL permissions to 系統管理員 group -->
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="ce628bfc-f1eb-42eb-85c6-a6efad317baf"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="67156e86-52c0-4a6b-86f6-1e67c13e22e8"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="4ef9a4a6-6c46-49a9-8a07-e43a82a49bcb"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="7052202c-da50-4b70-80a0-1cf5476a8bd7"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id in (
+                    'ce628bfc-f1eb-42eb-85c6-a6efad317baf',
+                    '67156e86-52c0-4a6b-86f6-1e67c13e22e8',
+                    '4ef9a4a6-6c46-49a9-8a07-e43a82a49bcb',
+                    '7052202c-da50-4b70-80a0-1cf5476a8bd7'
+                )</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id in (
+                    'ce628bfc-f1eb-42eb-85c6-a6efad317baf',
+                    '67156e86-52c0-4a6b-86f6-1e67c13e22e8',
+                    '4ef9a4a6-6c46-49a9-8a07-e43a82a49bcb',
+                    '7052202c-da50-4b70-80a0-1cf5476a8bd7'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

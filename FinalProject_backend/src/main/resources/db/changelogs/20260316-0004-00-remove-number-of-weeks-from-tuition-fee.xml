@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260316-0004-00-remove-number-of-weeks-from-tuition-fee" author="ting">
+        <dropForeignKeyConstraint
+                baseTableName="tuition_fee"
+                constraintName="fk_tuition_fee_numbers_of_week"/>
+
+        <dropPrimaryKey
+                tableName="tuition_fee"
+                constraintName="pk_tuition_fee"/>
+
+        <addPrimaryKey
+                tableName="tuition_fee"
+                columnNames="grade_id,teaching_method_id,teacher_level_id"
+                constraintName="pk_tuition_fee"/>
+
+        <dropNotNullConstraint
+                tableName="tuition_fee"
+                columnName="number_of_weeks"
+                columnDataType="uuid"/>
+
+        <dropColumn tableName="tuition_fee" columnName="number_of_weeks"/>
+
+        <rollback>
+            <addColumn tableName="tuition_fee">
+                <column name="number_of_weeks" type="uuid"/>
+            </addColumn>
+
+            <addNotNullConstraint
+                    tableName="tuition_fee"
+                    columnName="number_of_weeks"
+                    columnDataType="uuid"/>
+
+            <dropPrimaryKey
+                    tableName="tuition_fee"
+                    constraintName="pk_tuition_fee"/>
+
+            <addPrimaryKey
+                    tableName="tuition_fee"
+                    columnNames="grade_id,teaching_method_id,teacher_level_id,number_of_weeks"
+                    constraintName="pk_tuition_fee"/>
+
+            <addForeignKeyConstraint
+                    baseTableName="tuition_fee"
+                    baseColumnNames="number_of_weeks"
+                    referencedTableName="numbers_of_week"
+                    referencedColumnNames="id"
+                    constraintName="fk_tuition_fee_numbers_of_week"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

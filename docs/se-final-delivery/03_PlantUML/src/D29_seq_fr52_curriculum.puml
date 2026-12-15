@@ -1,0 +1,51 @@
+@startuml D29_seq_fr52_curriculum
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":CourseTemplateSchedule\nPageComponent\n(course-template-schedule-page.component.ts)" as P
+participant ":TemplatesApiService\n(templates-api.service.ts)" as API
+boundary ":CurriculumController\n(CurriculumController.java)" as C
+control ":CurriculumService\n(CurriculumService.java)" as S
+control ":SubjectService\n(SubjectService.java)" as SS
+control ":TeachingMethodService\n(TeachingMethodService.java)" as TM
+entity ":Curriculum\n(Curriculum.java)" as CU
+participant ":CurriculumRepository\n(CurriculumRepository.java)" as R
+entity ":CurriculumMember\n(CurriculumMember.java)" as CM
+note over C : @RequirePermission：TEMPLATE_CURRICULUM:CREATE\n@DeptRequire
+A -> P : <<在週課表空格新增課程>>\nopenCourseCreate(dayIndex, rowIndex)
+activate P
+A -> P : <<科目、授課方式、星期、時段、老師、學生>>\nsaveCurriculum(draft)
+P -> API : createTemplateCurriculum(payload)
+activate API
+API -> C : POST /api/template/curriculum
+activate C
+C -> S : create(request)
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : validateRequest(templateId, subjectId, teachingMethodId,\nweek, startTime, endTime, teacherId, studentIdList, deptIds)
+S -> S : findTemplateInScope(templateId, deptIds)
+S -> SS : get(subjectId)
+S -> TM : get(teachingMethodId)
+S -> S : validateWeekAndTime(week, startTime, endTime)
+S -> S : loadStudents(studentIdList, deptId)（學生須屬於課表之分部）
+create CU
+S -> CU : curriculumMapper.toEntity(request)
+S -> CU : setId(id)
+S -> R : save(curriculum)
+R --> S : saved
+S -> S : replaceMembers(saved, teacherId, studentIdList)
+loop 老師與每位學生
+  create CM
+  S -> CM : new CurriculumMember()
+  S -> CM : setCurriculumId(curriculumId)、setRole(role)、setPersonId(personId)
+end
+S --> C : CurriculumViewModal
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<更新週課表>>
+deactivate P
+note over P : 老師值班時段以 saveTutor(draft) → createTemplateTutor(payload)\n→ POST /api/template/tutor 維護，結構相同
+@enduml

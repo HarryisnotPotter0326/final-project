@@ -1,0 +1,94 @@
+@startuml B58_ssd_fig33b_settings_scheduler
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as HQ
+actor "系統排程" as SCH
+participant "前端頁面\n«semester-transfer-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«semester-transfer-\napi.service.ts»" as HC
+participant "API 路由\n«SemesterTransferController»" as API
+participant "排程器\n«BillAutoAddScheduler、\nSemesterTransferScheduler»" as JOB
+participant "權限\n«PermissionAspect»" as AUTH
+participant "服務層\n«SemesterTransferService、\nBillService»" as SVC
+database "資料庫\n«master_data、student、\ngrade、semester_transfer_history、\nstudent_course_balance、\nbill、bill_item»" as DB
+== 學年轉換設定與手動執行（FR-7.2） ==
+HQ -> UI : 6. 開啟學年轉換頁，設定自動轉換時間
+activate UI
+UI -> HC : PUT /api/semester-transfer/settings
+activate HC
+HC -> API : 設定請求
+activate API
+API -> AUTH : 檢查 SEMESTER_TRANSFER:TRIGGER
+AUTH --> API : 通過
+API -> SVC : updateSettings(request)
+activate SVC
+SVC -> SVC : requireHeadquarters()
+alt 非總部
+  SVC --> API : 403「學年轉換僅限總部操作。」
+else 總部
+  SVC -> DB : UPSERT master_data（SEMESTER_TRANSFER_DATE）
+  SVC --> API : 設定、預估受影響人數與歷史紀錄
+end
+deactivate SVC
+API --> HC : 回應
+HC --> UI : 結果
+HQ -> UI : 7. 必要時手動執行學年轉換
+UI -> HC : POST /api/semester-transfer/trigger
+HC -> API : 執行請求（SEMESTER_TRANSFER:TRIGGER）
+API -> SVC : triggerManually()
+activate SVC
+SVC -> DB : SELECT semester_transfer_history（本年度）
+alt 本年度已執行過
+  SVC --> API : 400「本年度已執行過學生升級轉換。」
+else 尚未執行
+  SVC -> DB : SELECT grade（依升級排序）；UPDATE student SET grade_id（升一級）
+  SVC -> DB : INSERT semester_transfer_history（手動、更新人數）
+  SVC --> API : 執行結果
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> HQ : 顯示更新人數與歷史紀錄
+deactivate UI
+== 自動開立續費繳費單（FR-7.3） ==
+SCH -> JOB : 8. 每日 22:00（預設）觸發 BillAutoAddScheduler.runDaily()
+activate JOB
+JOB -> SVC : 以系統身分呼叫 BillService.triggerAutoAddBills()
+activate SVC
+SVC -> DB : SELECT master_data（AUTO_ADD_BILL 是否啟用）
+alt 未啟用
+  SVC --> JOB : 不建立（enabled=false）
+else 啟用
+  SVC -> DB : SELECT student_course_balance（剩餘比例低於門檻之候選）
+  loop 每位候選學生、科目與授課方式
+    SVC -> DB : existsByStudentAndStatusAndCourseType(…, 未繳費, …)
+    alt 已有未繳費繳費單
+      SVC -> SVC : 略過
+    else 尚無
+      SVC -> DB : INSERT bill、bill_item（沿用既有開單與學費計算）
+    end
+  end
+  SVC --> JOB : 建立與略過筆數
+end
+deactivate SVC
+deactivate JOB
+== 學年轉換自動執行（FR-7.4） ==
+SCH -> JOB : 9. 每分鐘觸發 SemesterTransferScheduler.triggerIfDue()
+activate JOB
+JOB -> SVC : triggerAutomaticallyIfDue()
+activate SVC
+SVC -> DB : SELECT master_data（SEMESTER_TRANSFER_DATE）、semester_transfer_history
+alt 未到設定時間或本年度已執行
+  SVC --> JOB : 不執行
+else 到期且本年度未執行
+  SVC -> DB : UPDATE student SET grade_id（升一級）
+  SVC -> DB : INSERT semester_transfer_history（自動）
+  SVC --> JOB : 執行結果
+end
+deactivate SVC
+deactivate JOB
+@enduml

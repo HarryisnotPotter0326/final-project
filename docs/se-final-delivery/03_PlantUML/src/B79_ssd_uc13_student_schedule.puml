@@ -1,0 +1,40 @@
+@startuml B79_ssd_uc13_student_schedule
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«student-schedule-query-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«courses-api.service.ts»" as HC
+participant "API 路由\n«CourseController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«CourseService»" as SVC
+database "資料庫\n«course、tutor_duty、\ncourse_attend»" as DB
+A -> UI : 1. 於學生列點選「課表」
+activate UI
+UI -> HC : 2. GET /api/course/schedule?start_date&end_date&student_id
+activate HC
+HC -> API : 查詢請求
+activate API
+API -> AUTH : 檢查 COURSE:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : getSchedule(startDate, endDate, studentId)
+activate SVC
+SVC -> DB : SELECT course、tutor_duty（期間內、範圍內）
+SVC -> DB : SELECT course_attend（課程之出席名單）
+SVC -> SVC : 只保留該學生出席之課程
+SVC --> API : CourseScheduleViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 學生週課表
+deactivate HC
+UI --> A : 以行事曆顯示（無課程時顯示「目前尚無課表資料」）
+A -> UI : 3. 點選「上一週」「本週」「下一週」或切換「行事曆」「列表」
+UI --> A : 重新查詢並顯示（同步驟 2）
+A -> UI : 4. 點選「放大預覽」
+UI --> A : 全螢幕顯示課表，按 Esc 或「關閉」結束
+deactivate UI
+note over A, DB : 由空白時段新增課程時，沿用 UC-03 之系統循序圖（排課額度檢查）
+@enduml

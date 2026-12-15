@@ -1,0 +1,80 @@
+@startuml D20_seq_fr23_tuition_draft
+!include _style.iuml
+!include _seq_style.iuml
+actor "總部管理者" as A
+boundary ":TuitionDraftFormPageComponent\n(tuition-draft-form-page.component.ts)" as F
+boundary ":TuitionDraftContentPageComponent\n(tuition-draft-content-page.component.ts)" as CP
+participant ":TuitionFeesApiService\n(tuition-fees-api.service.ts)" as API
+boundary ":TuitionFeeVersion\nController\n(TuitionFeeVersionController.java)" as VC
+control ":TuitionFeeVersion\nService\n(TuitionFeeVersionService.java)" as VS
+entity ":TuitionFeeVersion\n(TuitionFeeVersion.java)" as TV
+participant ":TuitionFeeVersion\nRepository\n(TuitionFeeVersionRepository.java)" as VR
+boundary ":TuitionFeeController\n(TuitionFeeController.java)" as TC
+control ":TuitionFeeService\n(TuitionFeeService.java)" as TS
+participant ":TuitionFeeRepository\n(TuitionFeeRepository.java)" as TR
+entity ":TuitionFee\n(TuitionFee.java)" as TF
+== 新增學費版本 ==
+A -> F : <<版本名稱、生效日>>\nonSave()
+activate F
+F -> API : createVersion(payload)
+activate API
+API -> VC : POST /api/tuition-fee-versions（TUITION_FEE:CREATE）
+activate VC
+VC -> VS : create(request)
+activate VS
+VS -> VS : ensureEffectiveDateAvailable(effectiveDate, null)
+alt 生效日已有版本
+  VS --> VC : IllegalArgumentException（400）
+end
+create TV
+VS -> TV : tuitionFeeVersionMapper.toEntity(request)
+VS -> TV : setId(id)
+VS -> VR : save(version)
+VS -> VS : copyLatestTuitionFeesTo(versionId)\n（複製最新版本之單價表）
+VS -> TR : findByVersionId(最新版本)
+loop 最新版本之每筆單價
+  create TF
+  VS -> TF : new TuitionFee()〔於 copyTuitionFee 中〕
+  VS -> TF : setVersionId(versionId)、setGradeId(…)、\nsetTeachingMethodId(…)、setTeacherLevelId(…)、setFee(原單價)
+end
+VS -> TR : saveAll(copies)
+VS --> VC : TuitionFeeVersionViewModal
+deactivate VS
+VC --> API : 200
+deactivate VC
+API --> F : 新版本
+deactivate API
+F --> A : <<進入版本內容>>
+deactivate F
+== 調整單價 ==
+A -> CP : <<年級 × 授課方式 × 教師等級之單價>>\nsaveInitialFees()
+activate CP
+CP -> CP : validateInitialFeeDraft(draft)
+loop 每一列（forkJoin 並行送出）
+  CP -> CP : buildTuitionFeeUpdatePayload(row)
+  CP -> API : updateTuitionFee(tuitionFeeId, payload)
+  activate API
+  API -> TC : PUT /api/tuition-fees/{id}（TUITION_FEE:UPDATE）
+  activate TC
+  TC -> TS : update(tuitionFeeId, request)
+  activate TS
+  TS -> TS : tuitionFee := findOrThrow(tuitionFeeId)
+  TS -> TF : getVersionId()、getGradeId()、getTeachingMethodId()
+  loop teacherLevelFees 之各教師等級
+    TS -> TR : findByVersionIdAndGradeIdAndTeachingMethodIdAndTeacherLevelId(…)
+    TR --> TS : target
+    TS -> TF : setFee(fee)、setComment(comment)
+  end
+  TS -> TR : saveAll(targets)
+  TS --> TC : List<TuitionFeeViewModal>
+  deactivate TS
+  TC --> API : 200
+  deactivate TC
+  API --> CP : 結果
+  deactivate API
+end
+CP -> CP : loadData()（重新載入版本內容）
+CP --> A : <<顯示更新後之單價表>>
+deactivate CP
+note over VS : 開立繳費單時採用學生所綁定之學費版本\n（resolveBillVersion：student.tuition_fee_version_id，見 UC-01）
+@enduml

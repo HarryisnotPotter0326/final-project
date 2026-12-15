@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260710-0000-00-rename-default-dept-to-headquarters" author="codex">
+        <update tableName="dept">
+            <column name="name" value="總部"/>
+            <column name="comment" value="Headquarters"/>
+            <where>id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac' and name = '預設部門'</where>
+        </update>
+
+        <rollback>
+            <update tableName="dept">
+                <column name="name" value="預設部門"/>
+                <column name="comment" value="Default department"/>
+                <where>id = 'fd06e7b1-cdd9-41b7-98de-3fbab7bee6ac' and name = '總部'</where>
+            </update>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

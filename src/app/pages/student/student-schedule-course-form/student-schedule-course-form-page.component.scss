@@ -36,6 +36,12 @@
   min-width: 0;
 }
 
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 .field label {
   color: color-mix(in srgb, var(--color-text) 76%, transparent);
   font-size: 0.85rem;

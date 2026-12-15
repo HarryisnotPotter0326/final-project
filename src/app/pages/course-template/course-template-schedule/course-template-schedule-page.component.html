@@ -13,15 +13,10 @@
     </div>
 
     <div class="page-title-card__actions">
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="返回"
-        severity="secondary"
-        icon="pi pi-arrow-left"
-        (click)="onBack()"
-      ></button>
+      <button pButton type="button" class="btn" severity="secondary" (click)="onBack()">
+        <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+        <span pButtonLabel>返回</span>
+      </button>
     </div>
   </section>
 

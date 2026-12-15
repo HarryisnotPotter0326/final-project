@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260702-2200-00-add-operation-log" author="codex">
+        <createTable tableName="operation_log">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="trace_id" type="varchar(64)"/>
+            <column name="occurred_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="actor_user_id" type="uuid"/>
+            <column name="actor_user_name" type="varchar(255)"/>
+            <column name="actor_account" type="varchar(255)"/>
+            <column name="actor_role_id" type="uuid"/>
+            <column name="actor_role_name" type="varchar(255)"/>
+            <column name="actor_dept_ids" type="jsonb" defaultValueComputed="'[]'::jsonb">
+                <constraints nullable="false"/>
+            </column>
+            <column name="actor_dept_snapshot" type="jsonb" defaultValueComputed="'[]'::jsonb">
+                <constraints nullable="false"/>
+            </column>
+            <column name="target_dept_id" type="uuid"/>
+            <column name="http_method" type="varchar(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="path" type="varchar(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="query_string" type="text"/>
+            <column name="action" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="module" type="varchar(100)"/>
+            <column name="target_type" type="varchar(100)"/>
+            <column name="target_id" type="uuid"/>
+            <column name="request_headers" type="jsonb"/>
+            <column name="request_body" type="jsonb"/>
+            <column name="body_omitted_reason" type="varchar(100)"/>
+            <column name="status_code" type="integer"/>
+            <column name="success" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="error_code" type="varchar(100)"/>
+            <column name="error_message" type="text"/>
+            <column name="client_ip" type="varchar(64)"/>
+            <column name="user_agent" type="text"/>
+            <column name="latency_ms" type="integer"/>
+        </createTable>
+
+        <createIndex tableName="operation_log" indexName="idx_operation_log_occurred_at">
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex tableName="operation_log" indexName="idx_operation_log_actor_user_id_occurred_at">
+            <column name="actor_user_id"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex tableName="operation_log" indexName="idx_operation_log_actor_role_id_occurred_at">
+            <column name="actor_role_id"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex tableName="operation_log" indexName="idx_operation_log_target">
+            <column name="target_type"/>
+            <column name="target_id"/>
+        </createIndex>
+        <createIndex tableName="operation_log" indexName="idx_operation_log_path_occurred_at">
+            <column name="path"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex tableName="operation_log" indexName="idx_operation_log_trace_id">
+            <column name="trace_id"/>
+        </createIndex>
+
+        <insert tableName="permission">
+            <column name="id" value="d7e0b3a7-e40c-4de8-853c-9ecb08ce5d60"/>
+            <column name="code" value="OPERATION_LOG:READ"/>
+            <column name="name" value="OPERATION_LOG:READ"/>
+            <column name="description" value="Operation log read permission"/>
+            <column name="module" value="OPERATION_LOG"/>
+            <column name="status" value="active"/>
+            <column name="created_at" valueDate="2026-07-02T22:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-07-02T22:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+        </insert>
+        <insert tableName="group_permission">
+            <column name="group_id" value="2cdd3df0-8901-4855-949a-8ee7179293c9"/>
+            <column name="perm_id" value="d7e0b3a7-e40c-4de8-853c-9ecb08ce5d60"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="group_permission">
+                <where>group_id = '2cdd3df0-8901-4855-949a-8ee7179293c9' and perm_id = 'd7e0b3a7-e40c-4de8-853c-9ecb08ce5d60'</where>
+            </delete>
+            <delete tableName="permission">
+                <where>id = 'd7e0b3a7-e40c-4de8-853c-9ecb08ce5d60'</where>
+            </delete>
+            <dropTable tableName="operation_log"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

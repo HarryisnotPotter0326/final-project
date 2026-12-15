@@ -1,0 +1,87 @@
+@startuml D14_seq_fr11_login_logout
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":LoginPageComponent\n(login.component.ts)" as L
+boundary ":LayoutHeaderComponent\n(layout-header.component.ts)" as H
+participant ":AuthApiService\n(auth-api.service.ts)" as AA
+participant ":AuthSessionService\n(auth-session.service.ts)" as SE
+boundary ":AuthController\n(AuthController.java)" as C
+control ":AuthService\n(AuthService.java)" as S
+participant ":UserRepository\n(UserRepository.java)" as UR
+entity ":User\n(User.java)" as U
+participant ":PasswordHasher\n(PasswordHasher.java)" as PH
+participant ":JwtUtils\n(JwtUtils.java)" as JU
+== 登入 ==
+A -> L : <<帳號、密碼>>\nonSubmit()
+activate L
+L -> AA : login(account, password, rememberMe)
+activate AA
+AA -> C : POST /api/auth/login
+activate C
+C -> S : login(request)
+activate S
+S -> S : isLoginLocked(account)（Redis 失敗次數）
+alt 15 分鐘內失敗達 5 次
+  S --> C : BadCredentialsException「登入失敗次數過多」
+end
+S -> UR : findByAccount(account)
+activate UR
+UR --> S : user
+deactivate UR
+S -> U : getStatus()、getPassword()
+U --> S : 狀態、已存密碼
+S -> PH : matches(password, 已存密碼)
+activate PH
+PH --> S : 是否相符
+deactivate PH
+alt 帳號未啟用或密碼錯誤
+  S -> S : incrementLoginFailAndRecordFailedTime(user)
+  S --> C : BadCredentialsException「帳號或密碼錯誤」
+else 驗證通過
+  S -> S : resetLoginFail(account)
+  opt 舊資料仍為明碼
+    S -> PH : hash(password)
+    PH --> S : BCrypt 雜湊
+    S -> U : setPassword(雜湊)
+  end
+  S -> U : setLastLoginAt(now)
+  S -> JU : generateAccessToken(userId)
+  JU --> S : accessToken（15 分鐘）
+  S -> JU : generateRefreshToken(userId)
+  JU --> S : refreshToken（存 Redis，7 天）
+  S --> C : AuthTokenPair
+end
+deactivate S
+C -> C : buildRefreshCookie(refreshToken, ttl)
+C --> AA : 200 accessToken\nSet-Cookie: refresh_token（HttpOnly）
+deactivate C
+AA -> SE : setStorageMode(rememberMe)
+AA -> SE : setTokens(accessToken, refreshToken)
+AA --> L : true
+deactivate AA
+L --> A : <<進入首頁>>
+deactivate L
+== 登出 ==
+A -> H : <<點選登出>>\nhandleLogout()
+activate H
+H -> AA : logout()
+activate AA
+AA -> C : POST /api/auth/logout（附 refresh_token Cookie）
+activate C
+C -> C : readRefreshToken(request)
+C -> S : logout(refreshToken)
+activate S
+S -> JU : deleteRefreshToken(refreshToken)
+deactivate S
+C -> C : clearRefreshCookie()
+C --> AA : 200
+deactivate C
+AA --> H : 結果
+deactivate AA
+H -> H : finalizeLogout()
+H -> SE : clearTokens()
+H --> A : <<導向登入頁>>
+deactivate H
+note over C : /api/auth/** 不需 Token；\nAccess Token 刷新流程見 C 文件之登入與刷新循序圖
+@enduml

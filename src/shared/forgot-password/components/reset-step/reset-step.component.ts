@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
@@ -10,6 +10,7 @@ import { PasswordRuleResult } from '../../../login/models/password-rule-result.m
   standalone: true,
   imports: [FormsModule, PasswordModule, ButtonModule],
   templateUrl: './reset-step.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./reset-step.component.scss'],
 })
 export class ResetStepComponent {

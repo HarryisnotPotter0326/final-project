@@ -1,0 +1,82 @@
+@startuml B75_ssd_uc09_dept_tuition
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as A
+participant "前端頁面\n«department-form、\ntuition-draft-form／content\n-page.component.ts»" as UI
+participant "HTTP 客戶端\n«users-api.service.ts、\ntuition-fees-api.service.ts»" as HC
+participant "API 路由\n«DeptController、\nTuitionFeeVersionController、\nTuitionFeeController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«DeptService、\nTuitionFeeVersionService、\nTuitionFeeService»" as SVC
+database "資料庫\n«dept、dept_closure、\ntuition_fee_version、\ntuition_fee»" as DB
+== 新增分部 ==
+A -> UI : 1. 輸入分部名稱、選擇上層分部，點選「儲存」
+activate UI
+UI -> HC : POST /api/depts
+activate HC
+HC -> API : 新增請求
+activate API
+API -> AUTH : 檢查 DEPT:CREATE
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : 2. 查詢可管理分部，確認上層分部在範圍內
+alt 未指定上層或上層不在範圍內
+  SVC --> API : 400／403
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 通過
+  SVC -> DB : INSERT dept
+  SVC -> DB : INSERT dept_closure（自身與各祖先）
+  SVC --> API : DeptViewModal
+  API --> HC : 200 OK
+  HC --> UI : 結果
+  UI --> A : 回到分部列表
+end
+deactivate SVC
+deactivate API
+deactivate HC
+== 新增學費版本 ==
+A -> UI : 3. 輸入版本名稱、生效日期，點選「儲存」
+UI -> HC : POST /api/tuition-fee-versions
+activate HC
+HC -> API : 新增請求（TUITION_FEE:CREATE）
+activate API
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : 4. 確認生效日期未被使用
+alt 生效日已有版本
+  SVC --> API : 400
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 可用
+  SVC -> DB : INSERT tuition_fee_version
+  SVC -> DB : 複製最新版本之 tuition_fee
+  SVC --> API : TuitionFeeVersionViewModal
+  API --> HC : 200 OK
+  HC --> UI : 新版本
+  UI --> A : 顯示學費工作底稿
+end
+deactivate SVC
+deactivate API
+deactivate HC
+== 調整單價 ==
+A -> UI : 5. 於「修改週一回初始價錢」輸入金額，點選「儲存」
+UI -> HC : PUT /api/tuition-fees/{id}
+activate HC
+HC -> API : 更新請求（TUITION_FEE:UPDATE）
+activate API
+API -> SVC : update(id, request)
+activate SVC
+SVC -> DB : 6. UPDATE 同版本、年級、授課方式之 tuition_fee
+SVC --> API : List<TuitionFeeViewModal>
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> A : 重新載入學費工作底稿
+deactivate UI
+@enduml

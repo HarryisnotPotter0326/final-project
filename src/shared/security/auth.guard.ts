@@ -14,7 +14,6 @@ export const authGuard: CanActivateFn & CanActivateChildFn = () => {
       return authSession.refreshAccessToken().pipe(
         map((newToken) => {
           if (newToken) return true;
-          authSession.redirectToLogin();
           return false;
         }),
       );

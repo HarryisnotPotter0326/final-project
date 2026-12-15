@@ -17,6 +17,10 @@ export type StatisticSummary = {
   monthlyNewStudentCount: number;
   monthlyPaidBillCount: number;
   monthlyUnpaidBillCount: number;
+  /** 堂課等待點名：已結束、尚未有學生登錄時數之課程數（UC-18） */
+  pendingAttendanceCount: number;
+  /** 繳費單過期尚未繳：未繳費且繳費期限已過之繳費單數（UC-18） */
+  overdueUnpaidBillCount: number;
 };
 
 export type StatisticMonthlyStudentCount = {

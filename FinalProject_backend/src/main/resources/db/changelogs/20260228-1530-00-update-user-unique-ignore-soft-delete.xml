@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260228-1530-00-update-user-unique-ignore-soft-delete" author="yizhen">
+        <sql>
+            ALTER TABLE "user" DROP CONSTRAINT IF EXISTS user_account_key;
+            ALTER TABLE "user" DROP CONSTRAINT IF EXISTS user_email_key;
+        </sql>
+
+        <sql>
+            CREATE UNIQUE INDEX uk_user_account_active ON "user" (account) WHERE is_deleted = false;
+            CREATE UNIQUE INDEX uk_user_email_active ON "user" (email) WHERE is_deleted = false;
+        </sql>
+
+        <rollback>
+            <sql>
+                DROP INDEX IF EXISTS uk_user_account_active;
+                DROP INDEX IF EXISTS uk_user_email_active;
+            </sql>
+            <addUniqueConstraint
+                    tableName="user"
+                    columnNames="account"
+                    constraintName="user_account_key"/>
+            <addUniqueConstraint
+                    tableName="user"
+                    columnNames="email"
+                    constraintName="user_email_key"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

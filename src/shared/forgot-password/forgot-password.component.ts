@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { CardModule } from 'primeng/card';
@@ -15,6 +15,7 @@ import { ResetStepComponent } from './components/reset-step/reset-step.component
   imports: [CardModule, ButtonModule, EmailStepComponent, OtpStepComponent, ResetStepComponent],
   providers: [ForgotPasswordFacade],
   templateUrl: './forgot-password.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './forgot-password.component.scss',
 })
 export class ForgotPasswordComponent {

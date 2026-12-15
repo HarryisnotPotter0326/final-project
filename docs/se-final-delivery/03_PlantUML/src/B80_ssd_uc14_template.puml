@@ -1,0 +1,90 @@
+@startuml B80_ssd_uc14_template
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "行政人員" as A
+participant "前端頁面\n«course-template-query／form／\nschedule-page.component.ts»" as UI
+participant "HTTP 客戶端\n«templates-api.service.ts»" as HC
+participant "API 路由\n«TemplateController、\nCurriculumController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«TemplateService、\nCurriculumService、\nTemplateCourseGenerationService、\nCourseService»" as SVC
+database "資料庫\n«template、curriculum、\ncurriculum_member、\ncourse、course_attend»" as DB
+A -> UI : 1. 點選「課程管理」→「課表模板查詢」
+activate UI
+UI -> HC : GET /api/template、GET /api/template/alert
+activate HC
+HC --> UI : 模板列表與未涵蓋期間提醒
+deactivate HC
+UI --> A : 顯示列表與提醒
+A -> UI : 2. 點選「新增模板」，輸入名稱與起訖日期，點選「儲存」
+UI -> HC : POST /api/template
+activate HC
+HC -> API : 新增請求
+activate API
+API -> AUTH : 檢查 TEMPLATE:CREATE 與可管理分部
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : 確認同分部之模板期間不重疊
+alt 期間重疊
+  SVC --> API : 400（列出現有課表與未涵蓋期間）
+  API --> UI : 錯誤回應（經 HTTP 客戶端）
+  UI --> A : 顯示錯誤訊息
+else 不重疊
+  SVC -> DB : INSERT template
+  SVC --> API : TemplateViewModal
+  API --> HC : 200 OK
+  HC --> UI : 結果
+  UI --> A : 回到模板列表
+end
+deactivate SVC
+deactivate API
+deactivate HC
+A -> UI : 3. 點選「查看課表」，於空白時段新增模板課程並儲存
+UI -> HC : POST /api/template/curriculum
+activate HC
+HC -> API : 新增請求（TEMPLATE_CURRICULUM:CREATE）
+activate API
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : INSERT curriculum、curriculum_member
+SVC --> API : CurriculumViewModal
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> A : 更新週課表
+A -> UI : 4. 點選「建立課程」
+UI -> HC : GET /api/template/{id}/generation-preview
+activate HC
+HC --> UI : 各週建立狀態
+deactivate HC
+UI --> A : 顯示未建立、部分建立、已建立
+A -> UI : 5. 勾選週次，點選「建立選取的 n 週」
+loop 每個勾選之週
+  UI -> HC : POST /api/template/{id}/generate
+  activate HC
+  HC -> API : 建立請求（TEMPLATE:CREATE）
+  activate API
+  API -> SVC : generate(templateId, startDate, endDate)
+  activate SVC
+  SVC -> DB : 逐日依模板課程檢查排課額度（已建立者略過）
+  alt 任一學生可排時數不足
+    SVC --> API : 400（整批回滾）
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+  else 足夠
+    SVC -> DB : INSERT course、course_attend、tutor_duty
+    SVC --> API : 完成
+    API --> HC : 200 OK
+    HC --> UI : 結果
+  end
+  deactivate SVC
+  deactivate API
+  deactivate HC
+end
+UI --> A : 關閉視窗並更新狀態
+deactivate UI
+@enduml

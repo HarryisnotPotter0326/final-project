@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260208-0120-04-migrate-role-permission-to-group-permission" author="ting">
+        <preConditions onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="role_permission"/>
+                <not>
+                    <tableExists tableName="group_permission"/>
+                </not>
+            </and>
+        </preConditions>
+
+        <createTable tableName="group_permission">
+            <column name="group_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="perm_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="group_permission" baseColumnNames="group_id"
+                                 referencedTableName="group" referencedColumnNames="id"
+                                 constraintName="fk_groupperm_group"/>
+        <addForeignKeyConstraint baseTableName="group_permission" baseColumnNames="perm_id"
+                                 referencedTableName="permission" referencedColumnNames="id"
+                                 constraintName="fk_groupperm_perm"/>
+
+        <sql>
+            INSERT INTO group_permission (group_id, perm_id)
+            SELECT DISTINCT r.group_id, rp.perm_id
+            FROM role_permission rp
+            JOIN role r ON r.id = rp.role_id;
+        </sql>
+
+        <dropForeignKeyConstraint baseTableName="role_permission" constraintName="fk_roleperm_role"/>
+        <dropForeignKeyConstraint baseTableName="role_permission" constraintName="fk_roleperm_perm"/>
+        <dropTable tableName="role_permission"/>
+
+        <rollback>
+            <createTable tableName="role_permission">
+                <column name="role_id" type="uuid">
+                    <constraints nullable="false"/>
+                </column>
+                <column name="perm_id" type="uuid">
+                    <constraints nullable="false"/>
+                </column>
+            </createTable>
+            <addForeignKeyConstraint baseTableName="role_permission" baseColumnNames="role_id"
+                                     referencedTableName="role" referencedColumnNames="id"
+                                     constraintName="fk_roleperm_role"/>
+            <addForeignKeyConstraint baseTableName="role_permission" baseColumnNames="perm_id"
+                                     referencedTableName="permission" referencedColumnNames="id"
+                                     constraintName="fk_roleperm_perm"/>
+            <sql>
+                INSERT INTO role_permission (role_id, perm_id)
+                SELECT DISTINCT r.id, gp.perm_id
+                FROM group_permission gp
+                JOIN role r ON r.group_id = gp.group_id;
+            </sql>
+            <dropForeignKeyConstraint baseTableName="group_permission" constraintName="fk_groupperm_group"/>
+            <dropForeignKeyConstraint baseTableName="group_permission" constraintName="fk_groupperm_perm"/>
+            <dropTable tableName="group_permission"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

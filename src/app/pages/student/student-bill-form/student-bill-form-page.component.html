@@ -5,27 +5,17 @@
 
   <div shell-actions>
     @if (mode() === 'view') {
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="修改"
-        icon="pi pi-pencil"
-        severity="success"
-        (click)="onEdit()"
-      ></button>
+      <button pButton type="button" class="btn" severity="success" (click)="onEdit()">
+        <span pButtonIcon class="pi pi-pencil" aria-hidden="true"></span>
+        <span pButtonLabel>修改</span>
+      </button>
     }
 
     @if (mode() !== 'view') {
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="匯入歷史資料"
-        severity="success"
-        icon="pi pi-history"
-        (click)="onLoadHistory()"
-      ></button>
+      <button pButton type="button" class="btn" severity="success" (click)="onLoadHistory()">
+        <span pButtonIcon class="pi pi-history" aria-hidden="true"></span>
+        <span pButtonLabel>匯入歷史資料</span>
+      </button>
     }
   </div>
 
@@ -42,10 +32,12 @@
                   pButton
                   type="button"
                   class="mini-btn"
-                  icon="pi pi-trash"
+                  aria-label="移除此收費項目"
                   severity="danger"
                   (click)="removeBillItem($index)"
-                ></button>
+                >
+                  <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+                </button>
               }
             </div>
 
@@ -120,7 +112,6 @@
                   [attr.step]="getNumberOfClassesStep($index)"
                   [pTooltip]="getNumberOfClassesHint($index)"
                   tooltipPosition="top"
-                  (blur)="onNumberOfClassesBlur($index)"
                 />
 
                 @if (canEdit() && getNumberOfClassesMultipleError(item, $index)) {
@@ -170,15 +161,10 @@
 
       @if (canEdit()) {
         <div class="add-row">
-          <button
-            pButton
-            type="button"
-            class="btn"
-            icon="pi pi-plus"
-            label="新增一筆"
-            severity="info"
-            (click)="addBillItem()"
-          ></button>
+          <button pButton type="button" class="btn" severity="info" (click)="addBillItem()">
+            <span pButtonIcon class="pi pi-plus" aria-hidden="true"></span>
+            <span pButtonLabel>新增一筆</span>
+          </button>
         </div>
       }
 
@@ -256,27 +242,23 @@
   </div>
 
   <div shell-footer-right>
-    <button
-      pButton
-      type="button"
-      class="btn"
-      label="返回"
-      severity="info"
-      icon="pi pi-arrow-left"
-      (click)="onBack()"
-    ></button>
+    <button pButton type="button" class="btn" severity="info" (click)="onBack()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
     @if (mode() !== 'create') {
       <button
         pButton
         type="button"
         class="btn"
-        label="刪除"
         severity="danger"
-        icon="pi pi-trash"
         [disabled]="mode() === 'view'"
         (click)="onDelete()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+        <span pButtonLabel>刪除</span>
+      </button>
     }
 
     @if (mode() !== 'view') {
@@ -284,12 +266,18 @@
         pButton
         type="button"
         class="btn"
-        label="儲存"
         severity="success"
-        icon="pi pi-save"
+        [disabled]="isSubmitting()"
         [loading]="isSubmitting()"
         (click)="onSave()"
-      ></button>
+      >
+        @if (isSubmitting()) {
+          <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+        } @else {
+          <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>儲存</span>
+      </button>
     }
   </div>
 </app-form-page-shell>

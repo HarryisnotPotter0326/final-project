@@ -1,0 +1,116 @@
+@startuml D01_class_identity
+!include _style.iuml
+!include _class_style.iuml
+class AuthController {
+  +login(request)
+  +refresh(request)
+  +logout(request)
+}
+class AuthService {
+  +login(request) : AuthTokenPair
+  +refresh(refreshToken) : AuthTokenPair
+  +logout(refreshToken)
+  -isLoginLocked(account) : boolean
+  -incrementLoginFailAndRecordFailedTime(user)
+}
+class JwtUtils {
+  +generateAccessToken(userId) : String
+  +generateRefreshToken(userId) : String
+  +validateRefreshToken(token) : UUID
+  +deleteRefreshToken(token)
+}
+class UserController {
+  +create(request)
+  +get(id)
+  +list(...)
+  +update(id, request)
+  +delete(id)
+  +listSelections()
+}
+class UserService {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+  +addUserRole(...)
+  +addUserDept(...)
+}
+interface UserRepository {
+  +findByAccount(account)
+  +findByEmail(email)
+  +findSelections()
+}
+class PermissionAspect <<@Before>> {
+  檢查 @RequirePermission 權限代碼
+}
+class DeptScopeAspect <<@Around>> {
+  +applyDeptScope(joinPoint)
+}
+class DeptScopeService {
+  +resolveDeptIdsForCurrentUserRole() : Set<UUID>
+}
+class FrontendRouteAccessService {
+  解析可見頁面設定
+}
+class User <<Entity>> {
+  id : UUID
+  name : String
+  account : String
+  password : String
+  email : String
+  status : UserStatus
+  currentRoleId : UUID
+  lastLoginAt : LocalDateTime
+}
+class UserRoleDept <<Entity>> {
+  user : User
+  role : Role
+  dept : Dept
+}
+class Role <<Entity>> {
+  id : UUID
+  name : String
+  group : Group
+}
+class Group <<Entity>> {
+  id : UUID
+  name : String
+  permissions : Set<Permission>
+}
+class Permission <<Entity>> {
+  id : UUID
+  code : String
+  module : String
+}
+class Dept <<Entity>> {
+  id : UUID
+  name : String
+}
+class DeptClosure <<Entity>> {
+  ancestorId : UUID
+  descendantId : UUID
+  depth : Integer
+}
+AuthController --> AuthService
+AuthService --> JwtUtils
+AuthService --> UserRepository
+UserController --> UserService
+UserService --> UserRepository
+UserRepository ..> User : 對應
+User "1" --> "1..*" UserRoleDept
+UserRoleDept --> Role
+UserRoleDept --> Dept
+Role --> Group
+Group --> "0..*" Permission
+Dept "1" --> "0..*" DeptClosure
+PermissionAspect ..> Permission : 比對
+DeptScopeAspect --> DeptScopeService
+DeptScopeService ..> DeptClosure : 查詢下層分部
+FrontendRouteAccessService ..> UserRoleDept
+note bottom of AuthService
+  另保留 createCaptcha()、sendPasswordForgotCode()、changePassword()；
+  驗證碼預設關閉、忘記密碼入口已移除，前端目前未使用。
+end note
+note bottom of UserService
+  另有 switchCurrentRole()（身份切換）與 resetPassword()（變更密碼），前端目前無使用入口。
+end note
+@enduml

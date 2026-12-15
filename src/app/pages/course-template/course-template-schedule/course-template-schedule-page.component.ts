@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { catchError, forkJoin, of } from 'rxjs';
@@ -109,6 +109,7 @@ const DEFAULT_WEEKEND_PERIOD_TEXTS = [
     CourseTemplateTutorDialogComponent,
   ],
   templateUrl: './course-template-schedule-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-template-schedule-page.component.scss',
 })
 export class CourseTemplateSchedulePageComponent {

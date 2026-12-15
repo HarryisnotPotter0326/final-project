@@ -1,0 +1,79 @@
+@startuml D12_seq_uc04_attendance
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":CourseSchedule\nExcelCalendarComponent\n(course-schedule-excel-\ncalendar.component.ts)" as P
+participant ":CourseQuery\nApiService\n(course-query-\napi.service.ts)" as API
+boundary ":CourseController\n(CourseController.java)" as C
+control ":CourseService\n(CourseService.java)" as S
+entity ":Course\n(Course.java)" as CO
+entity ":CourseAttend\n(CourseAttend.java)" as AT
+participant ":CourseAttend\nRepository" as AR
+control ":StudentClassBalance\nLedgerService" as LG
+entity ":StudentClass\nBalanceLedger\n(StudentClass\nBalanceLedger.java)" as LE
+control ":StudentCourse\nBalanceService" as CB
+note over C : @RequirePermission：COURSE_ATTENDANCE:UPDATE\n@DeptRequire
+A -> P : <<各人出席狀況與時數>>\nsaveAttendance(rows)
+activate P
+P -> API : updateCourseAttendance(payload)
+activate API
+API -> C : PUT /api/course/attendance
+activate C
+C -> S : updateAttendance(request)
+activate S
+S -> S : course := findOrThrowInScope(courseId, requireManageableDeptIds())
+S -> AR : findByCourseId(courseId)
+activate AR
+AR --> S : attends
+deactivate AR
+loop 每一筆點名資料
+  S -> S : validateAttendanceItem(item, course)
+  S -> CO : getStartTime()、getEndTime()
+  CO --> S : 課程長度
+  alt 時數 < 0 或超過課程長度
+    S --> C : IllegalArgumentException\n「點名時數不可超過課程長度」（400）
+  else 同一人重複
+    S --> C : IllegalArgumentException「簽到名單不可重複」（400）
+  else 查無該人出席紀錄
+    S --> C : EntityNotFoundException（404）
+  end
+end
+loop 每一筆點名資料（全部驗證通過後才套用）
+  S -> AT : setAttendStatus(status)、setAttendHours(hours)
+  alt 學生
+    S -> AT : setRegisteredHours(hours)、setIsRegistered(hours > 0)
+    S -> LG : resolveNextSourceVersion(COURSE_ATTEND, attendId)
+    activate LG
+    LG --> S : version
+    S -> LG : syncCourseAttendBalance(attend, studentId, version)
+    opt 時數差 ≠ 0
+      create LE
+      LG -> LE : new StudentClassBalanceLedger()〔於 appendEntry 中〕
+      LG -> LE : setDeltaHours(deltaHours)
+      LG -> LG : recalculateStudents(…)〔更新學生剩餘堂數〕
+    end
+    LG --> S
+    deactivate LG
+  else 老師
+    S -> AT : setRegisteredHours(0)、setIsRegistered(false)
+  end
+end
+S -> AR : saveAll(matchedAttends)
+activate AR
+AR --> S : saved
+deactivate AR
+loop 每位學生（同一學生只同步一次）
+  S -> CB : syncForCourseAttend(studentId,\nsubjectId, teachingMethodId)
+  activate CB
+  CB --> S : 已消耗時數更新
+  deactivate CB
+end
+S --> C : List<CourseAttendViewModal>
+deactivate S
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 點名結果
+deactivate API
+P --> A : <<更新課程視窗>>
+deactivate P
+@enduml

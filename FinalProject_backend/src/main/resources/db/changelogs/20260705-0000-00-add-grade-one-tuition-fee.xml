@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260705-0000-00-add-grade-one-tuition-fee" author="codex">
+        <sql>
+            INSERT INTO tuition_fee (
+                id,
+                version_id,
+                grade_id,
+                teaching_method_id,
+                teacher_level_id,
+                fee,
+                comment,
+                created_at,
+                created_by,
+                updated_at,
+                updated_by
+            )
+            VALUES
+                (
+                    '6de37552-a02d-4c76-9f97-72d83a937902',
+                    '11111111-1111-4111-8111-111111111111',
+                    '2f297be4-2de1-4a45-8576-bf82da56de48',
+                    '0dc82789-b988-4515-8953-f8eb1a2fe4e6',
+                    '2d3dbf60-419d-4052-95b5-53232c77a6d2',
+                    4300,
+                    NULL,
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a',
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a'
+                ),
+                (
+                    '36e78c8a-cbbd-4df8-b826-d73ae0c559cf',
+                    '11111111-1111-4111-8111-111111111111',
+                    '2f297be4-2de1-4a45-8576-bf82da56de48',
+                    '0dc82789-b988-4515-8953-f8eb1a2fe4e6',
+                    '12e3a8b7-6a5c-411d-b20a-e9f29478f868',
+                    4700,
+                    NULL,
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a',
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a'
+                ),
+                (
+                    '7570b0a5-f634-4af2-823d-9606d2a0bd80',
+                    '11111111-1111-4111-8111-111111111111',
+                    '2f297be4-2de1-4a45-8576-bf82da56de48',
+                    '85cf73b0-32f2-4cfb-b18f-4873c54639ba',
+                    '2d3dbf60-419d-4052-95b5-53232c77a6d2',
+                    3000,
+                    NULL,
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a',
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a'
+                ),
+                (
+                    '5f404467-322e-46c0-8f39-87dfe8263463',
+                    '11111111-1111-4111-8111-111111111111',
+                    '2f297be4-2de1-4a45-8576-bf82da56de48',
+                    '85cf73b0-32f2-4cfb-b18f-4873c54639ba',
+                    '12e3a8b7-6a5c-411d-b20a-e9f29478f868',
+                    3500,
+                    NULL,
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a',
+                    '2026-07-05 00:00:00',
+                    'a295b438-165a-4723-bf8d-41bc78cca31a'
+                )
+            ON CONFLICT (version_id, grade_id, teaching_method_id, teacher_level_id) DO NOTHING;
+        </sql>
+
+        <rollback>
+            <delete tableName="tuition_fee">
+                <where>id IN (
+                    '6de37552-a02d-4c76-9f97-72d83a937902',
+                    '36e78c8a-cbbd-4df8-b826-d73ae0c559cf',
+                    '7570b0a5-f634-4af2-823d-9606d2a0bd80',
+                    '5f404467-322e-46c0-8f39-87dfe8263463'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

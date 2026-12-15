@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20260930-bill-department-notification" author="codex">
+        <createTable tableName="bill_department_notification">
+            <column name="id" type="uuid"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="bill_id" type="uuid"><constraints nullable="false"/></column>
+            <column name="student_id" type="uuid"><constraints nullable="false"/></column>
+            <column name="dept_id" type="uuid"><constraints nullable="false"/></column>
+            <column name="sent_at" type="timestamp"><constraints nullable="false"/></column>
+            <column name="sent_by" type="uuid"><constraints nullable="false"/></column>
+            <column name="status" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="content" type="varchar(1000)"><constraints nullable="false"/></column>
+        </createTable>
+        <createIndex tableName="bill_department_notification" indexName="idx_bill_department_notification_bill">
+            <column name="bill_id"/>
+        </createIndex>
+        <createIndex tableName="bill_department_notification" indexName="idx_bill_department_notification_inbox">
+            <column name="dept_id"/>
+            <column name="sent_at"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

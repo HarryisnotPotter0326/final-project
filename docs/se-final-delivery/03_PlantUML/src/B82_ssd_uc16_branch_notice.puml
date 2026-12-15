@@ -1,0 +1,54 @@
+@startuml B82_ssd_uc16_branch_notice
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as A
+participant "前端頁面\n«payment-dashboard-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«bills-api.service.ts»" as HC
+participant "API 路由\n«BillController.java»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«BillDepartmentNotification\nService、\nAuditService»" as SVC
+database "資料庫\n«bill、dept_closure、\nbill_department_\nnotification»" as DB
+A -> UI : 1. 於繳費儀表板查詢未繳費或即將到期之繳費單
+activate UI
+A -> UI : 2. 點選「通知分部」
+alt 繳費單已通知分部
+  UI --> A : 按鈕停用，提示「已通知分部」
+else 尚未通知
+  UI --> A : 顯示「通知分部」視窗
+  A -> UI : 3. 點選「確認通知」
+  UI -> HC : POST /api/bills/message/department
+  activate HC
+  HC -> API : 投遞請求
+  activate API
+  API -> AUTH : 檢查 BILL:UPDATE 與可管理分部
+  AUTH --> API : 通過
+  API -> SVC : deliver(idList)
+  activate SVC
+  SVC -> DB : 4. 確認可管理範圍含總部（dept_closure 層級 1）
+  alt 非總部
+    SVC --> API : 403「只有總部可以投遞分部通知」
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 總部
+    SVC -> DB : INSERT bill_department_notification（學生所屬分部、內容、投遞時間、操作者）
+    SVC -> DB : UPDATE bill SET branch_notified＝true
+    alt 任一筆失敗
+      SVC -> DB : 另以獨立交易記錄失敗原因
+      SVC --> API : 例外（整批回滾）
+      API --> UI : 錯誤回應（經 HTTP 客戶端）
+    else 全部成功
+      SVC --> API : 完成
+      API --> HC : 200 OK
+      HC --> UI : 結果
+      UI --> A : 5. 重新載入列表（已通知分部）
+    end
+  end
+  deactivate SVC
+  deactivate API
+  deactivate HC
+end
+deactivate UI
+@enduml

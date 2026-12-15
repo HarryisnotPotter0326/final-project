@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="108" viewBox="0 0 760 108" role="img" font-family="標楷體, DFKai-SB, Kaiti TC, serif">
+<title>完整補習班營運循環</title>
+<text x="0" y="19" font-size="19">分部 A 登入並建立學生資料 -&gt; 分部 A 開立繳費單並確認收款 -&gt;</text>
+<text x="0" y="46" font-size="19">分部 A 排課、查看課表並點名 -&gt; 系統排程達續費條件時自動開單 -&gt;</text>
+<text x="0" y="73" font-size="19">總部查詢續費單並通知分部 -&gt; 分部 A 查看通知並複製家長訊息 -&gt;</text>
+<text x="0" y="100" font-size="19">分部 A 確認續費收款及新額度</text>
+</svg>

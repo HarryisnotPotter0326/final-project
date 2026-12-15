@@ -57,6 +57,8 @@ export class FrontendAccessService {
   private readonly accessState = signal<FrontendAccess | null>(null);
 
   readonly access = this.accessState.asReadonly();
+  /** 登入帳號之角色名稱（/api/frontend-route-access 之 context.roleName）；尚未載入時為空字串 */
+  readonly roleName = computed(() => this.accessState()?.context?.roleName?.trim() ?? '');
   readonly dashboardVariant = computed(() => {
     const access = this.accessState();
     const variant = access?.config?.pages?.['home']?.dashboard?.variant;
@@ -69,6 +71,10 @@ export class FrontendAccessService {
   });
   readonly isHeadquarters = computed(() => this.dashboardVariant() === 'HEADQUARTERS');
 
+  constructor() {
+    this.authSession.sessionChanges$.subscribe(() => this.clear());
+  }
+
   load(): Observable<FrontendAccess | null> {
     const accessToken = this.authSession.getAccessToken();
     if (this.load$ && this.loadedForAccessToken !== accessToken) {
@@ -79,9 +85,15 @@ export class FrontendAccessService {
       this.loadedForAccessToken = accessToken;
       this.load$ = this.http.get<ApiEnvelope<FrontendAccess>>(this.endpoint).pipe(
         map((res) => (res?.status ? (res.data ?? null) : null)),
-        tap((access) => this.accessState.set(access)),
+        tap((access) => {
+          if (this.authSession.getAccessToken() === accessToken) {
+            this.accessState.set(access);
+          }
+        }),
         catchError(() => {
-          this.accessState.set(null);
+          if (this.authSession.getAccessToken() === accessToken) {
+            this.accessState.set(null);
+          }
           return of(null);
         }),
         shareReplay({ bufferSize: 1, refCount: true }),

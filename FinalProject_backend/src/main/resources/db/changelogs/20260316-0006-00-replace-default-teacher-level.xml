@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260316-0006-00-replace-default-teacher-level" author="ting">
+        <insert tableName="teacher_level">
+            <column name="id" value="2d3dbf60-419d-4052-95b5-53232c77a6d2"/>
+            <column name="name" value="個別指導"/>
+            <column name="comment" value="一對一對應教師級別"/>
+            <column name="created_at" valueDate="2026-03-16T00:45:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:45:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="teacher_level">
+            <column name="id" value="12e3a8b7-6a5c-411d-b20a-e9f29478f868"/>
+            <column name="name" value="專業指導"/>
+            <column name="comment" value="一對二對應教師級別"/>
+            <column name="created_at" valueDate="2026-03-16T00:45:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-03-16T00:45:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <sql>
+            UPDATE teacher
+            SET teacher_level_id = '2d3dbf60-419d-4052-95b5-53232c77a6d2'
+            WHERE teacher_level_id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651';
+
+            UPDATE tuition_fee
+            SET teacher_level_id = '2d3dbf60-419d-4052-95b5-53232c77a6d2'
+            WHERE teacher_level_id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651';
+
+            DELETE FROM teacher_level
+            WHERE id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651';
+        </sql>
+
+        <rollback>
+            <insert tableName="teacher_level">
+                <column name="id" value="f58f87f7-45ca-4f5a-9046-7b7f6fd19651"/>
+                <column name="name" value="預設等級"/>
+                <column name="comment" value="系統預設教師級別"/>
+                <column name="created_at" valueDate="2026-03-02T23:20:00"/>
+                <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+                <column name="updated_at" valueDate="2026-03-02T23:20:00"/>
+                <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+                <column name="is_deleted" valueBoolean="false"/>
+            </insert>
+
+            <sql>
+                UPDATE teacher
+                SET teacher_level_id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651'
+                WHERE teacher_level_id = '2d3dbf60-419d-4052-95b5-53232c77a6d2';
+
+                UPDATE tuition_fee
+                SET teacher_level_id = 'f58f87f7-45ca-4f5a-9046-7b7f6fd19651'
+                WHERE teacher_level_id = '2d3dbf60-419d-4052-95b5-53232c77a6d2';
+            </sql>
+
+            <delete tableName="teacher_level">
+                <where>id in (
+                    '2d3dbf60-419d-4052-95b5-53232c77a6d2',
+                    '12e3a8b7-6a5c-411d-b20a-e9f29478f868'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

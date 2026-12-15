@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260204-2235-01-add-permissions" author="ting">
+        <createTable tableName="permission_seed">
+            <column name="id" type="uuid"/>
+            <column name="code" type="varchar(255)"/>
+            <column name="name" type="varchar(255)"/>
+            <column name="description" type="text"/>
+            <column name="module" type="varchar(50)"/>
+            <column name="status" type="varchar(50)"/>
+            <column name="created_at" type="timestamp"/>
+            <column name="created_by" type="uuid"/>
+            <column name="updated_at" type="timestamp"/>
+            <column name="updated_by" type="uuid"/>
+        </createTable>
+        <loadData
+            file="../seeds/20260204-2235-01-permissions.csv"
+            tableName="permission_seed"
+            separator=","
+            relativeToChangelogFile="true" />
+        <sql>
+            INSERT INTO permission (id, code, name, description, module, status, created_at, created_by, updated_at, updated_by)
+            SELECT
+                id, code, name, description, module,
+                status::status_active_inactive,
+                created_at, created_by, updated_at, updated_by
+            FROM permission_seed
+            WHERE code IS NOT NULL AND code &lt;&gt; '';
+        </sql>
+
+        <dropTable tableName="permission_seed"/>
+
+        <rollback>
+            <delete tableName="permission">
+                <where>code in (
+                    'USER:CREATE','USER:READ','USER:UPDATE','USER:DELETE',
+                    'ROLE:CREATE','ROLE:READ','ROLE:UPDATE','ROLE:DELETE',
+                    'GROUP:CREATE','GROUP:READ','GROUP:UPDATE','GROUP:DELETE',
+                    'PERMISSION:CREATE','PERMISSION:READ','PERMISSION:UPDATE','PERMISSION:DELETE',
+                    'DEPT:CREATE','DEPT:READ','DEPT:UPDATE','DEPT:DELETE'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

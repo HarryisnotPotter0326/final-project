@@ -1,0 +1,1431 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/load/k6-mixed.js
+        output: csv (C:/Users/$I4O00~1/AppData/Local/Temp/claude/8f54c141aa8a40fe/3d0c8b5b-c0c4-46ce-818b-42bd5e35b51b/scratchpad/sup-raw/sup-1500vu-r1.csv.gz)
+
+     scenarios: (100.00%) 1 scenario, 1500 max VUs, 3m30s max duration (incl. graceful stop):
+              * mixed: 1500 looping VUs for 3m0s (gracefulStop: 30s)
+
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/students?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/bills?page=0&size=10\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:18080/api/bills\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="Request Failed" error="Get \"http://127.0.0.1:18080/api/course/schedule?start_date=2026-12-05&end_date=2026-12-11\": dial tcp 127.0.0.1:18080: connectex: No connection could be made because the target machine actively refused it."
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+time="2026-12-09T00:30:06+08:00" level=warning msg="request failed: status=0 error_code=1212 error=dial: connection refused" source=console
+
+running (0m00.8s), 1500/1500 VUs, 0 complete and 0 interrupted iterations
+mixed   [   0% ] 1500 VUs  0m00.7s/3m0s
+
+running (0m01.8s), 1500/1500 VUs, 427 complete and 0 interrupted iterations
+mixed   [   1% ] 1500 VUs  0m01.7s/3m0s
+
+running (0m02.8s), 1500/1500 VUs, 534 complete and 0 interrupted iterations
+mixed   [   2% ] 1500 VUs  0m02.7s/3m0s
+
+running (0m03.8s), 1500/1500 VUs, 671 complete and 0 interrupted iterations
+mixed   [   2% ] 1500 VUs  0m03.7s/3m0s
+
+running (0m04.8s), 1500/1500 VUs, 800 complete and 0 interrupted iterations
+mixed   [   3% ] 1500 VUs  0m04.7s/3m0s
+
+running (0m05.8s), 1500/1500 VUs, 909 complete and 0 interrupted iterations
+mixed   [   3% ] 1500 VUs  0m05.7s/3m0s
+
+running (0m06.8s), 1500/1500 VUs, 1042 complete and 0 interrupted iterations
+mixed   [   4% ] 1500 VUs  0m06.7s/3m0s
+
+running (0m07.8s), 1500/1500 VUs, 1149 complete and 0 interrupted iterations
+mixed   [   4% ] 1500 VUs  0m07.7s/3m0s
+
+running (0m08.8s), 1500/1500 VUs, 1242 complete and 0 interrupted iterations
+mixed   [   5% ] 1500 VUs  0m08.7s/3m0s
+
+running (0m09.8s), 1500/1500 VUs, 1392 complete and 0 interrupted iterations
+mixed   [   5% ] 1500 VUs  0m09.7s/3m0s
+
+running (0m10.8s), 1500/1500 VUs, 1509 complete and 0 interrupted iterations
+mixed   [   6% ] 1500 VUs  0m10.7s/3m0s
+
+running (0m11.8s), 1500/1500 VUs, 1620 complete and 0 interrupted iterations
+mixed   [   7% ] 1500 VUs  0m11.7s/3m0s
+
+running (0m12.8s), 1500/1500 VUs, 1728 complete and 0 interrupted iterations
+mixed   [   7% ] 1500 VUs  0m12.7s/3m0s
+
+running (0m13.8s), 1500/1500 VUs, 1855 complete and 0 interrupted iterations
+mixed   [   8% ] 1500 VUs  0m13.7s/3m0s
+
+running (0m14.8s), 1500/1500 VUs, 1970 complete and 0 interrupted iterations
+mixed   [   8% ] 1500 VUs  0m14.7s/3m0s
+
+running (0m15.8s), 1500/1500 VUs, 2094 complete and 0 interrupted iterations
+mixed   [   9% ] 1500 VUs  0m15.8s/3m0s
+
+running (0m16.8s), 1500/1500 VUs, 2186 complete and 0 interrupted iterations
+mixed   [   9% ] 1500 VUs  0m16.7s/3m0s
+
+running (0m17.8s), 1500/1500 VUs, 2286 complete and 0 interrupted iterations
+mixed   [  10% ] 1500 VUs  0m17.7s/3m0s
+
+running (0m18.8s), 1500/1500 VUs, 2386 complete and 0 interrupted iterations
+mixed   [  10% ] 1500 VUs  0m18.7s/3m0s
+
+running (0m19.8s), 1500/1500 VUs, 2495 complete and 0 interrupted iterations
+mixed   [  11% ] 1500 VUs  0m19.7s/3m0s
+
+running (0m20.8s), 1500/1500 VUs, 2622 complete and 0 interrupted iterations
+mixed   [  12% ] 1500 VUs  0m20.7s/3m0s
+
+running (0m21.8s), 1500/1500 VUs, 2742 complete and 0 interrupted iterations
+mixed   [  12% ] 1500 VUs  0m21.7s/3m0s
+
+running (0m22.8s), 1500/1500 VUs, 2862 complete and 0 interrupted iterations
+mixed   [  13% ] 1500 VUs  0m22.7s/3m0s
+
+running (0m23.8s), 1500/1500 VUs, 2968 complete and 0 interrupted iterations
+mixed   [  13% ] 1500 VUs  0m23.7s/3m0s
+
+running (0m24.8s), 1500/1500 VUs, 3070 complete and 0 interrupted iterations
+mixed   [  14% ] 1500 VUs  0m24.7s/3m0s
+
+running (0m25.8s), 1500/1500 VUs, 3167 complete and 0 interrupted iterations
+mixed   [  14% ] 1500 VUs  0m25.7s/3m0s
+
+running (0m26.8s), 1500/1500 VUs, 3254 complete and 0 interrupted iterations
+mixed   [  15% ] 1500 VUs  0m26.7s/3m0s
+
+running (0m27.8s), 1500/1500 VUs, 3369 complete and 0 interrupted iterations
+mixed   [  15% ] 1500 VUs  0m27.7s/3m0s
+
+running (0m28.8s), 1500/1500 VUs, 3444 complete and 0 interrupted iterations
+mixed   [  16% ] 1500 VUs  0m28.7s/3m0s
+
+running (0m29.8s), 1500/1500 VUs, 3541 complete and 0 interrupted iterations
+mixed   [  17% ] 1500 VUs  0m29.7s/3m0s
+
+running (0m30.8s), 1500/1500 VUs, 3614 complete and 0 interrupted iterations
+mixed   [  17% ] 1500 VUs  0m30.7s/3m0s
+
+running (0m31.8s), 1500/1500 VUs, 3694 complete and 0 interrupted iterations
+mixed   [  18% ] 1500 VUs  0m31.7s/3m0s
+
+running (0m32.8s), 1500/1500 VUs, 3801 complete and 0 interrupted iterations
+mixed   [  18% ] 1500 VUs  0m32.7s/3m0s
+
+running (0m33.8s), 1500/1500 VUs, 3895 complete and 0 interrupted iterations
+mixed   [  19% ] 1500 VUs  0m33.7s/3m0s
+
+running (0m34.8s), 1500/1500 VUs, 3991 complete and 0 interrupted iterations
+mixed   [  19% ] 1500 VUs  0m34.7s/3m0s
+
+running (0m35.8s), 1500/1500 VUs, 4086 complete and 0 interrupted iterations
+mixed   [  20% ] 1500 VUs  0m35.7s/3m0s
+
+running (0m36.8s), 1500/1500 VUs, 4191 complete and 0 interrupted iterations
+mixed   [  20% ] 1500 VUs  0m36.7s/3m0s
+
+running (0m37.8s), 1500/1500 VUs, 4271 complete and 0 interrupted iterations
+mixed   [  21% ] 1500 VUs  0m37.7s/3m0s
+
+running (0m38.8s), 1500/1500 VUs, 4367 complete and 0 interrupted iterations
+mixed   [  22% ] 1500 VUs  0m38.7s/3m0s
+
+running (0m39.8s), 1500/1500 VUs, 4443 complete and 0 interrupted iterations
+mixed   [  22% ] 1500 VUs  0m39.7s/3m0s
+
+running (0m40.8s), 1500/1500 VUs, 4549 complete and 0 interrupted iterations
+mixed   [  23% ] 1500 VUs  0m40.7s/3m0s
+
+running (0m41.8s), 1500/1500 VUs, 4630 complete and 0 interrupted iterations
+mixed   [  23% ] 1500 VUs  0m41.7s/3m0s
+
+running (0m42.8s), 1500/1500 VUs, 4731 complete and 0 interrupted iterations
+mixed   [  24% ] 1500 VUs  0m42.7s/3m0s
+
+running (0m43.8s), 1500/1500 VUs, 4806 complete and 0 interrupted iterations
+mixed   [  24% ] 1500 VUs  0m43.7s/3m0s
+
+running (0m44.8s), 1500/1500 VUs, 4911 complete and 0 interrupted iterations
+mixed   [  25% ] 1500 VUs  0m44.7s/3m0s
+
+running (0m45.8s), 1500/1500 VUs, 4997 complete and 0 interrupted iterations
+mixed   [  25% ] 1500 VUs  0m45.7s/3m0s
+
+running (0m46.8s), 1500/1500 VUs, 5095 complete and 0 interrupted iterations
+mixed   [  26% ] 1500 VUs  0m46.7s/3m0s
+
+running (0m47.8s), 1500/1500 VUs, 5196 complete and 0 interrupted iterations
+mixed   [  27% ] 1500 VUs  0m47.7s/3m0s
+
+running (0m48.8s), 1500/1500 VUs, 5286 complete and 0 interrupted iterations
+mixed   [  27% ] 1500 VUs  0m48.7s/3m0s
+
+running (0m49.8s), 1500/1500 VUs, 5379 complete and 0 interrupted iterations
+mixed   [  28% ] 1500 VUs  0m49.7s/3m0s
+
+running (0m50.8s), 1500/1500 VUs, 5481 complete and 0 interrupted iterations
+mixed   [  28% ] 1500 VUs  0m50.7s/3m0s
+
+running (0m51.8s), 1500/1500 VUs, 5588 complete and 0 interrupted iterations
+mixed   [  29% ] 1500 VUs  0m51.7s/3m0s
+
+running (0m52.8s), 1500/1500 VUs, 5684 complete and 0 interrupted iterations
+mixed   [  29% ] 1500 VUs  0m52.7s/3m0s
+
+running (0m53.8s), 1500/1500 VUs, 5781 complete and 0 interrupted iterations
+mixed   [  30% ] 1500 VUs  0m53.7s/3m0s
+
+running (0m54.8s), 1500/1500 VUs, 5855 complete and 0 interrupted iterations
+mixed   [  30% ] 1500 VUs  0m54.7s/3m0s
+
+running (0m55.8s), 1500/1500 VUs, 5956 complete and 0 interrupted iterations
+mixed   [  31% ] 1500 VUs  0m55.7s/3m0s
+
+running (0m56.8s), 1500/1500 VUs, 6040 complete and 0 interrupted iterations
+mixed   [  32% ] 1500 VUs  0m56.7s/3m0s
+
+running (0m57.8s), 1500/1500 VUs, 6147 complete and 0 interrupted iterations
+mixed   [  32% ] 1500 VUs  0m57.7s/3m0s
+
+running (0m58.8s), 1500/1500 VUs, 6249 complete and 0 interrupted iterations
+mixed   [  33% ] 1500 VUs  0m58.7s/3m0s
+
+running (0m59.8s), 1500/1500 VUs, 6328 complete and 0 interrupted iterations
+mixed   [  33% ] 1500 VUs  0m59.7s/3m0s
+
+running (1m00.8s), 1500/1500 VUs, 6432 complete and 0 interrupted iterations
+mixed   [  34% ] 1500 VUs  1m00.7s/3m0s
+
+running (1m01.8s), 1500/1500 VUs, 6495 complete and 0 interrupted iterations
+mixed   [  34% ] 1500 VUs  1m01.7s/3m0s
+
+running (1m02.8s), 1500/1500 VUs, 6576 complete and 0 interrupted iterations
+mixed   [  35% ] 1500 VUs  1m02.7s/3m0s
+
+running (1m03.8s), 1500/1500 VUs, 6676 complete and 0 interrupted iterations
+mixed   [  35% ] 1500 VUs  1m03.7s/3m0s
+
+running (1m04.8s), 1500/1500 VUs, 6745 complete and 0 interrupted iterations
+mixed   [  36% ] 1500 VUs  1m04.7s/3m0s
+
+running (1m05.8s), 1500/1500 VUs, 6817 complete and 0 interrupted iterations
+mixed   [  37% ] 1500 VUs  1m05.7s/3m0s
+
+running (1m06.8s), 1500/1500 VUs, 6894 complete and 0 interrupted iterations
+mixed   [  37% ] 1500 VUs  1m06.7s/3m0s
+
+running (1m07.8s), 1500/1500 VUs, 6985 complete and 0 interrupted iterations
+mixed   [  38% ] 1500 VUs  1m07.7s/3m0s
+
+running (1m08.8s), 1500/1500 VUs, 7049 complete and 0 interrupted iterations
+mixed   [  38% ] 1500 VUs  1m08.7s/3m0s
+
+running (1m09.8s), 1500/1500 VUs, 7147 complete and 0 interrupted iterations
+mixed   [  39% ] 1500 VUs  1m09.7s/3m0s
+
+running (1m10.8s), 1500/1500 VUs, 7216 complete and 0 interrupted iterations
+mixed   [  39% ] 1500 VUs  1m10.7s/3m0s
+
+running (1m11.8s), 1500/1500 VUs, 7311 complete and 0 interrupted iterations
+mixed   [  40% ] 1500 VUs  1m11.7s/3m0s
+
+running (1m12.8s), 1500/1500 VUs, 7405 complete and 0 interrupted iterations
+mixed   [  40% ] 1500 VUs  1m12.7s/3m0s
+
+running (1m13.8s), 1500/1500 VUs, 7477 complete and 0 interrupted iterations
+mixed   [  41% ] 1500 VUs  1m13.7s/3m0s
+
+running (1m14.8s), 1500/1500 VUs, 7553 complete and 0 interrupted iterations
+mixed   [  42% ] 1500 VUs  1m14.7s/3m0s
+
+running (1m15.8s), 1500/1500 VUs, 7666 complete and 0 interrupted iterations
+mixed   [  42% ] 1500 VUs  1m15.7s/3m0s
+
+running (1m16.8s), 1500/1500 VUs, 7723 complete and 0 interrupted iterations
+mixed   [  43% ] 1500 VUs  1m16.7s/3m0s
+
+running (1m17.8s), 1500/1500 VUs, 7789 complete and 0 interrupted iterations
+mixed   [  43% ] 1500 VUs  1m17.7s/3m0s
+
+running (1m18.8s), 1500/1500 VUs, 7863 complete and 0 interrupted iterations
+mixed   [  44% ] 1500 VUs  1m18.7s/3m0s
+
+running (1m19.8s), 1500/1500 VUs, 7943 complete and 0 interrupted iterations
+mixed   [  44% ] 1500 VUs  1m19.7s/3m0s
+
+running (1m20.8s), 1500/1500 VUs, 8005 complete and 0 interrupted iterations
+mixed   [  45% ] 1500 VUs  1m20.7s/3m0s
+
+running (1m21.8s), 1500/1500 VUs, 8092 complete and 0 interrupted iterations
+mixed   [  45% ] 1500 VUs  1m21.7s/3m0s
+
+running (1m22.8s), 1500/1500 VUs, 8166 complete and 0 interrupted iterations
+mixed   [  46% ] 1500 VUs  1m22.7s/3m0s
+
+running (1m23.8s), 1500/1500 VUs, 8262 complete and 0 interrupted iterations
+mixed   [  47% ] 1500 VUs  1m23.7s/3m0s
+
+running (1m24.8s), 1500/1500 VUs, 8339 complete and 0 interrupted iterations
+mixed   [  47% ] 1500 VUs  1m24.7s/3m0s
+
+running (1m25.8s), 1500/1500 VUs, 8406 complete and 0 interrupted iterations
+mixed   [  48% ] 1500 VUs  1m25.7s/3m0s
+
+running (1m26.8s), 1500/1500 VUs, 8462 complete and 0 interrupted iterations
+mixed   [  48% ] 1500 VUs  1m26.7s/3m0s
+
+running (1m27.8s), 1500/1500 VUs, 8555 complete and 0 interrupted iterations
+mixed   [  49% ] 1500 VUs  1m27.7s/3m0s
+
+running (1m28.8s), 1500/1500 VUs, 8635 complete and 0 interrupted iterations
+mixed   [  49% ] 1500 VUs  1m28.7s/3m0s
+
+running (1m29.8s), 1500/1500 VUs, 8695 complete and 0 interrupted iterations
+mixed   [  50% ] 1500 VUs  1m29.7s/3m0s
+
+running (1m30.8s), 1500/1500 VUs, 8757 complete and 0 interrupted iterations
+mixed   [  50% ] 1500 VUs  1m30.7s/3m0s
+
+running (1m31.8s), 1500/1500 VUs, 8826 complete and 0 interrupted iterations
+mixed   [  51% ] 1500 VUs  1m31.7s/3m0s
+
+running (1m32.8s), 1500/1500 VUs, 8889 complete and 0 interrupted iterations
+mixed   [  52% ] 1500 VUs  1m32.7s/3m0s
+
+running (1m33.8s), 1500/1500 VUs, 8964 complete and 0 interrupted iterations
+mixed   [  52% ] 1500 VUs  1m33.7s/3m0s
+
+running (1m34.8s), 1500/1500 VUs, 9033 complete and 0 interrupted iterations
+mixed   [  53% ] 1500 VUs  1m34.7s/3m0s
+
+running (1m35.8s), 1500/1500 VUs, 9083 complete and 0 interrupted iterations
+mixed   [  53% ] 1500 VUs  1m35.7s/3m0s
+
+running (1m36.8s), 1500/1500 VUs, 9172 complete and 0 interrupted iterations
+mixed   [  54% ] 1500 VUs  1m36.7s/3m0s
+
+running (1m37.8s), 1500/1500 VUs, 9223 complete and 0 interrupted iterations
+mixed   [  54% ] 1500 VUs  1m37.7s/3m0s
+
+running (1m38.8s), 1500/1500 VUs, 9285 complete and 0 interrupted iterations
+mixed   [  55% ] 1500 VUs  1m38.7s/3m0s
+
+running (1m39.8s), 1500/1500 VUs, 9348 complete and 0 interrupted iterations
+mixed   [  55% ] 1500 VUs  1m39.7s/3m0s
+
+running (1m40.8s), 1500/1500 VUs, 9408 complete and 0 interrupted iterations
+mixed   [  56% ] 1500 VUs  1m40.7s/3m0s
+
+running (1m41.8s), 1500/1500 VUs, 9483 complete and 0 interrupted iterations
+mixed   [  57% ] 1500 VUs  1m41.7s/3m0s
+
+running (1m42.8s), 1500/1500 VUs, 9553 complete and 0 interrupted iterations
+mixed   [  57% ] 1500 VUs  1m42.7s/3m0s
+
+running (1m43.8s), 1500/1500 VUs, 9624 complete and 0 interrupted iterations
+mixed   [  58% ] 1500 VUs  1m43.7s/3m0s
+
+running (1m44.8s), 1500/1500 VUs, 9672 complete and 0 interrupted iterations
+mixed   [  58% ] 1500 VUs  1m44.7s/3m0s
+
+running (1m45.8s), 1500/1500 VUs, 9747 complete and 0 interrupted iterations
+mixed   [  59% ] 1500 VUs  1m45.7s/3m0s
+
+running (1m46.8s), 1500/1500 VUs, 9830 complete and 0 interrupted iterations
+mixed   [  59% ] 1500 VUs  1m46.7s/3m0s
+
+running (1m47.8s), 1500/1500 VUs, 9895 complete and 0 interrupted iterations
+mixed   [  60% ] 1500 VUs  1m47.7s/3m0s
+
+running (1m48.8s), 1500/1500 VUs, 9974 complete and 0 interrupted iterations
+mixed   [  60% ] 1500 VUs  1m48.7s/3m0s
+
+running (1m49.8s), 1500/1500 VUs, 10028 complete and 0 interrupted iterations
+mixed   [  61% ] 1500 VUs  1m49.7s/3m0s
+
+running (1m50.8s), 1500/1500 VUs, 10081 complete and 0 interrupted iterations
+mixed   [  62% ] 1500 VUs  1m50.7s/3m0s
+
+running (1m51.8s), 1500/1500 VUs, 10163 complete and 0 interrupted iterations
+mixed   [  62% ] 1500 VUs  1m51.7s/3m0s
+
+running (1m52.8s), 1500/1500 VUs, 10247 complete and 0 interrupted iterations
+mixed   [  63% ] 1500 VUs  1m52.7s/3m0s
+
+running (1m53.8s), 1500/1500 VUs, 10311 complete and 0 interrupted iterations
+mixed   [  63% ] 1500 VUs  1m53.7s/3m0s
+
+running (1m54.8s), 1500/1500 VUs, 10388 complete and 0 interrupted iterations
+mixed   [  64% ] 1500 VUs  1m54.7s/3m0s
+
+running (1m55.8s), 1500/1500 VUs, 10432 complete and 0 interrupted iterations
+mixed   [  64% ] 1500 VUs  1m55.7s/3m0s
+
+running (1m56.8s), 1500/1500 VUs, 10493 complete and 0 interrupted iterations
+mixed   [  65% ] 1500 VUs  1m56.7s/3m0s
+
+running (1m57.8s), 1500/1500 VUs, 10584 complete and 0 interrupted iterations
+mixed   [  65% ] 1500 VUs  1m57.7s/3m0s
+
+running (1m58.8s), 1500/1500 VUs, 10647 complete and 0 interrupted iterations
+mixed   [  66% ] 1500 VUs  1m58.7s/3m0s
+
+running (1m59.8s), 1500/1500 VUs, 10717 complete and 0 interrupted iterations
+mixed   [  67% ] 1500 VUs  1m59.7s/3m0s
+
+running (2m00.8s), 1500/1500 VUs, 10807 complete and 0 interrupted iterations
+mixed   [  67% ] 1500 VUs  2m00.7s/3m0s
+
+running (2m01.8s), 1500/1500 VUs, 10858 complete and 0 interrupted iterations
+mixed   [  68% ] 1500 VUs  2m01.7s/3m0s
+
+running (2m02.8s), 1500/1500 VUs, 10963 complete and 0 interrupted iterations
+mixed   [  68% ] 1500 VUs  2m02.7s/3m0s
+
+running (2m03.8s), 1500/1500 VUs, 11022 complete and 0 interrupted iterations
+mixed   [  69% ] 1500 VUs  2m03.7s/3m0s
+
+running (2m04.8s), 1500/1500 VUs, 11086 complete and 0 interrupted iterations
+mixed   [  69% ] 1500 VUs  2m04.7s/3m0s
+
+running (2m05.8s), 1500/1500 VUs, 11175 complete and 0 interrupted iterations
+mixed   [  70% ] 1500 VUs  2m05.7s/3m0s
+
+running (2m06.8s), 1500/1500 VUs, 11209 complete and 0 interrupted iterations
+mixed   [  70% ] 1500 VUs  2m06.7s/3m0s
+
+running (2m07.8s), 1500/1500 VUs, 11261 complete and 0 interrupted iterations
+mixed   [  71% ] 1500 VUs  2m07.7s/3m0s
+
+running (2m08.8s), 1500/1500 VUs, 11359 complete and 0 interrupted iterations
+mixed   [  72% ] 1500 VUs  2m08.7s/3m0s
+
+running (2m09.8s), 1500/1500 VUs, 11424 complete and 0 interrupted iterations
+mixed   [  72% ] 1500 VUs  2m09.7s/3m0s
+
+running (2m10.8s), 1500/1500 VUs, 11510 complete and 0 interrupted iterations
+mixed   [  73% ] 1500 VUs  2m10.7s/3m0s
+
+running (2m11.8s), 1500/1500 VUs, 11559 complete and 0 interrupted iterations
+mixed   [  73% ] 1500 VUs  2m11.7s/3m0s
+
+running (2m12.8s), 1500/1500 VUs, 11606 complete and 0 interrupted iterations
+mixed   [  74% ] 1500 VUs  2m12.7s/3m0s
+
+running (2m13.8s), 1500/1500 VUs, 11703 complete and 0 interrupted iterations
+mixed   [  74% ] 1500 VUs  2m13.7s/3m0s
+
+running (2m14.8s), 1500/1500 VUs, 11740 complete and 0 interrupted iterations
+mixed   [  75% ] 1500 VUs  2m14.7s/3m0s
+
+running (2m15.8s), 1500/1500 VUs, 11827 complete and 0 interrupted iterations
+mixed   [  75% ] 1500 VUs  2m15.7s/3m0s
+
+running (2m16.8s), 1500/1500 VUs, 11877 complete and 0 interrupted iterations
+mixed   [  76% ] 1500 VUs  2m16.7s/3m0s
+
+running (2m17.8s), 1500/1500 VUs, 11937 complete and 0 interrupted iterations
+mixed   [  77% ] 1500 VUs  2m17.7s/3m0s
+
+running (2m18.8s), 1500/1500 VUs, 12025 complete and 0 interrupted iterations
+mixed   [  77% ] 1500 VUs  2m18.7s/3m0s
+
+running (2m19.8s), 1500/1500 VUs, 12073 complete and 0 interrupted iterations
+mixed   [  78% ] 1500 VUs  2m19.7s/3m0s
+
+running (2m20.8s), 1500/1500 VUs, 12129 complete and 0 interrupted iterations
+mixed   [  78% ] 1500 VUs  2m20.7s/3m0s
+
+running (2m21.8s), 1500/1500 VUs, 12228 complete and 0 interrupted iterations
+mixed   [  79% ] 1500 VUs  2m21.7s/3m0s
+
+running (2m22.8s), 1500/1500 VUs, 12273 complete and 0 interrupted iterations
+mixed   [  79% ] 1500 VUs  2m22.7s/3m0s
+
+running (2m23.8s), 1500/1500 VUs, 12340 complete and 0 interrupted iterations
+mixed   [  80% ] 1500 VUs  2m23.7s/3m0s
+
+running (2m24.8s), 1500/1500 VUs, 12387 complete and 0 interrupted iterations
+mixed   [  80% ] 1500 VUs  2m24.7s/3m0s
+
+running (2m25.8s), 1500/1500 VUs, 12456 complete and 0 interrupted iterations
+mixed   [  81% ] 1500 VUs  2m25.7s/3m0s
+
+running (2m26.8s), 1500/1500 VUs, 12508 complete and 0 interrupted iterations
+mixed   [  82% ] 1500 VUs  2m26.7s/3m0s
+
+running (2m27.8s), 1500/1500 VUs, 12585 complete and 0 interrupted iterations
+mixed   [  82% ] 1500 VUs  2m27.7s/3m0s
+
+running (2m28.8s), 1500/1500 VUs, 12669 complete and 0 interrupted iterations
+mixed   [  83% ] 1500 VUs  2m28.7s/3m0s
+
+running (2m29.8s), 1500/1500 VUs, 12722 complete and 0 interrupted iterations
+mixed   [  83% ] 1500 VUs  2m29.7s/3m0s
+
+running (2m30.8s), 1500/1500 VUs, 12768 complete and 0 interrupted iterations
+mixed   [  84% ] 1500 VUs  2m30.7s/3m0s
+
+running (2m31.8s), 1500/1500 VUs, 12822 complete and 0 interrupted iterations
+mixed   [  84% ] 1500 VUs  2m31.7s/3m0s
+
+running (2m32.8s), 1500/1500 VUs, 12873 complete and 0 interrupted iterations
+mixed   [  85% ] 1500 VUs  2m32.7s/3m0s
+
+running (2m33.8s), 1500/1500 VUs, 12941 complete and 0 interrupted iterations
+mixed   [  85% ] 1500 VUs  2m33.7s/3m0s
+
+running (2m34.8s), 1500/1500 VUs, 12988 complete and 0 interrupted iterations
+mixed   [  86% ] 1500 VUs  2m34.7s/3m0s
+
+running (2m35.8s), 1500/1500 VUs, 13050 complete and 0 interrupted iterations
+mixed   [  87% ] 1500 VUs  2m35.7s/3m0s
+
+running (2m36.8s), 1500/1500 VUs, 13107 complete and 0 interrupted iterations
+mixed   [  87% ] 1500 VUs  2m36.7s/3m0s
+
+running (2m37.8s), 1500/1500 VUs, 13174 complete and 0 interrupted iterations
+mixed   [  88% ] 1500 VUs  2m37.7s/3m0s
+
+running (2m38.8s), 1500/1500 VUs, 13222 complete and 0 interrupted iterations
+mixed   [  88% ] 1500 VUs  2m38.7s/3m0s
+
+running (2m39.8s), 1500/1500 VUs, 13281 complete and 0 interrupted iterations
+mixed   [  89% ] 1500 VUs  2m39.7s/3m0s
+
+running (2m40.8s), 1500/1500 VUs, 13339 complete and 0 interrupted iterations
+mixed   [  89% ] 1500 VUs  2m40.7s/3m0s
+
+running (2m41.8s), 1500/1500 VUs, 13382 complete and 0 interrupted iterations
+mixed   [  90% ] 1500 VUs  2m41.7s/3m0s
+
+running (2m42.8s), 1500/1500 VUs, 13425 complete and 0 interrupted iterations
+mixed   [  90% ] 1500 VUs  2m42.7s/3m0s
+
+running (2m43.8s), 1500/1500 VUs, 13480 complete and 0 interrupted iterations
+mixed   [  91% ] 1500 VUs  2m43.7s/3m0s
+
+running (2m44.8s), 1500/1500 VUs, 13544 complete and 0 interrupted iterations
+mixed   [  92% ] 1500 VUs  2m44.7s/3m0s
+
+running (2m45.8s), 1500/1500 VUs, 13598 complete and 0 interrupted iterations
+mixed   [  92% ] 1500 VUs  2m45.7s/3m0s
+
+running (2m46.8s), 1500/1500 VUs, 13642 complete and 0 interrupted iterations
+mixed   [  93% ] 1500 VUs  2m46.7s/3m0s
+
+running (2m47.8s), 1500/1500 VUs, 13729 complete and 0 interrupted iterations
+mixed   [  93% ] 1500 VUs  2m47.7s/3m0s
+
+running (2m48.8s), 1500/1500 VUs, 13788 complete and 0 interrupted iterations
+mixed   [  94% ] 1500 VUs  2m48.7s/3m0s
+
+running (2m49.8s), 1500/1500 VUs, 13856 complete and 0 interrupted iterations
+mixed   [  94% ] 1500 VUs  2m49.7s/3m0s
+
+running (2m50.8s), 1500/1500 VUs, 13921 complete and 0 interrupted iterations
+mixed   [  95% ] 1500 VUs  2m50.7s/3m0s
+
+running (2m51.8s), 1500/1500 VUs, 13974 complete and 0 interrupted iterations
+mixed   [  95% ] 1500 VUs  2m51.7s/3m0s
+
+running (2m52.8s), 1500/1500 VUs, 14049 complete and 0 interrupted iterations
+mixed   [  96% ] 1500 VUs  2m52.7s/3m0s
+
+running (2m53.8s), 1500/1500 VUs, 14124 complete and 0 interrupted iterations
+mixed   [  97% ] 1500 VUs  2m53.7s/3m0s
+
+running (2m54.8s), 1500/1500 VUs, 14175 complete and 0 interrupted iterations
+mixed   [  97% ] 1500 VUs  2m54.7s/3m0s
+
+running (2m55.8s), 1500/1500 VUs, 14226 complete and 0 interrupted iterations
+mixed   [  98% ] 1500 VUs  2m55.7s/3m0s
+
+running (2m56.8s), 1500/1500 VUs, 14293 complete and 0 interrupted iterations
+mixed   [  98% ] 1500 VUs  2m56.7s/3m0s
+
+running (2m57.8s), 1500/1500 VUs, 14346 complete and 0 interrupted iterations
+mixed   [  99% ] 1500 VUs  2m57.7s/3m0s
+
+running (2m58.8s), 1500/1500 VUs, 14398 complete and 0 interrupted iterations
+mixed   [  99% ] 1500 VUs  2m58.7s/3m0s
+
+running (2m59.8s), 1500/1500 VUs, 14472 complete and 0 interrupted iterations
+mixed   [ 100% ] 1500 VUs  2m59.7s/3m0s
+
+running (3m00.8s), 1461/1500 VUs, 14515 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m01.8s), 1398/1500 VUs, 14578 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m02.8s), 1333/1500 VUs, 14643 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m03.8s), 1276/1500 VUs, 14700 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m04.8s), 1233/1500 VUs, 14743 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m05.8s), 1143/1500 VUs, 14833 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m06.8s), 1102/1500 VUs, 14874 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m07.8s), 1060/1500 VUs, 14916 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m08.8s), 1013/1500 VUs, 14963 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m09.8s), 0957/1500 VUs, 15019 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m10.8s), 0895/1500 VUs, 15081 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m11.8s), 0831/1500 VUs, 15145 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m12.8s), 0750/1500 VUs, 15226 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m13.8s), 0674/1500 VUs, 15302 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m14.8s), 0623/1500 VUs, 15353 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m15.8s), 0585/1500 VUs, 15391 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m16.8s), 0509/1500 VUs, 15467 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m17.8s), 0456/1500 VUs, 15520 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m18.8s), 0420/1500 VUs, 15556 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m19.8s), 0339/1500 VUs, 15637 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m20.8s), 0276/1500 VUs, 15700 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m21.8s), 0206/1500 VUs, 15770 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m22.8s), 0134/1500 VUs, 15842 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+
+running (3m23.8s), 0059/1500 VUs, 15917 complete and 0 interrupted iterations
+mixed ↓ [ 100% ] 1500 VUs  3m0s
+{"requests":15981,"rps":78.24,"errorRate":0.025,"p50":17555.4,"p95":24809.5,"p99":25690}
+
+running (3m24.3s), 0000/1500 VUs, 15976 complete and 0 interrupted iterations
+mixed ✓ [ 100% ] 1500 VUs  3m0s

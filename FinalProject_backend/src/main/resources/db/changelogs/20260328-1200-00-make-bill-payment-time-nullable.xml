@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260328-1200-00-make-bill-payment-time-nullable" author="codex">
+        <dropNotNullConstraint tableName="bill" columnName="payment_time" columnDataType="timestamp"/>
+
+        <rollback>
+            <addNotNullConstraint tableName="bill" columnName="payment_time" columnDataType="timestamp"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,15 @@
+@startuml B40_ucd_fr64
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "6.0 通知與警訊模組" {
+    usecase "FR-6.4 分部繳費通知收件匣" as U64 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U64
+note bottom of U64
+  分部檢視收到的繳費通知，顯示操作者姓名與可讀內容。
+end note
+@enduml

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { PanelModule } from 'primeng/panel';
@@ -11,6 +11,7 @@ import { MockSettingsService } from './service/mock-settings.service';
   standalone: true,
   imports: [FormsModule, PanelModule, ToggleSwitchModule, TagModule],
   templateUrl: './mock-toggle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './mock-toggle.component.scss',
 })
 export class MockToggleComponent {

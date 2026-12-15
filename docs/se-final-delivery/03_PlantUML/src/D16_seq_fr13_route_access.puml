@@ -1,0 +1,78 @@
+@startuml D16_seq_fr13_route_access
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+participant ":Router\n(app.routes.ts)" as R
+control "authGuard\n(auth.guard.ts)" as AG
+control "headquartersGuard\n(headquarters.guard.ts)" as HG
+participant ":AuthSessionService\n(auth-session.service.ts)" as SE
+boundary ":LayoutSideMenuComponent\n(layout-side-menu.component.ts)" as M
+control ":FrontendAccessService\n(frontend-access.service.ts)" as FA
+boundary ":FrontendRouteAccess\nController\n(FrontendRouteAccessController.java)" as C
+control ":FrontendRouteAccess\nService\n(FrontendRouteAccessService.java)" as S
+participant ":FrontendRouteAccess\nRepository\n(FrontendRouteAccessRepository.java)" as RP
+entity ":FrontendRouteAccessRule\n(FrontendRouteAccessRule.java)" as RU
+A -> R : <<進入受保護頁面>>
+activate R
+R -> AG : authGuard()（canActivate）
+activate AG
+AG -> SE : ensureValidAccessToken()
+SE --> AG : accessToken
+alt Access Token 失效
+  AG -> SE : refreshAccessToken()
+  SE --> AG : 新 Token（失敗則導向登入頁）
+end
+AG --> R : true
+deactivate AG
+R -> M : <<版面載入側邊選單>>\nconstructor()
+activate M
+M -> FA : load()
+activate FA
+FA -> C : GET /api/frontend-route-access
+activate C
+note right of C : @DeptRequire：先建立可管理分部範圍
+C -> S : resolve(deptId)
+activate S
+S -> S : buildContext(userId, roleId, effectiveDeptId)
+alt 角色為「系統管理員」
+  S -> S : fullAccessConfig(deptLevel)
+else 其他角色
+  S -> RP : findBestMatch(deptId, roleId)
+  activate RP
+  RP --> S : rule
+  deactivate RP
+  alt 有對應規則
+    S -> S : toView(rule, context)
+    S -> RU : getConfig()
+    RU --> S : 選單與頁面設定
+  else 未設定
+    S -> S : defaultAccessConfig(deptLevel)（僅首頁）
+  end
+end
+S --> C : FrontendRouteAccessViewModal
+deactivate S
+C --> FA : 200 選單與頁面設定
+deactivate C
+FA --> M : access（快取至 Token 變更或登出）
+deactivate FA
+loop 每個選單項目
+  M -> M : canShow(accessKey, headquartersOnly)
+  M -> FA : canShowMenu(accessKey)
+end
+M --> A : <<只顯示可用之選單>>
+deactivate M
+opt 總部限定頁面（通知分部、學年轉換）
+  R -> HG : headquartersGuard()（canActivate）
+  activate HG
+  HG -> FA : load()
+  HG -> FA : isHeadquarters()
+  alt 非總部
+    HG --> R : 導回首頁
+  else 總部
+    HG --> R : true
+  end
+  deactivate HG
+end
+deactivate R
+note over R : 前端控管只影響畫面；真正之權限檢查以後端 API 為準（FR-1.4）
+@enduml

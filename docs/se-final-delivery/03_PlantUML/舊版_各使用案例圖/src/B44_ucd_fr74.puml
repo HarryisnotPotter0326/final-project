@@ -1,0 +1,20 @@
+@startuml B44_ucd_fr74
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "系統排程" as A0
+actor "總部管理者\n（系統強制限總部）" as A1
+rectangle "中央補習班內部管理系統" {
+  package "7.0 首頁與系統設定模組" {
+    usecase "FR-7.4 學年轉換自動執行" as U74 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-7.2 學年轉換設定與手動執行" as U72
+  }
+}
+A0 --> U74
+A1 --> U72
+U74 ..> U72 : 依其設定時間
+note bottom of U74
+  每分鐘檢查是否到達總部設定之轉換時間，到期且本年度未轉換時自
+  動執行。
+end note
+@enduml

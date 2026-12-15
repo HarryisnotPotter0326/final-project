@@ -1,0 +1,122 @@
+@startuml D04_class_billing
+!include _style.iuml
+!include _class_style.iuml
+class BillController {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+  +calculateTuitionFee(request)
+  +exportTuitionFeeFile(request)
+  +exportReceiptFile(request)
+  +getParentPaymentMessage(id)
+  +markParentMessageSent(request)
+  +markDepartmentMessageSent(request)
+  +departmentNotificationInbox()
+}
+class BillService {
+  +create(request)
+  +update(id, request)
+  +delete(id)
+  +calculateTuitionFee(request)
+  +exportReceiptFile(idList) : byte[]
+  +getParentPaymentMessage(id)
+  +markParentMessageSent(idList)
+  +triggerAutoAddBills()
+  -calculateTotalFee(bill)
+  -snapshotHistory(bill) : int
+  -markBillsPaidAfterReceiptExport(bills)
+  -applyBillStatusUpdate(bill, status)
+}
+class BillDepartmentNotificationService {
+  +deliver(ids) «限總部»
+  +history(billId)
+  +inbox()
+}
+class BillDepartmentNotificationAuditService {
+  +recordFailure(billId, studentId, deptId, reason)
+}
+class BillAutoAddScheduler {
+  +runDaily() «cron 0 0 22 * * *»
+}
+class TuitionFeeVersionService {
+  +resolveBillVersion(student) : UUID
+}
+class TuitionFeeService {
+  +getContent(versionId)
+  +update(tuitionFeeId, request)
+}
+interface BillRepository {
+  +findByIdAndStudentDeptIdIn(id, deptIds)
+  +findByStudentIdAndStatus(studentId, status)
+  +existsByStudentAndStatusAndCourseType(...)
+}
+interface BillHistoryRepository {
+  +findTopByBillIdOrderByVersionDesc(billId)
+}
+class Bill <<Entity>> {
+  id : UUID
+  student : Student
+  tuitionFeeVersionId : UUID
+  proxyPayment : BigDecimal
+  depositPaid : BigDecimal
+  addtionalTakeOff : BigDecimal
+  totalFee : BigDecimal
+  status : BillStatus
+  paymentTime : LocalDateTime
+  paymentDeadline : LocalDateTime
+  branchNotified : Boolean
+  parentNotified : Boolean
+}
+class BillItem <<Entity>> {
+  subject : UUID
+  teachingMethod : UUID
+  numbersOfWeek : UUID
+  teacherLevel : Map<UUID,Integer>
+  numberOfClasses : Integer
+  tuitionFee : BigDecimal
+  supplementFee : BigDecimal
+}
+class BillHistory <<Entity>> {
+  billId : UUID
+  version : Integer
+}
+class BillDepartmentNotification <<Entity>> {
+  billId : UUID
+  deptId : UUID
+  sentAt : LocalDateTime
+  sentBy : UUID
+  status : String
+  content : String
+}
+class TuitionFeeVersion <<Entity>> {
+  name : String
+  effectiveDate : LocalDate
+}
+class TuitionFee <<Entity>> {
+  versionId : UUID
+  gradeId : UUID
+  teachingMethodId : UUID
+  teacherLevelId : UUID
+  fee : BigDecimal
+}
+enum BillStatus <<enumeration>> {
+  未繳費
+  已繳費
+  已通知（未使用）
+  已退費（未使用）
+}
+BillController --> BillService
+BillController --> BillDepartmentNotificationService
+BillDepartmentNotificationService --> BillDepartmentNotificationAuditService : 投遞失敗時
+BillAutoAddScheduler --> BillService : triggerAutoAddBills()
+BillService --> TuitionFeeVersionService
+BillService --> BillRepository
+BillService --> BillHistoryRepository
+BillRepository ..> Bill : 對應
+Bill "1" *-- "1..*" BillItem
+Bill "1" -- "1..*" BillHistory : 每次異動一版
+Bill "1" -- "0..*" BillDepartmentNotification
+Bill --> BillStatus
+TuitionFeeVersion "1" *-- "0..*" TuitionFee
+TuitionFeeService ..> TuitionFee
+@enduml

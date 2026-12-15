@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -27,6 +27,7 @@ type PageMode = 'create' | 'edit';
     FormPageShellComponent,
   ],
   templateUrl: './tuition-draft-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tuition-draft-form-page.component.scss',
 })
 export class TuitionDraftFormPageComponent {

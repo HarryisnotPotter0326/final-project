@@ -133,21 +133,32 @@
         <button
           pButton
           type="button"
-          label="取消"
           severity="secondary"
           [disabled]="isDuplicating()"
           (click)="onDuplicateDialogVisibleChange(false)"
-        ></button>
+        >
+          <span pButtonLabel>取消</span>
+        </button>
         <button
           pButton
           type="button"
-          label="複製並編輯"
-          icon="pi pi-copy"
           severity="success"
           [loading]="isDuplicating()"
-          [disabled]="!selectedTemplateId() || !isDuplicateDateRangeValid() || isDuplicating()"
+          [disabled]="
+            !selectedTemplateId() ||
+            !isDuplicateDateRangeValid() ||
+            isDuplicating() ||
+            isDuplicating()
+          "
           (click)="onDuplicateTemplate()"
-        ></button>
+        >
+          @if (isDuplicating()) {
+            <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+          } @else {
+            <span pButtonIcon class="pi pi-copy" aria-hidden="true"></span>
+          }
+          <span pButtonLabel>複製並編輯</span>
+        </button>
       </div>
     </div>
   </p-dialog>
@@ -178,6 +189,7 @@
 
       <div class="generation-week-dialog__legend">
         <span><i class="status-dot status-dot--empty"></i>未建立</span>
+        <span><i class="status-dot status-dot--partial"></i>部分建立</span>
         <span><i class="status-dot status-dot--done"></i>已建立</span>
       </div>
 
@@ -190,6 +202,7 @@
               type="button"
               class="generation-week"
               [class.is-selected]="isGenerationWeekSelected(week.weekNumber)"
+              [class.is-partial]="week.status === 'PARTIAL'"
               [class.is-completed]="week.status === 'COMPLETED'"
               [disabled]="week.status === 'COMPLETED' || isGenerating()"
               (click)="toggleGenerationWeek(week)"
@@ -208,6 +221,8 @@
               <span class="generation-week__count">
                 @if (week.status === 'COMPLETED') {
                   已建立 {{ week.generatedCourseCount }} 堂
+                } @else if (week.status === 'PARTIAL') {
+                  已建立 {{ week.generatedCourseCount }} / {{ week.expectedCourseCount }} 堂
                 } @else {
                   預計建立 {{ week.expectedCourseCount }} 堂
                 }
@@ -230,23 +245,32 @@
           <button
             pButton
             type="button"
-            label="取消"
             severity="secondary"
             [disabled]="isGenerating()"
             (click)="onGenerateDialogVisibleChange(false)"
-          ></button>
+          >
+            <span pButtonLabel>取消</span>
+          </button>
           <button
             pButton
             type="button"
-            icon="pi pi-calendar-plus"
             severity="success"
             [loading]="isGenerating()"
-            [label]="'建立選取的 ' + selectedGenerationWeeks().length + ' 週'"
             [disabled]="
-              !selectedGenerationWeeks().length || isGenerating() || isLoadingGenerationWeeks()
+              !selectedGenerationWeeks().length ||
+              isGenerating() ||
+              isLoadingGenerationWeeks() ||
+              isGenerating()
             "
             (click)="onGenerateCourses()"
-          ></button>
+          >
+            @if (isGenerating()) {
+              <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+            } @else {
+              <span pButtonIcon class="pi pi-calendar-plus" aria-hidden="true"></span>
+            }
+            <span pButtonLabel>{{ '建立選取的 ' + selectedGenerationWeeks().length + ' 週' }}</span>
+          </button>
         </div>
       </div>
     </div>

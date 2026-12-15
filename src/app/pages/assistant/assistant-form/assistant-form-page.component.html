@@ -4,27 +4,23 @@
   [errorMessage]="errorMessage()"
 >
   <div shell-actions>
-    <button
-      pButton
-      type="button"
-      class="btn"
-      icon="pi pi-arrow-left"
-      label="返回"
-      (click)="backToList()"
-      [disabled]="isLoading()"
-    ></button>
+    <button pButton type="button" class="btn" (click)="backToList()" [disabled]="isLoading()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
     @if (mode === 'view' && id) {
       <button
         pButton
         type="button"
         class="btn"
-        icon="pi pi-pencil"
-        label="修改"
         severity="success"
         (click)="goEdit()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-pencil" aria-hidden="true"></span>
+        <span pButtonLabel>修改</span>
+      </button>
     }
   </div>
 
@@ -66,17 +62,19 @@
       ></p-select>
     </div>
 
-    <div class="field">
-      <label>密碼</label>
-      <input
-        pInputText
-        type="text"
-        formControlName="password"
-        placeholder="輸入密碼"
-        [readonly]="mode === 'view'"
-        [disabled]="isLoading()"
-      />
-    </div>
+    @if (mode !== 'view') {
+      <div class="field">
+        <label>{{ mode === 'create' ? '密碼' : '新密碼' }}</label>
+        <p-password
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          [placeholder]="mode === 'create' ? '輸入密碼' : '留空表示不變更'"
+          autocomplete="new-password"
+        ></p-password>
+      </div>
+    }
 
     @if (mode !== 'create') {
       <div class="field wide">
@@ -138,11 +136,12 @@
         type="button"
         class="btn"
         severity="danger"
-        icon="pi pi-trash"
-        label="刪除"
         (click)="remove()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+        <span pButtonLabel>刪除</span>
+      </button>
     }
 
     @if (mode !== 'view') {
@@ -151,11 +150,12 @@
         type="button"
         class="btn"
         severity="success"
-        icon="pi pi-save"
-        label="儲存"
         (click)="save()"
         [disabled]="isLoading()"
-      ></button>
+      >
+        <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+        <span pButtonLabel>儲存</span>
+      </button>
     }
   </div>
 </app-form-page-shell>

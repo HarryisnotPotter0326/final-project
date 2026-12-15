@@ -1,5 +1,6 @@
 import { LayoutSideMenuItem } from './layout-side-menu.model';
 
+// headquartersOnly：B 文件之主要角色為「總部管理者」之功能（FR-1.2、FR-2.1、FR-2.3、FR-3.2、FR-7.2），分部角色不顯示亦不可進入
 export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
   {
     key: 'home',
@@ -11,12 +12,24 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
   },
   {
     key: 'party-maintenance',
-    label: '主黨維護',
+    label: '主檔維護',
     icon: 'pi pi-building-columns',
     defaultExpanded: true,
     children: [
-      { label: '助理查詢', icon: 'pi pi-user-plus', route: '/assistants', accessKey: 'assistants' },
-      { label: '分部查詢', icon: 'pi pi-sitemap', route: '/departments', accessKey: 'departments' },
+      {
+        label: '助理查詢',
+        icon: 'pi pi-user-plus',
+        route: '/assistants',
+        accessKey: 'assistants',
+        headquartersOnly: true,
+      },
+      {
+        label: '分部查詢',
+        icon: 'pi pi-sitemap',
+        route: '/departments',
+        accessKey: 'departments',
+        headquartersOnly: true,
+      },
       { label: '學校查詢', icon: 'pi pi-building', route: '/schools', accessKey: 'schools' },
       { label: '科目查詢', icon: 'pi pi-book', route: '/subjects', accessKey: 'subjects' },
       { label: '年級查詢', icon: 'pi pi-sort-numeric-up', route: '/grades', accessKey: 'grades' },
@@ -25,6 +38,7 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
         icon: 'pi pi-file-edit',
         route: '/tuition-drafts',
         accessKey: 'tuitionDrafts',
+        headquartersOnly: true,
       },
     ],
   },
@@ -40,6 +54,7 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
         icon: 'pi pi-dollar',
         route: '/raise-rules',
         accessKey: 'raiseRules',
+        headquartersOnly: true,
       },
     ],
   },
@@ -77,6 +92,12 @@ export const LAYOUT_SIDE_MENU_ITEMS: LayoutSideMenuItem[] = [
         label: '繳費狀況查詢',
         icon: 'pi pi-chart-bar',
         route: '/payment-dashboard',
+        accessKey: 'paymentDashboard',
+      },
+      {
+        label: '分部繳費通知',
+        icon: 'pi pi-inbox',
+        route: '/department-notifications',
         accessKey: 'paymentDashboard',
       },
     ],

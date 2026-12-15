@@ -1,0 +1,21 @@
+[
+  {
+    "file": "docs/quality/test-results/videos/ch2-swimlane/IT-SW-0-2-助理帳號.webm",
+    "form": 1,
+    "window": [
+      5.6,
+      11.5
+    ],
+    "field": {
+      "x": 1133,
+      "y": 311,
+      "w": 259,
+      "h": 43
+    },
+    "seconds": 17.6,
+    "formFrames": 38,
+    "masked": 38,
+    "leaks": [],
+    "ok": true
+  }
+]

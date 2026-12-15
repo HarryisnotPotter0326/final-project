@@ -1,0 +1,54 @@
+@startuml D38_seq_fr71_home_statistic
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":HomePageComponent\n(home-page.component.ts)" as P
+control ":FrontendAccessService\n(frontend-access.service.ts)" as FA
+participant ":StatisticsApiService\n(statistics-api.service.ts)" as API
+boundary ":StatisticController\n(StatisticController.java)" as C
+control ":StatisticService\n(StatisticService.java)" as S
+participant ":StudentRepository\n(StudentRepository.java)" as SR
+participant ":BillRepository\n(BillRepository.java)" as BR
+entity ":Bill\n(Bill.java)" as BL
+note over C : @RequirePermission：STATISTIC:READ\n@DeptRequire（統計範圍＝可管理分部）
+A -> P : <<登入後進入首頁>>
+activate P
+P -> FA : load()
+FA --> P : dashboardVariant（總部版／分部版）
+P -> P : fetchDashboard()
+P -> API : getDashboard()
+activate API
+API -> C : GET /api/statistic
+activate C
+C -> S : get()
+activate S
+S -> S : requireManageableDeptIds()
+S -> S : buildSummary(currentMonth, deptIds)
+S -> S : sumPaidRevenue(deptIds, monthStart, nextMonthStart)
+S -> BR : findAll(spec)（已繳費，依繳費時間）
+BR --> S : 本月已繳費繳費單
+S -> BL : getTotalFee()（逐張加總為營收）
+S -> S : countStudentsByRegisterDate(deptIds, from, to)
+S -> SR : count(spec)
+SR --> S : 本月新註冊學生數
+S -> S : countPaidBills(…)、countUnpaidBillsCreatedBetween(…)
+S -> BR : count(spec)
+BR --> S : 本月已繳費張數、新開未繳費張數
+S -> S : buildMonthlyStudentCounts(rangeStart, currentMonth, deptIds)
+S -> S : buildMonthlyRevenues(rangeStart, currentMonth, deptIds)
+S --> C : StatisticViewModal（本月摘要＋近 12 個月趨勢）
+deactivate S
+C --> API : 200
+deactivate C
+API --> P : 統計資料
+deactivate API
+P -> P : normalizeDashboard(data)（補齊無資料之月份）
+P -> P : buildChart(points)
+alt 總部帳號
+  P --> A : <<總部版首頁：全部分部之統計與趨勢圖>>
+else 分部帳號
+  P --> A : <<分部版首頁：所屬分部之統計>>
+end
+deactivate P
+note over S : 營收只計已繳費之繳費單（依繳費時間）
+@enduml

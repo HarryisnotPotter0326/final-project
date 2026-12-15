@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonModule, ButtonSeverity } from 'primeng/button';
 
@@ -7,6 +7,7 @@ import { ButtonModule, ButtonSeverity } from 'primeng/button';
   standalone: true,
   imports: [CommonModule, ButtonModule],
   templateUrl: './page-title.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./page-title.component.scss'],
 })
 export class PageTitleComponent {

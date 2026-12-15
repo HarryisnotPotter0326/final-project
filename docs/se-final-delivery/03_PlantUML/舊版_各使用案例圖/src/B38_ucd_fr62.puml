@@ -1,0 +1,22 @@
+@startuml B38_ucd_fr62
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+actor "總部管理者\n（系統強制限總部）" as A1
+A1 -|> A0
+rectangle "中央補習班內部管理系統" {
+  package "6.0 通知與警訊模組" {
+    usecase "FR-6.2 家長通知" as U62 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-6.3 通知分部（總部投遞）" as U63
+  }
+}
+A0 --> U62
+A1 --> U63
+U62 ..> U63 : <<前置條件>>\n須已通知分部
+note bottom of U62
+  產生家長繳費通知文字供複製，傳送後標記已通知；
+  須先完成分部通知，否則回應 400 拒絕。於修改繳費單將家長通知由
+  未通知改為已通知時，同樣須先完成分部通知。
+end note
+@enduml

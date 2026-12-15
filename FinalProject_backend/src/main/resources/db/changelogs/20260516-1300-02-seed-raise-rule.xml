@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260516-1300-02-seed-raise-rule" author="yizhen">
+        <!-- 規則 1：指定老師（測試老師）→ +10 -->
+        <insert tableName="raise_rule">
+            <column name="id" value="c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b01"/>
+            <column name="teacher_id" value="77a3a6e9-4884-42b8-b2d1-a0b26b7f2f44"/>
+            <column name="amount" value="10"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 規則 2：指定學生（測試學生）→ +15 -->
+        <insert tableName="raise_rule">
+            <column name="id" value="c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b02"/>
+            <column name="student_id" value="7eb2dc09-9e0c-4e89-a9e7-ec80e6e95f0e"/>
+            <column name="amount" value="15"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 規則 3：教數學 → +20 -->
+        <insert tableName="raise_rule">
+            <column name="id" value="c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b03"/>
+            <column name="subject_id" value="a6186d8c-e531-4221-886c-7dd9a133e3f5"/>
+            <column name="amount" value="20"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 規則 4：正式 + 專業指導 → +50 -->
+        <insert tableName="raise_rule">
+            <column name="id" value="c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b04"/>
+            <column name="formal" value="正式"/>
+            <column name="teacher_level_id" value="12e3a8b7-6a5c-411d-b20a-e9f29478f868"/>
+            <column name="amount" value="50"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <!-- 規則 5：儲備 → +5（所有儲備老師通用） -->
+        <insert tableName="raise_rule">
+            <column name="id" value="c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b05"/>
+            <column name="formal" value="儲備"/>
+            <column name="amount" value="5"/>
+            <column name="created_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="created_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="updated_at" valueDate="2026-05-16T13:00:00"/>
+            <column name="updated_by" value="a295b438-165a-4723-bf8d-41bc78cca31a"/>
+            <column name="is_deleted" valueBoolean="false"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="raise_rule">
+                <where>id in (
+                    'c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b01',
+                    'c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b02',
+                    'c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b03',
+                    'c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b04',
+                    'c2d4e501-1f7a-4ed3-9d0c-b9b6f9c11b05'
+                )</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

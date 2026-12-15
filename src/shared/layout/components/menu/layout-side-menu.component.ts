@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 
@@ -13,6 +13,7 @@ import { FrontendAccessService } from '../../../security/frontend-access.service
   standalone: true,
   imports: [CommonModule, ButtonModule, RouterModule],
   templateUrl: './layout-side-menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './layout-side-menu.component.scss',
 })
 export class LayoutSideMenuComponent {

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260512-1200-00-add-student-course-balance" author="codex">
+        <createTable tableName="student_course_balance">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="student_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subject_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="teaching_method_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="latest_numbers_of_week_id" type="uuid"/>
+            <column name="purchased_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="consumed_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="remaining_hours" type="numeric(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_deleted" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deleted_at" type="timestamp"/>
+            <column name="deleted_by" type="uuid"/>
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="student_course_balance"
+                columnNames="student_id, subject_id, teaching_method_id"
+                constraintName="uk_student_course_balance_student_subject_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="student_course_balance"
+                baseColumnNames="student_id"
+                referencedTableName="student"
+                referencedColumnNames="id"
+                constraintName="fk_student_course_balance_student"/>
+
+        <addForeignKeyConstraint
+                baseTableName="student_course_balance"
+                baseColumnNames="subject_id"
+                referencedTableName="subject"
+                referencedColumnNames="id"
+                constraintName="fk_student_course_balance_subject"/>
+
+        <addForeignKeyConstraint
+                baseTableName="student_course_balance"
+                baseColumnNames="teaching_method_id"
+                referencedTableName="teaching_method"
+                referencedColumnNames="id"
+                constraintName="fk_student_course_balance_teaching_method"/>
+
+        <addForeignKeyConstraint
+                baseTableName="student_course_balance"
+                baseColumnNames="latest_numbers_of_week_id"
+                referencedTableName="numbers_of_week"
+                referencedColumnNames="id"
+                constraintName="fk_student_course_balance_numbers_of_week"/>
+
+        <createIndex tableName="student_course_balance" indexName="idx_student_course_balance_student">
+            <column name="student_id"/>
+        </createIndex>
+
+        <createIndex tableName="student_course_balance" indexName="idx_student_course_balance_course_type">
+            <column name="student_id"/>
+            <column name="subject_id"/>
+            <column name="teaching_method_id"/>
+        </createIndex>
+
+        <createIndex tableName="student_course_balance" indexName="idx_student_course_balance_remaining">
+            <column name="remaining_hours"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="student_course_balance"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -35,24 +35,14 @@
   </div>
 
   <div shell-footer-right>
-    <button
-      pButton
-      type="button"
-      class="btn"
-      label="返回"
-      severity="info"
-      icon="pi pi-arrow-left"
-      (click)="onBack()"
-    ></button>
+    <button pButton type="button" class="btn" severity="info" (click)="onBack()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
-    <button
-      pButton
-      type="button"
-      class="btn"
-      label="新增"
-      severity="success"
-      icon="pi pi-plus"
-      (click)="onSave()"
-    ></button>
+    <button pButton type="button" class="btn" severity="success" (click)="onSave()">
+      <span pButtonIcon class="pi pi-plus" aria-hidden="true"></span>
+      <span pButtonLabel>新增</span>
+    </button>
   </div>
 </app-form-page-shell>

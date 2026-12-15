@@ -1,8 +1,12 @@
 <section class="auth-shell">
-  <p-card styleClass="auth-card">
+  <p-card class="auth-card">
     <ng-template #title>
       <div class="brand-row">
-        <img class="brand-logo" src="assets/images/xiangpin-logo.jpg" alt="向品專門教育機構 Logo" />
+        <img
+          class="brand-logo"
+          src="assets/images/central-academy-logo.png"
+          alt="中央補習班 Logo"
+        />
         <div class="brand-text">
           <div class="brand-name">{{ brandName }}</div>
           <div class="brand-sub">{{ brandSubtitle }}</div>
@@ -40,7 +44,7 @@
       </div>
       -->
 
-      <p class="subtitle-hint">提示：請輸入您的帳號、密碼與驗證碼後方可登入本系統</p>
+      <p class="subtitle-hint">提示：請輸入您的帳號與密碼登入本系統</p>
     </ng-template>
 
     <form class="auth-form" (submit)="$event.preventDefault(); submit()" autocomplete="on">
@@ -102,53 +106,6 @@
           [disabled]="isSubmitting"
         ></p-password>
       </label>
-
-      @if (isCaptchaEnabled) {
-        <!-- Captcha -->
-        <label class="field captcha-field">
-          <span class="label">圖形驗證碼</span>
-
-          <div class="captcha-row">
-            <input
-              pInputText
-              type="text"
-              [(ngModel)]="captchaCode"
-              name="captchaCode"
-              placeholder="請輸入驗證碼"
-              autocomplete="one-time-code"
-              [disabled]="isSubmitting"
-            />
-
-            <button
-              pButton
-              type="button"
-              class="captcha-refresh"
-              icon="pi pi-refresh"
-              severity="secondary"
-              text
-              [disabled]="isSubmitting || isCaptchaLoading"
-              (click)="refreshCaptcha()"
-              aria-label="刷新驗證碼"
-            ></button>
-          </div>
-
-          <button
-            type="button"
-            class="captcha-image-btn"
-            (click)="refreshCaptcha()"
-            [disabled]="isSubmitting || isCaptchaLoading"
-            aria-label="點擊圖片刷新驗證碼"
-          >
-            @if (captchaImageSafe) {
-              <img class="captcha-image" [src]="captchaImageSafe" alt="captcha" />
-            } @else {
-              <div class="captcha-skeleton">載入中...</div>
-            }
-          </button>
-
-          <small class="captcha-hint">看不清楚可點圖片或刷新按鈕重新取得</small>
-        </label>
-      }
 
       <!-- <div class="meta-row">
         <div class="remember">
@@ -238,10 +195,15 @@
         pButton
         type="button"
         class="app-button primary-btn"
-        label="登入"
+        [disabled]="isSubmitting"
         [loading]="isSubmitting"
         (click)="submit()"
-      ></button>
+      >
+        @if (isSubmitting) {
+          <span pButtonIcon class="pi pi-spinner pi-spin" aria-hidden="true"></span>
+        }
+        <span pButtonLabel>登入</span>
+      </button>
 
       <!-- 已依需求先註解：回到登入按鈕拿掉 -->
       <!--
@@ -250,10 +212,11 @@
           pButton
           type="button"
           class="secondary-btn"
-          label="已經有帳號了？回到登入"
           [disabled]="isSubmitting"
           (click)="setMode('login')"
-        ></button>
+        >
+          <span pButtonLabel>已經有帳號了？回到登入</span>
+        </button>
       }
       -->
 

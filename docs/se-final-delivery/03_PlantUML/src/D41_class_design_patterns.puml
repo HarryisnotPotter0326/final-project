@@ -1,0 +1,89 @@
+@startuml D41_class_design_patterns
+!include _style.iuml
+!include _class_style.iuml
+skinparam packageStyle rectangle
+skinparam PackageFontSize 13
+skinparam PackageFontStyle bold
+hide empty members
+
+package "Proxy（Guard）：權限與分部範圍" as P1 {
+  class BillsApiService <<Client（前端）>> {
+    +createBill(payload)
+  }
+  class "BillController 代理" as PX <<Proxy（Spring AOP 產生）>> #E3E6EA
+  class BillController <<RealSubject>> {
+    +create(request) «@RequirePermission("BILL:CREATE")»
+  }
+  class PermissionAspect {
+    +checkPermission(requirePermission) «@Before»
+  }
+  class DeptScopeAspect {
+    +applyDeptScope(joinPoint) «@Around»
+  }
+  BillsApiService --> PX : POST /api/bills
+  PX --|> BillController : 繼承
+  PX ..> PermissionAspect : ① 比對權限代碼
+  PX ..> DeptScopeAspect : ② 設定可管理分部
+  PX --> BillController : ③ 通過後呼叫 create
+}
+
+package "Template Method：請求過濾器" as P2 {
+  abstract class OncePerRequestFilter <<AbstractClass（框架）>> #E3E6EA {
+    +doFilter(request, response, chain) «final：固定骨架»
+    #{abstract} doFilterInternal(request, response, chain)
+  }
+  class JwtAuthenticationFilter <<ConcreteClass>> {
+    #doFilterInternal(…) «驗證 Bearer Token»
+  }
+  class OperationLogFilter <<ConcreteClass>> {
+    #doFilterInternal(…) «寫入操作紀錄»
+  }
+  class RequestLoggingFilter <<ConcreteClass>> {
+    #doFilterInternal(…) «記錄請求»
+  }
+  OncePerRequestFilter <|-- JwtAuthenticationFilter
+  OncePerRequestFilter <|-- OperationLogFilter
+  OncePerRequestFilter <|-- RequestLoggingFilter
+}
+
+package "Strategy：替換框架之預設行為" as P3 {
+  class ExceptionTranslationFilter <<Context（框架）>> #E3E6EA
+  interface AuthenticationEntryPoint <<Strategy（框架）>> #E3E6EA {
+    +commence(request, response, ex)
+  }
+  class ApiAuthenticationEntryPoint <<ConcreteStrategy>> {
+    +commence(…) «回應 401 UNAUTHORIZED»
+  }
+  class SecurityConfig {
+    ~filterChain(http)
+  }
+  ExceptionTranslationFilter --> AuthenticationEntryPoint : 未登入時呼叫
+  AuthenticationEntryPoint <|.. ApiAuthenticationEntryPoint
+  SecurityConfig ..> ApiAuthenticationEntryPoint : 設定使用
+
+  class AuditingEntityListener <<Context（框架）>> #E3E6EA
+  interface "AuditorAware<UUID>" as AA <<Strategy（框架）>> #E3E6EA {
+    +getCurrentAuditor()
+  }
+  class AuditorProvider <<ConcreteStrategy>> {
+    +getCurrentAuditor() «排程之系統身分或登入者»
+  }
+  abstract class BaseEntity {
+    createdBy : UUID
+    updatedBy : UUID
+  }
+  AuditingEntityListener --> AA : 儲存時取得操作者
+  AA <|.. AuditorProvider
+  BaseEntity ..> AuditingEntityListener : @EntityListeners
+}
+
+PermissionAspect -[hidden]down-> OncePerRequestFilter
+OperationLogFilter -[hidden]down-> ExceptionTranslationFilter
+OperationLogFilter -[hidden]down-> BaseEntity
+
+legend right
+  灰底：框架提供或產生
+  其他：本系統撰寫
+  «…»：GoF 角色
+endlegend
+@enduml

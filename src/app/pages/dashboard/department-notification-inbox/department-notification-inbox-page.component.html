@@ -1,0 +1,39 @@
+<section class="page">
+  <app-page-title
+    title="分部繳費通知"
+    actionLabel="重新整理"
+    actionIcon="pi pi-refresh"
+    actionSeverity="secondary"
+    (actionClick)="reload()"
+  ></app-page-title>
+
+  <div class="list-region">
+    <app-data-list
+      class="list-fill"
+      [columns]="columns"
+      [rows]="rows()"
+      [actions]="actions"
+      [emptyMessage]="
+        isLoading() ? '載入中…' : error() ? '載入失敗，請重新整理' : '目前沒有分部繳費通知'
+      "
+    ></app-data-list>
+
+    @if (isLoading()) {
+      <div class="hint loading">載入中…</div>
+    }
+    @if (error()) {
+      <div class="hint error" role="alert">{{ error() }}</div>
+    }
+
+    <div class="pager" aria-label="分頁區塊">
+      <p-paginator
+        [first]="pageIndex() * pageSize()"
+        [rows]="pageSize()"
+        [totalRecords]="notifications().length"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        (onPageChange)="onPageChange($event)"
+      ></p-paginator>
+      <div class="pager-right" aria-label="分頁資訊">{{ pageInfoText() }}</div>
+    </div>
+  </div>
+</section>

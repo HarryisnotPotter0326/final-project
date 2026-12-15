@@ -1,0 +1,16 @@
+@startuml B37_ucd_fr61
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "6.0 通知與警訊模組" {
+    usecase "FR-6.1 繳費狀況查詢（繳費儀表板）" as U61 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U61
+note bottom of U61
+  依未繳費、即將到期、已到期、已繳費篩選可管理分部內的繳費單，
+  並批次列印繳費單與收據。
+end note
+@enduml

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -16,7 +16,12 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { TextareaModule } from 'primeng/textarea';
 
-import { BillsApiService, BillItemSummary, BillListItem } from '../../../apis/bills-api.service';
+import {
+  BillsApiService,
+  BillItemSummary,
+  BillListItem,
+  DepartmentNotification,
+} from '../../../apis/bills-api.service';
 
 type QuickFilterKey = 'all' | 'unpaid' | 'soon' | 'overdue' | 'paid';
 
@@ -58,6 +63,7 @@ type FilterState = {
     TextareaModule,
   ],
   templateUrl: './payment-dashboard-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './payment-dashboard-page.component.scss',
 })
 export class PaymentDashboardPageComponent {
@@ -77,6 +83,8 @@ export class PaymentDashboardPageComponent {
   protected readonly isLoadingParentMessage = signal(false);
   protected readonly isCopyingParentMessage = signal(false);
   protected readonly departmentNotifyDialogVisible = signal(false);
+  protected readonly departmentNotifications = signal<DepartmentNotification[]>([]);
+  protected readonly departmentHistoryLoaded = signal(false);
   protected readonly selectedDepartmentNotifyRow = signal<PaymentDashboardRow | null>(null);
   protected readonly updatingNotificationId = signal<string | null>(null);
   protected readonly isHeadquarters = this.frontendAccess.isHeadquarters;
@@ -182,6 +190,12 @@ export class PaymentDashboardPageComponent {
         if (!this.isHeadquarters() && !row.isBranchNotified) return '總部尚未通知分部';
         return '';
       },
+    },
+    {
+      label: '分部通知紀錄',
+      severity: 'secondary',
+      onClick: (row) => this.openDepartmentHistory(row),
+      disabled: (row) => !row.isBranchNotified,
     },
   ]);
 
@@ -429,14 +443,31 @@ export class PaymentDashboardPageComponent {
 
   private onNotify(row: PaymentDashboardRow): void {
     if (this.isHeadquarters()) {
-      if (row.isBranchNotified) return;
-      this.selectedDepartmentNotifyRow.set(row);
-      this.departmentNotifyDialogVisible.set(true);
+      this.openDepartmentHistory(row);
       return;
     }
 
     if (!row.isBranchNotified) return;
     this.onOpenNotifyDialog(row);
+  }
+
+  private openDepartmentHistory(row: PaymentDashboardRow): void {
+    this.selectedDepartmentNotifyRow.set(row);
+    this.departmentNotifications.set([]);
+    this.departmentHistoryLoaded.set(false);
+    this.departmentNotifyDialogVisible.set(true);
+    this.billsApi.getDepartmentNotifications(row.id).subscribe({
+      next: (items) => {
+        if (this.selectedDepartmentNotifyRow()?.id === row.id) {
+          this.departmentNotifications.set(items);
+          this.departmentHistoryLoaded.set(true);
+        }
+      },
+      error: () => {
+        if (this.selectedDepartmentNotifyRow()?.id === row.id)
+          this.errorMessage.set('無法載入分部通知紀錄。');
+      },
+    });
   }
 
   private markDepartmentNotified(row: PaymentDashboardRow): void {

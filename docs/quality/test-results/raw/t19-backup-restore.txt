@@ -1,0 +1,7 @@
+# T-19 第 1 項 pg_dump／pg_restore（xp-test-postgres，2026-12-02 22:15）
+{"dumpMs":1212,"dumpBytes":9972981,"sourceDbSize":"127 MB","createdbMs":218,"restoreMs":2756}
+app:         bill=17646 bill_item=17646 course=26 databasechangelog=76 operation_log=94602 student=1084 student_class_balance_ledger=541 user=94 
+app_restore: bill=17646 bill_item=17646 course=26 databasechangelog=76 operation_log=94602 student=1084 student_class_balance_ledger=541 user=94 
+row counts match
+backend on app_restore: Started in 14.697 s; login 200, GET /api/students 200 (1084), GET /api/grades/selections 200
+backend back on app: Started in 14.483 s; login 200, students 200, grades 200

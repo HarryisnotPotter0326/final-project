@@ -1,0 +1,28 @@
+{
+  "purpose": "4000 VU 補跑（4000vu-r2、r3）用的基準：原基準加一個新的壓測帳號（原帳號的密碼只在第一次執行的行程記憶體，已無法登入）",
+  "baseline": "/tmp/xp-sup-load-baseline-4000extra.dump",
+  "from": "/tmp/xp-sup-load-baseline.dump",
+  "before": {
+    "students": 1001,
+    "bills": 1000,
+    "users": 2
+  },
+  "after": {
+    "students": 1001,
+    "bills": 1000,
+    "users": 3
+  },
+  "at": "2026-12-09T11:34:06+08:00",
+  "backend": {
+    "log": "工作暫存目錄 backend-sup-load-4000.log（含帳號，不放進 repo）",
+    "profile": "default",
+    "jdbc": "jdbc:postgresql://127.0.0.1:15432/app_sup_load",
+    "apiDocs": 200,
+    "requestsWithSource": 46484,
+    "nonLocalRequests": 0,
+    "outOfMemory": 0,
+    "errorLines": 0,
+    "hhh90003004": 10692,
+    "hikariValidateWarnings": 30
+  }
+}

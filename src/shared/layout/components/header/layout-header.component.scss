@@ -13,13 +13,13 @@
   min-height: var(--layout-topbar-height, 72px);
 }
 
-:host ::ng-deep .layout-topbar .p-toolbar-group-start,
-:host ::ng-deep .layout-topbar .p-toolbar-group-end {
+:host ::ng-deep .layout-topbar .p-toolbar-start,
+:host ::ng-deep .layout-topbar .p-toolbar-end {
   display: flex;
   align-items: center;
 }
 
-:host ::ng-deep .layout-topbar .p-toolbar-group-end {
+:host ::ng-deep .layout-topbar .p-toolbar-end {
   justify-content: flex-end;
   width: auto;
   margin-left: auto;
@@ -168,12 +168,12 @@
   padding: 8px;
 }
 
-:host ::ng-deep .p-menu .p-menuitem-link {
+:host ::ng-deep .p-menu .p-menu-item-link {
   cursor: pointer;
   border-radius: 12px;
 }
 
-:host ::ng-deep .p-menu .p-menuitem.p-disabled .p-menuitem-link {
+:host ::ng-deep .p-menu .p-menu-item.p-disabled .p-menu-item-link {
   cursor: default;
   opacity: 0.8;
 }

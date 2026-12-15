@@ -1,7 +1,7 @@
 {
   "/api": {
-    "target": "http://100.84.204.110:10000",
-    "secure": false,
+    "target": "https://desktop-q3vombc.tailfbc278.ts.net",
+    "secure": true,
     "changeOrigin": true,
     "logLevel": "debug"
   }

@@ -7,11 +7,7 @@ import { ApiEndpoints } from '../config/api.config';
 import { AuthSessionService } from './auth-session.service';
 
 function isExcluded(url: string): boolean {
-  return (
-    url.includes(ApiEndpoints.auth.captcha()) ||
-    url.includes(ApiEndpoints.auth.login()) ||
-    url.includes(ApiEndpoints.auth.refresh())
-  );
+  return url.includes(ApiEndpoints.auth.login()) || url.includes(ApiEndpoints.auth.refresh());
 }
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
@@ -35,7 +31,6 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
           return authSession.refreshAccessToken().pipe(
             switchMap((newToken) => {
               if (!newToken) {
-                authSession.redirectToLogin();
                 return EMPTY;
               }
 

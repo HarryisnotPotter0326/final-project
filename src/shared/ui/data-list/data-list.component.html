@@ -24,7 +24,7 @@
         [scrollable]="true"
         scrollHeight="flex"
       >
-        <ng-template pTemplate="header">
+        <ng-template #header>
           <tr>
             @if (selectable) {
               <th class="selection-cell selection-cell--header">
@@ -46,7 +46,7 @@
           </tr>
         </ng-template>
 
-        <ng-template pTemplate="body" let-row>
+        <ng-template #body let-row>
           <tr>
             @if (selectable) {
               <td class="selection-cell">
@@ -78,12 +78,13 @@
                       pButton
                       type="button"
                       class="row-btn"
-                      [label]="getActionLabel(a, row)"
                       [severity]="normalizeSeverity(a.severity) ?? 'success'"
                       [disabled]="isActionDisabled(a, row)"
                       [title]="getActionTitle(a, row)"
                       (click)="a.onClick(row)"
-                    ></button>
+                    >
+                      <span pButtonLabel>{{ getActionLabel(a, row) }}</span>
+                    </button>
                   }
                 </div>
               </td>

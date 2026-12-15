@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09",
+  "platform": "macOS 27.2.1（Apple M4 Pro、14 核、24 GiB RAM）",
+  "k6": "2.4.0",
+  "java": "17.0.20.1",
+  "postgres": "16-alpine",
+  "redis": "7-alpine",
+  "billsBefore": 12000,
+  "warmupGetsEach": {
+    "students": 4,
+    "bills": 4
+  },
+  "seed": "1,000 synthetic students and bills created via API; 11,000 unpaid bill and item fixtures copied inside the isolated test database",
+  "verification": {
+    "focusedIntegrationPassed": 22,
+    "baselineFailure": "HHH90003004",
+    "localHttp": {
+      "pages": [
+        0,
+        1
+      ],
+      "pageSize": 10,
+      "total": 12000,
+      "distinctIds": 20,
+      "invalid": 400,
+      "unauthenticated": 401
+    },
+    "mavenVerify": {
+      "exitCode": 0,
+      "totals": [
+        {
+          "tests": 592,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "vus": 50,
+      "trial": 1,
+      "started": "2026-12-09T14:25:35Z",
+      "ended": "2026-12-09T14:28:37Z",
+      "studentsBefore": 1001,
+      "billsBefore": 12000,
+      "itemsBefore": 12000,
+      "billsAfter": 13436,
+      "hibernatePagingWarnings": 2169,
+      "summary": "baseline-50vu-r1.json"
+    },
+    {
+      "variant": "fixed",
+      "vus": 50,
+      "trial": 1,
+      "started": "2026-12-09T14:28:48Z",
+      "ended": "2026-12-09T14:31:49Z",
+      "studentsBefore": 1001,
+      "billsBefore": 12000,
+      "itemsBefore": 12000,
+      "billsAfter": 13781,
+      "hibernatePagingWarnings": 0,
+      "summary": "fixed-50vu-r1.json"
+    },
+    {
+      "variant": "baseline",
+      "vus": 100,
+      "trial": 1,
+      "started": "2026-12-09T14:32:01Z",
+      "ended": "2026-12-09T14:35:03Z",
+      "studentsBefore": 1001,
+      "billsBefore": 12000,
+      "itemsBefore": 12000,
+      "billsAfter": 13751,
+      "hibernatePagingWarnings": 2677,
+      "summary": "baseline-100vu-r1.json"
+    },
+    {
+      "variant": "fixed",
+      "vus": 100,
+      "trial": 1,
+      "started": "2026-12-09T14:35:13Z",
+      "ended": "2026-12-09T14:38:14Z",
+      "studentsBefore": 1001,
+      "billsBefore": 12000,
+      "itemsBefore": 12000,
+      "billsAfter": 15405,
+      "hibernatePagingWarnings": 0,
+      "summary": "fixed-100vu-r1.json"
+    }
+  ]
+}

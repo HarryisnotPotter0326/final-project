@@ -1,0 +1,98 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: "[向品補習班 後台管理系統]"
+  datasource:
+    url: jdbc:postgresql://localhost:5432/app
+    username: app
+    password: app
+    driver-class-name: org.postgresql.Driver
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:neo-morpheus@gmail.com}
+    password: ${MAIL_APP_PASSWORD:change-me}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        '[default_schema]': public
+        '[default_batch_fetch_size]': 100
+    
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/master.xml
+    default-schema: public
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # Redis 故障時 2 秒內失敗並改查資料庫（Q-17），不等預設之 60 秒
+      timeout: ${REDIS_TIMEOUT:2s}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:2s}
+  cache:
+    type: redis
+
+app:
+  trust-forward-headers: false
+  bill:
+    payment-deadline-days: 7
+  cache:
+    master-data-ttl-minutes: 360
+    redis-timeout: ${REDIS_TIMEOUT:2s}
+  semester-transfer:
+    schedule-cron: ${APP_SEMESTER_TRANSFER_SCHEDULE_CRON:0 * * * * *}
+  mail:
+    from: ${MAIL_FROM:}
+    support: ${MAIL_SUPPORT:}
+  auth:
+    login-fail-max: 5
+    password-reset-code-length: 6
+    password-reset-expire-minutes: 10
+    password-reset-url: ${APP_PASSWORD_RESET_URL:}
+  jwt:
+    secret: ${APP_JWT_SECRET:E-=+BCLbZ+0hcd!P4R._4p97pgx_tMP%spVwPTBvg62D~rZsc@VgK,Xk!Pkc)x28}
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+      group:
+        monitoring:
+          include: readinessState,db,redis
+          show-details: never
+          show-components: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      env: ${app.env}
+  server:
+    port: 8081
+
+springdoc:
+  show-actuator: true

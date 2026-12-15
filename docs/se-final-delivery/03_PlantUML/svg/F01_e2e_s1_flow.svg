@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="81" viewBox="0 0 760 81" role="img" font-family="標楷體, DFKai-SB, Kaiti TC, serif">
+<title>系統後台管理流程</title>
+<text x="0" y="19" font-size="19">總部登入並查看營運統計 -&gt; 總部建立分部與設定學費 -&gt;</text>
+<text x="0" y="46" font-size="19">總部維護學校、科目與年級 -&gt; 總部維護老師與試算時薪 -&gt;</text>
+<text x="0" y="73" font-size="19">總部建立分部助理帳號並登出 -&gt; 分部行政人員以新帳號登入，開始營運作業</text>
+</svg>

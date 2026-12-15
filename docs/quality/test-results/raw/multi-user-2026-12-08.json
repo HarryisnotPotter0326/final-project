@@ -1,0 +1,277 @@
+{
+  "users": 5,
+  "date": "2026-12-08",
+  "scenario1Accounts": 5,
+  "scenario1": {
+    "student": "測試-多人排課a1ca83",
+    "succeeded": 1,
+    "rejected": 4,
+    "rejectedMessages": [
+      "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。"
+    ],
+    "coursesFoundInSchedule": 1,
+    "remainingClassesAfter": 1.5,
+    "requestStartSpreadMs": 57
+  },
+  "scenario2Accounts": 5,
+  "scenario2": {
+    "students": [
+      "測試-多人開單1-344d0e",
+      "測試-多人開單2-344d0e",
+      "測試-多人開單3-344d0e",
+      "測試-多人開單4-344d0e",
+      "測試-多人開單5-344d0e"
+    ],
+    "billTotals": [
+      4900,
+      4900,
+      4900,
+      4900,
+      4900
+    ]
+  },
+  "steps": [
+    {
+      "user": 3,
+      "step": "同時新增 1.5 小時課程",
+      "ok": false,
+      "status": 400,
+      "responseMs": 142,
+      "requestStartedAt": "2026-12-07T16:36:10.746Z",
+      "message": "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。"
+    },
+    {
+      "user": 4,
+      "step": "同時新增 1.5 小時課程",
+      "ok": false,
+      "status": 400,
+      "responseMs": 129,
+      "requestStartedAt": "2026-12-07T16:36:10.745Z",
+      "message": "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。"
+    },
+    {
+      "user": 1,
+      "step": "同時新增 1.5 小時課程",
+      "ok": false,
+      "status": 400,
+      "responseMs": 182,
+      "requestStartedAt": "2026-12-07T16:36:10.747Z",
+      "message": "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。"
+    },
+    {
+      "user": 5,
+      "step": "同時新增 1.5 小時課程",
+      "ok": false,
+      "status": 400,
+      "responseMs": 140,
+      "requestStartedAt": "2026-12-07T16:36:10.802Z",
+      "message": "已付款課程額度不足：可排 0.00 小時，需 1.50 小時。"
+    },
+    {
+      "user": 2,
+      "step": "同時新增 1.5 小時課程",
+      "ok": true,
+      "status": 200,
+      "responseMs": 111,
+      "requestStartedAt": "2026-12-07T16:36:10.750Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 5,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 36,
+      "requestStartedAt": "2026-12-07T16:36:24.409Z",
+      "message": ""
+    },
+    {
+      "user": 4,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 215,
+      "requestStartedAt": "2026-12-07T16:36:24.462Z",
+      "message": ""
+    },
+    {
+      "user": 2,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 195,
+      "requestStartedAt": "2026-12-07T16:36:24.492Z",
+      "message": ""
+    },
+    {
+      "user": 1,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 165,
+      "requestStartedAt": "2026-12-07T16:36:24.521Z",
+      "message": ""
+    },
+    {
+      "user": 3,
+      "step": "查詢學生",
+      "ok": true,
+      "status": 200,
+      "responseMs": 126,
+      "requestStartedAt": "2026-12-07T16:36:24.564Z",
+      "message": ""
+    },
+    {
+      "user": 5,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 69,
+      "requestStartedAt": "2026-12-07T16:36:32.855Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 4,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 185,
+      "requestStartedAt": "2026-12-07T16:36:32.945Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 1,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 189,
+      "requestStartedAt": "2026-12-07T16:36:32.944Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 2,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 479,
+      "requestStartedAt": "2026-12-07T16:36:33.559Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 5,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 253,
+      "requestStartedAt": "2026-12-07T16:36:34.001Z",
+      "message": ""
+    },
+    {
+      "user": 4,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 251,
+      "requestStartedAt": "2026-12-07T16:36:34.024Z",
+      "message": ""
+    },
+    {
+      "user": 1,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 232,
+      "requestStartedAt": "2026-12-07T16:36:34.092Z",
+      "message": ""
+    },
+    {
+      "user": 3,
+      "step": "開立繳費單",
+      "ok": true,
+      "status": 200,
+      "responseMs": 172,
+      "requestStartedAt": "2026-12-07T16:36:34.662Z",
+      "message": "SUCCESS"
+    },
+    {
+      "user": 2,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 95,
+      "requestStartedAt": "2026-12-07T16:36:35.339Z",
+      "message": ""
+    },
+    {
+      "user": 3,
+      "step": "查看繳費儀表板",
+      "ok": true,
+      "status": 200,
+      "responseMs": 116,
+      "requestStartedAt": "2026-12-07T16:36:35.786Z",
+      "message": ""
+    }
+  ],
+  "videos": [
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u1.webm",
+      "seconds": 15.4,
+      "segment": "多使用者情境 1",
+      "user": 1
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u2.webm",
+      "seconds": 16.1,
+      "segment": "多使用者情境 1",
+      "user": 2
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u3.webm",
+      "seconds": 16.8,
+      "segment": "多使用者情境 1",
+      "user": 3
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u4.webm",
+      "seconds": 17.5,
+      "segment": "多使用者情境 1",
+      "user": 4
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s1-u5.webm",
+      "seconds": 18.2,
+      "segment": "多使用者情境 1",
+      "user": 5
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u1.webm",
+      "seconds": 21.8,
+      "segment": "多使用者情境 2",
+      "user": 1
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u2.webm",
+      "seconds": 22.7,
+      "segment": "多使用者情境 2",
+      "user": 2
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u3.webm",
+      "seconds": 23.6,
+      "segment": "多使用者情境 2",
+      "user": 3
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u4.webm",
+      "seconds": 24.5,
+      "segment": "多使用者情境 2",
+      "user": 4
+    },
+    {
+      "file": "docs/quality/test-results/videos/ch2/multi-user-s2-u5.webm",
+      "seconds": 25.4,
+      "segment": "多使用者情境 2",
+      "user": 5
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# 前端單元測試（2026-12-10，F 第 1 章重跑；助理列表改由後端篩選後再執行）
+# 指令：ng test --watch=false --coverage（本機 Node v24.13.0；以 node node_modules/@angular/cli/bin/bootstrap.js 略過版本檢查執行）
+# 沒有略過之測試
+
+ Test Files  34 passed (34)
+      Tests  121 passed (121)
+   Start at  20:35:53
+   Duration  2.57s (transform 1.99s, setup 3.45s, import 10.99s, tests 3.69s, environment 13.82s)

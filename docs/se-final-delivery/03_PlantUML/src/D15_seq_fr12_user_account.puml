@@ -1,0 +1,87 @@
+@startuml D15_seq_fr12_user_account
+!include _style.iuml
+!include _seq_style.iuml
+actor "總部管理者" as A
+boundary ":AssistantFormPageComponent\n(assistant-form-page.component.ts)" as P
+participant ":UsersApiService\n(users-api.service.ts)" as API
+boundary ":UserController\n(UserController.java)" as C
+control ":UserService\n(UserService.java)" as S
+participant ":UserMapper\n(UserMapper.java)" as M
+entity ":User\n(User.java)" as U
+entity ":UserRoleDept\n(UserRoleDept.java)" as RE
+participant ":PasswordHasher\n(PasswordHasher.java)" as PH
+participant ":UserRepository\n(UserRepository.java)" as UR
+participant ":UserRoleDeptRepository\n(UserRoleDeptRepository.java)" as RD
+note over C : @RequirePermission：USER:CREATE（新增）、USER:UPDATE（修改）
+A -> P : <<姓名、帳號、密碼、角色、分部>>\nsave()
+activate P
+alt 新增助理
+  P -> P : create()
+  P -> API : create(body)
+  activate API
+  API -> C : POST /api/users
+  activate C
+  C -> S : create(request)
+  activate S
+  S -> S : ensureRoleExists(roleId)、ensureDeptsExist(deptIds)
+  S -> UR : existsByAccount(account)
+  UR --> S : exists
+  opt 帳號已存在
+    S --> C : 409「帳號已存在。」
+    note right of S : 同時建立者由帳號唯一限制擋下，同樣回 409
+  end
+  S -> M : toEntity(request)
+  activate M
+  create U
+  M -> U : <<create>>
+  M --> S : user
+  deactivate M
+  S -> U : setId(id)
+  S -> PH : hash(password)
+  PH --> S : BCrypt 雜湊
+  S -> U : setPassword(雜湊)、setCurrentRoleId(roleId)
+  S -> UR : save(user)
+  UR --> S : saved
+  loop 每個分部
+    create RE
+    S -> RE : new UserRoleDept(使用者, 角色, 分部)
+  end
+  S -> RD : saveAll(userRoleDepts)
+  S -> M : toViewModal(saved)
+  S --> C : UserViewModal
+  deactivate S
+else 修改助理
+  P -> P : update()
+  P -> API : update(id, body)
+  API -> C : PUT /api/users/{id}
+  C -> S : update(id, request)
+  activate S
+  S -> S : user := findOrThrow(id)
+  S -> U : getPassword()
+  U --> S : storedPassword
+  S -> M : updateEntity(request, user)
+  S -> S : resolveUpdatedPassword(password, storedPassword)
+  alt 「新密碼」留空
+    note right of S : 保留原雜湊
+  else 輸入新密碼
+    S -> PH : hash(password)
+    PH --> S : BCrypt 雜湊
+  end
+  S -> U : setPassword(…)、setCurrentRoleId(roleId)
+  S -> UR : save(user)
+  S -> RD : deleteByIdUserId(id)
+  loop 每個分部
+    S -> RE : new UserRoleDept(使用者, 角色, 分部)
+  end
+  S -> RD : saveAll(userRoleDepts)
+  S --> C : UserViewModal
+  deactivate S
+end
+C --> API : 200 ApiResponse
+deactivate C
+API --> P : 結果
+deactivate API
+P --> A : <<回到助理列表>>
+deactivate P
+note over S : 系統不開放自行註冊；帳號一律由此建立；\n查看與修改之回應不含密碼雜湊
+@enduml

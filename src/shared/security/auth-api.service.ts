@@ -1,12 +1,11 @@
 // src/shared/security/auth-api.service.ts
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, catchError, map, of, tap } from 'rxjs';
 
 import { ApiEndpoints, buildApiUrl } from '../config/api.config';
 import { AuthSessionService } from './auth-session.service';
 import { FrontendAccessService } from './frontend-access.service';
-import { SKIP_GLOBAL_LOADING } from './loading.interceptor';
 
 type ApiEnvelope<T> = {
   code?: number;
@@ -23,82 +22,41 @@ type LoginData = {
   refreshToken?: string;
 };
 
-type CaptchaData = {
-  sessionId: string;
-  imageBase64: string;
-};
-
-type CaptchaResult = {
-  enabled: boolean;
-  data: CaptchaData | null;
-};
-
 @Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private readonly http = inject(HttpClient);
   private readonly authSession = inject(AuthSessionService);
   private readonly frontendAccess = inject(FrontendAccessService);
 
-  // Login / Captcha / Refresh
+  // Login / Refresh
   private readonly loginEndpoint = buildApiUrl(ApiEndpoints.auth.login());
-  private readonly captchaEndpoint = buildApiUrl(ApiEndpoints.auth.captcha());
   private readonly refreshEndpoint = buildApiUrl(ApiEndpoints.auth.refresh());
   private readonly logoutEndpoint = buildApiUrl(ApiEndpoints.auth.logout());
   // Forgot Password
   private readonly passwordChangeCodeEndpoint = buildApiUrl(ApiEndpoints.auth.passwordChangeCode());
   private readonly passwordChangeEndpoint = buildApiUrl(ApiEndpoints.auth.passwordChange());
 
-  // GET /api/auth/captcha /
-  captcha(): Observable<CaptchaResult> {
-    return this.http
-      .get<ApiEnvelope<CaptchaData>>(this.captchaEndpoint, {
-        context: new HttpContext().set(SKIP_GLOBAL_LOADING, true),
-      })
-      .pipe(
-        map((res) => ({
-          enabled: true,
-          data: res?.status && res.data ? res.data : null,
-        })),
-        catchError((err: HttpErrorResponse) =>
-          of({
-            enabled: !this.isCaptchaDisabledResponse(err),
-            data: null,
-          }),
-        ),
-      );
-  }
-
   /**
    * POST /api/auth/login
-   * body: { account, password, captchaCode, sessionId }
+   * body: { account, password }
    * 成功：回 true，並更新 access token（refresh token 不動）
    * 失敗：回 false，讓 caller 顯示錯誤訊息
    */
-  login(
-    account: string,
-    password: string,
-    captchaCode: string,
-    sessionId: string,
-    rememberMe: boolean,
-  ): Observable<boolean> {
-    return this.http
-      .post<
-        ApiEnvelope<LoginData>
-      >(this.loginEndpoint, { account, password, captchaCode, sessionId })
-      .pipe(
-        tap((res) => {
-          const token = res?.status ? (res.data?.accessToken ?? null) : null;
+  login(account: string, password: string, rememberMe: boolean): Observable<boolean> {
+    return this.http.post<ApiEnvelope<LoginData>>(this.loginEndpoint, { account, password }).pipe(
+      tap((res) => {
+        const token = res?.status ? (res.data?.accessToken ?? null) : null;
 
-          if (token) {
-            this.authSession.setStorageMode(rememberMe); // ⭐ 這行才是關鍵
-            this.authSession.setTokens(token, res.data?.refreshToken);
-            this.authSession.setUserName(res.data?.name);
-            this.frontendAccess.clear();
-          }
-        }),
-        map((res) => Boolean(res?.status && res?.data?.accessToken)),
-        catchError(() => of(false)),
-      );
+        if (token) {
+          this.authSession.setStorageMode(rememberMe); // ⭐ 這行才是關鍵
+          this.authSession.setTokens(token, res.data?.refreshToken);
+          this.authSession.setUserName(res.data?.name);
+          this.frontendAccess.clear();
+        }
+      }),
+      map((res) => Boolean(res?.status && res?.data?.accessToken)),
+      catchError(() => of(false)),
+    );
   }
 
   /**
@@ -179,10 +137,5 @@ export class AuthApiService {
       catchError(() => of(false)),
       tap(() => this.frontendAccess.clear()),
     );
-  }
-
-  private isCaptchaDisabledResponse(err: HttpErrorResponse): boolean {
-    const message = typeof err?.error?.message === 'string' ? err.error.message : '';
-    return message.includes('驗證碼功能未啟用');
   }
 }

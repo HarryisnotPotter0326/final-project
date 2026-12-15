@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -16,7 +16,12 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { TextareaModule } from 'primeng/textarea';
 
-import { BillsApiService, BillItemSummary, BillListItem } from '../../../apis/bills-api.service';
+import {
+  BillsApiService,
+  BillItemSummary,
+  BillListItem,
+  DepartmentNotification,
+} from '../../../apis/bills-api.service';
 import { StudentsApiService, Direction } from '../../../apis/students-api.service';
 
 type BillRow = {
@@ -55,6 +60,7 @@ type FilterState = {
     TextareaModule,
   ],
   templateUrl: './student-bill-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-bill-query-page.component.scss',
 })
 export class StudentBillQueryPageComponent {
@@ -77,6 +83,8 @@ export class StudentBillQueryPageComponent {
   protected readonly isLoadingParentMessage = signal(false);
   protected readonly isCopyingParentMessage = signal(false);
   protected readonly departmentNotifyDialogVisible = signal(false);
+  protected readonly departmentNotifications = signal<DepartmentNotification[]>([]);
+  protected readonly departmentHistoryLoaded = signal(false);
   protected readonly selectedDepartmentNotifyRow = signal<BillRow | null>(null);
   protected readonly updatingNotificationId = signal<string | null>(null);
   protected readonly isHeadquarters = this.frontendAccess.isHeadquarters;
@@ -173,6 +181,12 @@ export class StudentBillQueryPageComponent {
         if (!this.isHeadquarters() && !row.isBranchNotified) return '總部尚未通知分部';
         return '';
       },
+    },
+    {
+      label: '分部通知紀錄',
+      severity: 'secondary',
+      onClick: (row: BillRow) => this.openDepartmentHistory(row),
+      disabled: (row: BillRow) => !row.isBranchNotified,
     },
   ]);
 
@@ -319,14 +333,31 @@ export class StudentBillQueryPageComponent {
 
   private onNotify(row: BillRow): void {
     if (this.isHeadquarters()) {
-      if (row.isBranchNotified) return;
-      this.selectedDepartmentNotifyRow.set(row);
-      this.departmentNotifyDialogVisible.set(true);
+      this.openDepartmentHistory(row);
       return;
     }
 
     if (!row.isBranchNotified) return;
     this.onOpenNotifyDialog(row);
+  }
+
+  private openDepartmentHistory(row: BillRow): void {
+    this.selectedDepartmentNotifyRow.set(row);
+    this.departmentNotifications.set([]);
+    this.departmentHistoryLoaded.set(false);
+    this.departmentNotifyDialogVisible.set(true);
+    this.billsApi.getDepartmentNotifications(row.id).subscribe({
+      next: (items) => {
+        if (this.selectedDepartmentNotifyRow()?.id === row.id) {
+          this.departmentNotifications.set(items);
+          this.departmentHistoryLoaded.set(true);
+        }
+      },
+      error: () => {
+        if (this.selectedDepartmentNotifyRow()?.id === row.id)
+          this.errorMessage.set('無法載入分部通知紀錄。');
+      },
+    });
   }
 
   private markDepartmentNotified(row: BillRow): void {

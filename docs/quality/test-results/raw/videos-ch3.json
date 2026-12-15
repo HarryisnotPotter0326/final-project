@@ -1,0 +1,214 @@
+{
+  "generatedAt": "2026-12-07T16:24:18.606Z",
+  "stats": {
+    "startTime": "2026-12-07T16:18:18.313Z",
+    "duration": 142282.768,
+    "expected": 20,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "entries": [
+    {
+      "scenario": "A",
+      "spec": "e2e-01-auth.e2e.ts",
+      "title": "UC06 主要流程：登入成功進入首頁，登出後回到登入畫面",
+      "status": "passed",
+      "durationMs": 4382,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-01-auth-1.webm",
+      "seconds": 4.4
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-01-auth.e2e.ts",
+      "title": "UC06 例外 3b：密碼錯誤顯示提示並留在登入畫面",
+      "status": "passed",
+      "durationMs": 2632,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-01-auth-2.webm",
+      "seconds": 2.9
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-01-auth.e2e.ts",
+      "title": "UC06 例外 2a：未輸入帳號密碼時不送出",
+      "status": "passed",
+      "durationMs": 1808,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-01-auth-3.webm",
+      "seconds": 2
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-01-auth.e2e.ts",
+      "title": "BR10 拋棄式帳號連續失敗 5 次後鎖定，正確密碼也被拒",
+      "status": "passed",
+      "durationMs": 7001,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-01-auth-4.webm",
+      "seconds": 7.2
+    },
+    {
+      "scenario": "B",
+      "spec": "e2e-02-student-bill.e2e.ts",
+      "title": "E2E-02 新增學生 → 開立繳費單 → 確認收款 → 已購時數增加 @compat",
+      "status": "passed",
+      "durationMs": 17590,
+      "file": "docs/quality/test-results/videos/ch3/E2E-B-02-student-bill.webm",
+      "seconds": 18.3
+    },
+    {
+      "scenario": "B",
+      "spec": "e2e-02-student-bill.e2e.ts",
+      "title": "E2E-02 DEF-06 學生查詢依姓名搜尋，可找到不在第 1 頁的學生（UC-12）",
+      "status": "skipped",
+      "durationMs": 0,
+      "file": null,
+      "note": "略過（test.skip）"
+    },
+    {
+      "scenario": "C",
+      "spec": "e2e-03-course.e2e.ts",
+      "title": "E2E-03 新增課程（額度足夠成功、不足出錯）→ 點名 → 時數扣除 @compat",
+      "status": "passed",
+      "durationMs": 31646,
+      "file": "docs/quality/test-results/videos/ch3/E2E-C-03-course.webm",
+      "seconds": 31.9
+    },
+    {
+      "scenario": "C",
+      "spec": "e2e-04-template.e2e.ts",
+      "title": "E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程",
+      "status": "passed",
+      "durationMs": 9078,
+      "file": "docs/quality/test-results/videos/ch3/E2E-C-04-template.webm",
+      "seconds": 9.7
+    },
+    {
+      "scenario": "D",
+      "spec": "e2e-05-notification.e2e.ts",
+      "title": "E2E-05 總部通知分部 → 分部在通知頁看到 → 分部通知家長",
+      "status": "passed",
+      "durationMs": 15011,
+      "file": "docs/quality/test-results/videos/ch3/E2E-D-05-notification-branch.webm",
+      "role": "branch",
+      "seconds": 13.7
+    },
+    {
+      "scenario": "D",
+      "spec": "e2e-05-notification.e2e.ts",
+      "title": "E2E-05 總部通知分部 → 分部在通知頁看到 → 分部通知家長",
+      "status": "passed",
+      "durationMs": 15011,
+      "file": "docs/quality/test-results/videos/ch3/E2E-D-05-notification-hq.webm",
+      "role": "hq",
+      "seconds": 12
+    },
+    {
+      "scenario": "E",
+      "spec": "e2e-06-raise-rule-wage.e2e.ts",
+      "title": "E2E-06 設定加薪規則 → 老師時薪試算結果正確",
+      "status": "passed",
+      "durationMs": 9053,
+      "file": "docs/quality/test-results/videos/ch3/E2E-E-06-raise-rule-wage.webm",
+      "seconds": 9.6
+    },
+    {
+      "scenario": "E",
+      "spec": "e2e-06-raise-rule-wage.e2e.ts",
+      "title": "E2E-06 BR-15 時薪試算的 formal 只接受「儲備」或「正式」",
+      "status": "passed",
+      "durationMs": 95,
+      "file": null,
+      "note": "純 API 測試，沒有開啟瀏覽器"
+    },
+    {
+      "scenario": "E",
+      "spec": "e2e-07-semester-transfer.e2e.ts",
+      "title": "E2E-07 執行學年轉換 → 學生升級 → 再執行一次被拒",
+      "status": "passed",
+      "durationMs": 4261,
+      "file": "docs/quality/test-results/videos/ch3/E2E-E-07-semester-transfer.webm",
+      "seconds": 4.9
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-08-master-data.e2e.ts",
+      "title": "UC07 新增助理帳號後，新帳號可用設定的密碼登入",
+      "status": "passed",
+      "durationMs": 4886,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-08-master-data-1.webm",
+      "seconds": 6.6,
+      "masked": "助理表單的密碼欄是 type=text（產品程式），原片 3.6～4.0 秒露出隨機測試密碼；已於原片 3.3～4.1 秒在密碼欄加上遮罩後重新錄製（遮罩設定 raw/video-masks/E2E-A-08-master-data-1.json）"
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-08-master-data.e2e.ts",
+      "title": "UC08 新增學校、科目、年級；升級排序重複時被拒",
+      "status": "passed",
+      "durationMs": 9892,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-08-master-data-2.webm",
+      "seconds": 10.4
+    },
+    {
+      "scenario": "A",
+      "spec": "e2e-08-master-data.e2e.ts",
+      "title": "UC09 新增分部（上層＝總部）與學費版本",
+      "status": "passed",
+      "durationMs": 7125,
+      "file": "docs/quality/test-results/videos/ch3/E2E-A-08-master-data-3.webm",
+      "seconds": 7.5
+    },
+    {
+      "scenario": "E",
+      "spec": "e2e-09-statistics.e2e.ts",
+      "title": "E2E-09 首頁營運統計與 /api/statistic 一致",
+      "status": "passed",
+      "durationMs": 3196,
+      "file": "docs/quality/test-results/videos/ch3/E2E-E-09-statistics.webm",
+      "seconds": 3.6
+    },
+    {
+      "scenario": "F",
+      "spec": "e2e-10-access-control.e2e.ts",
+      "title": "分部直接輸入 /semester-transfer：被前端守衛導離",
+      "status": "passed",
+      "durationMs": 3071,
+      "file": "docs/quality/test-results/videos/ch3/E2E-F-10-access-control-1.webm",
+      "seconds": 3.6
+    },
+    {
+      "scenario": "F",
+      "spec": "e2e-10-access-control.e2e.ts",
+      "title": "分部直接輸入 /assistants：資料請求 403，畫面不顯示資料",
+      "status": "passed",
+      "durationMs": 3006,
+      "file": "docs/quality/test-results/videos/ch3/E2E-F-10-access-control-2.webm",
+      "seconds": 3.5
+    },
+    {
+      "scenario": "F",
+      "spec": "e2e-10-access-control.e2e.ts",
+      "title": "分部直接輸入 /departments：資料請求 403，畫面不顯示資料",
+      "status": "passed",
+      "durationMs": 2974,
+      "file": "docs/quality/test-results/videos/ch3/E2E-F-10-access-control-3.webm",
+      "seconds": 3.8
+    },
+    {
+      "scenario": "F",
+      "spec": "e2e-10-access-control.e2e.ts",
+      "title": "分部讀取其他分部的學生得到 403，畫面不顯示其資料",
+      "status": "passed",
+      "durationMs": 3088,
+      "file": "docs/quality/test-results/videos/ch3/E2E-F-10-access-control-4.webm",
+      "seconds": 3.5
+    },
+    {
+      "scenario": "F",
+      "spec": "e2e-10-access-control.e2e.ts",
+      "title": "總部可以讀取同一位學生（對照組）",
+      "status": "passed",
+      "durationMs": 100,
+      "file": null,
+      "note": "純 API 測試，沒有開啟瀏覽器"
+    }
+  ]
+}

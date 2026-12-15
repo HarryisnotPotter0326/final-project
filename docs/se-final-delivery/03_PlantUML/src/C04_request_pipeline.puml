@@ -1,0 +1,75 @@
+@startuml C04_request_pipeline
+!include _style.iuml
+hide footbox
+participant ":authInterceptor\n(auth.interceptor.ts)" as I
+participant ":Nginx" as N
+participant ":JwtAuthenticationFilter" as J
+participant ":OperationLogFilter" as O
+participant ":ApiAuthentication\nEntryPoint" as E
+participant ":XxxController" as C
+participant ":PermissionAspect" as P
+participant ":DeptScopeAspect" as D
+participant ":XxxService" as S
+participant ":XxxRepository" as R
+participant ":GlobalExceptionHandler" as G
+I -> N : HTTP 請求\nAuthorization: Bearer <access token>
+activate N
+N -> J : proxy_pass /api/...
+activate J
+J -> J : 驗證 Access Token，\n設定 SecurityContext
+J -> O : doFilter
+activate O
+alt Access Token 無效或過期（未設定 SecurityContext）
+  O -> E : commence(request, response, ex)\n（Spring Security 認證檢查未通過）
+  activate E
+  E --> O : 401 ApiResponse(UNAUTHORIZED)
+  deactivate E
+else Access Token 有效
+O -> C : handler(request)
+activate C
+C -> P : @RequirePermission 檢查
+activate P
+alt 權限不符
+  P --> G : SecurityException
+  activate G
+  G --> O : 403 ApiResponse(FORBIDDEN)
+  deactivate G
+else 權限符合
+  P --> C
+  deactivate P
+  C -> D : @DeptRequire 建立分部範圍
+  activate D
+  alt 無可管理之分部
+    D --> G : SecurityException
+    activate G
+    G --> O : 403 ApiResponse(FORBIDDEN)
+    deactivate G
+  else 有可管理之分部
+    D --> C : DeptScopeContext（含下層分部）
+    deactivate D
+    C -> S : 業務方法(request)
+    activate S
+    S -> R : 依分部範圍查詢／寫入
+    activate R
+    R --> S : Entity
+    deactivate R
+    S --> C : ViewModal
+    deactivate S
+    C --> O : 200 ApiResponse.success(data)
+  end
+end
+deactivate C
+end
+O -> O : finally：寫入 operation_log\n（遮蔽密碼、Token 欄位）
+O --> J
+deactivate O
+J --> N
+deactivate J
+N --> I : 回應
+deactivate N
+opt 回應為 401
+  I -> N : POST /api/auth/refresh\n（AuthSessionService.refreshAccessToken()）
+  N --> I : 新 Access Token
+  I -> N : 以新 Token 重送原請求（依 Access Token 有效之流程處理）
+end
+@enduml

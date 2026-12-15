@@ -6,6 +6,7 @@ import {
   computed,
   inject,
   signal,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/router';
 import { Menu, MenuModule } from 'primeng/menu';
@@ -16,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { buildUserMenuItems } from './factories/layout-header.factory';
 import { AuthSessionService } from '../../../security/auth-session.service';
 import { AuthApiService } from '../../../security/auth-api.service';
+import { FrontendAccessService } from '../../../security/frontend-access.service';
 
 type BreadcrumbItem = {
   label: string;
@@ -35,6 +37,8 @@ const ROUTE_LABELS: Record<string, string> = {
   'raise-rules': '加薪規則查詢',
   'tuition-drafts': '學費工作底稿查詢',
   'payment-dashboard': '繳費儀表板',
+  'department-notifications': '分部繳費通知',
+  'semester-transfer': '學年轉換設定',
   'course-templates': '課表模板查詢',
   courses: '課程查詢',
   profile: '身份設定',
@@ -51,6 +55,7 @@ const ROUTE_LABELS: Record<string, string> = {
   standalone: true,
   imports: [MenuModule, RouterModule, ToolbarModule],
   templateUrl: './layout-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './layout-header.component.scss',
 })
 export class LayoutHeaderComponent implements AfterViewInit {
@@ -58,10 +63,13 @@ export class LayoutHeaderComponent implements AfterViewInit {
   private readonly router = inject(Router);
   private readonly authSession = inject(AuthSessionService);
   private readonly authApi = inject(AuthApiService);
+  private readonly frontendAccess = inject(FrontendAccessService);
 
   @ViewChild('userMenu') private userMenu?: Menu;
 
   protected readonly userName = computed(() => this.authSession.getUserName() || 'Anonymous');
+  /** 實際角色（例如「系統管理員」「分部行政人員」）；尚未載入時不顯示 */
+  protected readonly userRole = computed(() => this.frontendAccess.roleName());
   protected readonly userInitial = computed(() => this.userName().trim().charAt(0) || 'A');
   protected readonly userMenuItems = computed<MenuItem[]>(() =>
     buildUserMenuItems(this.userName(), {
@@ -98,10 +106,10 @@ export class LayoutHeaderComponent implements AfterViewInit {
     const url = this.router.url.split('?')[0].split('#')[0];
     const segments = url.split('/').filter(Boolean);
 
-    const items: BreadcrumbItem[] = [{ label: '向品內部管理系統', route: '/assistants' }];
+    const items: BreadcrumbItem[] = [{ label: '中央補習班內部管理系統', route: '/assistants' }];
 
     if (segments.length === 0) {
-      this.breadcrumbs.set([{ label: '向品內部管理系統', isCurrent: true }]);
+      this.breadcrumbs.set([{ label: '中央補習班內部管理系統', isCurrent: true }]);
       return;
     }
 
@@ -137,6 +145,12 @@ export class LayoutHeaderComponent implements AfterViewInit {
         break;
       case 'payment-dashboard':
         items.push({ label: '繳費儀表板', route: '/payment-dashboard' });
+        break;
+      case 'department-notifications':
+        items.push({ label: '分部繳費通知', route: '/department-notifications' });
+        break;
+      case 'semester-transfer':
+        items.push({ label: '學年轉換設定', route: '/semester-transfer' });
         break;
       case 'course-templates':
         items.push(...this.buildCourseTemplatesBreadcrumbs(segments));
@@ -193,6 +207,11 @@ export class LayoutHeaderComponent implements AfterViewInit {
     if (segments.length >= 3 && segments[2] === 'teaching-records') {
       items.push({ label: '查看老師', route: `/teachers/${segments[1]}` });
       items.push({ label: '授課紀錄', route: `/teachers/${segments[1]}/teaching-records` });
+      return items;
+    }
+    if (segments.length >= 3 && segments[2] === 'wage') {
+      items.push({ label: '查看老師', route: `/teachers/${segments[1]}` });
+      items.push({ label: '單堂時薪試算', route: `/teachers/${segments[1]}/wage` });
       return items;
     }
 

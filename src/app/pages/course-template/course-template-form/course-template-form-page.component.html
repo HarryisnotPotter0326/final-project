@@ -57,36 +57,27 @@
 
   <div shell-footer-right>
     @if (mode() === 'edit') {
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="刪除"
-        severity="danger"
-        icon="pi pi-trash"
-        (click)="onDelete()"
-      ></button>
+      <button pButton type="button" class="btn" severity="danger" (click)="onDelete()">
+        <span pButtonIcon class="pi pi-trash" aria-hidden="true"></span>
+        <span pButtonLabel>刪除</span>
+      </button>
     }
 
-    <button
-      pButton
-      type="button"
-      class="btn"
-      label="返回"
-      severity="info"
-      icon="pi pi-arrow-left"
-      (click)="onBack()"
-    ></button>
+    <button pButton type="button" class="btn" severity="info" (click)="onBack()">
+      <span pButtonIcon class="pi pi-arrow-left" aria-hidden="true"></span>
+      <span pButtonLabel>返回</span>
+    </button>
 
     <button
       pButton
       type="button"
       class="btn"
-      [label]="isSaving() ? '儲存中' : '儲存'"
       severity="success"
-      icon="pi pi-save"
       [disabled]="isSaving() || !isDateRangeValid()"
       (click)="onSave()"
-    ></button>
+    >
+      <span pButtonIcon class="pi pi-save" aria-hidden="true"></span>
+      <span pButtonLabel>{{ isSaving() ? '儲存中' : '儲存' }}</span>
+    </button>
   </div>
 </app-form-page-shell>

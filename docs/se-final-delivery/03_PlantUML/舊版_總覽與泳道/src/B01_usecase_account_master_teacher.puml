@@ -1,0 +1,45 @@
+@startuml B01_usecase_account_master_teacher
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "行政人員\n（含助理，依角色權限）" as BR
+actor "總部管理者\n（總部分部帳號）" as HQ
+HQ -|> BR
+rectangle "中央補習班內部管理系統" {
+  package "1.0 帳號與權限模組" {
+    usecase "FR-1.1 登入與登出" as U11
+    usecase "FR-1.2 帳號建立與管理\n（新增／修改助理）" as U12
+    usecase "FR-1.3 頁面存取控管" as U13
+    usecase "FR-1.4 API 權限與分部範圍" as U14
+  }
+  package "2.0 主檔維護模組" {
+    usecase "FR-2.1 分部管理" as U21
+    usecase "FR-2.2 學校、科目與年級管理" as U22
+    usecase "FR-2.3 學費工作底稿" as U23
+  }
+  package "3.0 老師管理模組" {
+    usecase "FR-3.1 老師管理" as U31
+    usecase "FR-3.2 加薪規則" as U32
+    usecase "FR-3.3 單堂時薪試算" as U33
+  }
+}
+BR --> U11
+BR --> U22
+BR --> U31
+BR --> U33
+HQ --> U12
+HQ --> U21
+HQ --> U23
+HQ --> U32
+U11 ..> U13 : <<include>>
+U11 ..> U14 : <<include>>
+note right of U13
+  「系統管理員」角色開放全部頁面；
+  其他角色依 frontend_route_access_rule
+  設定開放，未設定者僅見首頁。
+end note
+note bottom of HQ
+  總部管理者連至 FR-1.2、2.1、2.3、3.2 為業務分工；
+  系統以權限代碼控制，並未強制限定總部。
+end note
+@enduml

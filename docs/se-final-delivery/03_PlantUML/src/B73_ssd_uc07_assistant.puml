@@ -1,0 +1,62 @@
+@startuml B73_ssd_uc07_assistant
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as A
+participant "前端頁面\n«assistant-form-\npage.component.ts»" as UI
+participant "HTTP 客戶端\n«users-api.service.ts»" as HC
+participant "API 路由\n«UserController.java»" as API
+participant "權限檢查\n«PermissionAspect»" as AUTH
+participant "服務層\n«UserService、\nPasswordHasher»" as SVC
+database "資料庫\n«user、\nuser_role_dept»" as DB
+A -> UI : 1. 點選「主檔維護」→「助理查詢」
+activate UI
+UI -> HC : GET /api/users
+activate HC
+HC -> API : 查詢助理（USER:READ）
+activate API
+API -> SVC : list(…)
+activate SVC
+SVC -> DB : SELECT user
+SVC --> API : 分頁結果
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 助理列表
+deactivate HC
+A -> UI : 2. 點選「新增助理」
+UI --> A : 顯示助理表單
+A -> UI : 3. 輸入姓名、帳號、密碼，選擇角色與分部，點選「儲存」
+alt 必填欄位未填
+  UI --> A : 顯示「請確認必填欄位是否完整」
+else 已填寫
+  UI -> HC : POST /api/users
+  activate HC
+  HC -> API : 新增請求
+  activate API
+  API -> AUTH : 檢查 USER:CREATE
+  AUTH --> API : 通過
+  API -> SVC : create(request)
+  activate SVC
+  SVC -> DB : 4. 確認角色與分部存在
+  alt 角色或分部不存在
+    SVC --> API : 404
+    API --> UI : 錯誤回應（經 HTTP 客戶端）
+    UI --> A : 顯示錯誤訊息
+  else 存在
+    SVC -> SVC : 以 BCrypt 雜湊密碼
+    SVC -> DB : INSERT user
+    SVC -> DB : INSERT user_role_dept（使用者 × 角色 × 分部）
+    SVC --> API : UserViewModal
+    deactivate SVC
+    API --> HC : 200 OK
+    deactivate API
+    HC --> UI : 結果
+    deactivate HC
+    UI --> A : 回到助理列表
+  end
+end
+deactivate UI
+@enduml

@@ -1,0 +1,39 @@
+# 端對端自動化測試旅程 E2E-01～E2E-10（2026-12-09，chromium，1 個 worker，未設定重試）
+# 環境：隔離之本機測試堆疊（PostgreSQL 127.0.0.1:15432、Redis 16379、後端 18080、前端 14200），只連本機
+# 指令：npx playwright test e2e/specs/e2e-0 e2e/specs/e2e-10 --project=chromium --workers=1
+# 第一段：E2E-07 因同一資料庫本年度已執行學年轉換而略過；依程序刪除本年度之學年轉換紀錄後，第二段單獨執行 E2E-07
+
+## 第一段
+
+Running 21 tests using 1 worker
+
+[1/21] [chromium] › e2e/specs/e2e-01-auth.e2e.ts:8:3 › E2E-01 登入與登出 @compat › UC06 主要流程：登入成功進入首頁，登出後回到登入畫面
+[2/21] [chromium] › e2e/specs/e2e-01-auth.e2e.ts:24:3 › E2E-01 登入與登出 @compat › UC06 例外 3b：密碼錯誤顯示提示並留在登入畫面
+[3/21] [chromium] › e2e/specs/e2e-01-auth.e2e.ts:38:3 › E2E-01 登入與登出 @compat › UC06 例外 2a：未輸入帳號密碼時不送出
+[4/21] [chromium] › e2e/specs/e2e-01-auth.e2e.ts:49:3 › E2E-01 登入與登出 @compat › BR10 拋棄式帳號連續失敗 5 次後鎖定，正確密碼也被拒
+[5/21] [chromium] › e2e/specs/e2e-02-student-bill.e2e.ts:11:1 › E2E-02 新增學生 → 開立繳費單 → 確認收款 → 已購時數增加 @compat
+[6/21] [chromium] › e2e/specs/e2e-02-student-bill.e2e.ts:80:1 › E2E-02 DEF-06 學生查詢依姓名搜尋，可找到不在第 1 頁的學生（UC-12）
+[7/21] [chromium] › e2e/specs/e2e-03-course.e2e.ts:13:1 › E2E-03 新增課程（額度足夠成功、不足出錯）→ 點名 → 時數扣除 @compat
+[8/21] [chromium] › e2e/specs/e2e-04-template.e2e.ts:14:1 › E2E-04 建立課表模板 → 產生課程 → 在學生課表看到課程
+[9/21] [chromium] › e2e/specs/e2e-05-notification.e2e.ts:9:1 › E2E-05 總部通知分部 → 分部在通知頁看到 → 分部通知家長
+[10/21] [chromium] › e2e/specs/e2e-06-raise-rule-wage.e2e.ts:10:1 › E2E-06 設定加薪規則 → 老師時薪試算結果正確
+[11/21] [chromium] › e2e/specs/e2e-06-raise-rule-wage.e2e.ts:47:1 › E2E-06 BR-15 時薪試算的 formal 只接受「儲備」或「正式」
+[12/21] [chromium] › e2e/specs/e2e-07-semester-transfer.e2e.ts:10:1 › E2E-07 執行學年轉換 → 學生升級 → 再執行一次被拒
+[13/21] [chromium] › e2e/specs/e2e-08-master-data.e2e.ts:14:3 › E2E-08 主檔維護 › UC07 新增助理帳號後，新帳號可用設定的密碼登入
+[14/21] [chromium] › e2e/specs/e2e-08-master-data.e2e.ts:27:3 › E2E-08 主檔維護 › UC08 新增學校、科目、年級；升級排序重複時被拒
+[15/21] [chromium] › e2e/specs/e2e-08-master-data.e2e.ts:59:3 › E2E-08 主檔維護 › UC09 新增分部（上層＝總部）與學費版本
+[16/21] [chromium] › e2e/specs/e2e-09-statistics.e2e.ts:8:1 › E2E-09 首頁營運統計與 /api/statistic 一致
+[17/21] [chromium] › e2e/specs/e2e-10-access-control.e2e.ts:11:3 › E2E-10 分部帳號存取控制 › 分部直接輸入 /semester-transfer：被前端守衛導離
+[18/21] [chromium] › e2e/specs/e2e-10-access-control.e2e.ts:22:5 › E2E-10 分部帳號存取控制 › 分部直接輸入 /assistants：被前端守衛導回首頁，不送出資料請求
+[19/21] [chromium] › e2e/specs/e2e-10-access-control.e2e.ts:22:5 › E2E-10 分部帳號存取控制 › 分部直接輸入 /departments：被前端守衛導回首頁，不送出資料請求
+[20/21] [chromium] › e2e/specs/e2e-10-access-control.e2e.ts:38:3 › E2E-10 分部帳號存取控制 › 分部讀取其他分部的學生得到 403，畫面不顯示其資料
+[21/21] [chromium] › e2e/specs/e2e-10-access-control.e2e.ts:53:3 › E2E-10 分部帳號存取控制 › 總部可以讀取同一位學生（對照組）
+  1 skipped
+  20 passed (48.3s)
+
+## 第二段（E2E-07）
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/specs/e2e-07-semester-transfer.e2e.ts:10:1 › E2E-07 執行學年轉換 → 學生升級 → 再執行一次被拒
+  1 passed (2.7s)

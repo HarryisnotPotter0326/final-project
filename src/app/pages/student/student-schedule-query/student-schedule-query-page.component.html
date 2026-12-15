@@ -20,11 +20,12 @@
         pButton
         type="button"
         class="btn"
-        label="輸出課表"
         severity="info"
-        icon="pi pi-file-export"
         (click)="onExportSchedule()"
-      ></button> -->
+      >
+        <span pButtonIcon class="pi pi-file-export" aria-hidden="true"></span>
+        <span pButtonLabel>輸出課表</span>
+      </button> -->
 
       <!-- <button
         pButton
@@ -36,15 +37,10 @@
         (click)="onApplyTemplate()"
       ></button> -->
 
-      <button
-        pButton
-        type="button"
-        class="btn"
-        label="新增課程"
-        severity="success"
-        icon="pi pi-plus"
-        (click)="onCreateCourse()"
-      ></button>
+      <button pButton type="button" class="btn" severity="success" (click)="onCreateCourse()">
+        <span pButtonIcon class="pi pi-plus" aria-hidden="true"></span>
+        <span pButtonLabel>新增課程</span>
+      </button>
     </div>
   </section>
 
@@ -63,46 +59,32 @@
     <div class="content-card__toolbar">
       <div class="content-card__toolbar-left">
         @if (viewMode() === 'calendar') {
-          <button
-            pButton
-            type="button"
-            class="btn"
-            label="上一週"
-            severity="secondary"
-            icon="pi pi-chevron-left"
-            (click)="onPreviousWeek()"
-          ></button>
+          <button pButton type="button" class="btn" severity="secondary" (click)="onPreviousWeek()">
+            <span pButtonIcon class="pi pi-chevron-left" aria-hidden="true"></span>
+            <span pButtonLabel>上一週</span>
+          </button>
 
-          <button
-            pButton
-            type="button"
-            class="btn"
-            label="本週"
-            severity="secondary"
-            icon="pi pi-calendar"
-            (click)="onCurrentWeek()"
-          ></button>
+          <button pButton type="button" class="btn" severity="secondary" (click)="onCurrentWeek()">
+            <span pButtonIcon class="pi pi-calendar" aria-hidden="true"></span>
+            <span pButtonLabel>本週</span>
+          </button>
 
-          <button
-            pButton
-            type="button"
-            class="btn"
-            label="下一週"
-            severity="secondary"
-            icon="pi pi-chevron-right"
-            (click)="onNextWeek()"
-          ></button>
+          <button pButton type="button" class="btn" severity="secondary" (click)="onNextWeek()">
+            <span pButtonIcon class="pi pi-chevron-right" aria-hidden="true"></span>
+            <span pButtonLabel>下一週</span>
+          </button>
 
           @if (hasCalendarDays()) {
             <button
               pButton
               type="button"
               class="btn"
-              label="放大預覽"
               severity="contrast"
-              icon="pi pi-window-maximize"
               (click)="onOpenCalendarFullscreen()"
-            ></button>
+            >
+              <span pButtonIcon class="pi pi-window-maximize" aria-hidden="true"></span>
+              <span pButtonLabel>放大預覽</span>
+            </button>
           }
         }
       </div>
@@ -125,9 +107,10 @@
             class="switch-btn"
             [severity]="viewMode() === 'calendar' ? 'info' : 'secondary'"
             [text]="viewMode() !== 'calendar'"
-            label="行事曆"
             (click)="onSwitchView('calendar')"
-          ></button>
+          >
+            <span pButtonLabel>行事曆</span>
+          </button>
 
           <button
             pButton
@@ -135,9 +118,10 @@
             class="switch-btn"
             [severity]="viewMode() === 'list' ? 'info' : 'secondary'"
             [text]="viewMode() !== 'list'"
-            label="列表"
             (click)="onSwitchView('list')"
-          ></button>
+          >
+            <span pButtonLabel>列表</span>
+          </button>
         </div>
       </div>
     </div>
@@ -186,11 +170,12 @@
           pButton
           type="button"
           class="btn calendar-preview-overlay__close"
-          label="關閉"
           severity="danger"
-          icon="pi pi-times"
           (click)="onCloseCalendarFullscreen()"
-        ></button>
+        >
+          <span pButtonIcon class="pi pi-times" aria-hidden="true"></span>
+          <span pButtonLabel>關閉</span>
+        </button>
       </header>
 
       <div class="calendar-preview-overlay__body">

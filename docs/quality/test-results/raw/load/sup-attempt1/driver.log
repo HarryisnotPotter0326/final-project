@@ -1,0 +1,33 @@
+00:26:23 [prep] 還原全新資料庫到 app_sup_load
+{"restored":"/tmp/xp-rerun-fresh.dump","terminatedConnections":10,"apiDocs":200,"bills":0,"students":1,"at":"2026-12-09T00:26:25+08:00"}
+00:26:25 [prep] 建立壓測帳號
+{"created":"e2e-load-9ac10a"}
+00:26:26 [prep] 灌入 1000 位學生與繳費單
+{"students":1000,"bills":1000,"paidBills":500,"seconds":12}
+00:26:38 [prep] 備份基準資料庫
+{"baseline":"/tmp/xp-sup-load-baseline.dump","db":"app_sup_load","bills":1000,"students":1001,"at":"2026-12-09T00:26:39+08:00"}
+00:26:39 後端 PID 8164；資料庫 app_sup_load；級距 1000 1500 2000 3000 4000 5000 6000 8000 10000；每次 3m；失效門檻：錯誤率 > 0.05、後端行程結束、api-docs 不是 200；輸出 docs/quality/test-results/raw/load/sup-*
+00:30:02 1000vu-r1 k6Exit=0 alive=true apiDocs=200/null billsAfter=4056 failed=no(none) errorRate=0.0082 tw=221→210(waited 0s) {"requests":14968,"rps":75.46,"errorRate":0.0082,"p50":11673.8,"p95":17369.2,"p99":18441.1} timeline={"requests":14963,"errors":123,"errorRate":0.0082,"serverSide":123,"clientSide":0,"other":0,"firstErrorSec":0,"firstErrorClass":"refused"}
+00:33:32 1500vu-r1 k6Exit=0 alive=true apiDocs=200/null billsAfter=4075 failed=no(none) errorRate=0.025 tw=48→48(waited 0s) {"requests":15981,"rps":78.24,"errorRate":0.025,"p50":17555.4,"p95":24809.5,"p99":25690} timeline={"requests":15976,"errors":400,"errorRate":0.025,"serverSide":400,"clientSide":0,"other":0,"firstErrorSec":0,"firstErrorClass":"refused"}
+00:37:10 2000vu-r1 k6Exit=0 alive=true apiDocs=200/null billsAfter=4239 failed=no(none) errorRate=0 tw=40→41(waited 0s) {"requests":15804,"rps":75.21,"errorRate":0,"p50":24488.7,"p95":34642.3,"p99":35886.3} timeline={"requests":15799,"errors":0,"errorRate":0,"serverSide":0,"clientSide":0,"other":0,"firstErrorSec":null,"firstErrorClass":null}
+pg_restore: error: could not execute query: ERROR:  deadlock detected
+DETAIL:  Process 38610 waits for AccessExclusiveLock on relation 50375 of database 43242; blocked by process 38578.
+Process 38578 waits for AccessShareLock on relation 50381 of database 43242; blocked by process 38610.
+HINT:  See server log for query details.
+Command was: ALTER TABLE IF EXISTS ONLY public.user_role_dept DROP CONSTRAINT IF EXISTS fk_urd_user;
+pg_restore: error: could not execute query: ERROR:  deadlock detected
+DETAIL:  Process 38610 waits for AccessExclusiveLock on relation 50285 of database 43242; blocked by process 38574.
+Process 38574 waits for AccessShareLock on relation 50381 of database 43242; blocked by process 38610.
+HINT:  See server log for query details.
+Command was: ALTER TABLE IF EXISTS ONLY public.user_role_dept DROP CONSTRAINT IF EXISTS fk_urd_role;
+pg_restore: error: could not execute query: ERROR:  cannot drop constraint user_pkey on table public."user" because other objects depend on it
+DETAIL:  constraint fk_urd_user on table public.user_role_dept depends on index public.user_pkey
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+Command was: ALTER TABLE IF EXISTS ONLY public."user" DROP CONSTRAINT IF EXISTS user_pkey;
+pg_restore: error: could not execute query: ERROR:  cannot drop constraint role_pkey on table public.role because other objects depend on it
+DETAIL:  constraint fk_urd_role on table public.user_role_dept depends on index public.role_pkey
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+Command was: ALTER TABLE IF EXISTS ONLY public.role DROP CONSTRAINT IF EXISTS role_pkey;
+pg_restore: warning: errors ignored on restore: 4
+還原失敗：3000vu-r1
+exit=1

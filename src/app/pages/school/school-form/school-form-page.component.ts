@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, of } from 'rxjs';
@@ -25,6 +25,7 @@ type Mode = 'create' | 'view' | 'edit';
     TextareaModule,
   ],
   templateUrl: './school-form-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './school-form-page.component.scss',
 })
 export class SchoolFormPageComponent {
@@ -41,9 +42,9 @@ export class SchoolFormPageComponent {
 
   protected readonly titleText = computed(() => {
     const mode = this.mode();
-    if (mode === 'create') return '主黨維護 - 新增學校';
-    if (mode === 'edit') return '主黨維護 - 修改學校';
-    return '主黨維護 - 查看學校';
+    if (mode === 'create') return '主檔維護 - 新增學校';
+    if (mode === 'edit') return '主檔維護 - 修改學校';
+    return '主檔維護 - 查看學校';
   });
 
   protected readonly subtitleText = computed(() => '學校資料維護');
@@ -76,7 +77,7 @@ export class SchoolFormPageComponent {
   }
 
   protected submit(): void {
-    if (!this.canEdit()) return;
+    if (!this.canEdit() || this.isLoading()) return;
 
     this.errorMessage.set('');
     this.form.markAllAsTouched();

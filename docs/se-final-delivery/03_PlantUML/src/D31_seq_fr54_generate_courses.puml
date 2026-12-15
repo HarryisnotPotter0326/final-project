@@ -1,0 +1,71 @@
+@startuml D31_seq_fr54_generate_courses
+!include _style.iuml
+!include _seq_style.iuml
+actor "行政人員" as A
+boundary ":CourseTemplateQuery\nPageComponent\n(course-template-query-page.component.ts)" as P
+participant ":TemplatesApiService\n(templates-api.service.ts)" as API
+boundary ":TemplateController\n(TemplateController.java)" as C
+control ":TemplateCourseGeneration\nService\n(TemplateCourseGenerationService.java)" as G
+control ":TemplateService\n(TemplateService.java)" as TS
+control ":CurriculumService\n(CurriculumService.java)" as CS
+control ":CourseService\n(CourseService.java)" as S
+control ":TutorDutyService\n(TutorDutyService.java)" as DS
+entity ":Template\n(Template.java)" as TP
+entity ":Curriculum\n(Curriculum.java)" as CU
+entity ":Course\n(Course.java)" as CO
+A -> P : <<點選「建立課程」>>\nonOpenGenerateDialog(row)
+activate P
+P -> API : getGenerationPreview(templateId)
+API -> C : GET /api/template/{id}/generation-preview（TEMPLATE:READ）
+C -> G : preview(templateId)
+G --> P : 各週應建課數、已建課數與狀態（未建立／部分／完成）
+A -> P : <<勾選要建立之週次>>\nonGenerateCourses()
+loop 每個勾選之週（forkJoin）
+  P -> API : generateCourses(templateId, startDate, endDate)
+  activate API
+  API -> C : POST /api/template/{id}/generate（TEMPLATE:CREATE）
+  activate C
+  C -> G : generate(templateId, startDate, endDate)
+  activate G
+  G -> TS : findForGeneration(templateId)
+  G -> G : generateCoursesForTemplate(template, startDate, endDate)
+  G -> TP : getStartDate()、getEndDate()、getId()
+  TP --> G : 課表期間
+  G -> CS : findByTemplateId(templateId)
+  loop 每門課表課程 × 期間內符合星期之日期
+    G -> CU : getWeek()、getId()
+    G -> CS : findMembersByCurriculumId(curriculumId)
+    G -> S : createGeneratedCourseFromCurriculum(curriculum, members, date)
+    activate S
+    alt 該日該時段已建立
+      S --> G : null（略過，可重複執行）
+    else 尚未建立
+      S -> S : loadStudentsForGeneration(studentIds, deptId)
+      S -> CU : getSubjectId()、getTeachingMethodId()、\ngetStartTime()、getEndTime()
+      S -> S : requireSchedulingHours(students, subjectId,\nteachingMethodId, startTime, endTime, null)
+      alt 任一學生可排時數不足
+        S --> G : IllegalArgumentException（整批交易回滾，400）
+      end
+      create CO
+      S -> CO : courseMapper.toEntity(request)
+      S -> CO : setId(id)、setDeptId(template.getDeptId())
+      S -> S : replaceAttends(saved, teacherId, students)
+      S --> G : course
+    end
+    deactivate S
+  end
+  G -> G : generateTutorDutiesForTemplate(template, startDate, endDate)
+  loop 每個值班時段 × 符合星期之日期（已建立者略過）
+    G -> DS : create(request)
+  end
+  G --> C
+  deactivate G
+  C --> API : 200
+  deactivate C
+  API --> P : 完成
+  deactivate API
+end
+P --> A : <<關閉視窗>>
+deactivate P
+note over S : 排課額度檢查（FR-5.7）之細節見 UC-03
+@enduml

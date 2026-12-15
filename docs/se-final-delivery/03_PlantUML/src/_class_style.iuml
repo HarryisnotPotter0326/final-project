@@ -1,0 +1,5 @@
+hide circle
+set separator none
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam stereotypeCBackgroundColor #EAF1F8

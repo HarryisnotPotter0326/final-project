@@ -1,0 +1,17 @@
+@startuml B13_ucd_fr12
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（業務分工）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "1.0 帳號與權限模組" {
+    usecase "FR-1.2 帳號建立與管理" as U12 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U12
+note bottom of U12
+  系統不開放自行註冊；帳號由「助理管理」新增，
+  設定姓名、帳號、密碼、角色、所屬分部與狀態；
+  可修改助理資料，停用帳號時修改狀態。
+end note
+@enduml

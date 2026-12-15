@@ -1,0 +1,22 @@
+@startuml B39_ucd_fr63
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（系統強制限總部）" as A0
+actor "行政人員\n（含助理，依角色權限）" as A1
+A0 -|> A1
+rectangle "中央補習班內部管理系統" {
+  package "6.0 通知與警訊模組" {
+    usecase "FR-6.3 通知分部（總部投遞）" as U63 #FFE7B0;line:B07A1E;line.bold
+    usecase "FR-6.2 家長通知" as U62
+  }
+}
+A0 --> U63
+A1 --> U62
+U62 ..> U63 : <<前置條件>>\n須已通知分部
+note bottom of U63
+  總部將繳費資訊投遞至學生所屬分部，記錄時間、
+  操作者與內容並標記已通知分部；非總部拒絕；批次任一失敗整批回
+  滾並記錄失敗。
+end note
+@enduml

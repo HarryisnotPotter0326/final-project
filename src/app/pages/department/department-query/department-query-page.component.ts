@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -38,6 +45,7 @@ type FilterState = {
     PaginatorModule,
   ],
   templateUrl: './department-query-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './department-query-page.component.scss',
 })
 export class DepartmentQueryPageComponent {

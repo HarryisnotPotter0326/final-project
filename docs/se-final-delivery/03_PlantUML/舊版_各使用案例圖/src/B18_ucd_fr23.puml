@@ -1,0 +1,16 @@
+@startuml B18_ucd_fr23
+!include _style.iuml
+left to right direction
+skinparam packageStyle rectangle
+actor "總部管理者\n（業務分工）" as A0
+rectangle "中央補習班內部管理系統" {
+  package "2.0 主檔維護模組" {
+    usecase "FR-2.3 學費工作底稿" as U23 #FFE7B0;line:B07A1E;line.bold
+  }
+}
+A0 --> U23
+note bottom of U23
+  建立學費版本（名稱、生效日期），於內容頁依年級、
+  授課方式、教師等級維護單價。
+end note
+@enduml

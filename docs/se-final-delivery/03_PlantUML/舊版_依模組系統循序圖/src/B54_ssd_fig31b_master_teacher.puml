@@ -1,0 +1,124 @@
+@startuml B54_ssd_fig31b_master_teacher
+!include _style.iuml
+!include _seq_style.iuml
+show footbox
+skinparam maxMessageSize 150
+skinparam ParticipantFontSize 10
+actor "總部管理者" as HQ
+actor "行政人員" as BR
+participant "前端頁面\n«tuition-draft-content-page、\nschool／subject／grade-form-page、\nteacher-form-page、\nteacher-wage-page»" as UI
+participant "HTTP 客戶端\n«tuition-fees-api、students-api、\nsubjects-api、grades-api、\nteachers-api、hourly-wages-api»" as HC
+participant "API 路由\n«TuitionFeeVersionController、\nTuitionFeeController、\nSchool／Subject／GradeController、\nTeacherController、\nHourlyWageController»" as API
+participant "權限與分部範圍\n«PermissionAspect、\nDeptScopeAspect»" as AUTH
+participant "服務層\n«TuitionFeeVersionService、\nTuitionFeeService、\nSchool／Subject／GradeService、\nTeacherService、\nHourlyWageService»" as SVC
+database "資料庫\n«tuition_fee_version、\ntuition_fee、school、\nsubject、grade、teacher、\nteacher_level、\nbasic_guidance_fee、\nraise_rule»" as DB
+== 維護學費工作底稿（FR-2.3） ==
+HQ -> UI : 4. 新增學費版本並維護單價
+activate UI
+UI -> HC : POST /api/tuition-fee-versions {name, effectiveDate}
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 TUITION_FEE:CREATE
+AUTH --> API : 通過
+API -> SVC : TuitionFeeVersionService.create(request)
+activate SVC
+alt 生效日與既有版本重複
+  SVC --> API : 400「學費版本生效日不可重複」
+else 通過
+  SVC -> DB : INSERT tuition_fee_version
+  SVC -> SVC : copyLatestTuitionFeesTo(新版本)
+  SVC -> DB : INSERT tuition_fee（複製既有版本之單價）
+  SVC --> API : 學費版本
+end
+deactivate SVC
+API --> HC : 回應
+HC --> UI : 結果
+UI -> HC : GET /api/tuition-fees/content?versionId
+HC -> API : 查詢單價表
+API -> SVC : TuitionFeeService.getContent(versionId)
+activate SVC
+SVC -> DB : SELECT grade、teaching_method、tuition_fee
+SVC --> API : 年級 × 授課方式 × 教師等級單價表
+deactivate SVC
+API --> HC : 200 OK
+HC --> UI : 單價表
+UI -> HC : PUT /api/tuition-fees/{tuitionFeeId} {teacherLevelFees}
+HC -> API : 更新請求（TUITION_FEE:UPDATE）
+API -> SVC : TuitionFeeService.update(tuitionFeeId, request)
+activate SVC
+SVC -> DB : UPDATE tuition_fee（同年級、授課方式之各教師等級）
+SVC --> API : 更新後單價
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> HQ : 單價表更新
+== 維護學校、科目與年級（FR-2.2） ==
+BR -> UI : 5. 新增學校、科目與年級
+UI -> HC : POST /api/schools、/api/subjects、/api/grades
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 SCHOOL／SUBJECT／GRADE:CREATE
+AUTH --> API : 通過
+API -> SVC : create(request)
+activate SVC
+SVC -> DB : INSERT school／subject／grade
+alt 年級之升級排序與其他年級重複
+  SVC --> API : 400「升級排序 N 已被其他年級使用，請輸入其他數字。」
+else 成功
+  SVC --> API : 主檔資料
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 列表更新或顯示錯誤
+== 新增老師（FR-3.1） ==
+BR -> UI : 6. 新增老師（教師等級、身分證字號、銀行帳戶、到職日、餐費）
+UI -> HC : POST /api/teachers
+activate HC
+HC -> API : 建立請求
+activate API
+API -> AUTH : 檢查 TEACHER:CREATE
+AUTH --> API : 通過
+API -> SVC : TeacherService.create(request)
+activate SVC
+SVC -> DB : ensureNationalIdUniqueOnCreate：SELECT teacher WHERE national_id
+SVC -> DB : ensureTeacherLevelExists：SELECT teacher_level
+alt 身分證／居留證字號已存在
+  SVC --> API : 400「身分證/居留證字號已存在」
+else 通過
+  SVC -> DB : INSERT teacher
+  SVC --> API : TeacherViewModel
+end
+deactivate SVC
+API --> HC : 回應
+deactivate API
+HC --> UI : 結果
+deactivate HC
+UI --> BR : 老師列表更新或顯示錯誤
+== 單堂時薪試算（FR-3.2、FR-3.3） ==
+BR -> UI : 7. 選擇老師、學生、課程類型與科目試算時薪
+UI -> HC : POST /api/hourly-wages/calculate/detail
+activate HC
+HC -> API : 試算請求
+activate API
+API -> AUTH : 檢查 HOURLY_WAGE:READ 與可管理分部
+AUTH --> API : 通過
+API -> SVC : HourlyWageService.calculateDetail(…)
+activate SVC
+SVC -> DB : SELECT teacher、basic_guidance_fee、raise_rule
+SVC -> SVC : 單堂時薪＝基本輔導費＋符合條件之加薪總額
+SVC --> API : WageDetail（基本費、各筆加薪、總額）
+deactivate SVC
+API --> HC : 200 OK
+deactivate API
+HC --> UI : 試算結果
+deactivate HC
+UI --> BR : 顯示基本費、加薪明細與總額
+deactivate UI
+@enduml

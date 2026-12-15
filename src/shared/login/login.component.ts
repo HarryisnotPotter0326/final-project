@@ -1,12 +1,4 @@
-import {
-  Component,
-  inject,
-  OnInit,
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-} from '@angular/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -50,10 +42,9 @@ type AuthMode = 'login';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
-export class LoginPageComponent implements OnInit, AfterViewInit {
+export class LoginPageComponent {
   private readonly authApi = inject(AuthApiService);
   private readonly router = inject(Router);
-  private readonly sanitizer = inject(DomSanitizer);
   private readonly cdr = inject(ChangeDetectorRef);
 
   protected mode: AuthMode = 'login';
@@ -65,13 +56,6 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
   protected password = '';
   protected rememberMe = true;
 
-  // Captcha
-  protected captchaCode = '';
-  protected captchaSessionId = '';
-  protected captchaImageSafe: SafeUrl | null = null;
-  protected isCaptchaLoading = false;
-  protected isCaptchaEnabled = true;
-
   // 已依需求先註解：註冊欄位不使用
   // protected registerName = '';
   // protected registerEmail = '';
@@ -81,16 +65,6 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
 
   // 已依需求先註解：註冊密碼 facade 不使用
   // protected readonly registerPwd = new RegisterPasswordFacade();
-
-  ngOnInit(): void {
-    // 這裡不做 captcha（避免第一輪 CD/PrimeNG 造成 NG0100）
-  }
-
-  ngAfterViewInit(): void {
-    if (this.mode === 'login') {
-      setTimeout(() => this.loadCaptcha(), 0);
-    }
-  }
 
   // 已依需求先註解：登入/註冊切換不再使用
   /*
@@ -104,62 +78,12 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
       this.registerPwd.resetUIState();
     }
 
-    if (next === 'login') {
-      setTimeout(() => this.loadCaptcha(), 0);
-    }
-
     this.cdr.markForCheck();
   }
   */
 
   submit(): void {
     this.onSubmit();
-  }
-
-  protected refreshCaptcha(): void {
-    this.loadCaptcha();
-  }
-
-  private loadCaptcha(): void {
-    if (this.isCaptchaLoading) return;
-
-    this.isCaptchaLoading = true;
-    this.cdr.markForCheck();
-
-    this.authApi
-      .captcha()
-      .pipe(
-        finalize(() => {
-          this.isCaptchaLoading = false;
-          this.cdr.markForCheck();
-        }),
-      )
-      .subscribe((result) => {
-        this.isCaptchaEnabled = result.enabled;
-
-        if (!result.enabled) {
-          this.errorMessage = '';
-          this.captchaCode = '';
-          this.captchaSessionId = '';
-          this.captchaImageSafe = null;
-          this.cdr.markForCheck();
-          return;
-        }
-
-        if (!result.data) {
-          this.errorMessage = '取得驗證碼失敗，請稍後再試';
-          this.captchaImageSafe = null;
-          this.cdr.markForCheck();
-          return;
-        }
-
-        this.captchaSessionId = result.data.sessionId;
-        this.captchaImageSafe = this.sanitizer.bypassSecurityTrustUrl(result.data.imageBase64);
-
-        // 每次換圖清空輸入
-        this.captchaCode = '';
-        this.cdr.markForCheck();
-      });
   }
 
   onSubmit(): void {
@@ -173,29 +97,11 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    if (this.isCaptchaEnabled && !this.captchaCode.trim()) {
-      this.errorMessage = '請輸入圖形驗證碼';
-      this.cdr.markForCheck();
-      return;
-    }
-
-    if (this.isCaptchaEnabled && !this.captchaSessionId) {
-      this.errorMessage = '驗證碼尚未準備完成，請刷新後再試';
-      this.cdr.markForCheck();
-      return;
-    }
-
     this.isSubmitting = true;
     this.cdr.markForCheck();
 
     this.authApi
-      .login(
-        this.account,
-        this.password,
-        this.captchaCode.trim(),
-        this.captchaSessionId,
-        this.rememberMe,
-      )
+      .login(this.account, this.password, this.rememberMe)
       .pipe(
         finalize(() => {
           this.isSubmitting = false;
@@ -206,10 +112,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
         if (success) {
           void this.router.navigateByUrl('/');
         } else {
-          this.errorMessage = '登入失敗，請確認帳號、密碼或驗證碼是否正確';
-          if (this.isCaptchaEnabled) {
-            this.refreshCaptcha();
-          }
+          this.errorMessage = '登入失敗，請確認帳號或密碼是否正確';
           this.cdr.markForCheck();
         }
       });

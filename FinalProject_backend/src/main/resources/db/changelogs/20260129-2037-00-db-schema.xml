@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
+
+    <changeSet id="20260129-2037-00-db-schema" author="ting">
+
+        <!-- Enum types -->
+        <sql splitStatements="false" stripComments="false">
+            DO $$
+            BEGIN
+                IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'status_active_inactive') THEN
+                    CREATE TYPE status_active_inactive AS ENUM ('active','inactive');
+                END IF;
+            END
+            $$;
+        </sql>
+
+        <sql splitStatements="false" stripComments="false">
+            DO $$
+            BEGIN
+                IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'user_status_enum') THEN
+                    CREATE TYPE user_status_enum AS ENUM ('active','locked','disabled');
+                END IF;
+            END
+            $$;
+        </sql>
+
+
+        <!-- Dept -->
+        <createTable tableName="dept">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="status_active_inactive">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Group (reserved keyword) -->
+        <createTable tableName="group">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="status" type="status_active_inactive">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Role (also reserved) -->
+        <createTable tableName="role">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="group_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="status" type="status_active_inactive">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- User (reserved) -->
+        <createTable tableName="user">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password_hash" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="last_login_at" type="timestamp"/>
+            <column name="failed_login_count" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_failed_login_at" type="timestamp"/>
+            <column name="status" type="user_status_enum">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- UserRoleDept -->
+        <createTable tableName="user_role_dept">
+            <column name="user_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dept_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- DeptClosure -->
+        <createTable tableName="dept_closure">
+            <column name="ancestor_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="descendant_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="depth" type="integer">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Permission -->
+        <createTable tableName="permission">
+            <column name="id" type="uuid">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="text"/>
+            <column name="module" type="varchar(255)"/>
+            <column name="status" type="status_active_inactive">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- RolePermission -->
+        <createTable tableName="role_permission">
+            <column name="role_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="perm_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Foreign keys -->
+        <addForeignKeyConstraint baseTableName="role" baseColumnNames="group_id"
+                                 referencedTableName="group" referencedColumnNames="id"
+                                 constraintName="fk_role_group"/>
+
+        <addForeignKeyConstraint baseTableName="user_role_dept" baseColumnNames="user_id"
+                                 referencedTableName="user" referencedColumnNames="id"
+                                 constraintName="fk_urd_user"/>
+        <addForeignKeyConstraint baseTableName="user_role_dept" baseColumnNames="role_id"
+                                 referencedTableName="role" referencedColumnNames="id"
+                                 constraintName="fk_urd_role"/>
+        <addForeignKeyConstraint baseTableName="user_role_dept" baseColumnNames="dept_id"
+                                 referencedTableName="dept" referencedColumnNames="id"
+                                 constraintName="fk_urd_dept"/>
+
+        <addForeignKeyConstraint baseTableName="dept_closure" baseColumnNames="ancestor_id"
+                                 referencedTableName="dept" referencedColumnNames="id"
+                                 constraintName="fk_deptclosure_ancestor"/>
+        <addForeignKeyConstraint baseTableName="dept_closure" baseColumnNames="descendant_id"
+                                 referencedTableName="dept" referencedColumnNames="id"
+                                 constraintName="fk_deptclosure_descendant"/>
+
+        <addForeignKeyConstraint baseTableName="role_permission" baseColumnNames="role_id"
+                                 referencedTableName="role" referencedColumnNames="id"
+                                 constraintName="fk_roleperm_role"/>
+        <addForeignKeyConstraint baseTableName="role_permission" baseColumnNames="perm_id"
+                                 referencedTableName="permission" referencedColumnNames="id"
+                                 constraintName="fk_roleperm_perm"/>
+
+        <!-- Indices for closure table -->
+        <createIndex tableName="dept_closure" indexName="idx_dept_closure_ancestor">
+            <column name="ancestor_id"/>
+        </createIndex>
+        <createIndex tableName="dept_closure" indexName="idx_dept_closure_descendant">
+            <column name="descendant_id"/>
+        </createIndex>
+
+        <!-- Rollback -->
+        <rollback>
+            <dropTable tableName="role_permission"/>
+            <dropTable tableName="permission"/>
+            <dropTable tableName="dept_closure"/>
+            <dropTable tableName="user_role_dept"/>
+            <dropTable tableName="user"/>
+            <dropTable tableName="role"/>
+            <dropTable tableName="group"/>
+            <dropTable tableName="dept"/>
+            <sql>DROP TYPE IF EXISTS user_status_enum;</sql>
+            <sql>DROP TYPE IF EXISTS status_active_inactive;</sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
