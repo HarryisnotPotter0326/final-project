@@ -3,7 +3,7 @@
 skinparam componentStyle rectangle
 actor "行政人員／總部管理者" as user
 node "瀏覽器" {
-  component "Angular 21 單頁應用程式" as spa {
+  component "Angular 22 單頁應用程式" as spa {
     [路由與版面\n(app.routes.ts、LayoutComponent)] as routes
     [業務頁面\n(pages/*：查詢頁、表單頁)] as pages
     [API 服務\n(apis/*ApiService、api.config.ts)] as apis

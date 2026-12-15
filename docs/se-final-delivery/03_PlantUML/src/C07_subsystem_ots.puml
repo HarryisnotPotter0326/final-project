@@ -5,10 +5,10 @@ skinparam ComponentBackgroundColor<<OTS>> #FFF4E0
 skinparam ComponentBorderColor<<OTS>> #B07A1E
 skinparam ComponentStereotypeFontColor #8A5A10
 actor "行政人員／總部管理者" as user
-package "展示層：前端（Angular 21 單頁應用程式）" as FE {
+package "展示層：前端（Angular 22 單頁應用程式）" as FE {
   [查詢頁與表單頁（7 個功能）\nsrc/app/pages/*] as pages
   [API 服務與安全模組\nsrc/app/apis、src/shared/security] as fapi
-  [PrimeNG 21\nUI 元件] <<OTS>> as prime
+  [PrimeNG 22\nUI 元件] <<OTS>> as prime
 }
 package "網路與入口" as GW {
   [Tailscale\n只允許受信任裝置連線] <<OTS>> as ts
