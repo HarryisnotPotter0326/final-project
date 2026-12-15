@@ -1,0 +1,48 @@
+﻿軟體工程第１１組｜中央補習班內部管理系統
+期末專案影片連結（共 12 支）
+
+一、期末專案展示
+
+01　中央補習班內部管理系統操作 Demo
+https://youtu.be/fc0XdC7yTuM
+
+二、營運泳道圖流程
+
+02　補習班營運主流程（階段 0 至 5，共 19 項活動）
+https://youtu.be/nzvHA_aDJBE
+
+三、跨模組整合測試（F 報告第 2 章）
+
+03　IT-SW-01　分部與帳號權限
+https://youtu.be/6pm5Um4d8mo
+
+04　IT-SW-02　主檔維護、學生管理與學費試算
+https://youtu.be/0iTU_1vNpIA
+重點片段　00:59 學生甲自動套用新版單價，01:10 學生乙沿用舊版單價。
+
+05　IT-SW-03　老師加薪與時薪試算
+https://youtu.be/NUfniqElMXo
+
+06　IT-SW-04　繳費單收款與課程額度
+https://youtu.be/l1dym0dTLYA
+
+07　IT-SW-05　排課、課表與點名
+https://youtu.be/BGHOjQbQRNs
+
+08　IT-SW-06　學年轉換
+https://youtu.be/rIdOlDhNr3I
+
+09　IT-SW-07　繳費單的分部與家長通知
+https://youtu.be/uUo2rh7CGKA
+
+四、端對端測試（F 報告第 3 章）
+
+10　E2E-S1　系統後台管理流程
+https://youtu.be/1g9AoX7pb5Y
+
+11　E2E-S2　完整補習班營運循環
+https://youtu.be/e3vNx5WVlVU
+重點片段　03:50 分部完成續費收款後，學生剩餘時數從 1.5 小時增加到 7.5 小時。
+
+12　E2E-S3　學年轉換流程
+https://youtu.be/51ACOf1t4jY
